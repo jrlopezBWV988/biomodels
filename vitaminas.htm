@@ -22,21 +22,37 @@
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
 <style>
-.botones-modelo { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 500px; margin: 8px auto 0; }
-.botones-modelo input[type="button"] { margin: 0; }
-.menu-vitaminas { width: 440px; max-width: 100%; }
-.ficha { width: 440px; max-width: 100%; margin-top: 14px; }
-.ficha .caja-formula { background: #fff; border: 1px solid var(--line, #dbe2e9); border-radius: 10px; padding: 14px; height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
-.ficha .caja-formula a { display: block; width: 100%; height: 100%; }
-.ficha .caja-formula img { width: 100%; height: 100%; object-fit: contain; }
-.ficha h3 { margin: 12px 0 6px; font-size: 1.1em; color: #6633CC; }
-.ficha p { margin: 0 0 8px; line-height: 1.45; }
-.ficha .credito { font-size: 0.8em; font-style: italic; color: var(--muted, #5a6977); }
+.vit-pagina { max-width: 1080px; }
+.vit-titulo { margin: 0 0 14px; font-size: 1.6rem; color: var(--title); line-height: 1.25; }
+.vit-cuerpo { display: grid; grid-template-columns: minmax(280px, 480px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.columna-visor, .ficha { min-width: 0; }
+.etiqueta-menu { display: block; font-size: .85em; color: var(--muted); margin: 0 0 3px; }
+.menu-vitaminas { width: 100%; font-size: 1rem; padding: 6px 8px; margin: 0 0 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
 .menu-vitaminas optgroup { font-weight: 700; color: #6633CC; }
 .menu-vitaminas option { font-weight: 400; color: #13324a; }
 /* Coenzima Q, al mismo nivel que los dos grupos: misma letra que sus títulos */
 .menu-vitaminas option.grupo { font-weight: 700; color: #6633CC; }
 .menu-vitaminas option.cabecera { font-weight: 600; color: #5a6977; }
+.visor-vit { width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: aliceblue; }
+.controles-visor { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0; }
+.controles-visor input[type="button"] { margin: 0 !important; font-size: .88em; padding: 5px 9px; }
+.controles-visor input[type="button"].activo { background: #f6c48d; border-color: #e08a2c; }
+.ficha .caja-formula { background: #fff; border: 1px solid var(--line, #dbe2e9); border-radius: 10px; padding: 12px; height: 260px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.ficha .caja-formula a { display: block; width: 100%; height: 100%; }
+.ficha .caja-formula img { width: 100%; height: 100%; object-fit: contain; }
+.ficha h3 { margin: 12px 0 6px; font-size: 1.2rem; color: #6633CC; }
+.ficha p { margin: 0 0 8px; line-height: 1.5; }
+.ficha .credito { font-size: 0.8em; font-style: italic; color: var(--muted, #5a6977); }
+@media (max-width: 820px) {
+  .vit-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  /* En el móvil el visor no ocupa todo el ancho: queda margen para desplazar la página con el dedo */
+  .visor-vit { width: 86%; margin: 0 auto; }
+  .controles-visor { justify-content: center; }
+  .ficha .caja-formula { height: 200px; }
+}
+@media (max-width: 640px) {
+  .vit-titulo { font-size: 1.35rem; }
+}
 </style>
 <script>
 	// Fórmula (SVG en images/: de Wikimedia Commons en formulas/ o dibujada a partir de PubChem) y descripción de cada molécula
@@ -235,42 +251,31 @@
 			: 'F\u00f3rmula: <a href="' + f.page + '" target="_blank">Wikimedia Commons</a>, ' + f.autor + ' (' + f.lic + '). Pulsa sobre la f\u00f3rmula para ampliarla.';
 	}
 	// Carga la molécula elegida en el desplegable (los ficheros están en ./pdb/) y su ficha
+	var REP = { esferas: "select *; spacefill 100%; isosurface off", varillas: "select *; spacefill 25%; isosurface off",
+		superficie: "select *; spacefill 25%; isosurface ignore(solvent) molecular; color isosurface translucent" };
+	var rep = "esferas", giro = false;
+	function marcar() {
+		var b = document.querySelectorAll("#controles input[data-op]");
+		for (var i = 0; i < b.length; i++) {
+			var op = b[i].getAttribute("data-op"), on = op == "giro" ? giro : op == rep;
+			b[i].classList.toggle("activo", on); b[i].setAttribute("aria-pressed", on ? "true" : "false");
+		}
+	}
+	function representacion(op) { rep = op; Jmol.script(jmolApplet0, REP[op]); marcar(); }
+	function alternarGiro() { giro = !giro; Jmol.script(jmolApplet0, giro ? "set spinX 10; set spinY 10; spin on" : "spin off"); marcar(); }
 	function cargar(fichero) {
 		if (!fichero) return;
-		Jmol.script(jmolApplet0, "load ./pdb/" + fichero + "; cpk on");
+		Jmol.script(jmolApplet0, "load ./pdb/" + fichero + "; " + REP[rep] + (giro ? "; set spinX 10; set spinY 10; spin on" : ""));
 		mostrarFicha(fichero);
 	}
 	document.addEventListener("DOMContentLoaded", function () { mostrarFicha(document.getElementById("menuMoleculas").value); });
 </script>
 <body>
-<font face="Tahoma">
-<TABLE border="0" cellspacing="5">
-<TR>
-	<TD>
-	<CENTER>
-	<h1 class="titulo-pagina"><FONT SIZE="+2" COLOR="#6633CC"><B>Vitaminas y Coenzimas</B></FONT></h1>
-	<BR>
-	<form>
-	<script>
-		  jmolInitialize("./jsmol/js");
-		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(500, "load ./pdb/isoprenoides/Retinol.mol; cpk on; background aliceblue");
-	</script>
-	<div class="botones-modelo">
-	<script>
-		jmolButton("select *; spacefill 100%; isosurface off", "Esferas de Van der Waals");
-		jmolButton("select *; spacefill 25%; isosurface off", "Modelo de esferas y varillas");
-		jmolButton("select *; spacefill 25%; isosurface ignore(solvent) molecular; color isosurface translucent", "Modelo de esferas y varillas (superficie transparente)");
-	</script>
-	</div>
-	<div class="botones-modelo">
-	<script>
-		jmolCheckbox("set spinX 10; set spinY 10; spin on", "spin off", "Rotaci&oacute;n");
-	</script>
-	</div>
-	</form></CENTER>
-	</TD>
-	<TD valign=top>
+<div class="vit-pagina">
+<h1 class="vit-titulo">Vitaminas y Coenzimas</h1>
+<div class="vit-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menuMoleculas">Molécula</label>
 		<select id="menuMoleculas" class="menu-vitaminas" onchange="cargar(this.value)" aria-label="Molécula">
 		<optgroup label="VITAMINAS LIPOSOLUBLES">
 			<option disabled class="cabecera">Vitamina A</option>
@@ -310,14 +315,28 @@
 			<option value="dehidroascorbato.gz">&nbsp;&nbsp;&nbsp;&nbsp;Dehidroascorbato</option>
 		</optgroup>
 		</select>
+		<div class="visor-vit" id="visor0">
+		<script>
+			jmolInitialize("./jsmol/js");
+			jmolSetParameter("UseCommandThread", "true");
+			jmolApplet(["100%","100%"], "load ./pdb/isoprenoides/Retinol.mol; cpk on; background aliceblue", "0");
+		</script>
+		</div>
+		<div class="controles-visor" id="controles">
+			<input type="button" value="Esferas de Van der Waals" data-op="esferas" class="activo" aria-pressed="true" onclick="representacion('esferas')">
+			<input type="button" value="Modelo de esferas y varillas" data-op="varillas" aria-pressed="false" onclick="representacion('varillas')">
+			<input type="button" value="Modelo de esferas y varillas (superficie transparente)" data-op="superficie" aria-pressed="false" onclick="representacion('superficie')">
+			<input type="button" value="Rotación" data-op="giro" aria-pressed="false" onclick="alternarGiro()">
+		</div>
+	</div>
 		<div class="ficha">
 			<div class="caja-formula"><a id="enlaceFormula" href="images/vitaminas/Retinol.svg" target="_blank" title="Ampliar la f&oacute;rmula"><img id="formula" src="images/vitaminas/Retinol.svg" alt="F&oacute;rmula del retinol"></a></div>
 			<h3 id="nombreFicha">Retinol</h3>
 			<p id="textoFicha"></p>
 			<p class="credito" id="creditoFicha"></p>
 		</div>
-	</TD>
-</TR>
+</div>
 <p class="descripcion-pagina">Esta página reúne modelos moleculares tridimensionales de las vitaminas liposolubles (A, D, E y K) y de las hidrosolubles (complejo B y vitamina C), junto con las coenzimas que se forman a partir de ellas, como el NADH, el FAD, la coenzima A o el piridoxal fosfato. Seleccione una molécula de la lista para verla en 3D.</p>
-</BODY>
-</HTML>
+</div>
+</body>
+</html>

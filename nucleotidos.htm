@@ -6,11 +6,11 @@
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
 <script src="js/marco.js?v=20261127.2"></script>
 
-<title>Bases nitrogenadas y nucleótidos en 3D | Atlas de estructuras</title>
-<meta name="description" content="Modelos moleculares 3D de las bases nitrogenadas (adenina, guanina, citosina, timina y uracilo) y de los nucleótidos ATP, GTP, CTP, UTP y dTTP.">
+<title>Bases, nucleósidos y nucleótidos en 3D | Atlas de estructuras</title>
+<meta name="description" content="Modelos 3D interactivos y fórmulas de las bases nitrogenadas, los nucleósidos y los nucleótidos (AMP, ADP, ATP, Mg-ATP, AMPc, NTP y dNTP), con la base, la pentosa y los fosfatos señalados en cada molécula.">
 <link rel="canonical" href="https://biomodels.es/nucleotidos.htm">
-<meta property="og:title" content="Bases nitrogenadas y nucleótidos en 3D">
-<meta property="og:description" content="Modelos moleculares 3D de las bases nitrogenadas (adenina, guanina, citosina, timina y uracilo) y de los nucleótidos ATP, GTP, CTP, UTP y dTTP.">
+<meta property="og:title" content="Bases, nucleósidos y nucleótidos en 3D">
+<meta property="og:description" content="Modelos 3D interactivos y fórmulas de las bases nitrogenadas, los nucleósidos y los nucleótidos (AMP, ADP, ATP, Mg-ATP, AMPc, NTP y dNTP), con la base, la pentosa y los fosfatos señalados en cada molécula.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/nucleotidos.htm">
 <meta property="og:locale" content="es_ES">
@@ -18,61 +18,317 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</HEAD>
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<style>
+.aa-pagina { max-width: 1080px; }
+.aa-titulo { margin: 0 0 8px; font-size: 1.6rem; color: var(--title); line-height: 1.25; }
+.aa-intro p { line-height: 1.5; margin: 0 0 10px; max-width: 78ch; }
+.aa-intro .uso { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; }
+.indice-familias { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; padding: 0; list-style: none; }
+.indice-familias a { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-size: .92em; }
+.indice-familias a::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--fam); margin-right: 6px; position: relative; top: 1px; }
+.familia { margin: 22px 0 0; padding: 14px 16px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--fam); border-radius: var(--radius); box-shadow: var(--shadow); scroll-margin-top: 12px; }
+.familia h2 { margin: 0 0 6px; font-size: 1.3rem; color: var(--title); }
+.familia-texto { margin: 0 0 12px; line-height: 1.5; }
+.familia-cuerpo { display: grid; grid-template-columns: minmax(260px, 400px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.columna-visor { min-width: 0; }
+.etiqueta-menu { display: block; font-size: .85em; color: var(--muted); margin: 0 0 3px; }
+.menu-aa { width: 100%; font-size: 1rem; padding: 6px 8px; margin: 0 0 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.visor-aa { width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: aliceblue; }
+.controles-visor { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0; }
+.controles-visor .grupo-botones { display: inline-flex; gap: 0; }
+.controles-visor .grupo-botones input:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.controles-visor .grupo-botones input:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px !important; }
+.controles-visor input[type="button"] { margin: 0 !important; font-size: .88em; padding: 5px 9px; white-space: nowrap; }
+.controles-visor input[type="button"].activo { background: #f6c48d; border-color: #e08a2c; }
+.aviso-visor { min-height: 1.2em; margin: 6px 0 0; font-size: .85em; color: var(--muted); }
+.ficha { min-width: 0; }
+.caja-formula { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px; display: flex; justify-content: center; }
+.caja-formula img { width: 100%; height: auto; display: block; }
+.formula-bases { max-width: 210px; }
+.formula-nucleosidos { max-width: 290px; }
+.formula-nucleotidos { max-width: 440px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 0; padding: 0; list-style: none; font-size: .9em; }
+.leyenda li::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--c); margin-right: 6px; position: relative; top: 2px; }
+.ficha h3 { margin: 12px 0 6px; font-size: 1.2rem; color: var(--title); }
+.ficha h3 .codigo { font-weight: 400; color: var(--muted); font-size: .85em; margin-left: 6px; }
+.datos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.dato { background: var(--surface-soft); border-radius: 6px; padding: 3px 8px; font-size: .9em; }
+.texto-ficha { line-height: 1.5; margin: 0; }
+.aa-pie { margin: 26px 0 0; font-size: .9em; color: var(--muted); line-height: 1.45; }
+.aa-pie h2 { font-size: 1.05rem; color: var(--title); margin: 0 0 6px; }
+.aa-pie ol { padding-left: 20px; margin: 0; }
+.aa-pie li { margin: 0 0 4px; }
+.texto-ficha i { font-style: italic; }
+@media (max-width: 820px) {
+  .familia-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  /* En el móvil el visor no ocupa todo el ancho: queda margen para desplazar la página con el dedo */
+  .visor-aa { width: 86%; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .familia { padding: 12px 10px 14px; border-left-width: 5px; }
+  .aa-titulo { font-size: 1.35rem; }
+  .controles-visor { justify-content: center; }
+}
+</style>
+<script>
+	var NT = {"Adenina":{"n":"Adenina","c":"A · 6-aminopurina","q":"0","b":"Púrica","p":"—","t":"Base púrica con un grupo amino en el C6. Está en el DNA y en el RNA. En la doble hélice se aparea con la timina (con el uracilo en el RNA) mediante dos puentes de hidrógeno: el grupo amino del C6 es donador y el N1 es aceptor. Además de en los ácidos nucleicos, forma parte del ATP y de coenzimas como el NAD, el FAD y la coenzima A (véase <a href=\"coenzimas.htm\">Coenzimas</a>). Su desaminación da hipoxantina, la base de la inosina.","mr":135,"base":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"pent":[],"phos":[],"wc":[1,3],"gly":[7,14],"c2":[],"anh":[],"deoxy":false,"w":187,"h":176},"Guanina":{"n":"Guanina","c":"G · 2-amino-6-oxopurina","q":"0","b":"Púrica","p":"—","t":"Base púrica con un carbonilo en el C6 y un grupo amino en el C2. Se aparea con la citosina mediante tres puentes de hidrógeno: el O6 es aceptor y el N1–H y el grupo amino del C2 son donadores. Predomina la forma lactama (oxo), con el N1 protonado, que es la que muestra el modelo. Es la base que se oxida con más facilidad: la 8-oxoguanina, una lesión frecuente del DNA, puede aparearse con la adenina y producir mutaciones.","mr":151,"base":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"pent":[],"phos":[],"wc":[1,3,5],"gly":[8,15],"c2":[],"anh":[],"deoxy":false,"w":217,"h":176},"Citosina":{"n":"Citosina","c":"C · 4-amino-2-oxopirimidina","q":"0","b":"Pirimidínica","p":"—","t":"Base pirimidínica del DNA y del RNA. Se aparea con la guanina: el grupo amino del C4 dona un puente de hidrógeno, y el N3 y el O2 aceptan los otros dos. En el DNA de los mamíferos, muchas citosinas de los dinucleótidos CpG están metiladas en el C5 (5-metilcitosina), una marca epigenética asociada al silenciamiento de genes. La citosina se desamina espontáneamente a uracilo; como el uracilo no es una base del DNA, la célula lo reconoce como una lesión y lo repara.","mr":111,"base":[1,2,3,4,5,6,7,8,9,10,11,12,13],"pent":[],"phos":[],"wc":[1,7,8],"gly":[5,13],"c2":[],"anh":[],"deoxy":false,"w":167,"h":170},"Timina":{"n":"Timina","c":"T · 5-metiluracilo","q":"0","b":"Pirimidínica","p":"—","t":"Base pirimidínica del DNA: un uracilo con un metilo en el C5. Se aparea con la adenina mediante dos puentes de hidrógeno (N3–H donador y O4 aceptor). El metilo, que asoma al surco mayor de la doble hélice, no interviene en el apareamiento. Usar timina en lugar de uracilo permite al DNA distinguir sus bases del uracilo que aparece por desaminación de la citosina. Con la luz ultravioleta, dos timinas contiguas pueden unirse covalentemente y formar un dímero de pirimidina, que deforma la hélice.","mr":126,"base":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"pent":[],"phos":[],"wc":[7,9],"gly":[4,14],"c2":[],"anh":[],"deoxy":false,"w":193,"h":170},"Uracilo":{"n":"Uracilo","c":"U · 2,4-dioxopirimidina","q":"0","b":"Pirimidínica","p":"—","t":"Base pirimidínica del RNA, que ocupa el lugar de la timina. Se aparea con la adenina igual que la timina, y en el RNA forma también pares G·U «tambaleantes» (<i>wobble</i>), por ejemplo entre la tercera base del codón y la primera del anticodón. La timidilato sintasa convierte el dUMP en dTMP añadiendo un metilo al C5, con el metilentetrahidrofolato como donador (véase <a href=\"vitaminas.htm\">Vitaminas</a>); el 5-fluorouracilo, un antitumoral, actúa inhibiendo esta enzima.","mr":112,"base":[1,2,3,4,5,6,7,8,9,10,11,12],"pent":[],"phos":[],"wc":[1,8],"gly":[5,11],"c2":[],"anh":[],"deoxy":false,"w":167,"h":170},"Adenosina":{"n":"Adenosina","c":"A · Ado","q":"0","b":"Púrica","p":"Ribosa","t":"Adenina unida al C1′ de la β-D-ribofuranosa por un enlace β-N9-glucosídico. Es el nucleósido de los nucleótidos de adenina del RNA y del AMP, el ADP y el ATP. Libre, es además una molécula señal que actúa sobre receptores de membrana propios: por ejemplo, dilata las arterias coronarias. La cafeína es un antagonista de estos receptores.","mr":267,"base":[1,2,3,4,5,6,7,8,9,19,20,21,31,32],"pent":[10,11,12,13,14,15,16,17,18,22,23,24,25,26,27,28,29,30],"phos":[],"wc":[2,19],"gly":[7,10],"c2":[18],"anh":[],"deoxy":false,"w":257,"h":259},"Guanosina":{"n":"Guanosina","c":"G · Guo","q":"0","b":"Púrica","p":"Ribosa","t":"Guanina unida a la ribosa por un enlace β-N9-glucosídico. Es el nucleósido del GTP y de los nucleótidos de guanina del RNA. En el extremo 5′ de los mRNA eucarióticos hay una 7-metilguanosina unida por un puente 5′-5′-trifosfato: la caperuza, que protege el mRNA y es necesaria para iniciar su traducción.","mr":283,"base":[1,2,3,4,5,15,16,17,18,19,20,21,31,32,33],"pent":[6,7,8,9,10,11,12,13,14,22,23,24,25,26,27,28,29,30],"phos":[],"wc":[17,19,20],"gly":[5,6],"c2":[14],"anh":[],"deoxy":false,"w":286,"h":259},"Citidina":{"n":"Citidina","c":"C · Cyd","q":"0","b":"Pirimidínica","p":"Ribosa","t":"Citosina unida al C1′ de la ribosa por un enlace β-N1-glucosídico. Es el nucleósido de los nucleótidos de citosina del RNA. Sus derivados activados, la CDP-colina y el CDP-diacilglicerol, intervienen en la síntesis de los <a href=\"Fosfolipidos.htm\">fosfolípidos</a>.","mr":243,"base":[1,2,3,4,5,6,7,8,18,19,20,21],"pent":[9,10,11,12,13,14,15,16,17,22,23,24,25,26,27,28,29,30],"phos":[],"wc":[5,6,8],"gly":[3,9],"c2":[17],"anh":[],"deoxy":false,"w":235,"h":252},"Uridina":{"n":"Uridina","c":"U · Urd","q":"0","b":"Pirimidínica","p":"Ribosa","t":"Uracilo unido a la ribosa por un enlace β-N1-glucosídico. Es el nucleósido de los nucleótidos de uracilo del RNA. La UDP-glucosa, que se forma a partir de UTP y glucosa 1-fosfato, es la forma activada de la glucosa en la síntesis de glucógeno. En el RNA, muchas uridinas se isomerizan a pseudouridina, en la que la base se une a la ribosa por el C5 en lugar del N1.","mr":244,"base":[1,2,3,4,5,6,7,8,18,19,20],"pent":[9,10,11,12,13,14,15,16,17,21,22,23,24,25,26,27,28,29],"phos":[],"wc":[6,8],"gly":[3,9],"c2":[17],"anh":[],"deoxy":false,"w":235,"h":252},"Desoxiadenosina":{"n":"Desoxiadenosina","c":"dA · dAdo","q":"0","b":"Púrica","p":"Desoxirribosa","t":"Adenina unida a la 2-desoxi-β-D-ribofuranosa: el C2′ tiene dos hidrógenos en lugar del grupo hidroxilo. Es el nucleósido de los nucleótidos de adenina del DNA. Cuando falta la adenosina desaminasa, que la degrada, se acumulan desoxiadenosina y dATP, tóxico para los linfocitos: esta deficiencia es una causa de inmunodeficiencia combinada grave.","mr":251,"base":[6,7,8,9,10,11,12,13,14,15,24,25,26,27],"pent":[1,2,3,4,5,16,17,18,19,20,21,22,23,28,29,30,31],"phos":[],"wc":[11,15],"gly":[6,5],"c2":[19,20],"anh":[],"deoxy":true,"w":257,"h":259},"Desoxiguanosina":{"n":"Desoxiguanosina","c":"dG · dGuo","q":"0","b":"Púrica","p":"Desoxirribosa","t":"Guanina unida a la desoxirribosa por un enlace β-N9-glucosídico; es el nucleósido de los nucleótidos de guanina del DNA. Su forma oxidada, la 8-oxo-desoxiguanosina (8-oxo-dG), se mide en orina y en tejidos como marcador del daño oxidativo del DNA.","mr":267,"base":[6,7,8,9,10,11,12,13,14,15,16,25,26,27,28],"pent":[1,2,3,4,5,17,18,19,20,21,22,23,24,29,30,31,32],"phos":[],"wc":[13,15,16],"gly":[6,5],"c2":[20,21],"anh":[],"deoxy":true,"w":286,"h":259},"Desoxicitidina":{"n":"Desoxicitidina","c":"dC · dCyd","q":"0","b":"Pirimidínica","p":"Desoxirribosa","t":"Citosina unida a la desoxirribosa por un enlace β-N1-glucosídico; es el nucleósido de los nucleótidos de citosina del DNA. Varios antitumorales son análogos suyos: la citarabina, con arabinosa en lugar de desoxirribosa, y la gemcitabina, con dos átomos de flúor en el C2′. Una vez fosforilados, inhiben la síntesis de DNA.","mr":227,"base":[6,7,8,9,10,11,12,13,22,23,24,25],"pent":[1,2,3,4,5,14,15,16,17,18,19,20,21,26,27,28,29],"phos":[],"wc":[10,12,13],"gly":[6,5],"c2":[17,18],"anh":[],"deoxy":true,"w":235,"h":252},"Timidina":{"n":"Timidina","c":"dT · dThd","q":"0","b":"Pirimidínica","p":"Desoxirribosa","t":"Timina unida a la desoxirribosa por un enlace β-N1-glucosídico. Como la timina es propia del DNA, se le suele llamar timidina, sin el prefijo desoxi. La timidina marcada con tritio y su análogo, la bromodesoxiuridina, solo se incorporan al DNA que se está sintetizando, y se usan para medir la proliferación celular. La zidovudina (AZT), un antirretroviral, es una timidina con un grupo azido en lugar del 3′-OH: sin ese hidroxilo, detiene la cadena de DNA que sintetiza la transcriptasa inversa del VIH.","mr":242,"base":[1,2,3,4,5,6,7,8,9,18,19,20,21,22],"pent":[10,11,12,13,14,15,16,17,23,24,25,26,27,28,29,30,31],"phos":[],"wc":[7,9],"gly":[4,10],"c2":[24,25],"anh":[],"deoxy":true,"w":235,"h":252},"AMP":{"n":"Adenosina 5′-monofosfato","c":"AMP","q":"−2 (en parte −1)","b":"Púrica","p":"Ribosa","t":"El fosfato se une al 5′-OH de la ribosa por un enlace éster (fosfoéster). Es el monómero de adenina del RNA y el producto de las reacciones en las que el ATP cede pirofosfato. Cuando baja el ATP de la célula, el AMP sube proporcionalmente mucho más y activa la proteína quinasa activada por AMP (AMPK), un sensor del estado energético.","mr":347,"base":[1,2,3,4,5,6,7,8,9,23,24,25,34,35],"pent":[10,11,12,13,14,15,16,21,22,26,27,28,29,30,31,32,33],"phos":[17,18,19,20],"wc":[2,23],"gly":[7,10],"c2":[22],"anh":[],"deoxy":false,"w":309,"h":259},"ADP":{"n":"Adenosina 5′-difosfato","c":"ADP","q":"−3 (en parte −2)","b":"Púrica","p":"Ribosa","t":"Dos fosfatos, α y β, unidos por un enlace fosfoanhídrido. Es el producto de la hidrólisis del ATP y el sustrato de su síntesis, tanto en la ATP sintasa de la fosforilación oxidativa como en las fosforilaciones a nivel de sustrato de la glucólisis. La adenilato quinasa interconvierte 2 ADP ⇄ ATP + AMP.","mr":427,"base":[1,2,3,4,5,6,7,8,9,27,28,29,38,39],"pent":[10,11,12,13,14,15,16,25,26,30,31,32,33,34,35,36,37],"phos":[17,18,19,20,21,22,23,24],"wc":[2,27],"gly":[7,10],"c2":[26],"anh":[20],"deoxy":false,"w":361,"h":259},"ATP":{"n":"Adenosina 5′-trifosfato","c":"ATP","q":"−4 (en parte −3)","b":"Púrica","p":"Ribosa","t":"Tres fosfatos (α, β y γ) unidos por dos enlaces fosfoanhídrido. Su hidrólisis es muy favorable (ΔG′° = −30,5 kJ/mol para ATP → ADP + P<sub>i</sub>) por la repulsión entre las cargas negativas, la estabilización por resonancia y la mayor solvatación de los productos. Por eso el ATP es el principal transportador de energía química de la célula: la cede al transferir grupos fosforilo, pirofosforilo o adenililo. Es también el sustrato de las quinasas y de la síntesis de RNA.","mr":507,"base":[1,2,3,4,5,6,7,8,9,31,32,33,42,43],"pent":[10,11,12,13,14,15,16,29,30,34,35,36,37,38,39,40,41],"phos":[17,18,19,20,21,22,23,24,25,26,27,28],"wc":[2,31],"gly":[7,10],"c2":[30],"anh":[20,24],"deoxy":false,"w":413,"h":259},"MgATP":{"n":"Complejo Mg-ATP","c":"MgATP<sup>2−</sup>","q":"−2","b":"Púrica","p":"Ribosa","t":"En la célula, casi todo el ATP está unido a Mg<sup>2+</sup>, y el complejo MgATP<sup>2−</sup> es el sustrato de la mayoría de las enzimas que usan ATP. El ion neutraliza en parte las cargas de los fosfatos y fija su disposición en el centro activo. El modelo muestra el Mg<sup>2+</sup> unido a un oxígeno del fosfato β y a otro del γ; no se muestran las moléculas de agua que completan su esfera de coordinación.","mr":507,"base":[1,2,3,4,5,6,7,8,9,31,32,33,42,43],"pent":[10,11,12,13,14,15,16,29,30,34,35,36,37,38,39,40,41],"phos":[17,18,19,20,21,22,23,24,25,26,27,28],"wc":[2,31],"gly":[7,10],"c2":[30],"anh":[20,24],"deoxy":false,"mg":44,"w":413,"h":259},"AMPc":{"n":"Adenosina 3′,5′-monofosfato cíclico","c":"AMPc · cAMP","q":"−1","b":"Púrica","p":"Ribosa","t":"Un mismo fosfato esterifica los hidroxilos 3′ y 5′ de la ribosa y cierra un anillo (enlace fosfodiéster). La adenilil ciclasa lo forma a partir de ATP en respuesta a hormonas como la adrenalina o el glucagón, y actúa como segundo mensajero: activa la proteína quinasa A (PKA), que en el hígado fosforila, por ejemplo, la <a href=\"Motivo.vs.Dominio.htm\">PFK-2/FBPasa-2</a>. Las fosfodiesterasas lo hidrolizan a AMP.","mr":329,"base":[7,8,9,10,11,12,13,14,15,16,29,30,31,32],"pent":[1,2,3,4,5,6,17,18,21,23,24,25,26,27,28,33],"phos":[19,20,22],"wc":[12,16],"gly":[7,5],"c2":[17],"anh":[],"deoxy":false,"w":282,"h":281},"GTP":{"n":"Guanosina 5′-trifosfato","c":"GTP","q":"−4 (en parte −3)","b":"Púrica","p":"Ribosa","t":"Además de precursor del RNA, aporta la energía de varios pasos de la síntesis de proteínas en el <a href=\"ribosoma.htm\">ribosoma</a>, como la unión de los aminoacil-tRNA y la translocación. Las proteínas G están activas con GTP unido y se apagan al hidrolizarlo a GDP. La tubulina lo usa al polimerizar los microtúbulos, y la guanilil ciclasa lo convierte en GMPc, otro segundo mensajero.","mr":523,"base":[1,2,3,4,5,27,28,29,30,31,32,33,42,43,44],"pent":[6,7,8,9,10,11,12,25,26,34,35,36,37,38,39,40,41],"phos":[13,14,15,16,17,18,19,20,21,22,23,24],"wc":[29,31,32],"gly":[5,6],"c2":[26],"anh":[16,20],"deoxy":false,"w":442,"h":259},"CTP":{"n":"Citidina 5′-trifosfato","c":"CTP","q":"−4 (en parte −3)","b":"Pirimidínica","p":"Ribosa","t":"Precursor del RNA. Activa los componentes de los <a href=\"Fosfolipidos.htm\">fosfolípidos</a>: con la fosfocolina forma CDP-colina, y con el ácido fosfatídico, CDP-diacilglicerol, liberando en ambos casos pirofosfato. En las bacterias inhibe la aspartato transcarbamilasa, la primera enzima de la síntesis de pirimidinas, un ejemplo clásico de retroinhibición.","mr":483,"base":[1,2,3,4,5,6,7,8,30,31,32,33],"pent":[9,10,11,12,13,14,15,28,29,34,35,36,37,38,39,40,41],"phos":[16,17,18,19,20,21,22,23,24,25,26,27],"wc":[5,6,8],"gly":[3,9],"c2":[29],"anh":[19,23],"deoxy":false,"w":391,"h":252},"UTP":{"n":"Uridina 5′-trifosfato","c":"UTP","q":"−4 (en parte −3)","b":"Pirimidínica","p":"Ribosa","t":"Precursor del RNA y del CTP, que se forma por aminación del UTP. Activa azúcares: con la glucosa 1-fosfato forma UDP-glucosa, el donador de glucosa en la síntesis de glucógeno, y otros UDP-azúcares, como la UDP-galactosa y el UDP-glucuronato, intervienen en reacciones de glicosilación y de conjugación.","mr":484,"base":[1,2,3,4,5,6,7,8,30,31,32],"pent":[9,10,11,12,13,14,15,28,29,33,34,35,36,37,38,39,40],"phos":[16,17,18,19,20,21,22,23,24,25,26,27],"wc":[6,8],"gly":[3,9],"c2":[29],"anh":[19,23],"deoxy":false,"w":391,"h":252},"dATP":{"n":"Desoxiadenosina 5′-trifosfato","c":"dATP","q":"−4 (en parte −3)","b":"Púrica","p":"Desoxirribosa","t":"Uno de los cuatro sustratos de las DNA polimerasas. En cada paso, el 3′-OH del extremo de la cadena ataca el fosfato α del dNTP: se forma un enlace fosfodiéster y se liberan los fosfatos β y γ como pirofosfato, cuya hidrólisis hace irreversible la reacción. El dATP es además un inhibidor alostérico de la ribonucleótido reductasa, la enzima que forma los desoxirribonucleótidos.","mr":491,"base":[6,7,8,9,10,11,12,13,14,15,36,37,38,39],"pent":[1,2,3,4,5,16,17,30,31,32,33,34,35,40,41,42],"phos":[18,19,20,21,22,23,24,25,26,27,28,29],"wc":[11,15],"gly":[6,5],"c2":[31,32],"anh":[21,25],"deoxy":true,"w":413,"h":259},"dGTP":{"n":"Desoxiguanosina 5′-trifosfato","c":"dGTP","q":"−4 (en parte −3)","b":"Púrica","p":"Desoxirribosa","t":"Sustrato de las DNA polimerasas, que lo incorporan frente a una citosina de la hebra molde. También regula la ribonucleótido reductasa: al unirse a su sitio de especificidad, favorece la reducción del ADP a dADP, de modo que los cuatro dNTP se mantienen equilibrados.","mr":507,"base":[6,7,8,9,10,11,12,13,14,15,16,37,38,39,40],"pent":[1,2,3,4,5,17,18,31,32,33,34,35,36,41,42,43],"phos":[19,20,21,22,23,24,25,26,27,28,29,30],"wc":[13,15,16],"gly":[6,5],"c2":[32,33],"anh":[22,26],"deoxy":true,"w":442,"h":259},"dCTP":{"n":"Desoxicitidina 5′-trifosfato","c":"dCTP","q":"−4 (en parte −3)","b":"Pirimidínica","p":"Desoxirribosa","t":"Sustrato de las DNA polimerasas, que lo incorporan frente a una guanina. Los análogos de la desoxicitidina usados como antitumorales, como la citarabina, se fosforilan a trifosfatos que compiten con el dCTP por la DNA polimerasa.","mr":467,"base":[6,7,8,9,10,11,12,13,34,35,36,37],"pent":[1,2,3,4,5,14,15,28,29,30,31,32,33,38,39,40],"phos":[16,17,18,19,20,21,22,23,24,25,26,27],"wc":[10,12,13],"gly":[6,5],"c2":[29,30],"anh":[19,23],"deoxy":true,"w":391,"h":252},"dTTP":{"n":"Desoxitimidina 5′-trifosfato","c":"dTTP","q":"−4 (en parte −3)","b":"Pirimidínica","p":"Desoxirribosa","t":"Sustrato de las DNA polimerasas, que lo incorporan frente a una adenina. A diferencia de los otros dNTP, no procede directamente de la ribonucleótido reductasa: la timidilato sintasa metila el dUMP a dTMP, que luego se fosforila a dTTP. La dUTPasa mantiene baja la concentración de dUTP, que de otro modo también se incorporaría al DNA.","mr":482,"base":[1,2,3,4,5,6,7,8,9,30,31,32,33,34],"pent":[10,11,12,13,14,15,16,29,35,36,37,38,39,40,41,42],"phos":[17,18,19,20,21,22,23,24,25,26,27,28],"wc":[7,9],"gly":[4,10],"c2":[36,37],"anh":[20,24],"deoxy":true,"w":391,"h":252}};
+	// Los tres visores usan el mismo radio de rotación (misma escala). Las coordenadas de todos los modelos
+	// están alineadas por la base: anillo en el plano de la pantalla, enlace glucosídico hacia abajo.
+	var CENTROS = ["{0.87 2.06 0.00}", "{0.18 0.00 0.50}", "{-1.26 0.22 1.90}"], RADIO_NT = 8.6, ZOOM_NT = 100;
+	var actual = ["Adenina", "Adenosina", "AMP"], estado = [];
+	for (var i = 0; i < 3; i++) estado.push({ rep: "esferas", sup: false, foco: null, wc: false, gly: false, c2: false, anh: false, giro: false });
+	function bitset(l) { return l && l.length ? "({" + l.map(function (x) { return x - 1; }).join(" ") + "})" : "none"; }
+	var EJES = ["{0 0 1} 0", "{0 1 0} -50", "{0 1 0} -50"];
+	function vistaNT(f) { return "moveto 0 " + EJES[f] + " " + ZOOM_NT + " 0 0 " + CENTROS[f] + " " + RADIO_NT + ";"; }
+	function scriptEstilo(f) {
+		var e = estado[f] || { rep: "esferas" }, d = NT[actual[f]];
+		var s = "select *; color cpk; halos off; " + (e.rep == "esferas" ? "spacefill 100%; wireframe 0.15; " : "spacefill 25%; wireframe 0.15; ");
+		if (d.mg) s += "select elemno=12; spacefill " + (e.rep == "esferas" ? "0.86" : "0.5") + "; ";
+		if (e.foco) s += "select not " + e.foco + "; color translucent 0.75; ";
+		if (e.gly) s += "select gly; color orange; ";
+		var oro = e.wc ? "wc" : e.c2 ? "c2" : e.anh ? "anh" : null;
+		if (oro) s += e.rep == "esferas" ? "select " + oro + "; color gold; " : "select " + oro + "; halos 50%; color halos gold; ";
+		s += "select *; ";
+		s += e.sup ? "isosurface s1 ignore(solvent) molecular; color isosurface translucent 0.55 [xB0C4DE]; " : "isosurface s1 delete; ";
+		return s;
+	}
+	function scriptCarga(a, f) {
+		var d = NT[a];
+		actual[f] = a;
+		return "load ./pdb/nucleotidos/" + a + ".mol; background aliceblue; set antialiasDisplay true; " +
+			(d.mg ? "connect 1.8 2.4 (elemno=12) (elemno=8) partial; " : "") +
+			"define base " + bitset(d.base) + "; define pent " + bitset(d.pent) + "; define phos " + bitset(d.phos) + "; " +
+			"define wc " + bitset(d.wc) + "; define gly " + bitset(d.gly) + "; define c2 " + bitset(d.c2) + "; define anh " + bitset(d.anh) + "; " +
+			vistaNT(f) + " " + scriptEstilo(f) + (estado[f] && estado[f].giro ? "set spinX 0; set spinY 20; spin on;" : "");
+	}
+	function visor(f) { return window["jmolApplet" + f]; }
+	function nombre(a) { var d = NT[a]; return /^(AMP|ADP|ATP|AMPc|GTP|CTP|UTP|dATP|dGTP|dCTP|dTTP)$/.test(a) ? a : a == "MgATP" ? "el Mg-ATP" : d.n.toLowerCase(); }
+	function aviso(f) {
+		var e = estado[f], a = actual[f], d = NT[a], t = "";
+		if (e.wc) t = "En dorado, los átomos de la base que forman los puentes de hidrógeno del par de Watson y Crick" + (a == "Timina" || a == "Uracilo" ? " con la adenina (el O2 no interviene)." : ".");
+		else if (e.c2) t = d.deoxy ? "En dorado, los dos hidrógenos del C2′: la desoxirribosa no tiene hidroxilo en esa posición." : "En dorado, el oxígeno del 2′-OH, que distingue la ribosa de la desoxirribosa.";
+		else if (e.anh) t = d.anh.length ? "En dorado, los oxígenos que unen dos fosfatos (enlaces fosfoanhídrido); el fosfato α se une a la pentosa por un enlace éster." : (a == "AMPc" ? "El AMPc no tiene enlaces fosfoanhídrido: su fosfato forma dos enlaces éster, con el 3′-OH y el 5′-OH (fosfodiéster)." : "El AMP no tiene enlaces fosfoanhídrido: su único fosfato se une a la pentosa por un enlace éster.");
+		else if (e.gly) t = f == 0 ? "En naranja, el nitrógeno (" + (d.b == "Púrica" ? "N9" : "N1") + ") que se une a la pentosa en los nucleósidos, con su hidrógeno." : "En naranja, el C1′ de la pentosa y el " + (d.b == "Púrica" ? "N9" : "N1") + " de la base, unidos por el enlace β-N-glucosídico.";
+		else if (e.foco == "base") t = "Se atenúa todo salvo la base.";
+		else if (e.foco == "pent") t = "Se atenúa todo salvo la pentosa" + (d.phos.length ? " (incluido el oxígeno 5′, que une el fosfato α)." : ".");
+		else if (e.foco == "phos") t = "Se atenúa todo salvo los fosfatos.";
+		document.getElementById("aviso" + f).textContent = t;
+	}
+	function marcarBotones(f) {
+		var e = estado[f], bs = document.querySelectorAll("#controles" + f + " input[data-op]");
+		for (var i = 0; i < bs.length; i++) {
+			var op = bs[i].getAttribute("data-op");
+			var on = op == "esferas" || op == "varillas" ? e.rep == op : (op == "base" || op == "pent" || op == "phos") ? e.foco == op : e[op];
+			bs[i].className = on ? "activo" : "";
+		}
+	}
+	function opcion(f, op) {
+		var e = estado[f];
+		if (op == "esferas" || op == "varillas") e.rep = op;
+		else if (op == "base" || op == "pent" || op == "phos") e.foco = e.foco == op ? null : op;
+		else if (op == "wc" || op == "c2" || op == "anh") { var v = !e[op]; e.wc = e.c2 = e.anh = false; e[op] = v; }
+		else e[op] = !e[op];
+		if (op == "giro") Jmol.script(visor(f), e.giro ? "set spinX 0; set spinY 20; spin on" : "spin off");
+		else Jmol.script(visor(f), scriptEstilo(f));
+		marcarBotones(f); aviso(f);
+	}
+	function vistaInicial(f) {
+		var e = estado[f];
+		e.rep = "esferas"; e.foco = null; e.giro = e.sup = e.wc = e.gly = e.c2 = e.anh = false;
+		Jmol.script(visor(f), "spin off; " + vistaNT(f) + " " + scriptEstilo(f));
+		marcarBotones(f); aviso(f);
+	}
+	function cargarNT(f, a) {
+		var d = NT[a];
+		Jmol.script(visor(f), scriptCarga(a, f));
+		var img = document.getElementById("formula" + f);
+		img.src = "images/nucleotidos/" + a + ".svg";
+		img.width = d.w; img.height = d.h;
+		img.alt = "Fórmula de " + nombre(a);
+		document.getElementById("nombre" + f).innerHTML = d.n + ' <span class="codigo">' + d.c + "</span>";
+		var s = '<span class="dato"><b>M<sub>r</sub></b> ' + d.mr + (d.mg ? " (ATP)" : "") + "</span> " +
+			'<span class="dato"><b>Carga a pH 7</b> ' + d.q + "</span> " +
+			'<span class="dato"><b>Base</b> ' + d.b.toLowerCase() + "</span>";
+		if (d.p != "—") s += ' <span class="dato"><b>Pentosa</b> ' + d.p.toLowerCase() + "</span>";
+		document.getElementById("datos" + f).innerHTML = s;
+		document.getElementById("texto" + f).innerHTML = d.t;
+		aviso(f);
+	}
+	jmolInitialize("./jsmol/js");
+	jmolSetParameter("UseCommandThread", "true");
+</script>
+</HEAD>
 <body>
-<font face="Tahoma">
-<TABLE border="0" cellspacing="5">
-<TR>
-	<TD>
-	<CENTER>
-	<h1 class="titulo-pagina"><FONT SIZE="+2" COLOR="#6633CC"><B>Bases y Nucle&oacute;tidos</B></FONT></h1>
-	<BR>
-	<form>
-	<script>
-		  jmolInitialize("./jsmol/js");
-		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(450, "load ./pdb/Adenina.gz; cpk on; spacefill 25%; background aliceblue");
-		  jmolBr();
-	</script>
-	</form></CENTER>
-	</TD>
-	<TD valign=top>
-		<script>
-	      jmolMenu([
-	        ["#optgroup", "Bases Nitrogenadas:"],
-			["load ./pdb/Adenina.gz; cpk on; spacefill 25%", "Adenina", "selected"],
-			["load ./pdb/Guanina.gz; cpk on; spacefill 25%", "Guanina"],
-			["load ./pdb/Citosina.gz; cpk on; spacefill 25%", "Citosina"],
-			["load ./pdb/Timina.mol; cpk on; spacefill 25%", "Timina"],
-			["load ./pdb/Uracilo.gz; cpk on; spacefill 25%", "Uracilo"],["#optgroupEnd"],["#optgroup", "Nucle&oacute;tidos trifosfato:"],
-			["load ./pdb/ATP.gz; cpk on; spacefill 25%", "ATP"],
-			["load ./pdb/ATPMg.gz; cpk on; spacefill 100%", "ATP(Mg)"],
-			["load ./pdb/GTP.gz; cpk on; spacefill 25%", "GTP"],
-			["load ./pdb/CTP.gz; cpk on; spacefill 25%", "CTP"],
-			["load ./pdb/UTP.gz; cpk on; spacefill 25%", "UTP"],
-			["load ./pdb/dTTP.gz; cpk on; spacefill 25%", "dTTP"]
-		 ]);
-		</script>
-		<P>
-		<script>
-			jmolButton("select *; spacefill 100%", "Esferas de Van der Walls");
-		</script> 
-		<p>
-		<script>
-			jmolButton("select *; spacefill 25%", "Modelo de esferas y varillas");
-		</script> 
-		<P>
-		<script>
-			jmolButton("select *; spacefill off", "Modelo de varillas");
-		</script> 
-		<P>
-		<script>
-			jmolCheckbox("set spinX 10; set spinY 10; spin on", "spin off", "Rotaci&oacute;n")
-		</script> 	
-	</TD>
-</TR>
-<p class="descripcion-pagina">Modelos moleculares tridimensionales de las bases nitrogenadas púricas (adenina y guanina) y pirimidínicas (citosina, timina y uracilo), y de los nucleótidos trifosfato ATP, GTP, CTP, UTP y dTTP, incluido el complejo ATP-Mg.</p>
+<div class="aa-pagina">
+<h1 class="aa-titulo">Bases, nucleósidos y nucleótidos</h1>
+<div class="aa-intro">
+<p>Los nucleótidos son las unidades de los ácidos nucleicos y, además, transportan energía (ATP, GTP), actúan como segundos mensajeros (AMPc) y forman parte de coenzimas. Cada nucleótido tiene tres partes: una <b>base nitrogenada</b>, una <b>pentosa</b> y uno o más <b>fosfatos</b>. La base unida a la pentosa forma un <b>nucleósido</b>; el nucleósido con uno o más fosfatos, un <b>nucleótido</b>. La página sigue ese orden y construye la molécula por partes.</p>
+<p class="uso">Elige una molécula en el desplegable de cada sección. Los tres visores están a la misma escala, y todos los modelos están orientados igual: la base en el plano de la pantalla, con el nitrógeno que se une a la pentosa abajo; así, una misma base aparece igual en los tres visores. <b>Base</b>, <b>Pentosa</b> y <b>Fosfatos</b> atenúan el resto de la molécula; <b>Puentes de H</b> marca los átomos que forman los pares de bases; <b>Enlace glucosídico</b> colorea de naranja los átomos que une; <b>C2′</b> señala la diferencia entre ribosa y desoxirribosa, y <b>Fosfoanhídrido</b>, los oxígenos que unen dos fosfatos. En las fórmulas, cada parte está sombreada con su color:</p>
+<ul class="leyenda">
+	<li style="--c:#ABCCFF">Base</li>
+	<li style="--c:#FFD199">Pentosa</li>
+	<li style="--c:#B3E6AD">Fosfatos</li>
+</ul>
+</div>
+<ul class="indice-familias">
+	<li><a href="#bases" style="--fam:#4f86d6">Bases nitrogenadas</a></li>
+	<li><a href="#nucleosidos" style="--fam:#e8923a">Nucleósidos</a></li>
+	<li><a href="#nucleotidos" style="--fam:#4f9e4a">Nucleótidos</a></li>
+</ul>
+
+<section class="familia" id="bases" style="--fam:#4f86d6">
+<h2>Bases nitrogenadas</h2>
+<p class="familia-texto">Son heterociclos aromáticos y planos con varios átomos de nitrógeno. Las <b>púricas</b> (adenina y guanina) derivan de la purina, un anillo de pirimidina fusionado con uno de imidazol; las <b>pirimidínicas</b> (citosina, timina y uracilo), de la pirimidina, un solo anillo de seis átomos. La adenina, la guanina y la citosina están en el DNA y en el RNA; la timina, solo en el DNA, y el uracilo, solo en el RNA. Sus grupos amino, carbonilo y N–H forman los puentes de hidrógeno de los <a href="ParesBases.htm">pares de bases</a>, y su forma plana permite que se apilen en la <a href="DNA.htm">doble hélice</a>. A pH 7 no tienen carga y predominan las formas amino y oxo (lactama), que son las que permiten el apareamiento correcto. Por sus anillos conjugados, absorben luz ultravioleta en torno a 260&nbsp;nm.</p>
+<div class="familia-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menu0">Base</label>
+		<select id="menu0" class="menu-aa" onchange="cargarNT(0, this.value)">
+		<optgroup label="Púricas">
+		<option value="Adenina" selected>Adenina</option>
+		<option value="Guanina">Guanina</option>
+		</optgroup>
+		<optgroup label="Pirimidínicas">
+		<option value="Citosina">Citosina</option>
+		<option value="Timina">Timina</option>
+		<option value="Uracilo">Uracilo</option>
+		</optgroup>
+		</select>
+		<div class="visor-aa" id="visor0">
+		<script>jmolApplet(["100%","100%"], scriptCarga("Adenina", 0), "0");</script>
+		</div>
+		<div class="controles-visor" id="controles0">
+			<span class="grupo-botones" role="group" aria-label="Representación">
+				<input type="button" value="Esferas" data-op="esferas" class="activo" onclick="opcion(0, 'esferas')">
+				<input type="button" value="Varillas" data-op="varillas" onclick="opcion(0, 'varillas')">
+			</span>
+			<input type="button" value="Superficie" data-op="sup" onclick="opcion(0, 'sup')">
+			<input type="button" value="Puentes de H" data-op="wc" onclick="opcion(0, 'wc')">
+			<input type="button" value="N glucosídico" data-op="gly" onclick="opcion(0, 'gly')">
+			<input type="button" value="Giro" data-op="giro" onclick="opcion(0, 'giro')">
+			<input type="button" value="Vista inicial" onclick="vistaInicial(0)">
+		</div>
+		<p class="aviso-visor" id="aviso0" aria-live="polite"></p>
+	</div>
+	<div class="ficha" id="ficha0">
+		<div class="caja-formula"><img id="formula0" class="formula-bases" src="images/nucleotidos/Adenina.svg" alt="Fórmula de adenina" width="187" height="176"></div>
+		<h3 id="nombre0">Adenina <span class="codigo">A · 6-aminopurina</span></h3>
+		<div class="datos" id="datos0"><span class="dato"><b>M<sub>r</sub></b> 135</span> <span class="dato"><b>Carga a pH 7</b> 0</span> <span class="dato"><b>Base</b> púrica</span></div>
+		<p class="texto-ficha" id="texto0">Base púrica con un grupo amino en el C6. Está en el DNA y en el RNA. En la doble hélice se aparea con la timina (con el uracilo en el RNA) mediante dos puentes de hidrógeno: el grupo amino del C6 es donador y el N1 es aceptor. Además de en los ácidos nucleicos, forma parte del ATP y de coenzimas como el NAD, el FAD y la coenzima A (véase <a href="coenzimas.htm">Coenzimas</a>). Su desaminación da hipoxantina, la base de la inosina.</p>
+	</div>
+</div>
+</section>
+
+<section class="familia" id="nucleosidos" style="--fam:#e8923a">
+<h2>Nucleósidos</h2>
+<p class="familia-texto">Un nucleósido es una base unida a una pentosa por un <b>enlace β-N-glucosídico</b> entre el C1′ del azúcar y el N9 de las purinas o el N1 de las pirimidinas. Los átomos de la pentosa se numeran con prima (1′–5′) para distinguirlos de los de la base. En los <b>ribonucleósidos</b> la pentosa es la β-D-ribofuranosa (véase <a href="FormasCiclicas.htm">Formas cíclicas</a>); en los <b>desoxirribonucleósidos</b> es la 2-desoxi-β-D-ribofuranosa, sin el hidroxilo del C2′. Esa diferencia hace al DNA más resistente a la hidrólisis que al RNA, cuyo 2′-OH puede atacar al enlace fosfodiéster vecino. La base puede girar alrededor del enlace glucosídico, pero en los ácidos nucleicos adopta casi siempre la conformación <i>anti</i>, la que muestran los modelos, con la base alejada del azúcar.</p>
+<div class="familia-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menu1">Nucleósido</label>
+		<select id="menu1" class="menu-aa" onchange="cargarNT(1, this.value)">
+		<optgroup label="Ribonucleósidos">
+		<option value="Adenosina" selected>Adenosina</option>
+		<option value="Guanosina">Guanosina</option>
+		<option value="Citidina">Citidina</option>
+		<option value="Uridina">Uridina</option>
+		</optgroup>
+		<optgroup label="Desoxirribonucleósidos">
+		<option value="Desoxiadenosina">Desoxiadenosina</option>
+		<option value="Desoxiguanosina">Desoxiguanosina</option>
+		<option value="Desoxicitidina">Desoxicitidina</option>
+		<option value="Timidina">Timidina</option>
+		</optgroup>
+		</select>
+		<div class="visor-aa" id="visor1">
+		<script>jmolApplet(["100%","100%"], scriptCarga("Adenosina", 1), "1");</script>
+		</div>
+		<div class="controles-visor" id="controles1">
+			<span class="grupo-botones" role="group" aria-label="Representación">
+				<input type="button" value="Esferas" data-op="esferas" class="activo" onclick="opcion(1, 'esferas')">
+				<input type="button" value="Varillas" data-op="varillas" onclick="opcion(1, 'varillas')">
+			</span>
+			<input type="button" value="Superficie" data-op="sup" onclick="opcion(1, 'sup')">
+			<input type="button" value="Base" data-op="base" onclick="opcion(1, 'base')">
+			<input type="button" value="Pentosa" data-op="pent" onclick="opcion(1, 'pent')">
+			<input type="button" value="Enlace glucosídico" data-op="gly" onclick="opcion(1, 'gly')">
+			<input type="button" value="C2′" data-op="c2" onclick="opcion(1, 'c2')">
+			<input type="button" value="Giro" data-op="giro" onclick="opcion(1, 'giro')">
+			<input type="button" value="Vista inicial" onclick="vistaInicial(1)">
+		</div>
+		<p class="aviso-visor" id="aviso1" aria-live="polite"></p>
+	</div>
+	<div class="ficha" id="ficha1">
+		<div class="caja-formula"><img id="formula1" class="formula-nucleosidos" src="images/nucleotidos/Adenosina.svg" alt="Fórmula de adenosina" width="257" height="259"></div>
+		<h3 id="nombre1">Adenosina <span class="codigo">A · Ado</span></h3>
+		<div class="datos" id="datos1"><span class="dato"><b>M<sub>r</sub></b> 267</span> <span class="dato"><b>Carga a pH 7</b> 0</span> <span class="dato"><b>Base</b> púrica</span> <span class="dato"><b>Pentosa</b> ribosa</span></div>
+		<p class="texto-ficha" id="texto1">Adenina unida al C1′ de la β-D-ribofuranosa por un enlace β-N9-glucosídico. Es el nucleósido de los nucleótidos de adenina del RNA y del AMP, el ADP y el ATP. Libre, es además una molécula señal que actúa sobre receptores de membrana propios: por ejemplo, dilata las arterias coronarias. La cafeína es un antagonista de estos receptores.</p>
+	</div>
+</div>
+</section>
+
+<section class="familia" id="nucleotidos" style="--fam:#4f9e4a">
+<h2>Nucleótidos</h2>
+<p class="familia-texto">Los nucleótidos son ésteres fosfóricos de los nucleósidos, casi siempre en el 5′-OH de la pentosa. Pueden tener uno, dos o tres fosfatos, que se nombran α, β y γ a partir del azúcar. El fosfato α se une a la pentosa por un <b>enlace fosfoéster</b>, y los fosfatos entre sí por <b>enlaces fosfoanhídrido</b>, cuya hidrólisis libera mucha energía. A pH 7 los fosfatos están ionizados y el nucleótido tiene carga negativa; en la célula, los nucleósidos di- y trifosfato están unidos sobre todo a Mg<sup>2+</sup>. Los ribonucleósidos trifosfato son los sustratos de la síntesis de RNA y los desoxirribonucleósidos trifosfato (dNTP), de la de DNA: la polimerasa une el fosfato α al 3′-OH de la cadena con un <b>enlace fosfodiéster</b> y libera pirofosfato.</p>
+<div class="familia-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menu2">Nucleótido</label>
+		<select id="menu2" class="menu-aa" onchange="cargarNT(2, this.value)">
+		<optgroup label="Nucleótidos de adenina">
+		<option value="AMP" selected>AMP (Adenosina 5′-monofosfato)</option>
+		<option value="ADP">ADP (Adenosina 5′-difosfato)</option>
+		<option value="ATP">ATP (Adenosina 5′-trifosfato)</option>
+		<option value="MgATP">Mg-ATP (complejo con Mg²⁺)</option>
+		<option value="AMPc">AMPc (AMP cíclico)</option>
+		</optgroup>
+		<optgroup label="Ribonucleósidos trifosfato">
+		<option value="GTP">GTP (Guanosina 5′-trifosfato)</option>
+		<option value="CTP">CTP (Citidina 5′-trifosfato)</option>
+		<option value="UTP">UTP (Uridina 5′-trifosfato)</option>
+		</optgroup>
+		<optgroup label="Desoxirribonucleósidos trifosfato">
+		<option value="dATP">dATP (Desoxiadenosina 5′-trifosfato)</option>
+		<option value="dGTP">dGTP (Desoxiguanosina 5′-trifosfato)</option>
+		<option value="dCTP">dCTP (Desoxicitidina 5′-trifosfato)</option>
+		<option value="dTTP">dTTP (Desoxitimidina 5′-trifosfato)</option>
+		</optgroup>
+		</select>
+		<div class="visor-aa" id="visor2">
+		<script>jmolApplet(["100%","100%"], scriptCarga("AMP", 2), "2");</script>
+		</div>
+		<div class="controles-visor" id="controles2">
+			<span class="grupo-botones" role="group" aria-label="Representación">
+				<input type="button" value="Esferas" data-op="esferas" class="activo" onclick="opcion(2, 'esferas')">
+				<input type="button" value="Varillas" data-op="varillas" onclick="opcion(2, 'varillas')">
+			</span>
+			<input type="button" value="Superficie" data-op="sup" onclick="opcion(2, 'sup')">
+			<input type="button" value="Base" data-op="base" onclick="opcion(2, 'base')">
+			<input type="button" value="Pentosa" data-op="pent" onclick="opcion(2, 'pent')">
+			<input type="button" value="Fosfatos" data-op="phos" onclick="opcion(2, 'phos')">
+			<input type="button" value="Fosfoanhídrido" data-op="anh" onclick="opcion(2, 'anh')">
+			<input type="button" value="Giro" data-op="giro" onclick="opcion(2, 'giro')">
+			<input type="button" value="Vista inicial" onclick="vistaInicial(2)">
+		</div>
+		<p class="aviso-visor" id="aviso2" aria-live="polite"></p>
+	</div>
+	<div class="ficha" id="ficha2">
+		<div class="caja-formula"><img id="formula2" class="formula-nucleotidos" src="images/nucleotidos/AMP.svg" alt="Fórmula de AMP" width="309" height="259"></div>
+		<h3 id="nombre2">Adenosina 5′-monofosfato <span class="codigo">AMP</span></h3>
+		<div class="datos" id="datos2"><span class="dato"><b>M<sub>r</sub></b> 347</span> <span class="dato"><b>Carga a pH 7</b> −2 (en parte −1)</span> <span class="dato"><b>Base</b> púrica</span> <span class="dato"><b>Pentosa</b> ribosa</span></div>
+		<p class="texto-ficha" id="texto2">El fosfato se une al 5′-OH de la ribosa por un enlace éster (fosfoéster). Es el monómero de adenina del RNA y el producto de las reacciones en las que el ATP cede pirofosfato. Cuando baja el ATP de la célula, el AMP sube proporcionalmente mucho más y activa la proteína quinasa activada por AMP (AMPK), un sensor del estado energético.</p>
+	</div>
+</div>
+</section>
+
+<div class="aa-pie">
+<h2>Datos y referencias</h2>
+<p>M<sub>r</sub> de la forma no ionizada, calculada a partir de la fórmula. La carga a pH 7 es aproximada: el último fosfato tiene un pK<sub>a</sub> cercano a 7, por lo que una parte de las moléculas lleva un protón más. Los modelos 3D se han construido a partir de la estructura de cada molécula y se han optimizado con el campo de fuerza MMFF94, con los fosfatos ionizados, el enlace glucosídico en <i>anti</i>, la pentosa con la conformación C3′-endo en los ribonucleósidos (como en el RNA) y C2′-endo en los desoxirribonucleósidos (como en el B-DNA), y la cadena de fosfatos extendida. Las fórmulas se han dibujado a partir de los mismos modelos.</p>
+<ol>
+	<li>Nelson DL, Cox MM. <i>Lehninger Principles of Biochemistry</i>, 7.ª ed. Nueva York: W. H. Freeman; 2017. Capítulos 8 y 13.</li>
+	<li>Saenger W. <i>Principles of Nucleic Acid Structure</i>. Nueva York: Springer; 1984. <a href="https://doi.org/10.1007/978-1-4612-5190-3" target="_blank" rel="noopener">doi:10.1007/978-1-4612-5190-3</a></li>
+	<li>Halgren TA. Merck molecular force field. I. Basis, form, scope, parameterization, and performance of MMFF94. <i>J Comput Chem</i>. 1996;17(5-6):490–519. <a href="https://doi.org/10.1002/(SICI)1096-987X(199604)17:5/6%3C490::AID-JCC1%3E3.0.CO;2-P" target="_blank" rel="noopener">doi:10.1002/(SICI)1096-987X(199604)17:5/6&lt;490::AID-JCC1&gt;3.0.CO;2-P</a></li>
+</ol>
+</div>
+</div>
 </BODY>
 </HTML>

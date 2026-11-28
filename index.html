@@ -62,6 +62,17 @@ body.portada .celda-visor form { margin: 0; }
 	body.portada table.cuadro-portada > tbody > tr:first-child > td { height: auto; }
 	body.portada .ayuda-raton { height: auto; width: 300px; }
 }
+/* En el móvil, los tres recuadros uno debajo de otro y el visor al ancho de la pantalla
+   (el tamaño del visor se calcula al cargar la página, más abajo) */
+@media (max-width: 759px) {
+	body.portada table.cuadro-portada,
+	body.portada table.cuadro-portada > tbody,
+	body.portada table.cuadro-portada > tbody > tr,
+	body.portada table.cuadro-portada > tbody > tr > td { display: block; box-sizing: border-box; width: 100% !important; max-width: 100%; }
+	body.portada .celda-visor { padding-left: 0; padding-right: 0; }
+	body.portada .ayuda-raton { width: auto; margin: 14px 0 0; }
+	body.portada .descripcion-sitio { font-size: 1rem; }
+}
 /* Explicación de la visita guiada, con una copia del botón que lleva a ella */
 .visita-portada { margin: 14px 0 12px; padding: 10px 14px; background: var(--accent-soft, #e3eff5); border-left: 3px solid var(--accent, #1d6a8c); border-radius: 0 8px 8px 0; line-height: 1.5; }
 .visita-portada .visita-muestra { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0 4px; vertical-align: middle; border-radius: 50%; border: 1px solid var(--accent, #1d6a8c); background: #fff; color: var(--accent-strong, #134e69); text-decoration: none; }
@@ -101,7 +112,14 @@ body.portada .celda-visor form { margin: 0; }
 		  jmolInitialize("./jsmol/js");
 		  // Giro continuo de la hemoglobina: media vuelta con esferas (colores por cadena),
 		  // media vuelta con cohetes y cintas, y media vuelta solo con los grupos hemo; después vuelve a empezar.
-		  jmolApplet(420, "load ./pdb/2hhd.pdb.gz; restrict not solvent; moveTo 0 -95 -748 -657 171.8 110 0 -2; background aliceblue; color chain; select hem; color cpk; set cartoonRockets true; "
+		  // 420 px en pantallas anchas; en el móvil, el ancho disponible (el visor es cuadrado)
+			  var ladoVisor = 420;
+			  if (window.matchMedia && window.matchMedia("(max-width: 759px)").matches) {
+			    var celda = document.currentScript && document.currentScript.closest("td");
+			    var ancho = celda ? celda.getBoundingClientRect().width : document.documentElement.clientWidth - 40;
+			    ladoVisor = Math.max(240, Math.min(420, Math.floor(ancho)));
+			  }
+			  jmolApplet(ladoVisor, "load ./pdb/2hhd.pdb.gz; restrict not solvent; moveTo 0 -95 -748 -657 171.8 110 0 -2; background aliceblue; color chain; select hem; color cpk; set cartoonRockets true; "
 		    + "while (true) { display not solvent; select protein; cartoons off; spacefill on; select hem; spacefill on; select none; move 0 180 0 0 0 0 0 0 6; "
 		    + "select protein; spacefill off; wireframe off; cartoons on; select none; move 0 180 0 0 0 0 0 0 6; "
 		    + "display hem; move 0 180 0 0 0 0 0 0 6; }");

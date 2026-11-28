@@ -3,16 +3,428 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
 <script src="js/marco.js?v=20261127.2"></script>
-<title>Isoprenoides | Atlas de estructuras</title>
+<title>Isoprenoides y colesterol en 3D | Atlas de estructuras</title>
+<meta name="description" content="Modelos 3D interactivos y fórmulas de los isoprenoides: la ruta del mevalonato, el colesterol y sus partes, otros esteroles, las hormonas esteroideas, los ácidos biliares, la vitamina D y otras vitaminas isoprenoides.">
+<link rel="canonical" href="https://biomodels.es/Isoprenoides.htm">
+<meta property="og:title" content="Isoprenoides y colesterol en 3D">
+<meta property="og:description" content="Modelos 3D interactivos y fórmulas de los isoprenoides, del IPP al colesterol, las hormonas esteroideas, los ácidos biliares y la vitamina D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Isoprenoides.htm">
+<meta property="og:locale" content="es_ES">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<style>
+.iso-pagina { max-width: 1080px; }
+.iso-titulo { margin: 0 0 8px; font-size: 1.6rem; color: var(--title); line-height: 1.25; }
+.iso-intro p { line-height: 1.5; margin: 0 0 10px; max-width: 78ch; }
+.iso-intro .uso { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; }
+.indice-familias { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; padding: 0; list-style: none; }
+.indice-familias a { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-size: .92em; }
+.indice-familias a::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--fam); margin-right: 6px; position: relative; top: 1px; }
+.familia { margin: 22px 0 0; padding: 14px 16px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--fam); border-radius: var(--radius); box-shadow: var(--shadow); scroll-margin-top: 12px; }
+.familia h2 { margin: 0 0 6px; font-size: 1.3rem; color: var(--title); }
+.familia-texto { margin: 0 0 12px; line-height: 1.5; }
+.familia-cuerpo { display: grid; grid-template-columns: minmax(260px, 420px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.columna-visor { min-width: 0; }
+.etiqueta-menu { display: block; font-size: .85em; color: var(--muted); margin: 0 0 3px; }
+.menu-iso { width: 100%; font-size: 1rem; padding: 6px 8px; margin: 0 0 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.visor-iso { width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: aliceblue; }
+.controles-visor { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0; }
+.controles-visor .grupo-botones { display: inline-flex; gap: 0; }
+.controles-visor .grupo-botones input:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.controles-visor .grupo-botones input:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px !important; }
+.controles-visor input[type="button"] { margin: 0 !important; font-size: .88em; padding: 5px 9px; white-space: nowrap; }
+.controles-visor input[type="button"].activo { background: #f6c48d; border-color: #e08a2c; }
+.aviso-visor { min-height: 1.2em; margin: 6px 0 0; font-size: .85em; color: var(--muted); }
+.ficha { min-width: 0; }
+.caja-formula { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px; display: flex; justify-content: center; }
+.caja-formula img { max-width: 100%; height: auto; display: block; }
+.ficha h3 { margin: 12px 0 6px; font-size: 1.2rem; color: var(--title); }
+.datos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.dato { background: var(--surface-soft); border-radius: 6px; padding: 3px 8px; font-size: .9em; }
+.texto-ficha { line-height: 1.5; margin: 0; }
+.texto-colesterol { margin: 12px 0 0; }
+.texto-colesterol p { line-height: 1.5; margin: 0 0 8px; }
+.iso-pie { margin: 26px 0 0; font-size: .9em; color: var(--muted); line-height: 1.45; }
+.iso-pie h2 { font-size: 1.05rem; color: var(--title); margin: 14px 0 6px; }
+.iso-pie p { margin: 0 0 8px; }
+.iso-pie ol { padding-left: 20px; margin: 0; }
+.iso-pie li { margin: 0 0 4px; }
+@media (max-width: 820px) {
+  .familia-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  /* En el móvil el visor no ocupa todo el ancho: queda margen para desplazar la página con el dedo */
+  .visor-iso { width: 86%; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .familia { padding: 12px 10px 14px; border-left-width: 5px; }
+  .iso-titulo { font-size: 1.35rem; }
+  .controles-visor { justify-content: center; }
+}
+</style>
+<script>
+	var ISO = {"Mevalonato":{"n":"(R)-Mevalonato","tipo":"Precursor (C<sub>6</sub>)","mr":147,"f":"C<sub>6</sub>H<sub>11</sub>O<sub>4</sub><sup>−</sup>","q":"−1","t":"Producto de la <b>HMG-CoA reductasa</b>, que reduce el 3-hidroxi-3-metilglutaril-CoA con dos NADPH. Es el paso que controla la velocidad de la ruta: lo inhiben las <b>estatinas</b>, y los esteroles regulan por retroalimentación la síntesis y la degradación de la enzima. De sus seis carbonos, cinco forman la unidad de isopreno; el carboxilo se pierde como CO<sub>2</sub> al formarse el IPP.","cen":"{0.39 0.12 0.45}","u":["({0:3 5 10:16 18:19})"],"p":"({4 7:9 17 20})","r":{},"rc":{},"rad":12.5,"img":"images/isoprenoides/Mevalonato.svg","iso":true},"IPP":{"n":"Isopentenil difosfato (IPP)","tipo":"Hemiterpeno (C<sub>5</sub>)","mr":243,"f":"C<sub>5</sub>H<sub>9</sub>O<sub>7</sub>P<sub>2</sub><sup>3−</sup>","q":"−3","t":"La unidad de isopreno activada, con el doble enlace en el extremo. Se forma a partir del mevalonato con tres ATP: dos fosforilaciones y una descarboxilación acoplada a otra fosforilación. El difosfato es un buen grupo saliente, lo que permite las condensaciones.","cen":"{0.70 -0.25 -0.00}","u":["({0:4 14:22})"],"p":"({5:13})","r":{},"rc":{},"rad":12.5,"img":"images/isoprenoides/IPP.svg","iso":true},"DMAPP":{"n":"Dimetilalil difosfato (DMAPP)","tipo":"Hemiterpeno (C<sub>5</sub>)","mr":243,"f":"C<sub>5</sub>H<sub>9</sub>O<sub>7</sub>P<sub>2</sub><sup>3−</sup>","q":"−3","t":"Isómero del IPP con el doble enlace desplazado hacia el interior (isopentenil difosfato isomerasa). Al perder el difosfato forma un carbocatión alílico estabilizado, un electrófilo al que se van añadiendo unidades de IPP: es el iniciador de las cadenas.","cen":"{0.55 0.27 -0.02}","u":["({0:3 13:22})"],"p":"({4:12})","r":{},"rc":{},"rad":12.5,"img":"images/isoprenoides/DMAPP.svg","iso":true},"GPP":{"n":"Geranil difosfato (GPP)","tipo":"Monoterpeno (C<sub>10</sub>)","mr":311,"f":"C<sub>10</sub>H<sub>17</sub>O<sub>7</sub>P<sub>2</sub><sup>3−</sup>","q":"−3","t":"DMAPP e IPP unidos <b>cabeza-cola</b> (prenil transferasa), con pérdida de difosfato. En las plantas es el precursor de los monoterpenos, como el limoneno o el mentol.","cen":"{0.78 -0.35 0.14}","u":["({0:3 18:24 33:35})","({4:7 17 25:32})"],"p":"({8:16})","r":{},"rc":{},"rad":12.5,"img":"images/isoprenoides/GPP.svg","iso":true},"FPP":{"n":"Farnesil difosfato (FPP)","tipo":"Sesquiterpeno (C<sub>15</sub>)","mr":379,"f":"C<sub>15</sub>H<sub>25</sub>O<sub>7</sub>P<sub>2</sub><sup>3−</sup>","q":"−3","t":"GPP más otro IPP, también cabeza-cola. Es un punto de ramificación: además del escualeno, origina el dolicol (glicosilación de proteínas), la cadena de la ubiquinona, el hemo <i>a</i> y los grupos farnesilo y geranilgeranilo que anclan a la membrana proteínas como Ras (prenilación).","cen":"{0.94 0.27 0.26}","u":["({4:7 22 30:34 43:45})","({0:3 23:29 46:48})","({8:11 21 35:42})"],"p":"({12:20})","r":{},"rc":{},"rad":12.5,"img":"images/isoprenoides/FPP.svg","iso":true},"Escualeno":{"n":"Escualeno","tipo":"Triterpeno (C<sub>30</sub>)","mr":411,"f":"C<sub>30</sub>H<sub>50</sub>","q":"0","t":"Dos FPP unidos <b>cola-cola</b> por la escualeno sintasa (con NADPH): en el centro de la molécula las dos mitades quedan enfrentadas, como se ve con <b>Unidades de isopreno</b>. Es un hidrocarburo sin grupos polares. Abunda en el aceite de hígado de tiburón (<i>Squalus</i>), del que toma el nombre.","cen":"{-0.05 -0.23 -0.00}","u":["({12:15 26 46:50 68:70})","({4:7 28 36:40 74:76})","({16:19 25 51:55 65:67})","({0:3 29:35 77:79})","({20:24 56:64})","({8:11 27 41:45 71:73})"],"p":"none","r":{},"rc":{},"rad":17.0,"img":"images/isoprenoides/Escualeno.svg","iso":true},"Lanosterol":{"n":"Lanosterol","tipo":"Triterpeno, esterol (C<sub>30</sub>)","mr":427,"f":"C<sub>30</sub>H<sub>50</sub>O","q":"0","t":"La escualeno monooxigenasa forma 2,3-oxidoescualeno, y la oxidoescualeno ciclasa lo pliega y cierra los cuatro anillos en una sola reacción: es el primer esterol de la ruta. En los reordenamientos de la ciclación, las unidades de isopreno ya no se reconocen. Del lanosterol (C<sub>30</sub>) al colesterol (C<sub>27</sub>) se eliminan tres metilos (dos en C4 y uno en C14) y se desplaza un doble enlace.","cen":"{0.99 0.15 -0.27}","u":[],"p":"({27 71})","r":{"A":"({19:24 59:64})","B":"({15:20 55:59})","C":"({11:16 51:54})","D":"({8:12 46:50})"},"rc":{"A":"{-4.81 -0.17 -0.52}","B":"{-2.42 -0.81 -1.09}","C":"{-0.47 0.26 0.18}","D":"{1.63 -0.17 -0.52}"},"rad":12.5,"img":"images/isoprenoides/Lanosterol.svg","iso":false},"Colesterol":{"n":"Colesterol","tipo":"Esterol (C<sub>27</sub>)","mr":387,"f":"C<sub>27</sub>H<sub>46</sub>O","q":"0","t":"","cen":"{0.68 0.14 -0.09}","u":[],"p":"({25 67})","r":{"A":"({19:24 60:66})","B":"({15:20 55:59})","C":"({11:16 50:56})","D":"({8:12 45:50})"},"rc":{"A":"{-5.31 -0.32 -0.66}","B":"{-2.93 -0.82 -1.23}","C":"{-0.93 0.08 0.10}","D":"{1.17 -0.32 -0.66}"},"rad":12.5,"img":"images/isoprenoides/Colesterol_numeracion.svg","iso":false,"num":{"1":21,"2":20,"3":22,"4":23,"5":24,"6":25,"7":26,"8":27,"9":17,"10":16,"11":15,"12":14,"13":13,"14":12,"15":11,"16":9,"17":8,"18":7,"19":6,"20":5,"21":10,"22":1,"23":2,"24":3,"25":4,"27":19,"28":18},"me":"({26:27 68:73})","side":"({0:7 28:44})"},"Oleato_colesterilo":{"n":"Oleato de colesterilo (éster)","tipo":"Éster de colesterilo (C<sub>45</sub>)","mr":651,"f":"C<sub>45</sub>H<sub>78</sub>O<sub>2</sub>","q":"0","t":"El colesterol esterificado con oleato en el 3-OH, por la ACAT dentro de las células o por la LCAT en el plasma. Al perder su único grupo polar se vuelve totalmente apolar: ya no se coloca en la membrana, sino que se almacena en las gotas lipídicas y viaja en el núcleo de las <a href=\"Lipoproteinas.htm\">lipoproteínas</a>. ","cen":"{-2.25 -1.65 -0.86}","u":[],"p":"({18:19})","r":{"A":"({20:23 32:33 80:84 95:96})","B":"({23:24 29:32 85 91:94})","C":"({24:29 85:91})","D":"({27:28 34:36 90 97:101})"},"rc":{"A":"{1.62 1.43 -0.61}","B":"{4.00 1.93 -0.04}","C":"{5.99 1.03 -1.36}","D":"{8.09 1.43 -0.61}"},"rad":20.5,"img":"images/isoprenoides/Oleato_colesterilo.svg","iso":false},"Deshidrocolesterol":{"n":"7-Deshidrocolesterol","tipo":"Esterol (C<sub>27</sub>)","mr":385,"f":"C<sub>27</sub>H<sub>44</sub>O","q":"0","t":"Último intermediario de la síntesis del colesterol: la 7-deshidrocolesterol reductasa reduce su doble enlace 7,8. En la piel, la luz ultravioleta B abre su anillo B y forma la previtamina D<sub>3</sub>, que se isomeriza a vitamina D<sub>3</sub> (véase la sección siguiente). La deficiencia de la reductasa causa el síndrome de Smith-Lemli-Opitz.","cen":"{0.72 -0.11 0.08}","u":[],"p":"({25 65})","r":{"A":"({19:24 58:64})","B":"({15:20 55:57})","C":"({11:16 50:55})","D":"({8:12 45:50})"},"rc":{"A":"{-5.31 -0.08 -0.78}","B":"{-2.92 -0.60 -1.24}","C":"{-0.93 0.32 0.01}","D":"{1.17 -0.08 -0.78}"},"rad":12.5,"img":"images/isoprenoides/Deshidrocolesterol.svg","iso":false},"Ergosterol":{"n":"Ergosterol","tipo":"Esterol (C<sub>28</sub>)","mr":397,"f":"C<sub>28</sub>H<sub>44</sub>O","q":"0","t":"El esterol de los hongos, que cumple en sus membranas el papel del colesterol. Tiene dobles enlaces 5,7 en el anillo B y 22 en la cadena lateral, y un metilo más en C24. Es la diana de antifúngicos: la anfotericina B se une a él y los azoles inhiben su síntesis. La luz ultravioleta lo convierte en vitamina D<sub>2</sub> (ergocalciferol).","cen":"{0.47 -0.15 0.21}","u":[],"p":"({26 66})","r":{"A":"({20:25 59:65})","B":"({16:21 56:58})","C":"({12:17 51:56})","D":"({9:13 46:51})"},"rc":{"A":"{-5.51 -0.08 -0.64}","B":"{-3.12 -0.60 -1.09}","C":"{-1.12 0.33 0.15}","D":"{0.97 -0.08 -0.64}"},"rad":12.5,"img":"images/isoprenoides/Ergosterol.svg","iso":false},"Sitosterol":{"n":"β-Sitosterol","tipo":"Fitosterol (C<sub>29</sub>)","mr":415,"f":"C<sub>29</sub>H<sub>50</sub>O","q":"0","t":"Esterol de las plantas: como el colesterol, pero con un grupo etilo en C24. Se absorbe muy poco en el intestino y compite con el colesterol por incorporarse a las micelas, por lo que reduce su absorción.","cen":"{0.30 0.92 0.00}","u":[],"p":"({24 66})","r":{"A":"({18:23 59:65})","B":"({14:19 54:58})","C":"({10:15 49:55})","D":"({7:11 44:49})"},"rc":{"A":"{-5.77 -0.49 -0.69}","B":"{-3.39 -0.99 -1.26}","C":"{-1.39 -0.09 0.07}","D":"{0.70 -0.49 -0.69}"},"rad":12.5,"img":"images/isoprenoides/Sitosterol.svg","iso":false},"Pregnenolona":{"n":"Pregnenolona","tipo":"Pregnano (C<sub>21</sub>)","mr":316,"f":"C<sub>21</sub>H<sub>32</sub>O<sub>2</sub>","q":"0","t":"Primer producto, común a todas las hormonas esteroideas. Conserva el 3β-OH y el doble enlace 5,6 del colesterol; de la cadena lateral solo quedan C20 (una cetona) y C21. El paso limitante es la llegada del colesterol a la membrana mitocondrial interna, donde está la enzima de escisión de la cadena lateral, con la ayuda de la proteína StAR.","cen":"{-0.12 0.03 0.19}","u":[],"p":"({2 20 48})","r":{"A":"({14:19 41:47})","B":"({10:15 36:40})","C":"({6:11 31:37})","D":"({3:7 26:31})"},"rc":{"A":"{-3.62 -0.04 -0.41}","B":"{-1.24 -0.54 -0.98}","C":"{0.76 0.36 0.34}","D":"{2.85 -0.04 -0.41}"},"rad":12.5,"img":"images/isoprenoides/Pregnenolona.svg","iso":false},"Progesterona":{"n":"Progesterona","tipo":"Progestágeno (C<sub>21</sub>)","mr":314,"f":"C<sub>21</sub>H<sub>30</sub>O<sub>2</sub>","q":"0","t":"La 3β-hidroxiesteroide deshidrogenasa oxida el 3-OH y desplaza el doble enlace a 4,5: aparece el grupo <b>3-oxo-Δ<sup>4</sup></b> (una cetona conjugada) que comparten progestágenos, corticoides y andrógenos. Hormona del cuerpo lúteo y de la placenta que prepara y mantiene el endometrio para la gestación; es también intermediaria en la síntesis de los corticoides.","cen":"{-0.08 -0.01 0.02}","u":[],"p":"({2 17})","r":{"A":"({14:16 18:20 42:46})","B":"({10:14 20 36:41})","C":"({6:11 31:37})","D":"({3:7 26:31})"},"rc":{"A":"{-3.60 -0.07 -0.37}","B":"{-1.21 -0.67 -0.92}","C":"{0.72 0.28 0.39}","D":"{2.83 -0.07 -0.37}"},"rad":12.5,"img":"images/isoprenoides/Progesterona.svg","iso":false},"Cortisol":{"n":"Cortisol","tipo":"Glucocorticoide (C<sub>21</sub>)","mr":362,"f":"C<sub>21</sub>H<sub>30</sub>O<sub>5</sub>","q":"0","t":"Glucocorticoide de la zona fascicular de la corteza suprarrenal, con hidroxilos en 11β, 17α y 21. Aumenta la gluconeogénesis y la degradación de proteínas, y es antiinflamatorio e inmunosupresor. Su receptor es un factor de transcripción que se activa al unirlo.","cen":"{0.12 -0.06 -0.17}","u":[],"p":"({5 20 22:23 25 50:51 55})","r":{"A":"({1:4 6:7 29:33})","B":"({1 7:11 34:39})","C":"({10:15 38:43})","D":"({14:18 43:47})"},"rc":{"A":"{-3.98 0.14 0.56}","B":"{-1.66 0.92 1.00}","C":"{0.32 -0.11 -0.28}","D":"{2.42 0.14 0.56}"},"rad":12.5,"img":"images/isoprenoides/Cortisol.svg","iso":false},"Aldosterona":{"n":"Aldosterona","tipo":"Mineralocorticoide (C<sub>21</sub>)","mr":360,"f":"C<sub>21</sub>H<sub>28</sub>O<sub>5</sub>","q":"0","t":"Mineralocorticoide de la zona glomerular: el metilo C18 está oxidado a aldehído, que con el 11β-OH forma un hemiacetal. En los túbulos distal y colector del riñón aumenta la reabsorción de Na<sup>+</sup> y la excreción de K<sup>+</sup>.","cen":"{-0.02 -0.06 0.09}","u":[],"p":"({5 20 22 24:25 51 53})","r":{"A":"({1:4 6:7 29:33})","B":"({1 7:11 34:39})","C":"({10:15 38:43})","D":"({14:18 43:48})"},"rc":{"A":"{-3.95 0.05 0.61}","B":"{-1.56 0.71 1.10}","C":"{0.36 -0.27 -0.20}","D":"{2.45 0.05 0.61}"},"rad":12.5,"img":"images/isoprenoides/Aldosterona.svg","iso":false},"Testosterona":{"n":"Testosterona","tipo":"Andrógeno (C<sub>19</sub>)","mr":288,"f":"C<sub>19</sub>H<sub>28</sub>O<sub>2</sub>","q":"0","t":"Andrógeno sin cadena lateral, con 17β-OH: la 17,20-liasa (CYP17A1) separa C20 y C21. Se sintetiza en las células de Leydig del testículo. En los tejidos diana, la 5α-reductasa la convierte en dihidrotestosterona, más potente, y la aromatasa en estradiol.","cen":"{-0.24 0.10 0.03}","u":[],"p":"({10 16 36})","r":{"A":"({13:15 17:19 41:45})","B":"({4:5 11:13 19 28:29 37:40})","C":"({1:6 24:30})","D":"({1 6:9 30:35})"},"rc":{"A":"{-3.09 -0.11 0.24}","B":"{-0.76 0.62 0.73}","C":"{1.21 -0.40 -0.55}","D":"{3.31 -0.11 0.24}"},"rad":12.5,"img":"images/isoprenoides/Testosterona.svg","iso":false},"Estradiol":{"n":"Estradiol","tipo":"Estrógeno (C<sub>18</sub>)","mr":272,"f":"C<sub>18</sub>H<sub>24</sub>O<sub>2</sub>","q":"0","t":"La aromatasa (CYP19A1) elimina el metilo C19 y aromatiza el anillo A, que queda plano, y el 3-OH pasa a ser un fenol. Es la principal hormona sexual femenina; se forma en el ovario y, por aromatización de los andrógenos, en el tejido adiposo y otros tejidos.","cen":"{-0.47 -0.07 0.11}","u":[],"p":"({10 19 35 43})","r":{"A":"({13:18 40:42})","B":"({4:5 11:14 27:28 36:39})","C":"({1:6 23:29})","D":"({1 6:9 29:34})"},"rc":{"A":"{-3.15 -0.01 0.15}","B":"{-0.81 0.32 0.93}","C":"{1.14 -0.54 -0.47}","D":"{3.25 -0.01 0.15}"},"rad":12.5,"img":"images/isoprenoides/Estradiol.svg","iso":false},"Colato":{"n":"Colato (ácido cólico)","tipo":"Ácido biliar (C<sub>24</sub>)","mr":408,"f":"C<sub>24</sub>H<sub>39</sub>O<sub>5</sub><sup>−</sup>","q":"−1","t":"Uno de los dos ácidos biliares primarios humanos (el otro, el quenodesoxicolato, no tiene el 12α-OH). Tiene tres hidroxilos (3α, 7α y 12α), todos en la cara α, y una cadena lateral de cinco carbonos terminada en carboxilo, ionizado a pH 7. Activa <b>Grupos polares</b> y gira el modelo: una cara es polar y la otra, con los metilos, apolar.","cen":"{0.38 0.49 -0.44}","u":[],"p":"({5:6 24 26:27 59 63:64})","r":{"A":"({18:23 51:58})","B":"({14:19 46:51})","C":"({10:15 42:47})","D":"({7:11 37:42})"},"rc":{"A":"{-4.89 -0.40 -0.43}","B":"{-2.48 -0.73 -1.14}","C":"{-0.49 0.17 0.19}","D":"{1.62 -0.40 -0.43}"},"rad":12.5,"img":"images/isoprenoides/Colato.svg","iso":false},"Glicocolato":{"n":"Glicocolato","tipo":"Sal biliar (C<sub>26</sub>)","mr":465,"f":"C<sub>26</sub>H<sub>42</sub>NO<sub>6</sub><sup>−</sup>","q":"−1","t":"En el hígado, los ácidos biliares se unen por un enlace amida a la glicina o a la taurina antes de secretarse en la bilis. La conjugación baja el p<i>K</i><sub>a</sub>, de modo que siguen ionizados en el intestino, y los hace más solubles y menos permeables: permanecen en la luz intestinal hasta el íleon, donde se reabsorben (circulación enterohepática).","cen":"{1.60 0.28 -0.05}","u":[],"p":"({5:6 9:10 28 30:31 41 66 70:71})","r":{"A":"({22:27 58:65})","B":"({18:23 53:58})","C":"({14:19 49:54})","D":"({11:15 44:49})"},"rc":{"A":"{-6.22 -0.45 -0.70}","B":"{-3.88 -0.76 -1.25}","C":"{-1.85 0.06 0.06}","D":"{0.23 -0.45 -0.70}"},"rad":12.5,"img":"images/isoprenoides/Glicocolato.svg","iso":false},"Taurocolato":{"n":"Taurocolato","tipo":"Sal biliar (C<sub>26</sub>)","mr":515,"f":"C<sub>26</sub>H<sub>44</sub>NO<sub>7</sub>S<sup>−</sup>","q":"−1","t":"Conjugado con taurina: el sulfonato es muy ácido y está ionizado a cualquier pH del intestino. Las sales biliares emulsionan las grasas y forman micelas mixtas con los ácidos grasos, los monoacilgliceroles, el colesterol y las vitaminas liposolubles, necesarias para su absorción.","cen":"{0.71 0.44 -0.32}","u":[],"p":"({5:6 9:12 30 32:33 43 70 74:75})","r":{"A":"({24:29 62:69})","B":"({20:25 57:62})","C":"({16:21 53:58})","D":"({13:17 48:53})"},"rc":{"A":"{-6.92 -0.48 -0.82}","B":"{-4.53 -0.76 -1.57}","C":"{-2.53 0.13 -0.24}","D":"{-0.42 -0.48 -0.82}"},"rad":12.5,"img":"images/isoprenoides/Taurocolato.svg","iso":false},"Colecalciferol":{"n":"Colecalciferol (vitamina D<sub>3</sub>)","tipo":"Secoesteroide (C<sub>27</sub>)","mr":385,"f":"C<sub>27</sub>H<sub>44</sub>O","q":"0","t":"Un secoesteroide: el anillo B está abierto entre C9 y C10, y el anillo A gira libremente. Se forma en la piel a partir del 7-deshidrocolesterol por la luz ultravioleta B o procede de la dieta. Es una prohormona inactiva: se hidroxila en el hígado (en C25) y después en el riñón (en C1α).","cen":"{0.30 -0.48 -0.31}","u":[],"p":"({26 68})","r":{"A":"({19:24 59:65})","C":"({11:16 50:56})","D":"({8:12 45:50})"},"rc":{"A":"{-6.13 0.30 -0.31}","C":"{0.06 1.51 1.28}","D":"{1.09 0.30 -0.31}"},"rad":12.5,"img":"images/isoprenoides/Colecalciferol.svg","iso":false},"Calcitriol":{"n":"Calcitriol","tipo":"Secoesteroide (C<sub>27</sub>)","mr":417,"f":"C<sub>27</sub>H<sub>44</sub>O<sub>3</sub>","q":"0","t":"1,25-Dihidroxivitamina D<sub>3</sub>, la forma hormonal. La forma la 1α-hidroxilasa del riñón (CYP27B1), regulada por la PTH, el calcio y el fosfato. Se une al receptor de vitamina D, un receptor nuclear, y aumenta la absorción intestinal de calcio y fosfato.","cen":"{0.09 -0.75 -0.29}","u":[],"p":"({8 27:28 46 69:70})","r":{"A":"({20:25 61:66})","C":"({12:17 52:58})","D":"({9:13 47:52})"},"rc":{"A":"{-6.03 0.57 -0.46}","C":"{0.06 2.07 0.87}","D":"{1.11 0.57 -0.46}"},"rad":12.5,"img":"images/isoprenoides/Calcitriol.svg","iso":false},"Caroteno":{"n":"β-Caroteno","tipo":"Tetraterpeno (C<sub>40</sub>)","mr":537,"f":"C<sub>40</sub>H<sub>56</sub>","q":"0","t":"Dos mitades de C<sub>20</sub> unidas cola-cola en el centro, como en el escualeno, con un anillo de β-ionona en cada extremo. Sus 11 dobles enlaces conjugados absorben luz azul y le dan el color naranja. Es la principal provitamina A: su rotura por el centro da dos moléculas de retinal.","cen":"{-0.00 0.00 -0.02}","u":["({0:2 6 9 40:42 47:48 55})","({26:29 35 68:70 81:83})","({30:34 71:80})","({3:5 7:8 43:46 49:54})","({10:13 39 56:58 93:95})","({14:17 38 59:61 90:92})","({22:25 36 65:67 84:86})","({18:21 37 62:64 87:89})"],"p":"none","r":{},"rc":{},"rad":17.0,"img":"images/isoprenoides/Caroteno.svg","iso":true},"Retinol":{"n":"Retinol (vitamina A)","tipo":"Diterpenoide (C<sub>20</sub>)","mr":286,"f":"C<sub>20</sub>H<sub>30</sub>O","q":"0","t":"Se oxida a retinal, que unido a la opsina es el pigmento visual (la luz isomeriza el 11-<i>cis</i>-retinal a todo-<i>trans</i>), y a ácido retinoico, que regula la expresión génica a través de receptores nucleares.","cen":"{-1.13 0.24 -0.05}","u":["({14:17 19 40:43 45:47})","({0:2 6 9 21:23 28:29 36})","({3:5 7:8 24:27 30:35})","({10:13 20 37:39 48:50})"],"p":"({18 44})","r":{},"rc":{},"rad":12.5,"img":"images/isoprenoides/Retinol.svg","iso":true},"Tocoferol":{"n":"α-Tocoferol (vitamina E)","tipo":"Tocoferol (C<sub>29</sub>)","mr":431,"f":"C<sub>29</sub>H<sub>50</sub>O<sub>2</sub>","q":"0","t":"Un anillo de cromanol con un OH fenólico y una cadena isoprenoide saturada; el anillo aromático y sus metilos no son isoprenoides. La cadena lo ancla en la membrana y el OH, cerca de la superficie, cede un hidrógeno a los radicales peroxilo y corta la peroxidación lipídica en cadena: es el principal antioxidante liposoluble de las membranas.","cen":"{1.37 0.07 -0.22}","u":["({21:25 63:73})","({5:7 9:10 34:42})","({16:20 53:62})","({11:15 43:52})"],"p":"({8 28 74})","r":{},"rc":{},"rad":17.0,"img":"images/isoprenoides/Tocoferol.svg","iso":true},"Filoquinona":{"n":"Filoquinona (vitamina K<sub>1</sub>)","tipo":"Naftoquinona prenilada (C<sub>31</sub>)","mr":451,"f":"C<sub>31</sub>H<sub>46</sub>O<sub>2</sub>","q":"0","t":"Una naftoquinona con una cadena isoprenoide de cuatro unidades, solo la primera insaturada. Es el cofactor de la γ-glutamil carboxilasa, que carboxila residuos de glutamato de los factores de la coagulación II, VII, IX y X para que unan Ca<sup>2+</sup>. La warfarina impide su reciclado.","cen":"{1.51 -0.41 0.01}","u":["({13:17 40:47})","({18:22 48:57})","({23:27 58:67})","({28:32 68:78})"],"p":"({4 12})","r":{},"rc":{},"rad":17.0,"img":"images/isoprenoides/Filoquinona.svg","iso":true}};
+	var FAMILIAS = [["Mevalonato", "IPP", "DMAPP", "GPP", "FPP", "Escualeno", "Lanosterol"], ["Colesterol", "Oleato_colesterilo"], ["Deshidrocolesterol", "Ergosterol", "Sitosterol"], ["Pregnenolona", "Progesterona", "Cortisol", "Aldosterona", "Testosterona", "Estradiol"], ["Colato", "Glicocolato", "Taurocolato", "Colecalciferol", "Calcitriol"], ["Caroteno", "Retinol", "Tocoferol", "Filoquinona"]];
+	var DATOS = {"Mevalonato": "<span class=\"dato\"><b>Tipo</b> Precursor (C<sub>6</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 147</span> <span class=\"dato\"><b>Fórmula</b> C<sub>6</sub>H<sub>11</sub>O<sub>4</sub><sup>−</sup></span> <span class=\"dato\"><b>Carga a pH 7</b> −1</span> <span class=\"dato\"><b>Unidades de isopreno</b> 1</span>", "IPP": "<span class=\"dato\"><b>Tipo</b> Hemiterpeno (C<sub>5</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 243</span> <span class=\"dato\"><b>Fórmula</b> C<sub>5</sub>H<sub>9</sub>O<sub>7</sub>P<sub>2</sub><sup>3−</sup></span> <span class=\"dato\"><b>Carga a pH 7</b> −3</span> <span class=\"dato\"><b>Unidades de isopreno</b> 1</span>", "DMAPP": "<span class=\"dato\"><b>Tipo</b> Hemiterpeno (C<sub>5</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 243</span> <span class=\"dato\"><b>Fórmula</b> C<sub>5</sub>H<sub>9</sub>O<sub>7</sub>P<sub>2</sub><sup>3−</sup></span> <span class=\"dato\"><b>Carga a pH 7</b> −3</span> <span class=\"dato\"><b>Unidades de isopreno</b> 1</span>", "GPP": "<span class=\"dato\"><b>Tipo</b> Monoterpeno (C<sub>10</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 311</span> <span class=\"dato\"><b>Fórmula</b> C<sub>10</sub>H<sub>17</sub>O<sub>7</sub>P<sub>2</sub><sup>3−</sup></span> <span class=\"dato\"><b>Carga a pH 7</b> −3</span> <span class=\"dato\"><b>Unidades de isopreno</b> 2</span>", "FPP": "<span class=\"dato\"><b>Tipo</b> Sesquiterpeno (C<sub>15</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 379</span> <span class=\"dato\"><b>Fórmula</b> C<sub>15</sub>H<sub>25</sub>O<sub>7</sub>P<sub>2</sub><sup>3−</sup></span> <span class=\"dato\"><b>Carga a pH 7</b> −3</span> <span class=\"dato\"><b>Unidades de isopreno</b> 3</span>", "Escualeno": "<span class=\"dato\"><b>Tipo</b> Triterpeno (C<sub>30</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 411</span> <span class=\"dato\"><b>Fórmula</b> C<sub>30</sub>H<sub>50</sub></span> <span class=\"dato\"><b>Unidades de isopreno</b> 6</span>", "Lanosterol": "<span class=\"dato\"><b>Tipo</b> Triterpeno, esterol (C<sub>30</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 427</span> <span class=\"dato\"><b>Fórmula</b> C<sub>30</sub>H<sub>50</sub>O</span>", "Colesterol": "<span class=\"dato\"><b>Tipo</b> Esterol (C<sub>27</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 387</span> <span class=\"dato\"><b>Fórmula</b> C<sub>27</sub>H<sub>46</sub>O</span> <span class=\"dato\"><b>Carbonos quirales</b> 8</span>", "Oleato_colesterilo": "<span class=\"dato\"><b>Tipo</b> Éster de colesterilo (C<sub>45</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 651</span> <span class=\"dato\"><b>Fórmula</b> C<sub>45</sub>H<sub>78</sub>O<sub>2</sub></span>", "Deshidrocolesterol": "<span class=\"dato\"><b>Tipo</b> Esterol (C<sub>27</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 385</span> <span class=\"dato\"><b>Fórmula</b> C<sub>27</sub>H<sub>44</sub>O</span>", "Ergosterol": "<span class=\"dato\"><b>Tipo</b> Esterol (C<sub>28</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 397</span> <span class=\"dato\"><b>Fórmula</b> C<sub>28</sub>H<sub>44</sub>O</span>", "Sitosterol": "<span class=\"dato\"><b>Tipo</b> Fitosterol (C<sub>29</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 415</span> <span class=\"dato\"><b>Fórmula</b> C<sub>29</sub>H<sub>50</sub>O</span>", "Pregnenolona": "<span class=\"dato\"><b>Tipo</b> Pregnano (C<sub>21</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 316</span> <span class=\"dato\"><b>Fórmula</b> C<sub>21</sub>H<sub>32</sub>O<sub>2</sub></span>", "Progesterona": "<span class=\"dato\"><b>Tipo</b> Progestágeno (C<sub>21</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 314</span> <span class=\"dato\"><b>Fórmula</b> C<sub>21</sub>H<sub>30</sub>O<sub>2</sub></span>", "Cortisol": "<span class=\"dato\"><b>Tipo</b> Glucocorticoide (C<sub>21</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 362</span> <span class=\"dato\"><b>Fórmula</b> C<sub>21</sub>H<sub>30</sub>O<sub>5</sub></span>", "Aldosterona": "<span class=\"dato\"><b>Tipo</b> Mineralocorticoide (C<sub>21</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 360</span> <span class=\"dato\"><b>Fórmula</b> C<sub>21</sub>H<sub>28</sub>O<sub>5</sub></span>", "Testosterona": "<span class=\"dato\"><b>Tipo</b> Andrógeno (C<sub>19</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 288</span> <span class=\"dato\"><b>Fórmula</b> C<sub>19</sub>H<sub>28</sub>O<sub>2</sub></span>", "Estradiol": "<span class=\"dato\"><b>Tipo</b> Estrógeno (C<sub>18</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 272</span> <span class=\"dato\"><b>Fórmula</b> C<sub>18</sub>H<sub>24</sub>O<sub>2</sub></span>", "Colato": "<span class=\"dato\"><b>Tipo</b> Ácido biliar (C<sub>24</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 408</span> <span class=\"dato\"><b>Fórmula</b> C<sub>24</sub>H<sub>39</sub>O<sub>5</sub><sup>−</sup></span> <span class=\"dato\"><b>Carga a pH 7</b> −1</span>", "Glicocolato": "<span class=\"dato\"><b>Tipo</b> Sal biliar (C<sub>26</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 465</span> <span class=\"dato\"><b>Fórmula</b> C<sub>26</sub>H<sub>42</sub>NO<sub>6</sub><sup>−</sup></span> <span class=\"dato\"><b>Carga a pH 7</b> −1</span>", "Taurocolato": "<span class=\"dato\"><b>Tipo</b> Sal biliar (C<sub>26</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 515</span> <span class=\"dato\"><b>Fórmula</b> C<sub>26</sub>H<sub>44</sub>NO<sub>7</sub>S<sup>−</sup></span> <span class=\"dato\"><b>Carga a pH 7</b> −1</span>", "Colecalciferol": "<span class=\"dato\"><b>Tipo</b> Secoesteroide (C<sub>27</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 385</span> <span class=\"dato\"><b>Fórmula</b> C<sub>27</sub>H<sub>44</sub>O</span>", "Calcitriol": "<span class=\"dato\"><b>Tipo</b> Secoesteroide (C<sub>27</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 417</span> <span class=\"dato\"><b>Fórmula</b> C<sub>27</sub>H<sub>44</sub>O<sub>3</sub></span>", "Caroteno": "<span class=\"dato\"><b>Tipo</b> Tetraterpeno (C<sub>40</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 537</span> <span class=\"dato\"><b>Fórmula</b> C<sub>40</sub>H<sub>56</sub></span> <span class=\"dato\"><b>Unidades de isopreno</b> 8</span>", "Retinol": "<span class=\"dato\"><b>Tipo</b> Diterpenoide (C<sub>20</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 286</span> <span class=\"dato\"><b>Fórmula</b> C<sub>20</sub>H<sub>30</sub>O</span> <span class=\"dato\"><b>Unidades de isopreno</b> 4</span>", "Tocoferol": "<span class=\"dato\"><b>Tipo</b> Tocoferol (C<sub>29</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 431</span> <span class=\"dato\"><b>Fórmula</b> C<sub>29</sub>H<sub>50</sub>O<sub>2</sub></span> <span class=\"dato\"><b>Unidades de isopreno</b> 4</span>", "Filoquinona": "<span class=\"dato\"><b>Tipo</b> Naftoquinona prenilada (C<sub>31</sub>)</span> <span class=\"dato\"><b>M<sub>r</sub></b> 451</span> <span class=\"dato\"><b>Fórmula</b> C<sub>31</sub>H<sub>46</sub>O<sub>2</sub></span> <span class=\"dato\"><b>Unidades de isopreno</b> 4</span>"};
+	var SVG = {"Mevalonato": [163, 91], "IPP": [190, 89], "DMAPP": [190, 89], "GPP": [246, 89], "FPP": [301, 89], "Escualeno": [398, 97], "Lanosterol": [217, 237], "Colesterol": [277, 199], "Oleato_colesterilo": [455, 239], "Deshidrocolesterol": [253, 169], "Ergosterol": [253, 169], "Sitosterol": [256, 169], "Pregnenolona": [208, 137], "Progesterona": [208, 137], "Cortisol": [227, 133], "Aldosterona": [214, 140], "Testosterona": [194, 124], "Estradiol": [194, 124], "Colato": [240, 160], "Glicocolato": [275, 190], "Taurocolato": [291, 194], "Colecalciferol": [280, 123], "Calcitriol": [285, 129], "Caroteno": [399, 110], "Retinol": [246, 108], "Tocoferol": [327, 128], "Filoquinona": [358, 123]};
+	// Todos los modelos usan el mismo radio de rotación (escala fija) para comparar tamaños, salvo los más largos (escala reducida).
+	// Los esteroides se ven por la cara β, con el anillo A a la izquierda y el D a la derecha, como en la fórmula;
+	// las moléculas lineales, con el grupo polar a la izquierda.
+	var UCOL = ["[x2BB5AA]", "[xF39A2E]"];
+	var RCOL = { A: "[xE8636B]", B: "[xF39A2E]", C: "[x55B04A]", D: "[x9A6FD6]" };
+	var actual = [], estado = [];
+	for (var i = 0; i < FAMILIAS.length; i++) { actual.push(FAMILIAS[i][0]); estado.push(nuevoEstado()); }
+	function nuevoEstado() { return { rep: "esferas", u: false, r: false, p: false, me: false, side: false, num: false, giro: false }; }
+	function vista(k) { return "moveto 0 {1 0 0 -35} 100 0 0 " + ISO[k].cen + " " + ISO[k].rad + ";"; }
+	function scriptEstilo(f, k) {
+		var e = estado[f] || nuevoEstado(), d = ISO[k], s = "select *; color cpk; halos off; labels off; set echo off; ";
+		s += e.rep == "esferas" ? "spacefill 100%; wireframe 0.15; " : "spacefill 22%; wireframe 0.15; ";
+		if (e.u) for (var i = 0; i < d.u.length; i++) s += "select " + d.u[i] + "; color " + UCOL[i % 2] + "; ";
+		if (e.r) for (var L in d.r) {
+			s += "select " + d.r[L] + "; color " + RCOL[L] + "; ";
+			s += "set echo e" + L + " " + d.rc[L] + "; echo " + L + "; font echo 22 sansserif bold; color echo [x333333]; ";
+		}
+		if (d.num) {
+			if (e.side) s += "select " + d.side + "; color [x4F8FDB]; ";
+			if (e.me) s += "select " + d.me + "; color [xE0359B]; ";
+			if (e.num) {
+				s += "font label 13 sansserif bold; color label black; set labelOffset 0 0; set labelFront true; ";
+				for (var a in d.num) s += "select atomno=" + a + "; label \"" + d.num[a] + "\"; ";
+			}
+		}
+		if (e.p && d.p != "none") s += e.rep == "esferas" ? "select " + d.p + "; color gold; " : "select " + d.p + "; halos 50%; color halos gold; ";
+		return s + "select *; ";
+	}
+	function scriptCarga(k, f) {
+		return "load ./pdb/isoprenoides/" + k + ".mol; background aliceblue; set antialiasDisplay true; " +
+			vista(k) + " " + scriptEstilo(f, k) + (f != null && estado[f].giro ? "set spinX 0; set spinY 20; spin on;" : "");
+	}
+	function visor(f) { return window["jmolApplet" + f]; }
+	function aviso(f) {
+		var e = estado[f], k = actual[f], d = ISO[k], t = [];
+		if (e.u) t.push(d.u.length ? "Unidades de isopreno (C5), alternando verde azulado y naranja." :
+			(d.r.A ? "En los esteroides, los reordenamientos de la ciclación no dejan reconocer las unidades de isopreno." : "Esta molécula no tiene unidades de isopreno."));
+		if (e.r) t.push(d.r.A ? (d.r.B ? "Anillos A, B, C y D del núcleo esteroide (las letras se ven mejor con Varillas)." : "Anillos A, C y D: el anillo B está abierto.") : "Esta molécula no tiene núcleo esteroide.");
+		if (e.p) t.push(d.p != "none" ? "En dorado, los átomos polares (O, N, P, S y sus H)." : "Esta molécula no tiene grupos polares.");
+		if ((e.me || e.side || e.num) && !d.num) t.push("Metilos, cadena lateral y numeración: solo en el colesterol.");
+		else {
+			if (e.me) t.push("Metilos angulares C18 y C19, en la cara β (rosa).");
+			if (e.side) t.push("Cadena lateral C20–C27 (azul).");
+		}
+		if (d.rad > 12.5) t.push("Escala reducida (×" + (12.5 / d.rad).toFixed(2).replace(".", ",") + ") para que quepa la molécula.");
+		document.getElementById("aviso" + f).textContent = t.join(" ");
+	}
+	function marcarBotones(f) {
+		var e = estado[f], bs = document.querySelectorAll("#controles" + f + " input[data-op]");
+		for (var i = 0; i < bs.length; i++) {
+			var op = bs[i].getAttribute("data-op");
+			var on = op == "esferas" ? e.rep == "esferas" : op == "varillas" ? e.rep == "varillas" : e[op];
+			bs[i].className = on ? "activo" : "";
+		}
+	}
+	function opcion(f, op) {
+		var e = estado[f];
+		if (op == "esferas" || op == "varillas") e.rep = op;
+		else e[op] = !e[op];
+		if (op == "num" && e.num) e.rep = "varillas";   // la numeración se lee mejor con varillas
+		if (op == "giro") Jmol.script(visor(f), e.giro ? "set spinX 0; set spinY 20; spin on" : "spin off");
+		else Jmol.script(visor(f), scriptEstilo(f, actual[f]));
+		marcarBotones(f); aviso(f);
+	}
+	function vistaInicial(f) {
+		var g = estado[f].giro;
+		estado[f] = nuevoEstado();
+		Jmol.script(visor(f), "spin off; " + vista(actual[f]) + " " + scriptEstilo(f, actual[f]));
+		marcarBotones(f); aviso(f);
+	}
+	function cargar(f, k) {
+		var d = ISO[k];
+		actual[f] = k;
+		Jmol.script(visor(f), scriptCarga(k, f));
+		var img = document.getElementById("formula" + f);
+		img.src = d.img; img.width = Math.round(SVG[k][0] * 1.3); img.height = Math.round(SVG[k][1] * 1.3);
+		img.alt = "Fórmula de " + d.n.replace(/<[^>]+>/g, "");
+		document.getElementById("nombre" + f).innerHTML = d.n;
+		document.getElementById("datos" + f).innerHTML = DATOS[k];
+		document.getElementById("texto" + f).innerHTML = d.t;
+		aviso(f);
+	}
+	jmolInitialize("./jsmol/js");
+	jmolSetParameter("UseCommandThread", "true");
+</script>
 </head>
 <body>
-<h2 style="color:#6633CC">Isoprenoides</h2>
-<p>Página en preparación.</p>
+<div class="iso-pagina">
+<h1 class="iso-titulo">Isoprenoides y colesterol</h1>
+<div class="iso-intro">
+<p>Los isoprenoides (o terpenoides) se construyen con <b>unidades de isopreno</b> de cinco carbonos, un esqueleto ramificado C=C(CH<sub>3</sub>)–C–C. La unidad activada es el isopentenil difosfato (IPP), y su encadenamiento da cadenas de 10, 15, 20, 30 o 40 carbonos que se pliegan y ciclan o se unen a otras moléculas. De esta ruta proceden el colesterol y todos los esteroides, las vitaminas A, D, E y K, la coenzima Q, el dolicol y los grupos que anclan proteínas a las membranas.</p>
+<p>El <b>colesterol</b> ocupa el centro de la página: es el producto principal de la ruta en los animales, un componente esencial de las membranas y el precursor de las hormonas esteroideas, los ácidos biliares y la vitamina D.</p>
+<p class="uso">Elige una molécula en el desplegable de cada sección. Todos los modelos están a la misma escala, salvo los más largos, que se muestran reducidos (se indica bajo el visor); los esteroides se ven de frente por la cara β, con el anillo A a la izquierda y el D a la derecha, como en la fórmula, y las moléculas lineales con el grupo polar a la izquierda. <b>Unidades de isopreno</b> colorea las unidades C<sub>5</sub> alternando dos colores, como en la fórmula; <b>Anillos</b> colorea y nombra los anillos A–D; <b>Grupos polares</b> marca en dorado los átomos polares. El visor del colesterol tiene además <b>Metilos C18 y C19</b>, <b>Cadena lateral</b> y <b>Numeración</b>.</p>
+</div>
+<ul class="indice-familias">
+	<li><a href="#mevalonato" style="--fam:#2BA5A0">Ruta del mevalonato</a></li>
+	<li><a href="#colesterol" style="--fam:#E8636B">El colesterol</a></li>
+	<li><a href="#esteroles" style="--fam:#F39A2E">Otros esteroles</a></li>
+	<li><a href="#hormonas" style="--fam:#A27BD0">Hormonas esteroideas</a></li>
+	<li><a href="#biliares" style="--fam:#4F8FDB">Ácidos biliares y vitamina D</a></li>
+	<li><a href="#otros" style="--fam:#6BBF59">Otros isoprenoides</a></li>
+</ul>
+
+<section class="familia" id="mevalonato" style="--fam:#2BA5A0">
+<h2>Ruta del mevalonato: las unidades de isopreno</h2>
+<p class="familia-texto">En los animales, todos los isoprenoides se forman a partir de acetil-CoA. Tres acetil-CoA dan HMG-CoA, que la HMG-CoA reductasa reduce a mevalonato. El mevalonato se convierte en la unidad de isopreno activada, el IPP, que se isomeriza a DMAPP. Sobre el DMAPP se añaden IPP <b>cabeza-cola</b> (GPP, C<sub>10</sub>; FPP, C<sub>15</sub>), y dos FPP se unen <b>cola-cola</b> para dar el escualeno (C<sub>30</sub>), que se cicla a lanosterol.</p>
+<div class="familia-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menu0">Molécula</label>
+		<select id="menu0" class="menu-iso" onchange="cargar(0, this.value)">
+		<option value="Mevalonato" selected>(R)-Mevalonato</option>
+		<option value="IPP">Isopentenil difosfato (IPP)</option>
+		<option value="DMAPP">Dimetilalil difosfato (DMAPP)</option>
+		<option value="GPP">Geranil difosfato (GPP)</option>
+		<option value="FPP">Farnesil difosfato (FPP)</option>
+		<option value="Escualeno">Escualeno</option>
+		<option value="Lanosterol">Lanosterol</option>
+		</select>
+		<div class="visor-iso" id="visor0">
+		<script>jmolApplet(["100%","100%"], scriptCarga("Mevalonato", 0), "0");</script>
+		</div>
+		<div class="controles-visor" id="controles0">
+			<span class="grupo-botones" role="group" aria-label="Representación">
+				<input type="button" value="Esferas" data-op="esferas" class="activo" onclick="opcion(0, 'esferas')">
+				<input type="button" value="Varillas" data-op="varillas" onclick="opcion(0, 'varillas')">
+			</span>
+			<input type="button" value="Unidades de isopreno" data-op="u" onclick="opcion(0, 'u')">
+			<input type="button" value="Anillos" data-op="r" onclick="opcion(0, 'r')">
+			<input type="button" value="Grupos polares" data-op="p" onclick="opcion(0, 'p')">
+			<input type="button" value="Giro" data-op="giro" onclick="opcion(0, 'giro')">
+			<input type="button" value="Vista inicial" onclick="vistaInicial(0)">
+		</div>
+		<p class="aviso-visor" id="aviso0" aria-live="polite"></p>
+	</div>
+	<div class="ficha" id="ficha0">
+		<div class="caja-formula"><img id="formula0" src="images/isoprenoides/Mevalonato.svg" alt="Fórmula de (R)-mevalonato" width="212" height="118"></div>
+		<h3 id="nombre0">(R)-Mevalonato</h3>
+		<div class="datos" id="datos0"><span class="dato"><b>Tipo</b> Precursor (C<sub>6</sub>)</span> <span class="dato"><b>M<sub>r</sub></b> 147</span> <span class="dato"><b>Fórmula</b> C<sub>6</sub>H<sub>11</sub>O<sub>4</sub><sup>−</sup></span> <span class="dato"><b>Carga a pH 7</b> −1</span> <span class="dato"><b>Unidades de isopreno</b> 1</span></div>
+		<p class="texto-ficha" id="texto0">Producto de la <b>HMG-CoA reductasa</b>, que reduce el 3-hidroxi-3-metilglutaril-CoA con dos NADPH. Es el paso que controla la velocidad de la ruta: lo inhiben las <b>estatinas</b>, y los esteroles regulan por retroalimentación la síntesis y la degradación de la enzima. De sus seis carbonos, cinco forman la unidad de isopreno; el carboxilo se pierde como CO<sub>2</sub> al formarse el IPP.</p>
+		
+	</div>
+</div>
+</section>
+
+<section class="familia" id="colesterol" style="--fam:#E8636B">
+<h2>El colesterol</h2>
+<p class="familia-texto">El colesterol es el esterol de los animales: componente esencial de sus membranas y precursor de las hormonas esteroideas, los ácidos biliares y la vitamina D. Este visor tiene botones propios para reconocer sus partes; la fórmula lleva la numeración de los carbonos, que se usa en todos los esteroides.</p>
+<div class="familia-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menu1">Molécula</label>
+		<select id="menu1" class="menu-iso" onchange="cargar(1, this.value)">
+		<option value="Colesterol" selected>Colesterol</option>
+		<option value="Oleato_colesterilo">Oleato de colesterilo (éster)</option>
+		</select>
+		<div class="visor-iso" id="visor1">
+		<script>jmolApplet(["100%","100%"], scriptCarga("Colesterol", 1), "1");</script>
+		</div>
+		<div class="controles-visor" id="controles1">
+			<span class="grupo-botones" role="group" aria-label="Representación">
+				<input type="button" value="Esferas" data-op="esferas" class="activo" onclick="opcion(1, 'esferas')">
+				<input type="button" value="Varillas" data-op="varillas" onclick="opcion(1, 'varillas')">
+			</span>
+			<input type="button" value="Unidades de isopreno" data-op="u" onclick="opcion(1, 'u')">
+			<input type="button" value="Anillos" data-op="r" onclick="opcion(1, 'r')">
+			<input type="button" value="Grupos polares" data-op="p" onclick="opcion(1, 'p')">
+			<input type="button" value="Metilos C18 y C19" data-op="me" onclick="opcion(1, 'me')">
+			<input type="button" value="Cadena lateral" data-op="side" onclick="opcion(1, 'side')">
+			<input type="button" value="Numeración" data-op="num" onclick="opcion(1, 'num')">
+			<input type="button" value="Giro" data-op="giro" onclick="opcion(1, 'giro')">
+			<input type="button" value="Vista inicial" onclick="vistaInicial(1)">
+		</div>
+		<p class="aviso-visor" id="aviso1" aria-live="polite"></p>
+	</div>
+	<div class="ficha" id="ficha1">
+		<div class="caja-formula"><img id="formula1" src="images/isoprenoides/Colesterol_numeracion.svg" alt="Fórmula de colesterol" width="360" height="259"></div>
+		<h3 id="nombre1">Colesterol</h3>
+		<div class="datos" id="datos1"><span class="dato"><b>Tipo</b> Esterol (C<sub>27</sub>)</span> <span class="dato"><b>M<sub>r</sub></b> 387</span> <span class="dato"><b>Fórmula</b> C<sub>27</sub>H<sub>46</sub>O</span> <span class="dato"><b>Carbonos quirales</b> 8</span></div>
+		<p class="texto-ficha" id="texto1"></p>
+		<div class="texto-colesterol"><p><b>Estructura.</b> El núcleo esteroide tiene cuatro anillos fusionados: tres de seis carbonos (A, B y C) y uno de cinco (D). Las uniones B/C y C/D son <i>trans</i> y el doble enlace 5,6 aplana la unión A/B, de modo que el núcleo es casi plano y rígido. Tiene un hidroxilo en 3β, dos metilos angulares (C18 y C19) en la cara β y una cadena lateral de ocho carbonos en C17, y ocho carbonos quirales. El 3-OH es su único grupo polar: es una molécula apenas anfipática, casi insoluble en agua.</p>
+<p><b>En la membrana.</b> Se intercala entre los fosfolípidos con el OH junto a los grupos éster y los anillos junto a los primeros carbonos de las cadenas. Ordena las cadenas fluidas, impide que las saturadas se empaqueten y cristalicen al enfriarse, reduce la permeabilidad y forma con los esfingolípidos dominios ordenados (balsas lipídicas). Véase <a href="Membranas.htm">Membranas</a>.</p>
+<p><b>Síntesis y transporte.</b> Sus 27 carbonos proceden del acetil-CoA por la ruta del mevalonato, sobre todo en el hígado. La HMG-CoA reductasa, regulada por el propio colesterol, es la diana de las estatinas. En el plasma viaja en las <a href="Lipoproteinas.htm">lipoproteínas</a>, en gran parte esterificado, y las células lo captan con el receptor de LDL.</p>
+<p><b>Derivados.</b> Es el precursor de las <a href="#hormonas">hormonas esteroideas</a>, de los <a href="#biliares">ácidos biliares</a> y, a través del 7-deshidrocolesterol, de la <a href="#biliares">vitamina D</a>.</p></div>
+	</div>
+</div>
+</section>
+
+<section class="familia" id="esteroles" style="--fam:#F39A2E">
+<h2>Otros esteroles</h2>
+<p class="familia-texto">Comparten con el colesterol el núcleo de cuatro anillos y el 3β-OH, y se diferencian en los dobles enlaces del anillo B o en la cadena lateral. Compáralos con el colesterol de la sección anterior.</p>
+<div class="familia-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menu2">Esterol</label>
+		<select id="menu2" class="menu-iso" onchange="cargar(2, this.value)">
+		<option value="Deshidrocolesterol" selected>7-Deshidrocolesterol</option>
+		<option value="Ergosterol">Ergosterol</option>
+		<option value="Sitosterol">β-Sitosterol</option>
+		</select>
+		<div class="visor-iso" id="visor2">
+		<script>jmolApplet(["100%","100%"], scriptCarga("Deshidrocolesterol", 2), "2");</script>
+		</div>
+		<div class="controles-visor" id="controles2">
+			<span class="grupo-botones" role="group" aria-label="Representación">
+				<input type="button" value="Esferas" data-op="esferas" class="activo" onclick="opcion(2, 'esferas')">
+				<input type="button" value="Varillas" data-op="varillas" onclick="opcion(2, 'varillas')">
+			</span>
+			<input type="button" value="Unidades de isopreno" data-op="u" onclick="opcion(2, 'u')">
+			<input type="button" value="Anillos" data-op="r" onclick="opcion(2, 'r')">
+			<input type="button" value="Grupos polares" data-op="p" onclick="opcion(2, 'p')">
+			<input type="button" value="Giro" data-op="giro" onclick="opcion(2, 'giro')">
+			<input type="button" value="Vista inicial" onclick="vistaInicial(2)">
+		</div>
+		<p class="aviso-visor" id="aviso2" aria-live="polite"></p>
+	</div>
+	<div class="ficha" id="ficha2">
+		<div class="caja-formula"><img id="formula2" src="images/isoprenoides/Deshidrocolesterol.svg" alt="Fórmula de 7-deshidrocolesterol" width="329" height="220"></div>
+		<h3 id="nombre2">7-Deshidrocolesterol</h3>
+		<div class="datos" id="datos2"><span class="dato"><b>Tipo</b> Esterol (C<sub>27</sub>)</span> <span class="dato"><b>M<sub>r</sub></b> 385</span> <span class="dato"><b>Fórmula</b> C<sub>27</sub>H<sub>44</sub>O</span></div>
+		<p class="texto-ficha" id="texto2">Último intermediario de la síntesis del colesterol: la 7-deshidrocolesterol reductasa reduce su doble enlace 7,8. En la piel, la luz ultravioleta B abre su anillo B y forma la previtamina D<sub>3</sub>, que se isomeriza a vitamina D<sub>3</sub> (véase la sección siguiente). La deficiencia de la reductasa causa el síndrome de Smith-Lemli-Opitz.</p>
+		
+	</div>
+</div>
+</section>
+
+<section class="familia" id="hormonas" style="--fam:#A27BD0">
+<h2>Hormonas esteroideas</h2>
+<p class="familia-texto">En las mitocondrias de las glándulas esteroidogénicas, la enzima de escisión de la cadena lateral (CYP11A1) corta la cadena del colesterol entre C20 y C22 y forma pregnenolona, precursora de todas las hormonas esteroideas. Otras enzimas, la mayoría citocromos P450, añaden hidroxilos y grupos oxo o acortan el esqueleto: progestágenos y corticoides (C<sub>21</sub>), andrógenos (C<sub>19</sub>) y estrógenos (C<sub>18</sub>). Son hidrofóbicas, atraviesan las membranas y actúan sobre receptores nucleares.</p>
+<div class="familia-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menu3">Hormona</label>
+		<select id="menu3" class="menu-iso" onchange="cargar(3, this.value)">
+		<option value="Pregnenolona" selected>Pregnenolona</option>
+		<option value="Progesterona">Progesterona</option>
+		<option value="Cortisol">Cortisol</option>
+		<option value="Aldosterona">Aldosterona</option>
+		<option value="Testosterona">Testosterona</option>
+		<option value="Estradiol">Estradiol</option>
+		</select>
+		<div class="visor-iso" id="visor3">
+		<script>jmolApplet(["100%","100%"], scriptCarga("Pregnenolona", 3), "3");</script>
+		</div>
+		<div class="controles-visor" id="controles3">
+			<span class="grupo-botones" role="group" aria-label="Representación">
+				<input type="button" value="Esferas" data-op="esferas" class="activo" onclick="opcion(3, 'esferas')">
+				<input type="button" value="Varillas" data-op="varillas" onclick="opcion(3, 'varillas')">
+			</span>
+			<input type="button" value="Unidades de isopreno" data-op="u" onclick="opcion(3, 'u')">
+			<input type="button" value="Anillos" data-op="r" onclick="opcion(3, 'r')">
+			<input type="button" value="Grupos polares" data-op="p" onclick="opcion(3, 'p')">
+			<input type="button" value="Giro" data-op="giro" onclick="opcion(3, 'giro')">
+			<input type="button" value="Vista inicial" onclick="vistaInicial(3)">
+		</div>
+		<p class="aviso-visor" id="aviso3" aria-live="polite"></p>
+	</div>
+	<div class="ficha" id="ficha3">
+		<div class="caja-formula"><img id="formula3" src="images/isoprenoides/Pregnenolona.svg" alt="Fórmula de pregnenolona" width="270" height="178"></div>
+		<h3 id="nombre3">Pregnenolona</h3>
+		<div class="datos" id="datos3"><span class="dato"><b>Tipo</b> Pregnano (C<sub>21</sub>)</span> <span class="dato"><b>M<sub>r</sub></b> 316</span> <span class="dato"><b>Fórmula</b> C<sub>21</sub>H<sub>32</sub>O<sub>2</sub></span></div>
+		<p class="texto-ficha" id="texto3">Primer producto, común a todas las hormonas esteroideas. Conserva el 3β-OH y el doble enlace 5,6 del colesterol; de la cadena lateral solo quedan C20 (una cetona) y C21. El paso limitante es la llegada del colesterol a la membrana mitocondrial interna, donde está la enzima de escisión de la cadena lateral, con la ayuda de la proteína StAR.</p>
+		
+	</div>
+</div>
+</section>
+
+<section class="familia" id="biliares" style="--fam:#4F8FDB">
+<h2>Ácidos biliares y vitamina D</h2>
+<p class="familia-texto">En el hígado, la colesterol 7α-hidroxilasa (CYP7A1) inicia la síntesis de los ácidos biliares, la principal vía de eliminación del colesterol: la cadena lateral se acorta a cinco carbonos con un carboxilo, se añaden hidroxilos y la unión A/B pasa a ser <i>cis</i> (5β). Los hidroxilos quedan en una cara y los metilos en la otra: son moléculas anfipáticas planas que forman micelas con los lípidos de la dieta. La vitamina D<sub>3</sub> es un secoesteroide: en la piel, la luz ultravioleta abre el anillo B del 7-deshidrocolesterol.</p>
+<div class="familia-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menu4">Molécula</label>
+		<select id="menu4" class="menu-iso" onchange="cargar(4, this.value)">
+		<option value="Colato" selected>Colato (ácido cólico)</option>
+		<option value="Glicocolato">Glicocolato</option>
+		<option value="Taurocolato">Taurocolato</option>
+		<option value="Colecalciferol">Colecalciferol (vitamina D3)</option>
+		<option value="Calcitriol">Calcitriol</option>
+		</select>
+		<div class="visor-iso" id="visor4">
+		<script>jmolApplet(["100%","100%"], scriptCarga("Colato", 4), "4");</script>
+		</div>
+		<div class="controles-visor" id="controles4">
+			<span class="grupo-botones" role="group" aria-label="Representación">
+				<input type="button" value="Esferas" data-op="esferas" class="activo" onclick="opcion(4, 'esferas')">
+				<input type="button" value="Varillas" data-op="varillas" onclick="opcion(4, 'varillas')">
+			</span>
+			<input type="button" value="Unidades de isopreno" data-op="u" onclick="opcion(4, 'u')">
+			<input type="button" value="Anillos" data-op="r" onclick="opcion(4, 'r')">
+			<input type="button" value="Grupos polares" data-op="p" onclick="opcion(4, 'p')">
+			<input type="button" value="Giro" data-op="giro" onclick="opcion(4, 'giro')">
+			<input type="button" value="Vista inicial" onclick="vistaInicial(4)">
+		</div>
+		<p class="aviso-visor" id="aviso4" aria-live="polite"></p>
+	</div>
+	<div class="ficha" id="ficha4">
+		<div class="caja-formula"><img id="formula4" src="images/isoprenoides/Colato.svg" alt="Fórmula de colato" width="312" height="208"></div>
+		<h3 id="nombre4">Colato (ácido cólico)</h3>
+		<div class="datos" id="datos4"><span class="dato"><b>Tipo</b> Ácido biliar (C<sub>24</sub>)</span> <span class="dato"><b>M<sub>r</sub></b> 408</span> <span class="dato"><b>Fórmula</b> C<sub>24</sub>H<sub>39</sub>O<sub>5</sub><sup>−</sup></span> <span class="dato"><b>Carga a pH 7</b> −1</span></div>
+		<p class="texto-ficha" id="texto4">Uno de los dos ácidos biliares primarios humanos (el otro, el quenodesoxicolato, no tiene el 12α-OH). Tiene tres hidroxilos (3α, 7α y 12α), todos en la cara α, y una cadena lateral de cinco carbonos terminada en carboxilo, ionizado a pH 7. Activa <b>Grupos polares</b> y gira el modelo: una cara es polar y la otra, con los metilos, apolar.</p>
+		
+	</div>
+</div>
+</section>
+
+<section class="familia" id="otros" style="--fam:#6BBF59">
+<h2>Otros isoprenoides</h2>
+<p class="familia-texto">Las cadenas de isopreno forman también pigmentos, vitaminas liposolubles y anclajes de membrana. Por su carácter hidrofóbico se sitúan en las membranas o en las gotas lipídicas. Las vitaminas se tratan con más detalle en <a href="vitaminas.htm">Vitaminas y coenzimas</a>, junto con la coenzima Q (ubiquinona), cuya cadena de diez unidades no se incluye aquí por su longitud.</p>
+<div class="familia-cuerpo">
+	<div class="columna-visor">
+		<label class="etiqueta-menu" for="menu5">Molécula</label>
+		<select id="menu5" class="menu-iso" onchange="cargar(5, this.value)">
+		<option value="Caroteno" selected>β-Caroteno</option>
+		<option value="Retinol">Retinol (vitamina A)</option>
+		<option value="Tocoferol">α-Tocoferol (vitamina E)</option>
+		<option value="Filoquinona">Filoquinona (vitamina K1)</option>
+		</select>
+		<div class="visor-iso" id="visor5">
+		<script>jmolApplet(["100%","100%"], scriptCarga("Caroteno", 5), "5");</script>
+		</div>
+		<div class="controles-visor" id="controles5">
+			<span class="grupo-botones" role="group" aria-label="Representación">
+				<input type="button" value="Esferas" data-op="esferas" class="activo" onclick="opcion(5, 'esferas')">
+				<input type="button" value="Varillas" data-op="varillas" onclick="opcion(5, 'varillas')">
+			</span>
+			<input type="button" value="Unidades de isopreno" data-op="u" onclick="opcion(5, 'u')">
+			<input type="button" value="Anillos" data-op="r" onclick="opcion(5, 'r')">
+			<input type="button" value="Grupos polares" data-op="p" onclick="opcion(5, 'p')">
+			<input type="button" value="Giro" data-op="giro" onclick="opcion(5, 'giro')">
+			<input type="button" value="Vista inicial" onclick="vistaInicial(5)">
+		</div>
+		<p class="aviso-visor" id="aviso5" aria-live="polite"></p>
+	</div>
+	<div class="ficha" id="ficha5">
+		<div class="caja-formula"><img id="formula5" src="images/isoprenoides/Caroteno.svg" alt="Fórmula de β-caroteno" width="519" height="143"></div>
+		<h3 id="nombre5">β-Caroteno</h3>
+		<div class="datos" id="datos5"><span class="dato"><b>Tipo</b> Tetraterpeno (C<sub>40</sub>)</span> <span class="dato"><b>M<sub>r</sub></b> 537</span> <span class="dato"><b>Fórmula</b> C<sub>40</sub>H<sub>56</sub></span> <span class="dato"><b>Unidades de isopreno</b> 8</span></div>
+		<p class="texto-ficha" id="texto5">Dos mitades de C<sub>20</sub> unidas cola-cola en el centro, como en el escualeno, con un anillo de β-ionona en cada extremo. Sus 11 dobles enlaces conjugados absorben luz azul y le dan el color naranja. Es la principal provitamina A: su rotura por el centro da dos moléculas de retinal.</p>
+		
+	</div>
+</div>
+</section>
+
+<div class="iso-pie">
+<h2>Cómo se han obtenido los modelos</h2>
+<p>Las estructuras parten de los SMILES isoméricos de PubChem, que fijan la configuración de los centros quirales y de los dobles enlaces. Los modelos 3D se han generado con RDKit (ETKDG), con una búsqueda de torsiones para extender las cadenas, y se han optimizado con el campo de fuerzas MMFF94 (constante dieléctrica dependiente de la distancia, ε = 4r). Los grupos ácidos están ionizados como a pH 7. Son modelos idealizados, aislados y en una conformación extendida; en la célula, las cadenas son flexibles. Las fórmulas se han dibujado a partir de las coordenadas 2D de PubChem; para los esteroides se ha usado el mismo dibujo del núcleo que en el colesterol.</p>
+<h2>Referencias</h2>
+<ol>
+	<li>Nelson DL, Cox MM. <i>Lehninger Principles of Biochemistry</i>, 7.ª ed. Nueva York: W. H. Freeman; 2017. Capítulos 10 y 21.</li>
+	<li>Goldstein JL, Brown MS. Regulation of the mevalonate pathway. <i>Nature</i>. 1990;343(6257):425–430. <a href="https://doi.org/10.1038/343425a0" target="_blank" rel="noopener">doi:10.1038/343425a0</a></li>
+	<li>Holstein SA, Hohl RJ. Isoprenoids: remarkable diversity of form and function. <i>Lipids</i>. 2004;39(4):293–309. <a href="https://doi.org/10.1007/s11745-004-1233-3" target="_blank" rel="noopener">doi:10.1007/s11745-004-1233-3</a></li>
+	<li>Ikonen E. Cellular cholesterol trafficking and compartmentalization. <i>Nat Rev Mol Cell Biol</i>. 2008;9(2):125–138. <a href="https://doi.org/10.1038/nrm2336" target="_blank" rel="noopener">doi:10.1038/nrm2336</a></li>
+	<li>Miller WL, Auchus RJ. The molecular biology, biochemistry, and physiology of human steroidogenesis and its disorders. <i>Endocr Rev</i>. 2011;32(1):81–151. <a href="https://doi.org/10.1210/er.2010-0013" target="_blank" rel="noopener">doi:10.1210/er.2010-0013</a></li>
+	<li>Russell DW. The enzymes, regulation, and genetics of bile acid synthesis. <i>Annu Rev Biochem</i>. 2003;72:137–174. <a href="https://doi.org/10.1146/annurev.biochem.72.121801.161712" target="_blank" rel="noopener">doi:10.1146/annurev.biochem.72.121801.161712</a></li>
+	<li>Bikle DD. Vitamin D metabolism, mechanism of action, and clinical applications. <i>Chem Biol</i>. 2014;21(3):319–329. <a href="https://doi.org/10.1016/j.chembiol.2013.12.016" target="_blank" rel="noopener">doi:10.1016/j.chembiol.2013.12.016</a></li>
+</ol>
+</div>
+</div>
 </body>
 </html>

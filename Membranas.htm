@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<script src="js/marco.js?v=20261127.2"></script>
+
+<title>Membranas: cadenas saturadas, poliinsaturadas y colesterol | Atlas de estructuras</title>
+<meta name="description" content="Modelo 3D animado (JSmol) de la dinámica molecular de dos fosfatidilcolinas, saturada y poliinsaturada, junto al colesterol: flexibilidad de las cadenas de ácidos grasos y sus consecuencias para la membrana.">
+<link rel="canonical" href="https://biomodels.es/Membranas.htm">
+<meta property="og:title" content="Membranas: cadenas saturadas, poliinsaturadas y colesterol">
+<meta property="og:description" content="Modelo 3D animado de la dinámica molecular de una fosfatidilcolina saturada y una poliinsaturada junto al colesterol, y sus consecuencias para la membrana.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Membranas.htm">
+<meta property="og:locale" content="es_ES">
+<style>
+.lipidos { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-start; max-width: 1180px; }
+.lipidos .col-video { flex: 0 1 560px; min-width: 0; }
+.lipidos .col-texto { flex: 1 1 380px; min-width: 0; line-height: 1.5; }
+.lipidos h2 { margin: 0 0 10px; font-size: 1.25em; color: #6633CC; }
+.lipidos h3 { margin: 0 0 8px; font-size: 1.1em; color: #6633CC; }
+.visor-mem { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid var(--line, #dbe2e9); }
+.controles-mem { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 8px 0 0; }
+.controles-mem input[type="button"] { margin: 0 !important; font-size: .86em; padding: 5px 8px; white-space: nowrap; }
+.controles-mem input[type="button"].activo { background: #f6c48d; border-color: #e08a2c; }
+.controles-mem input[type="button"]:disabled { opacity: .45; }
+.lipidos .pie-video { font-size: 0.92em; margin: 8px 0 0; color: #555; line-height: 1.45; }
+.leyenda { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: -1px; margin: 0 2px; border: 1px solid rgba(0,0,0,.25); }
+.lipidos .col-texto ul { padding-left: 1.2em; }
+.lipidos .col-texto li { margin-bottom: 6px; }
+.como-se-hizo { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line, #dbe2e9); font-size: 0.86em; font-style: italic; line-height: 1.45; color: #444; }
+.como-se-hizo h3 { margin: 0 0 6px; font-size: 1.05em; color: #6633CC; }
+.como-se-hizo p { margin: 0 0 7px; }
+.referencias { font-size: 0.9em; }
+.referencias li { margin-bottom: 4px; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .lipidos .col-video, .lipidos .col-texto { flex-basis: 100%; }
+  /* En el móvil el visor no ocupa todo el ancho: queda margen para desplazar la página con el dedo */
+  .visor-mem { width: 86%; margin: 0 auto; }
+}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+// Dinámica molecular de DSPC, colesterol y SLnPC (pdb/lipidos/membrana_*.xyz.gz).
+// Los índices de átomos de cada fichero (con y sin hidrógenos) se generan con lip/pages/mk_mem.py.
+var MEM = { dm: {"chol": "((atomno>=143 and atomno<=167) or (atomno>=169 and atomno<=170))", "ln": "(atomno=252 or (atomno>=254 and atomno<=270))", "cis": "((atomno>=261 and atomno<=262) or (atomno>=264 and atomno<=265) or (atomno>=267 and atomno<=268) or (atomno>=338 and atomno<=339) or (atomno>=342 and atomno<=343) or (atomno>=346 and atomno<=347))", "dcc": [[161, 162], [261, 262], [264, 265], [267, 268]], "dco": [[18, 19], [36, 37], [234, 235], [252, 253]], "c1": [18, 36, 234, 252], "cw": [1, 54, 217, 270]}, conj: {"chol": "((atomno>=55 and atomno<=79) or (atomno>=81 and atomno<=82))", "ln": "(atomno=118 or (atomno>=120 and atomno<=136))", "cis": "((atomno>=127 and atomno<=128) or (atomno>=130 and atomno<=131) or (atomno>=133 and atomno<=134))", "dcc": [[73, 74], [127, 128], [130, 131], [133, 134]], "dco": [[18, 19], [36, 37], [100, 101], [118, 119]], "c1": [18, 36, 100, 118], "cw": [1, 54, 83, 136]} };
+MEM.dm.url = "./pdb/lipidos/membrana_dm.xyz.gz"; MEM.conj.url = "./pdb/lipidos/membrana_conformaciones.xyz.gz";
+// Posiciones del metilo terminal de cada cadena a lo largo de la simulación (DSPC sn-1, sn-2; SLnPC sn-1, sn-2)
+var TRAY = [[[-8.75,-14.86,-0.18],[-7.74,-14.73,0.33],[-7.34,-14.58,0.09],[-7.4,-14.3,0.33],[-7.19,-13.95,-0.18],[-6.31,-13.74,-1.37],[-5.74,-13.68,-1.79],[-5.24,-13.67,-1.94],[-4.94,-13.46,-1.16],[-6.03,-13.43,0.19],[-6.06,-13.48,0.9],[-5.8,-13.41,0.78],[-5.95,-13.34,1.21],[-4.63,-13.02,0.71],[-4.58,-13.14,0.15],[-5.34,-12.7,1.19],[-5.59,-12.28,1.51],[-6.02,-11.95,1.83],[-6.46,-11.77,1.83],[-6.58,-11.7,1.03],[-6.98,-11.88,-0.18],[-7.77,-12.46,-1.39],[-8.1,-12.31,-1.66],[-7.19,-12.55,-2.29],[-7.62,-12.95,-2.2],[-7.03,-12.82,-1.83],[-4.68,-11.45,-2.56],[-3.02,-10.12,-3.06],[-1.3,-9.24,-3.63],[0.12,-8.25,-4.56],[-0.9,-9.1,-4.09],[-2.6,-10.12,-3.28],[-3.32,-10.79,-2.96],[-3.93,-11.73,-2.25],[-3.91,-12.14,-2.44],[-4.54,-12.62,-2.42],[-6.13,-12.96,-2.44],[-8.02,-12.88,-2.73],[-10.02,-12.88,-1.5],[-11.41,-12.79,-0.49],[-10.59,-12.34,0.44],[-9.7,-12.1,0.81],[-8.13,-11.76,0.87],[-6.97,-11.29,1.17],[-6.57,-11.27,1.08],[-6.06,-11.28,2.06],[-6.21,-12.02,1.22],[-6.11,-13.0,-0.08],[-6.79,-13.77,-0.54],[-6.81,-14.19,-0.44],[-7.44,-14.06,0.76],[-7.57,-13.93,1.77],[-7.76,-14.35,1.26],[-7.85,-14.77,0.67],[-8.07,-15.28,-0.43],[-8.65,-15.77,-1.31],[-8.13,-15.63,-1.08],[-8.54,-15.56,-1.25],[-8.98,-15.18,-1.39],[-9.56,-14.91,-1.57],[-9.96,-14.54,-2.13],[-9.39,-14.25,-1.85],[-8.77,-14.1,-1.49],[-7.99,-13.45,-0.23],[-8.23,-13.26,0.44],[-8.45,-11.82,1.39],[-8.49,-10.25,2.49],[-7.53,-8.27,2.58],[-6.54,-6.65,3.22],[-5.23,-5.18,3.71],[-4.81,-4.62,4.07],[-5.34,-5.95,3.73],[-5.48,-7.76,2.51],[-6.34,-10.14,2.01],[-6.52,-12.14,1.37],[-6.52,-13.01,0.44],[-6.86,-13.25,0.4],[-6.56,-13.3,-0.02],[-7.12,-13.6,-0.99],[-7.31,-12.95,-0.24],[-6.62,-11.9,1.09],[-6.75,-11.58,1.41],[-5.96,-10.83,2.73],[-5.12,-10.73,3.01],[-5.71,-11.43,2.1],[-6.1,-11.49,1.84],[-6.03,-11.22,2.16],[-6.64,-11.35,2.36],[-7.96,-11.54,2.88],[-7.71,-11.65,3.1],[-8.68,-12.62,1.73],[-9.49,-13.38,-0.21],[-9.41,-13.67,-1.96],[-9.41,-14.12,-3.17],[-7.79,-13.71,-3.06],[-6.24,-13.08,-2.75],[-5.96,-12.43,-1.11],[-5.28,-11.82,-0.87],[-5.06,-11.03,-1.29],[-5.49,-11.17,-1.38],[-4.59,-11.52,-2.07],[-3.97,-11.82,-2.76],[-4.7,-12.66,-2.2],[-4.2,-12.78,-2.47],[-3.38,-12.43,-3.04],[-2.31,-11.97,-3.29],[-1.58,-11.56,-3.85],[-1.57,-11.5,-4.01],[-1.86,-11.48,-3.67],[-1.61,-11.42,-3.67],[-1.48,-11.33,-3.41],[-1.35,-11.34,-3.3],[-0.69,-11.13,-3.41],[-1.25,-11.35,-3.62],[-1.05,-11.28,-3.79],[-1.03,-11.24,-3.81],[-1.97,-11.67,-3.39],[-1.84,-11.67,-3.32],[-2.3,-11.99,-3.05],[-3.94,-12.61,-3.01],[-3.84,-12.59,-3.02],[-4.43,-12.8,-2.88],[-4.38,-12.83,-3.04],[-3.62,-12.66,-2.87],[-2.43,-12.24,-3.22],[-1.52,-11.86,-3.61],[-1.26,-11.69,-3.42],[-1.39,-11.69,-3.5],[-1.48,-11.7,-3.78],[-1.58,-11.82,-3.67],[-1.89,-11.95,-3.69],[-1.61,-11.95,-3.83],[-1.41,-11.96,-3.7],[-1.73,-12.15,-3.59],[-1.75,-12.04,-3.42],[-1.88,-12.0,-3.1],[-1.88,-12.0,-3.06],[-1.34,-11.75,-3.14],[-1.43,-11.78,-3.26],[-0.91,-11.67,-3.76],[-1.26,-11.58,-3.71],[-1.78,-11.66,-3.74],[-2.82,-11.62,-3.79],[-3.87,-12.01,-3.17],[-5.21,-12.04,-1.91],[-5.8,-12.02,-1.25],[-5.0,-11.91,-0.78],[-4.94,-11.82,-0.37],[-4.75,-11.83,-0.74],[-4.33,-11.85,-1.45],[-3.47,-11.34,-2.17],[-2.07,-10.78,-2.95],[-1.35,-10.71,-3.52],[-0.76,-10.9,-3.29],[-2.56,-11.93,-2.84]],[[-5.11,-14.4,-3.75],[-3.39,-14.84,-3.02],[-2.24,-14.42,-2.57],[-1.42,-13.73,-2.11],[-0.87,-13.3,-1.78],[0.47,-12.71,-1.81],[0.69,-12.53,-1.98],[0.57,-12.52,-2.06],[0.9,-12.25,-1.99],[1.42,-11.82,-2.03],[1.83,-11.54,-2.25],[2.27,-11.35,-2.41],[1.3,-11.95,-2.76],[0.42,-12.6,-3.03],[-0.41,-13.19,-2.75],[-1.71,-13.89,-1.93],[-1.72,-13.77,-1.22],[-1.94,-13.77,-0.34],[-2.28,-13.49,-0.0],[-2.05,-13.12,0.1],[-2.63,-12.85,0.33],[-2.92,-12.83,1.28],[-4.37,-13.36,2.1],[-5.46,-13.94,3.01],[-6.49,-14.37,2.94],[-8.41,-14.21,2.93],[-7.96,-14.01,1.81],[-8.78,-13.67,1.13],[-8.41,-13.37,0.44],[-6.23,-13.36,-0.29],[-6.69,-13.43,0.46],[-5.93,-13.67,1.0],[-5.76,-13.81,1.44],[-6.91,-13.93,2.21],[-6.85,-13.8,1.87],[-6.11,-13.82,1.81],[-4.91,-13.94,1.14],[-3.81,-14.11,0.31],[-2.63,-14.24,-0.14],[-1.8,-13.89,-1.55],[-1.72,-13.75,-1.48],[-1.81,-13.6,-1.29],[-1.7,-13.55,-2.2],[-1.86,-13.64,-2.3],[-1.46,-13.52,-3.17],[-1.56,-13.25,-3.87],[-0.62,-12.56,-3.72],[-0.88,-12.49,-3.75],[-1.32,-12.59,-3.4],[-1.34,-13.13,-3.3],[-1.79,-13.79,-3.19],[-1.6,-13.96,-2.79],[-1.79,-14.06,-2.24],[-1.68,-13.91,-1.95],[-2.25,-13.79,-1.24],[-2.62,-13.73,-0.93],[-2.4,-13.67,-0.92],[-2.59,-13.78,-1.47],[-2.61,-13.94,-1.79],[-2.34,-13.98,-2.44],[-2.45,-14.1,-2.9],[-2.49,-14.1,-2.79],[-1.8,-13.85,-2.93],[-2.05,-13.87,-2.73],[-2.22,-13.95,-2.4],[-2.58,-14.03,-2.32],[-2.87,-14.23,-2.16],[-2.77,-14.15,-2.06],[-1.81,-13.84,-1.88],[-1.6,-13.42,-1.69],[-2.52,-13.04,-1.96],[-2.0,-12.88,-2.33],[-2.04,-12.87,-2.87],[-2.87,-13.42,-2.97],[-1.74,-13.46,-2.24],[-1.87,-13.28,-1.41],[-2.36,-13.29,-0.67],[-1.61,-12.86,-0.47],[-1.69,-12.9,-0.91],[-2.48,-13.24,-1.46],[-2.51,-13.22,-2.26],[-2.89,-13.16,-2.61],[-3.49,-13.31,-2.66],[-2.95,-13.04,-2.87],[-2.25,-12.71,-2.84],[-2.11,-12.61,-2.44],[-2.36,-12.78,-2.34],[-2.46,-12.68,-1.63],[-3.31,-12.83,-0.33],[-3.72,-12.79,0.29],[-3.92,-12.51,0.63],[-3.86,-12.48,0.14],[-4.03,-12.62,-0.2],[-4.2,-12.86,0.17],[-4.02,-13.15,0.85],[-4.37,-13.29,1.45],[-4.42,-13.45,1.98],[-4.64,-13.52,2.42],[-4.81,-13.45,1.87],[-5.58,-13.35,2.34],[-6.57,-13.16,2.2],[-7.05,-12.78,2.23],[-8.18,-12.7,2.15],[-9.43,-11.01,0.54],[-9.95,-9.54,-0.88],[-10.37,-9.25,-2.15],[-9.83,-9.41,-2.83],[-9.37,-11.07,-0.93],[-8.36,-12.65,0.8],[-9.02,-12.8,2.17],[-9.97,-12.26,2.16],[-10.49,-11.92,1.87],[-11.29,-11.8,0.81],[-11.29,-12.21,0.45],[-11.3,-12.38,0.75],[-11.06,-12.58,0.74],[-11.0,-12.68,1.62],[-10.83,-12.89,1.08],[-10.44,-12.62,0.55],[-9.47,-12.71,0.42],[-8.41,-12.74,0.26],[-7.39,-12.69,1.05],[-6.74,-13.28,1.37],[-7.05,-13.41,0.73],[-8.16,-13.33,-0.55],[-9.15,-13.23,-1.94],[-10.05,-13.03,-2.15],[-10.24,-12.95,-1.57],[-9.86,-13.13,-1.44],[-9.79,-13.2,-0.61],[-9.81,-13.3,-0.2],[-10.08,-13.25,-0.32],[-10.16,-13.06,-0.65],[-10.21,-12.9,-0.64],[-10.34,-12.63,-1.18],[-10.49,-11.39,-2.12],[-11.17,-10.0,-2.68],[-11.87,-8.3,-3.62],[-12.23,-7.2,-4.09],[-12.71,-6.33,-4.17],[-12.82,-6.27,-4.2],[-12.01,-7.6,-3.87],[-11.47,-8.77,-2.28],[-11.01,-10.3,-1.1],[-10.97,-11.05,-0.46],[-10.67,-11.41,-0.15],[-10.46,-11.38,-1.0],[-9.86,-11.54,-0.87],[-9.3,-11.86,-0.13],[-9.26,-12.11,0.8],[-8.76,-12.24,1.8],[-7.45,-12.77,2.32],[-5.95,-13.22,2.44],[-4.78,-13.49,2.7],[-3.33,-14.0,2.48]],[[1.38,-12.6,-0.64],[1.56,-12.04,-1.11],[1.69,-10.77,0.11],[2.22,-10.59,0.77],[2.53,-10.3,1.88],[2.63,-10.42,2.96],[3.06,-10.8,2.45],[4.18,-11.04,2.0],[4.46,-11.45,2.1],[5.7,-12.05,2.05],[5.23,-12.55,1.62],[3.75,-12.33,1.91],[3.34,-12.05,0.82],[2.14,-11.43,0.06],[2.63,-11.57,-0.4],[3.22,-11.72,-1.07],[3.89,-11.97,-1.32],[3.77,-12.24,-0.99],[3.41,-12.06,-1.37],[3.4,-11.94,-0.86],[3.5,-11.74,-0.41],[3.8,-11.78,0.38],[4.2,-11.82,0.24],[4.18,-11.75,-0.65],[3.86,-11.94,-1.72],[4.01,-12.01,-2.29],[4.32,-12.03,-1.93],[4.65,-12.17,-1.69],[5.32,-12.65,-0.23],[6.99,-13.0,1.16],[7.36,-13.48,2.23],[7.37,-14.01,2.73],[6.88,-14.16,2.27],[4.62,-14.09,1.43],[3.76,-13.52,-0.42],[2.54,-12.67,-1.86],[2.58,-12.74,-1.63],[3.41,-12.68,-1.95],[4.45,-12.72,-1.28],[5.51,-13.06,-0.44],[5.4,-12.81,-0.58],[4.82,-12.49,-0.75],[3.98,-12.59,-0.1],[3.16,-12.83,0.79],[3.56,-12.39,1.23],[4.14,-12.7,1.86],[3.46,-12.87,2.64],[3.7,-13.33,2.95],[4.86,-13.87,3.35],[5.67,-14.01,2.89],[5.97,-13.7,2.19],[5.94,-12.86,0.71],[5.83,-10.94,-1.26],[4.52,-10.27,-2.02],[4.34,-10.22,-2.69],[3.8,-10.38,-2.77],[2.75,-11.29,-2.51],[1.9,-11.9,-1.75],[1.65,-11.64,-2.01],[2.27,-11.99,-1.98],[1.96,-12.5,-0.32],[2.77,-12.59,0.05],[3.41,-12.79,0.63],[3.36,-12.59,1.04],[4.51,-12.14,0.88],[4.78,-11.89,0.8],[4.89,-11.72,1.04],[4.62,-11.26,1.0],[3.87,-10.56,-0.39],[3.08,-10.06,-1.17],[2.64,-9.73,-1.7],[3.16,-10.12,-1.52],[3.51,-10.75,-1.06],[3.81,-11.21,0.03],[3.95,-11.48,0.35],[3.9,-11.64,-0.03],[3.7,-11.65,0.04],[3.51,-11.79,-0.27],[3.45,-11.97,-0.68],[3.81,-12.4,0.36],[4.95,-12.53,1.2],[6.2,-12.74,1.85],[7.29,-12.63,1.98],[6.87,-12.32,0.66],[6.38,-12.2,0.04],[5.71,-12.42,0.16],[5.37,-12.65,-0.52],[5.21,-11.82,-0.12],[4.68,-11.41,-0.93],[4.86,-11.13,-1.95],[5.03,-11.21,-1.58],[5.09,-12.48,-0.11],[5.47,-13.21,1.06],[4.87,-13.38,1.4],[3.69,-13.16,1.21],[3.37,-13.06,0.59],[2.66,-12.59,-0.8],[2.01,-12.11,-1.45],[2.43,-11.94,-1.26],[2.36,-11.52,-1.54],[2.71,-11.19,-0.41],[3.47,-11.26,0.63],[3.34,-10.94,0.31],[3.83,-11.23,0.38],[3.96,-11.45,0.2],[4.02,-11.81,0.13],[3.81,-11.88,0.9],[3.38,-11.77,2.28],[3.12,-11.78,2.33],[2.62,-11.4,2.41],[2.64,-11.65,2.17],[2.82,-11.98,1.38],[3.06,-12.26,0.6],[3.75,-13.01,-0.43],[3.84,-13.27,-0.19],[3.58,-13.42,0.18],[3.27,-13.42,0.19],[2.63,-13.1,0.98],[2.14,-12.71,0.53],[1.5,-11.89,0.2],[1.12,-11.63,-0.08],[0.75,-11.57,0.11],[0.92,-11.68,0.53],[1.44,-12.12,0.99],[1.93,-12.2,1.53],[2.38,-12.03,2.37],[2.74,-12.32,2.02],[2.62,-12.62,1.77],[2.16,-12.75,2.26],[3.16,-13.21,1.59],[2.85,-13.45,1.69],[2.6,-13.31,1.58],[3.06,-13.45,0.78],[3.35,-13.44,1.36],[3.78,-13.31,1.72],[4.26,-13.31,2.03],[4.42,-13.19,2.83],[3.49,-13.17,3.08],[2.54,-12.91,3.05],[1.33,-12.72,3.36],[0.73,-12.44,3.48],[1.06,-12.2,3.18],[0.66,-12.08,3.39],[1.08,-12.29,3.19],[1.95,-12.33,2.78],[2.15,-12.32,2.55],[3.59,-12.14,2.37],[4.59,-11.74,2.55],[4.61,-11.2,1.7],[5.24,-10.32,0.92],[4.77,-10.2,0.16],[5.2,-10.05,-0.4],[5.01,-9.89,-0.28],[4.39,-10.12,-0.11],[4.09,-10.01,0.06]],[[9.52,-10.9,-1.12],[7.92,-9.84,-1.09],[7.4,-7.93,0.32],[6.96,-7.63,1.84],[7.16,-7.79,2.96],[8.39,-8.66,2.84],[9.42,-11.05,1.52],[9.98,-11.29,-0.25],[10.03,-11.36,-0.85],[10.61,-11.27,-2.48],[10.11,-11.09,-1.97],[9.26,-11.01,-0.19],[9.44,-11.07,0.18],[9.24,-11.19,1.21],[9.5,-11.48,1.95],[10.28,-11.62,0.42],[10.54,-11.47,-0.54],[10.41,-10.97,-1.17],[10.44,-10.65,-1.44],[10.5,-10.39,-0.71],[10.63,-10.33,0.13],[10.67,-10.37,0.46],[10.8,-10.59,0.61],[10.38,-10.54,0.47],[10.33,-10.52,0.07],[10.44,-10.44,0.15],[10.43,-10.19,0.45],[10.27,-9.34,-0.02],[10.62,-8.78,-0.0],[11.09,-8.85,-0.41],[11.57,-8.98,-0.65],[11.74,-9.78,0.25],[11.14,-10.37,1.06],[10.78,-10.49,1.69],[10.55,-10.28,1.99],[10.18,-9.99,2.06],[10.65,-10.11,1.54],[11.07,-10.02,1.64],[11.13,-10.32,1.91],[11.22,-10.55,1.86],[11.07,-10.6,1.04],[10.89,-10.5,1.37],[10.94,-10.39,0.89],[10.9,-10.0,0.5],[9.92,-9.3,0.3],[8.7,-8.52,-0.43],[8.19,-8.12,-0.41],[7.54,-7.82,-0.88],[7.95,-5.78,-0.89],[8.13,-3.34,-1.65],[6.54,-0.82,-2.89],[5.56,1.63,-3.79],[6.07,2.52,-4.23],[6.75,2.09,-4.41],[7.93,2.17,-4.39],[7.6,2.37,-4.38],[6.79,0.41,-4.31],[5.77,-1.74,-4.17],[5.28,-4.04,-4.17],[6.6,-6.32,-3.56],[7.46,-6.96,-2.48],[7.49,-7.22,-2.31],[8.09,-7.87,-1.35],[8.02,-9.09,-0.99],[8.58,-10.03,-1.61],[9.14,-10.57,-2.23],[8.8,-10.04,-2.83],[8.22,-7.84,-3.5],[7.53,-4.97,-3.45],[6.8,-2.6,-3.21],[5.93,-0.3,-3.42],[5.08,1.09,-3.52],[4.25,0.95,-4.08],[4.14,0.55,-3.61],[5.54,-0.9,-3.53],[6.91,-3.4,-3.3],[8.74,-6.48,-2.37],[10.08,-8.52,-2.27],[10.75,-9.39,-1.37],[10.75,-10.38,-0.31],[10.91,-10.54,0.01],[10.86,-10.29,0.49],[10.56,-10.02,0.32],[10.04,-9.89,0.76],[10.39,-9.71,1.4],[9.86,-9.9,0.67],[10.03,-10.92,0.56],[10.35,-11.05,0.54],[10.54,-11.17,0.17],[10.96,-10.88,0.52],[10.83,-10.8,0.6],[10.22,-10.45,0.09],[8.76,-10.09,-0.72],[6.98,-9.11,-1.83],[6.34,-8.45,-2.25],[7.38,-7.92,-2.88],[9.17,-7.84,-3.11],[10.84,-8.16,-2.78],[10.83,-8.36,-2.94],[9.96,-8.23,-3.2],[9.62,-8.0,-3.46],[9.49,-7.09,-3.48],[10.13,-7.13,-3.38],[10.99,-7.73,-3.2],[10.85,-8.56,-2.99],[10.39,-10.01,-1.65],[10.21,-10.36,-1.31],[10.13,-9.96,-0.99],[10.5,-9.5,-0.65],[11.1,-9.33,-1.36],[11.28,-9.32,-1.45],[10.9,-9.7,-1.53],[10.76,-10.05,-1.71],[10.62,-10.06,-1.94],[9.59,-10.29,-2.0],[8.82,-9.37,-1.81],[8.42,-7.37,-1.46],[7.05,-5.86,-2.0],[6.69,-4.84,-2.41],[6.52,-4.72,-3.08],[6.22,-6.64,-3.44],[6.33,-8.31,-3.27],[6.36,-7.71,-3.5],[6.38,-6.88,-3.16],[6.82,-6.27,-2.87],[7.52,-5.63,-2.81],[9.22,-6.01,-1.64],[9.26,-7.45,-1.49],[8.45,-8.36,-1.54],[7.87,-8.81,-1.8],[6.09,-10.0,-2.59],[5.93,-10.66,-2.32],[6.75,-10.58,-1.93],[5.83,-9.92,-1.92],[5.66,-9.5,-1.7],[4.71,-8.94,-2.09],[3.89,-9.07,-1.79],[3.63,-9.45,-1.61],[3.71,-9.51,-1.06],[4.73,-9.47,-0.78],[5.2,-9.41,-0.49],[5.67,-9.34,-0.66],[5.55,-9.55,-0.39],[4.8,-9.87,-0.69],[4.9,-9.99,-1.22],[5.95,-9.58,-0.45],[7.61,-8.52,-0.21],[9.04,-6.73,1.06],[10.36,-5.19,2.38],[10.68,-4.5,2.74],[10.76,-4.96,2.39],[10.04,-5.9,0.97],[9.6,-5.63,-0.26],[9.23,-5.53,-1.25],[8.21,-4.49,-1.58]]];
+var COL_TRAY = ["[x1F4FB0]", "[x1F4FB0]", "[x35A7D8]", "[xD0482F]"];
+var VISTA_MEM = "moveto 0 {0 0 1 0} 100 0 0 {0 -1.4 0} 20.5;";
+var em = { esf: true, dist: false, tray: false, conj: false, pausa: false };
+var reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reducir) em.pausa = true;
+function colores(d) {
+	var s = "";
+	for (var i = 0; i < d.dcc.length; i++) s += "connect 1.0 1.6 (atomno=" + d.dcc[i][0] + ") (atomno=" + d.dcc[i][1] + ") double modify; ";
+	for (var i = 0; i < d.dco.length; i++) s += "connect 1.0 1.45 (atomno=" + d.dco[i][0] + ") (atomno=" + d.dco[i][1] + ") double modify; ";
+	return s + "select *; color cpk; select " + d.chol + "; color [x3FA34D]; select " + d.ln + "; color [xC8902E]; select " + d.cis + "; color [xF2D21B]; select *; ";
+}
+function trayectorias() {
+	if (!em.tray || em.conj) return "draw tray* delete; ";
+	var s = "";
+	for (var c = 0; c < TRAY.length; c++) {
+		s += "draw tray" + c + " diameter 0.18 color " + COL_TRAY[c] + " curve";
+		for (var i = 0; i < TRAY[c].length; i++) s += " {" + TRAY[c][i].join(" ") + "}";
+		s += "; ";
+	}
+	return s;
+}
+function distancias(d) {
+	if (!em.dist) return "measure delete; ";
+	var s = "measure delete; ";
+	for (var c = 0; c < d.c1.length; c++) s += "measure (atomno=" + d.c1[c] + ") (atomno=" + d.cw[c] + "); ";
+	return s;
+}
+function estiloMem() {
+	var d = em.conj ? MEM.conj : MEM.dm;
+	var s = "select *; " + (em.conj ? "spacefill off; wireframe 0.12; " : em.esf ? "spacefill 100%; wireframe 0.15; " : "spacefill 22%; wireframe 0.15; ");
+	return s + distancias(d) + trayectorias();
+}
+function scriptMem() {
+	var d = em.conj ? MEM.conj : MEM.dm;
+	var s = "set antialiasDisplay true; set measurementUnits angstroms; set defaultDistanceLabel \"%0.1VALUE %UNITS\"; " +
+		"font measures 15; color measures [x6633CC]; set measureAllModels true; load \"" + d.url + "\"; background white; " + colores(d);
+	if (em.conj) return s + "frame all; " + estiloMem() + VISTA_MEM;
+	return s + estiloMem() + VISTA_MEM + " anim mode palindrome 0 0; anim fps 15; frame 1.1; " + (em.pausa ? "anim off;" : "anim on;");
+}
+function visorMem() { return window.jmolAppletmem; }
+function marcarMem() {
+	var bs = document.querySelectorAll("#controles-mem input[data-op]");
+	for (var i = 0; i < bs.length; i++) {
+		var op = bs[i].getAttribute("data-op");
+		var on = op == "esf" ? em.esf : op == "var" ? !em.esf : em[op];
+		bs[i].className = on ? "activo" : "";
+		if (op == "pausa") bs[i].value = em.pausa ? "Reanudar" : "Pausa";
+		if (op == "esf" || op == "var" || op == "pausa" || op == "tray") bs[i].disabled = em.conj;
+	}
+	var t = "";
+	if (em.conj) t = "20 instantes de la simulación superpuestos, sin hidrógenos.";
+	else if (em.tray) t = "Recorrido del metilo terminal de cada cadena (promedio móvil de 50 ps): en azul oscuro, las de la DSPC; en azul claro, la esteárica de la SLnPC; en rojo, la α-linolénica.";
+	else if (em.dist) t = "Distancia entre el carbono 1 (carbonilo) y el 18 (metilo terminal) de cada cadena.";
+	document.getElementById("aviso-mem").textContent = t;
+}
+function opcionMem(op) {
+	if (op == "esf") em.esf = true;
+	else if (op == "var") em.esf = false;
+	else em[op] = !em[op];
+	if (op == "tray" && em.tray) em.esf = false;   // con esferas, las trayectorias quedarían ocultas dentro de las cadenas
+	if (op == "conj") Jmol.script(visorMem(), scriptMem());
+	else if (op == "pausa") Jmol.script(visorMem(), em.pausa ? "anim off" : "anim on");
+	else Jmol.script(visorMem(), estiloMem());
+	marcarMem();
+}
+function inicialMem() {
+	em = { esf: true, dist: false, tray: false, conj: false, pausa: reducir };
+	Jmol.script(visorMem(), scriptMem()); marcarMem();
+}
+jmolInitialize("./jsmol/js");
+jmolSetParameter("UseCommandThread", "true");
+</script>
+</head>
+<body>
+<h1 class="solo-lectores">Membranas: cadenas saturadas, poliinsaturadas y colesterol</h1>
+
+<div class="lipidos">
+  <div class="col-video">
+    <h2>Cadenas saturadas y poliinsaturadas junto al colesterol</h2>
+    <div class="visor-mem" role="img" aria-label="Modelo 3D animado de la dinámica molecular de DSPC, colesterol y SLnPC">
+      <script>jmolApplet(["100%","100%"], scriptMem(), "mem");</script>
+    </div>
+    <div class="controles-mem" id="controles-mem">
+      <input type="button" value="Pausa" data-op="pausa" onclick="opcionMem('pausa')">
+      <input type="button" value="Esferas" data-op="esf" class="activo" onclick="opcionMem('esf')">
+      <input type="button" value="Varillas" data-op="var" onclick="opcionMem('var')">
+      <input type="button" value="Distancias C1–C18" data-op="dist" onclick="opcionMem('dist')">
+      <input type="button" value="Trayectoria de los metilos" data-op="tray" onclick="opcionMem('tray')">
+      <input type="button" value="20 conformaciones" data-op="conj" onclick="opcionMem('conj')">
+      <input type="button" value="Vista inicial" onclick="inicialMem()">
+    </div>
+    <p class="pie-video" id="aviso-mem" aria-live="polite" style="min-height:1.2em"></p>
+    <p class="pie-video">A la izquierda, diestearoilfosfatidilcolina (DSPC, 18:0/18:0). En el centro, colesterol (carbonos en verde <span class="leyenda" style="background:#3FA34D"></span>). A la derecha, 1-estearoil-2-α-linolenoil-fosfatidilcolina (SLnPC, 18:0/18:3 n-3), con la cadena α-linolénica en ocre <span class="leyenda" style="background:#C8902E"></span> y los grupos CH=CH <i>cis</i> en amarillo <span class="leyenda" style="background:#F2D21B"></span>. Las cabezas quedan arriba y las cadenas hacia abajo, como en una monocapa de la bicapa. <b>Distancias C1–C18</b> mide la longitud de cada cadena en cada instante; <b>Trayectoria de los metilos</b> dibuja el recorrido de los extremos de las cadenas; <b>20 conformaciones</b> superpone 20 instantes. Las cadenas esteáricas se inclinan, pero siguen extendidas y sus extremos se mueven sobre todo de lado; la α-linolénica se acorta y se pliega, y su extremo sube y baja.</p>
+    <div class="como-se-hizo">
+      <h3>Cómo se ha hecho el modelo</h3>
+      <p>Las estructuras de partida son la DSPC, construida con sus cadenas extendidas; la SLnPC, en la que la cadena <i>sn</i>-2 es la del ácido α-linolénico, con sus tres dobles enlaces <i>cis</i>; y el colesterol, a partir del SMILES isomérico de PubChem (CID 5997). Las tres moléculas se colocaron en fila, con el colesterol en el centro, y se simuló su dinámica molecular durante 2 ns a 310 K (dinámica de Langevin, paso de 2 fs con los hidrógenos de 3 uma) con el campo de fuerzas MMFF94 y un dieléctrico dependiente de la distancia (ε = 4<i>r</i>), calculado con RDKit.</p>
+      <p>No hay agua ni lípidos vecinos explícitos. Para imitar la bicapa, la fosfocolina, el glicerol y los grupos éster de los fosfolípidos y los anillos y el hidroxilo del colesterol se mantienen cerca de su posición inicial con restricciones armónicas; unas paredes blandas, delante, detrás y a los lados, sustituyen a los lípidos vecinos, y una fuerza débil sobre los metilos terminales imita la presión de la otra monocapa. Las cadenas acilo y la cadena lateral del colesterol se mueven libremente. La animación recorre 1,6 ns (un fotograma cada 4 ps), adelante y atrás.</p>
+      <p>En dos simulaciones independientes, la distancia media C1–C18 fue de 18,9–19,8 Å en las cadenas esteáricas de la DSPC y de 16,5–17,9 Å en la de la SLnPC, frente a 14,6–14,8 Å en la cadena α-linolénica, que llegó a plegarse hasta acercar sus extremos a 4,7 Å.</p>
+      <p>Se trata de una ilustración cualitativa, no de una simulación de bicapa hidratada.</p>
+    </div>
+  </div>
+
+  <div class="col-texto">
+    <h3>Los dobles enlaces y las propiedades de la membrana</h3>
+    <p>Las cadenas de ácido esteárico (18:0) se mantienen casi siempre extendidas (todo-<i>trans</i>), como cilindros relativamente rígidos. En la cadena de ácido α-linolénico (18:3 n-3), los tres dobles enlaces <i>cis</i> no giran e introducen codos permanentes, pero los enlaces sencillos contiguos, sobre todo los de los metilenos bis-alílicos (C11 y C14, =CH–CH<sub>2</sub>–CH=), tienen barreras de rotación muy bajas, y la cadena cambia de conformación continuamente (Feller et al., 2002). Paradójicamente, el doble enlace es rígido, pero la cadena poliinsaturada es mucho más flexible que la saturada. Consecuencias para la membrana:</p>
+    <ul>
+      <li><b>Empaquetamiento y fluidez.</b> Las cadenas saturadas se alinean y maximizan las interacciones de van der Waals: bicapas ordenadas y compactas. Las poliinsaturadas ocupan más área por molécula y desordenan el interior hidrofóbico: membranas más fluidas.</li>
+      <li><b>Deformabilidad.</b> Los fosfolípidos poliinsaturados se adaptan a la curvatura, reducen el coste de curvar y escindir la membrana y facilitan la endocitosis mediada por dinamina y endofilina (Pinot et al., 2014). Una cadena saturada en <i>sn</i>-1 y una poliinsaturada en <i>sn</i>-2 dan membranas muy deformables pero poco permeables; con dos cadenas poliinsaturadas la membrana se vuelve demasiado permeable (Manni et al., 2018). Esta combinación abunda en membranas sinápticas, fotorreceptores y espermatozoides.</li>
+      <li><b>Colesterol y dominios.</b> El anillo rígido del colesterol prefiere las cadenas saturadas, lo que favorece dominios ricos en poliinsaturados y pobres en colesterol, opuestos a las balsas lipídicas (Wassall y Stillwell, 2009).</li>
+      <li><b>Oxidación.</b> Los hidrógenos de los metilenos bis-alílicos se abstraen fácilmente por radicales libres e inician la peroxidación lipídica, que aumenta con el número de posiciones bis-alílicas (Yin et al., 2011).</li>
+    </ul>
+    <h3>Referencias</h3>
+    <ul class="referencias">
+      <li>Feller SE, Gawrisch K, MacKerell AD Jr. (2002). Polyunsaturated fatty acids in lipid bilayers: intrinsic and environmental contributions to their unique physical properties. <i>J Am Chem Soc</i> 124: 318–326. <a href="https://doi.org/10.1021/ja0118340">https://doi.org/10.1021/ja0118340</a></li>
+      <li>Pinot M, Vanni S, Pagnotta S, Lacas-Gervais S, Payet LA, Ferreira T, Gautier R, Goud B, Antonny B, Barelli H. (2014). Polyunsaturated phospholipids facilitate membrane deformation and fission by endocytic proteins. <i>Science</i> 345: 693–697. <a href="https://doi.org/10.1126/science.1255288">https://doi.org/10.1126/science.1255288</a></li>
+      <li>Manni MM, Tiberti ML, Pagnotta S, Barelli H, Gautier R, Antonny B. (2018). Acyl chain asymmetry and polyunsaturation of brain phospholipids facilitate membrane vesiculation without leakage. <i>eLife</i> 7: e34394. <a href="https://doi.org/10.7554/eLife.34394">https://doi.org/10.7554/eLife.34394</a></li>
+      <li>Wassall SR, Stillwell W. (2009). Polyunsaturated fatty acid–cholesterol interactions: domain formation in membranes. <i>Biochim Biophys Acta</i> 1788: 24–32. <a href="https://doi.org/10.1016/j.bbamem.2008.10.011">https://doi.org/10.1016/j.bbamem.2008.10.011</a></li>
+      <li>Yin H, Xu L, Porter NA. (2011). Free radical lipid peroxidation: mechanisms and analysis. <i>Chem Rev</i> 111: 5944–5972. <a href="https://doi.org/10.1021/cr200084z">https://doi.org/10.1021/cr200084z</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

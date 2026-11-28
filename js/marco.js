@@ -107,12 +107,12 @@
       ]
     },
     lipidos: {
-      paginas: ["Lipidos.htm"],
+      paginas: ["Lipidos.htm", "Membranas.htm"],
       enlaces: [
         { t: "Ácidos grasos", href: "AcidosGrasos.htm" },
         { t: "Triacilgliceroles", href: "Triacilgliceroles.htm" },
         { t: "Fosfolípidos", href: "Fosfolipidos.htm" },
-        { t: "Membranas", href: "Lipidos.htm" },
+        { t: "Membranas", href: "Membranas.htm" },
         { t: "Isoprenoides", href: "Isoprenoides.htm" }
       ]
     },

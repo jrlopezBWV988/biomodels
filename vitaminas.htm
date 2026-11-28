@@ -39,62 +39,51 @@
 .menu-vitaminas option.cabecera { font-weight: 600; color: #5a6977; }
 </style>
 <script>
-	// Fórmula (SVG de Wikimedia Commons, guardado en images/formulas/) y descripción de cada molécula
+	// Fórmula (SVG en images/: de Wikimedia Commons en formulas/ o dibujada a partir de PubChem) y descripción de cada molécula
 	var fichas = {
-	 "beta-caroteno.gz": {
-	  "svg": "Beta-Carotin.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Beta-Carotin.svg",
-	  "lic": "dominio público",
-	  "autor": "NEUROtiker",
+	 "isoprenoides/Caroteno.mol": {
+	  "svg": "vitaminas/Caroteno.svg",
+	  "cid": 5280489,
 	  "texto": "Pigmento carotenoide de 40 carbonos presente en frutas y verduras (zanahoria, espinaca). Es una <b>provitamina A</b>: en el intestino la β-caroteno 15,15'-oxigenasa lo corta por el centro y da dos moléculas de retinal. Su largo sistema de dobles enlaces conjugados le da el color anaranjado y capacidad antioxidante."
 	 },
-	 "retinol.gz": {
-	  "svg": "All-trans-Retinol.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:All-trans-Retinol.svg",
-	  "lic": "dominio público",
-	  "autor": "NEUROtiker",
+	 "isoprenoides/Retinol.mol": {
+	  "svg": "vitaminas/Retinol.svg",
+	  "cid": 445354,
 	  "texto": "Forma alcohol de la <b>vitamina A</b>. Se almacena en el hígado como ésteres de retinilo y circula en el plasma unido a la proteína transportadora de retinol (RBP4). Se oxida a retinal (visión) y a ácido retinoico, que regula la expresión génica a través de los receptores nucleares RAR/RXR. Su déficit produce ceguera nocturna y xeroftalmía."
 	 },
-	 "All-trans-retinal.gz": {
-	  "svg": "All-trans-Retinal.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:All-trans-Retinal.svg",
-	  "lic": "dominio público",
-	  "autor": "NEUROtiker",
+	 "vitaminas/Retinal_trans.mol": {
+	  "svg": "vitaminas/Retinal_trans.svg",
+	  "cid": 638015,
 	  "texto": "Aldehído de la vitamina A, formado por oxidación del retinol. En la retina es el producto de la absorción de la luz: el 11-<i>cis</i> retinal de la rodopsina se isomeriza a todo-<i>trans</i>, se separa de la opsina y se recicla de nuevo a 11-<i>cis</i> en el ciclo visual. También es el precursor del ácido retinoico."
 	 },
-	 "11-cis-retinal.gz": {
-	  "svg": "11-cis-Retinal.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:11-cis-Retinal.svg",
-	  "lic": "dominio público",
-	  "autor": "NEUROtiker",
+	 "vitaminas/Retinal_11cis.mol": {
+	  "svg": "vitaminas/Retinal_11cis.svg",
+	  "cid": 5280490,
 	  "texto": "Cromóforo de la rodopsina, unido a una lisina de la opsina mediante una base de Schiff. Al absorber un fotón se isomeriza a todo-<i>trans</i> retinal; este cambio de forma activa la opsina y es el paso inicial de la fototransducción en conos y bastones."
 	 },
-	 "Colecalciferol.gz": {
-	  "svg": "Cholecalciferol.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Cholecalciferol.svg",
-	  "lic": "dominio público",
-	  "autor": "Calvero",
+	 "isoprenoides/Colecalciferol.mol": {
+	  "svg": "vitaminas/Colecalciferol.svg",
+	  "cid": 5280795,
 	  "texto": "<b>Vitamina D<sub>3</sub></b>. Se forma en la piel a partir del 7-dehidrocolesterol por acción de la radiación UVB, y también se obtiene de la dieta. Se hidroxila en el hígado (25-hidroxicolecalciferol, calcidiol) y en el riñón (1,25-dihidroxicolecalciferol, calcitriol), la forma activa, que actúa como hormona a través del receptor nuclear VDR y aumenta la absorción intestinal de calcio y fosfato. Su déficit causa raquitismo y osteomalacia."
 	 },
-	 "tocoferol.gz": {
-	  "svg": "Tocopherol_alpha-.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Tocopherol,_alpha-.svg",
-	  "lic": "dominio público",
-	  "autor": "Calvero",
+	 "isoprenoides/Calcitriol.mol": {
+	  "svg": "vitaminas/Calcitriol.svg",
+	  "cid": 5280453,
+	  "texto": "1,25-Dihidroxivitamina D<sub>3</sub>, la forma hormonal. La forma la 1α-hidroxilasa del riñón (CYP27B1), regulada por la PTH, el calcio y el fosfato. Se une al receptor de vitamina D, un receptor nuclear, y aumenta la absorción intestinal de calcio y fosfato."
+	 },
+	 "isoprenoides/Tocoferol.mol": {
+	  "svg": "vitaminas/Tocoferol.svg",
+	  "cid": 14985,
 	  "texto": "El α-tocoferol es la principal forma de la <b>vitamina E</b> y el antioxidante liposoluble más importante de las membranas. El hidroxilo del anillo cromanol cede un átomo de hidrógeno a los radicales peroxilo de los lípidos e interrumpe la peroxidación lipídica; la cadena fitilo lo ancla en la bicapa. El radical tocoferoxilo resultante se regenera con ascorbato."
 	 },
-	 "Filoquinona.K1.gz": {
-	  "svg": "Phylloquinone_structure.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Phylloquinone_structure.svg",
-	  "lic": "dominio público",
-	  "autor": "Mysid",
+	 "isoprenoides/Filoquinona.mol": {
+	  "svg": "vitaminas/Filoquinona.svg",
+	  "cid": 5284607,
 	  "texto": "<b>Vitamina K<sub>1</sub></b>, la forma vegetal (verduras de hoja verde): una 2-metil-1,4-naftoquinona con una cadena fitilo. Su forma reducida (hidroquinona) es el cofactor de la γ-glutamil carboxilasa, que convierte residuos de glutamato de los factores de coagulación II, VII, IX y X en γ-carboxiglutamato, capaz de unir Ca<sup>2+</sup>. Los anticoagulantes cumarínicos (warfarina) bloquean su reciclaje."
 	 },
-	 "Menadiona.K3.gz": {
-	  "svg": "Menadione.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Menadione.svg",
-	  "lic": "dominio público",
-	  "autor": "Хорев Сергей",
+	 "vitaminas/Menadiona.mol": {
+	  "svg": "vitaminas/Menadiona.svg",
+	  "cid": 4055,
 	  "texto": "<b>Vitamina K<sub>3</sub></b>, un compuesto sintético: el anillo de naftoquinona sin cadena lateral. Es una provitamina que los tejidos convierten en menaquinona-4 añadiéndole una cadena isoprenoide. Las menaquinonas (vitamina K<sub>2</sub>) son las formas sintetizadas por las bacterias."
 	 },
 	 "CoQ.pdb.gz": {
@@ -236,12 +225,14 @@
 		if (!f) return;
 		var op = document.querySelector('#menuMoleculas option[value="' + fichero + '"]');
 		var img = document.getElementById("formula");
-		img.src = "images/formulas/" + f.svg;
+		img.src = f.cid ? "images/" + f.svg : "images/formulas/" + f.svg;
 		document.getElementById("enlaceFormula").href = img.src;
 		img.alt = "F\u00f3rmula de " + op.textContent.trim();
 		document.getElementById("nombreFicha").textContent = op.textContent.trim();
 		document.getElementById("textoFicha").innerHTML = f.texto;
-		document.getElementById("creditoFicha").innerHTML = 'F\u00f3rmula: <a href="' + f.page + '" target="_blank">Wikimedia Commons</a>, ' + f.autor + ' (' + f.lic + '). Pulsa sobre la f\u00f3rmula para ampliarla.';
+		document.getElementById("creditoFicha").innerHTML = f.cid
+			? 'Modelo 3D (RDKit, MMFF94) y f\u00f3rmula a partir de <a href="https://pubchem.ncbi.nlm.nih.gov/compound/' + f.cid + '" target="_blank">PubChem (CID ' + f.cid + ')</a>. Pulsa sobre la f\u00f3rmula para ampliarla.'
+			: 'F\u00f3rmula: <a href="' + f.page + '" target="_blank">Wikimedia Commons</a>, ' + f.autor + ' (' + f.lic + '). Pulsa sobre la f\u00f3rmula para ampliarla.';
 	}
 	// Carga la molécula elegida en el desplegable (los ficheros están en ./pdb/) y su ficha
 	function cargar(fichero) {
@@ -263,7 +254,7 @@
 	<script>
 		  jmolInitialize("./jsmol/js");
 		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(500, "load ./pdb/retinol.gz; cpk on; background aliceblue");
+		  jmolApplet(500, "load ./pdb/isoprenoides/Retinol.mol; cpk on; background aliceblue");
 	</script>
 	<div class="botones-modelo">
 	<script>
@@ -283,15 +274,17 @@
 		<select id="menuMoleculas" class="menu-vitaminas" onchange="cargar(this.value)" aria-label="Molécula">
 		<optgroup label="VITAMINAS LIPOSOLUBLES">
 			<option disabled class="cabecera">Vitamina A</option>
-			<option value="beta-caroteno.gz">&nbsp;&nbsp;&nbsp;&nbsp;β-caroteno</option>
-			<option value="retinol.gz" selected>&nbsp;&nbsp;&nbsp;&nbsp;Retinol</option>
-			<option value="All-trans-retinal.gz">&nbsp;&nbsp;&nbsp;&nbsp;All-trans retinal</option>
-			<option value="11-cis-retinal.gz">&nbsp;&nbsp;&nbsp;&nbsp;11-cis retinal</option>
-			<option value="Colecalciferol.gz">Colecalciferol (D)</option>
-			<option value="tocoferol.gz">Tocoferol (E)</option>
+			<option value="isoprenoides/Caroteno.mol">&nbsp;&nbsp;&nbsp;&nbsp;β-caroteno</option>
+			<option value="isoprenoides/Retinol.mol" selected>&nbsp;&nbsp;&nbsp;&nbsp;Retinol</option>
+			<option value="vitaminas/Retinal_trans.mol">&nbsp;&nbsp;&nbsp;&nbsp;All-trans retinal</option>
+			<option value="vitaminas/Retinal_11cis.mol">&nbsp;&nbsp;&nbsp;&nbsp;11-cis retinal</option>
+			<option disabled class="cabecera">Vitamina D</option>
+			<option value="isoprenoides/Colecalciferol.mol">&nbsp;&nbsp;&nbsp;&nbsp;Colecalciferol (D₃)</option>
+			<option value="isoprenoides/Calcitriol.mol">&nbsp;&nbsp;&nbsp;&nbsp;Calcitriol</option>
+			<option value="isoprenoides/Tocoferol.mol">Tocoferol (E)</option>
 			<option disabled class="cabecera">Vitamina K</option>
-			<option value="Filoquinona.K1.gz">&nbsp;&nbsp;&nbsp;&nbsp;Filoquinona (K1)</option>
-			<option value="Menadiona.K3.gz">&nbsp;&nbsp;&nbsp;&nbsp;Menadiona (K3)</option>
+			<option value="isoprenoides/Filoquinona.mol">&nbsp;&nbsp;&nbsp;&nbsp;Filoquinona (K1)</option>
+			<option value="vitaminas/Menadiona.mol">&nbsp;&nbsp;&nbsp;&nbsp;Menadiona (K3)</option>
 		</optgroup>
 			<option value="CoQ.pdb.gz" class="grupo">Coenzima Q</option>
 		<optgroup label="VITAMINAS HIDROSOLUBLES">
@@ -318,7 +311,7 @@
 		</optgroup>
 		</select>
 		<div class="ficha">
-			<div class="caja-formula"><a id="enlaceFormula" href="images/formulas/All-trans-Retinol.svg" target="_blank" title="Ampliar la f&oacute;rmula"><img id="formula" src="images/formulas/All-trans-Retinol.svg" alt="F&oacute;rmula del retinol"></a></div>
+			<div class="caja-formula"><a id="enlaceFormula" href="images/vitaminas/Retinol.svg" target="_blank" title="Ampliar la f&oacute;rmula"><img id="formula" src="images/vitaminas/Retinol.svg" alt="F&oacute;rmula del retinol"></a></div>
 			<h3 id="nombreFicha">Retinol</h3>
 			<p id="textoFicha"></p>
 			<p class="credito" id="creditoFicha"></p>

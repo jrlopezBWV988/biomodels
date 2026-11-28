@@ -67,6 +67,11 @@ a.vc-ir:hover { background: var(--accent-strong); color: #fff; text-decoration: 
 .vc-respuesta[hidden] { display: none; }
 .vc-respuesta.ok { background: #edf7ef; border: 1px solid #5aa469; }
 .vc-respuesta.mal { background: #fbefe9; border: 1px solid #d0724f; }
+/* Preguntas con un modelo: el visor a la izquierda y la pregunta a la derecha */
+.vc-pregunta-modelo { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.vc-pregunta-modelo > div > p { margin: 0 0 8px; font-weight: 600; color: var(--title); line-height: 1.45; }
+.vc-pregunta-modelo .vc-controles { margin-top: 6px; }
+.vc-visor-test { width: 100%; height: 260px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .vc-marcador { margin: 4px 0 0; color: var(--muted); }
 /* Navegación entre capítulos */
 .vc-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 10px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); max-width: 1120px; }
@@ -81,4 +86,5 @@ a.vc-ir:hover { background: var(--accent-strong); color: #fff; text-decoration: 
   .vc h1 { font-size: 1.4rem; }
   .vc-parada h2 { font-size: 1.15rem; }
   .vc-visor { height: 300px; }
+  .vc-pregunta-modelo { grid-template-columns: 1fr; }
 }

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
+<script src="../js/marco.js?v=20261127.2"></script>
+
+<title>Visita guiada · Capítulo 2: las piezas de las biomoléculas | Atlas de estructuras</title>
+<meta name="description" content="Tercer capítulo de la visita guiada: aminoácidos, monosacáridos y sus formas cíclicas, enlace glucosídico y polisacáridos, ácidos grasos, fosfolípidos y membranas, y nucleótidos, con modelos JSmol y un test de comprobación.">
+<link rel="canonical" href="https://biomodels.es/visita/capitulo2.htm">
+<meta property="og:title" content="Visita guiada · Capítulo 2: las piezas de las biomoléculas">
+<meta property="og:description" content="Aminoácidos, monosacáridos y sus formas cíclicas, enlace glucosídico y polisacáridos, ácidos grasos, fosfolípidos y membranas, y nucleótidos, con modelos JSmol y un test de comprobación.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/visita/capitulo2.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="../jsmol/JSmol.min.js?v=20261113"></script>
+<link rel="stylesheet" href="capitulo.css?v=20261128.1">
+<script src="capitulo.js?v=20261125.3"></script>
+<script>
+// ---------------------------------------------------------------
+// Modelos del test: los mismos ficheros de las páginas del índice,
+// en bolas y varillas y sin etiquetas que den la respuesta.
+// ---------------------------------------------------------------
+var TEST_ESTILO = 'set antialiasDisplay true; select *; colour cpk; spacefill 22%; wireframe 0.15; '
+  + 'font labels 15 sans bold; colour labels [x134e69]; set labelOffset 8 8; set labelFront true; ';
+var TEST_MODELOS = {
+  // Treonina, con la orientación de la página de aminoácidos (amino a la izquierda, cadena lateral arriba)
+  T1: 'load ../pdb/aminoacidos/Treonina.mol; ' + TEST_ESTILO
+      + 'moveto 0 {0.8690 0.0835 -0.4877} 146.94; zoomTo 0 {*} 0; zoom 130;',
+  // alfa-D-glucopiranosa en la vista de Haworth (anillo casi de canto, O5 al fondo a la derecha)
+  T3: 'load ../pdb/glucidos/ciclicas/alfa-D-glucopiranosa.pdb.gz; ' + TEST_ESTILO
+      + 'select atomname="C1"; label "C1"; set labelOffset 18 10; select atomname="C6"; label "C6"; set labelOffset -34 6; select none; '
+      + 'reset; rotate x 30; set rotationRadius 7; zoom 150;',
+  // Celobiosa vista desde arriba, con los dos anillos de frente; carbonos de la glucosa
+  // de la izquierda (la que aporta su C1) en azul, como en la página de polisacáridos
+  T5: 'load ../pdb/glucidos/polisacaridos/celobiosa.pdb.gz; ' + TEST_ESTILO
+      + 'select resno=2 and carbon; colour atoms [x3a6fd8]; select none; reset; rotate x 90; set rotationRadius 9.5; zoom 140;',
+  // dATP, con la orientación de la página de nucleótidos
+  T10: 'load ../pdb/nucleotidos/dATP.mol; ' + TEST_ESTILO
+      + 'moveto 0 {0 1 0} -50 125 0 0 {-1.26 0.22 1.90} 8.6;'
+};
+// Jmol.getAppletHtml(id) deja el visor en window[id]
+function testVista(id) { Jmol.script(window[id], TEST_MODELOS[id]); }
+
+$(document).ready(function () {
+  for (var id in TEST_MODELOS) $('#JmolDiv_' + id).html(Jmol.getAppletHtml(id, JmolInfo));
+  setTimeout(function () { for (var id in TEST_MODELOS) testVista(id); }, 300);
+});
+</script>
+</head>
+<body>
+<main class="vc">
+  <p class="vc-migas"><a href="./">Visita guiada</a> › Capítulo 2</p>
+  <h1>Capítulo 2. Las piezas de las biomoléculas</h1>
+  <p class="vc-entradilla">Las proteínas, los polisacáridos, los lípidos de las membranas y los ácidos nucleicos se construyen con unas pocas piezas pequeñas: aminoácidos, monosacáridos, ácidos grasos y nucleótidos. Este capítulo las presenta una a una y muestra cómo se unen. Verás de nuevo las dos ideas del capítulo 1: qué enlaces fijan la configuración de cada pieza, qué enlaces giran y cambian su conformación, y cómo el agua decide dónde se coloca cada parte.</p>
+
+  <section class="vc-objetivos" aria-labelledby="obj-titulo">
+    <h2 id="obj-titulo">Al terminar este capítulo deberías saber</h2>
+    <ul>
+      <li>Clasificar un aminoácido por su cadena lateral y predecir si quedará dentro o fuera de una proteína.</li>
+      <li>Leer una proyección de Fischer y reconocer los anómeros α y β de un monosacárido cíclico.</li>
+      <li>Nombrar un enlace glucosídico y explicar por qué el cambio de α a β separa el almidón de la celulosa.</li>
+      <li>Explicar cómo los dobles enlaces cis cambian la forma de un ácido graso y las propiedades de una membrana.</li>
+      <li>Distinguir una base, un nucleósido y un nucleótido, y un ribonucleótido de un desoxirribonucleótido.</li>
+    </ul>
+  </section>
+
+  <p class="vc-texto">Todas las paradas de este capítulo están en páginas del índice. Al abrirlas verás arriba una barra para volver aquí. Lee primero lo que hay que observar en cada una; después, en la página, usa los botones que se citan.</p>
+
+  <!-- Parada 1 -->
+  <section class="vc-parada" id="p1" aria-labelledby="p1-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">1</span><h2 id="p1-titulo">Aminoácidos: lo que cuenta es la cadena lateral</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Los veinte aminoácidos de las proteínas comparten la misma parte común: un carbono α unido a un grupo amino, a un carboxilo y a un hidrógeno. Al formarse la proteína, esa parte queda en la cadena principal. Lo que distingue a cada residuo es su <b>cadena lateral</b>: su tamaño, su polaridad, su carga y su capacidad de formar puentes de hidrógeno.</p>
+        <p>La página agrupa los aminoácidos en cinco familias, las mismas que colorean la mioglobina de la parada 5 del capítulo 1: apolares alifáticos, aromáticos, polares sin carga, con carga positiva y con carga negativa. Todos los modelos están a la misma escala y con la misma orientación, así que se pueden comparar directamente.</p>
+        <a class="vc-ir" href="../aminoacidos.htm?visita=2.1">Abrir «Aminoácidos» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Cadena lateral», que la parte común es igual en todos y solo cambia la parte de arriba;</li>
+          <li>con «Grupos polares», qué cadenas no tienen ningún átomo marcado (las apolares) y cuáles llevan una carga;</li>
+          <li>la escala de hidropatía de cada ficha: de la isoleucina (+4,5), la más hidrofóbica, a la arginina (−4,5), la más hidrofílica;</li>
+          <li>la valina y la treonina: tienen casi la misma forma, pero un OH en lugar de un CH<sub>3</sub> cambia de familia a la treonina;</li>
+          <li>la glicina, la única sin carbono quiral, y la prolina, cuya cadena se cierra sobre el grupo amino.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 2 -->
+  <section class="vc-parada" id="p2" aria-labelledby="p2-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">2</span><h2 id="p2-titulo">Monosacáridos: carbonos asimétricos y proyección de Fischer</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Los monosacáridos son aldosas o cetosas de tres a siete carbonos con un OH en casi todos ellos. Muchos de esos carbonos son <b>asimétricos</b>: cada uno puede tener dos configuraciones, y un monosacárido con <i>n</i> carbonos asimétricos tiene 2<sup><i>n</i></sup> estereoisómeros. Las aldohexosas tienen cuatro, y por tanto dieciséis isómeros: ocho de la serie D y ocho de la serie L.</p>
+        <p>La <b>proyección de Fischer</b> dibuja en el plano esa disposición tridimensional: cada carbono asimétrico está en el plano del papel, los enlaces horizontales salen hacia el observador y los verticales van hacia atrás. La serie (D o L) la decide el último carbono asimétrico: con el OH a la derecha, D. La página muestra las ocho D-aldohexosas, con su proyección.</p>
+        <a class="vc-ir" href="../Aldohexosas.htm?visita=2.2">Abrir «Aldohexosas» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Carbonos asimétricos», que son los cuatro carbonos del C2 al C5;</li>
+          <li>que la D-manosa y la D-galactosa solo difieren de la D-glucosa en un carbono (el C2 y el C4, respectivamente): son epímeros, configuraciones distintas;</li>
+          <li>el aviso de la página: girando el modelo de la D-alosa podría parecer que es la D-idosa; para leer bien la proyección, cada carbono debe tener los enlaces horizontales hacia ti.</li>
+        </ul>
+        <p style="margin:8px 0 0">Para practicar, el <a href="../Test-glucidos.htm?visita=2.2">test de monosacáridos</a> te muestra un modelo al azar y te pide su proyección de Fischer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 3 -->
+  <section class="vc-parada" id="p3" aria-labelledby="p3-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">3</span><h2 id="p3-titulo">Formas cíclicas: el anillo y los anómeros α y β</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>En el agua, las aldosas y cetosas de cinco o más carbonos están casi siempre en forma cíclica: un OH de la propia molécula se une al carbono del carbonilo y cierra un anillo de seis átomos (piranosa) o de cinco (furanosa). Ese carbono se convierte en un nuevo carbono asimétrico, el <b>carbono anomérico</b>, y su OH puede quedar a un lado u otro del anillo: los anómeros <b>α</b> y <b>β</b>.</p>
+        <p>Aquí se ve bien la diferencia entre conformación y configuración. La silla y el bote de la glucosa son conformaciones; los anómeros α y β son configuraciones distintas del C1. Sin embargo, se interconvierten en el agua, porque el anillo se abre y se cierra (mutarrotación): en este caso, el enlace que hay que romper se rompe solo.</p>
+        <a class="vc-ir" href="../FormasCiclicas.htm?visita=2.3">Abrir «Formas cíclicas» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en la animación del cierre, que el O5 puede atacar al C1 por cualquiera de sus dos caras, y que de cada cara sale un anómero;</li>
+          <li>con «Vista de Haworth», que en el anómero α el OH del C1 queda abajo, en trans respecto al CH<sub>2</sub>OH del C5; en el β, arriba, en cis;</li>
+          <li>con «De perfil» y «Posiciones axiales y ecuatoriales», que en la β-D-glucopiranosa todos los OH y el CH<sub>2</sub>OH son ecuatoriales;</li>
+          <li>la ribosa y la desoxirribosa: las verás de nuevo en la parada 7.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 4 -->
+  <section class="vc-parada" id="p4" aria-labelledby="p4-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">4</span><h2 id="p4-titulo">El enlace glucosídico: de los disacáridos a la celulosa y el glucógeno</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>El <b>enlace O-glucosídico</b> une el OH del carbono anomérico de un monosacárido con un OH de otro, con pérdida de una molécula de agua. Al formarse, el anillo ya no puede abrirse y la configuración α o β del carbono anomérico queda <b>fijada</b>. El enlace se nombra por esa configuración y por los carbonos que une: α(1→4), β(1→4), α(1→6)…</p>
+        <p>Un solo cambio de configuración en ese carbono basta para separar dos mundos. Repetido, el enlace α(1→4) enrolla la amilosa en una hélice, una reserva de glucosa que se digiere con facilidad. El enlace β(1→4) da cadenas rectas que se empaquetan en las láminas de la celulosa, el material estructural de las plantas.</p>
+        <a class="vc-ir" href="../Polisacaridos.htm?visita=2.4">Abrir «Enlace glucosídico, disacáridos y polisacáridos» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>la maltosa y la celobiosa: los mismos dos monómeros y los mismos carbonos, y solo cambia la configuración del C1 que forma el enlace;</li>
+          <li>con «Extremo reductor», cómo se abre el anillo que conserva libre su carbono anomérico; en la sacarosa no hay ninguno, y no es reductora;</li>
+          <li>la amilosa vista «A lo largo del eje»: el canal central donde entra el yodo del lugol;</li>
+          <li>en las láminas de celulosa, los puentes de hidrógeno entre las cadenas de cada lámina; entre láminas, solo contactos de van der Waals;</li>
+          <li>en el glucógeno, que cada rama α(1→6) añade un extremo no reductor, donde se añaden o se liberan glucosas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 5 -->
+  <section class="vc-parada" id="p5" aria-labelledby="p5-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">5</span><h2 id="p5-titulo">Ácidos grasos: cadenas saturadas e insaturadas</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Un ácido graso es una cadena de hidrocarburo, apolar, con un grupo carboxilo en un extremo, ionizado a pH fisiológico. En los <b>saturados</b> todos los enlaces C–C son sencillos y pueden girar; en los <b>insaturados</b> hay uno o más dobles enlaces, casi siempre cis, que no giran.</p>
+        <p>Los dos modelos de la página son animaciones de dinámica molecular: muestran cómo cambia la conformación de una cadena aislada con el tiempo. El resultado parece una paradoja: el doble enlace es rígido, pero la cadena con seis dobles enlaces (DHA) es mucho más flexible que la saturada (palmitato).</p>
+        <a class="vc-ir" href="../AcidosGrasos.htm?visita=2.5">Abrir «Ácidos grasos» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>que el palmitato se dobla a ratos, pero vuelve una y otra vez a la conformación extendida en zigzag;</li>
+          <li>en el DHA, los carbonos de los dobles enlaces en verde: cada uno introduce un codo fijo, pero los enlaces sencillos que los separan giran con facilidad;</li>
+          <li>con «Distancia» y «20 conformaciones», que los extremos del DHA suelen estar más cerca que los del palmitato, aunque tiene seis carbonos más;</li>
+          <li>la notación de las tablas: C18:1 es una cadena de 18 carbonos con un doble enlace; ω−3, que el doble enlace más próximo al metilo terminal empieza en el tercer carbono contando desde ese extremo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 6 -->
+  <section class="vc-parada" id="p6" aria-labelledby="p6-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">6</span><h2 id="p6-titulo">Fosfolípidos y membranas: de la molécula anfipática a la bicapa</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Un glicerofosfolípido une dos ácidos grasos y una cabeza polar a un glicerol 3-fosfato. Es una molécula <b>anfipática</b>: una parte busca el agua y la otra la evita. En el agua, el efecto hidrofóbico del capítulo 1 agrupa las cadenas y deja las cabezas hacia fuera: así se forma la <b>bicapa</b> de las membranas, sin ningún enlace covalente entre los lípidos.</p>
+        <p>Son dos páginas. En «Fosfolípidos», cada lípido está dibujado como en la monocapa superior de una bicapa, con la cabeza arriba. En «Membranas», un fosfolípido saturado, uno poliinsaturado y un colesterol, lado a lado, muestran cómo cambia el interior de la membrana con los dobles enlaces de las cadenas.</p>
+        <a class="vc-ir" href="../Fosfolipidos.htm?visita=2.6">Abrir «Fosfolípidos» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../Membranas.htm?visita=2.6">Abrir «Membranas» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en «Fosfolípidos», con «Regiones», las cuatro partes: cabeza polar, fosfato, glicerol y cadenas;</li>
+          <li>la forma de cada lípido: la fosfatidilcolina es un cilindro y forma bicapas planas; la fosfatidiletanolamina, de cabeza pequeña, un cono que favorece la curvatura;</li>
+          <li>en «Membranas», que las cadenas esteáricas siguen extendidas y la α-linolénica se acorta y se pliega;</li>
+          <li>con «Trayectoria de los metilos», cuánto más sube y baja el extremo de la cadena poliinsaturada: las cadenas así desordenan el interior de la membrana y la hacen más fluida.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 7 -->
+  <section class="vc-parada" id="p7" aria-labelledby="p7-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">7</span><h2 id="p7-titulo">Bases, nucleósidos y nucleótidos</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Los nucleótidos son las piezas de los ácidos nucleicos, y también transportan energía (ATP), actúan como segundos mensajeros (AMPc) y forman parte de coenzimas. Se construyen en tres pasos: una <b>base</b> nitrogenada, plana y aromática; la base unida a una pentosa por un enlace β-N-glucosídico, un <b>nucleósido</b>; y el nucleósido con uno, dos o tres fosfatos en el 5′-OH, un <b>nucleótido</b>.</p>
+        <p>La página sigue ese orden, con tres visores a la misma escala y la base siempre en la misma posición. La pentosa es la β-D-ribofuranosa de la parada 3 o, en el DNA, la 2-desoxirribosa.</p>
+        <a class="vc-ir" href="../nucleotidos.htm?visita=2.7">Abrir «Bases, nucleósidos y nucleótidos» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>que las púricas (adenina, guanina) tienen dos anillos y las pirimidínicas (citosina, timina, uracilo), uno;</li>
+          <li>con «Puentes de H», los átomos de cada base que formarán los pares de bases del DNA (capítulo 5);</li>
+          <li>con «C2′», la única diferencia entre un ribonucleósido y un desoxirribonucleósido: el OH del C2′;</li>
+          <li>en el ATP, con «Fosfoanhídrido», los oxígenos que unen cada fosfato con el siguiente: son los enlaces fosfoanhídrido, cuya hidrólisis libera mucha energía.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excursiones opcionales -->
+  <section class="vc-excursiones" id="excursiones" aria-labelledby="exc-titulo">
+    <h2 id="exc-titulo">Excursiones opcionales</h2>
+    <p>Para quien quiera profundizar antes de seguir. No son necesarias para el test.</p>
+    <ul>
+      <li>Más monosacáridos: <a href="../Triosas.htm?visita=2.e">Triosas</a> (el D- y el L-gliceraldehído, imágenes especulares), <a href="../Tetrosas.htm?visita=2.e">Tetrosas</a>, <a href="../Aldopentosas.htm?visita=2.e">Aldopentosas</a>, <a href="../Cetopentosas.htm?visita=2.e">Cetopentosas</a> y <a href="../Cetohexosas.htm?visita=2.e">Cetohexosas</a>.</li>
+      <li><a href="../Test-glucidos.htm?visita=2.e">Test de monosacáridos</a>: del modelo 3D a la proyección de Fischer.</li>
+      <li><a href="../Triacilgliceroles.htm?visita=2.e">Triacilgliceroles</a>: el glicerol con tres ácidos grasos, la forma de reserva de los lípidos.</li>
+      <li><a href="../Isoprenoides.htm?visita=2.e">Isoprenoides y colesterol</a>: de la unidad de isopreno a los esteroides y los ácidos biliares.</li>
+      <li><a href="../vitaminas.htm?visita=2.e">Vitaminas y coenzimas</a>: muchas coenzimas llevan un nucleótido en su estructura.</li>
+    </ul>
+  </section>
+
+  <!-- Comprueba -->
+  <section class="vc-test" aria-labelledby="test">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">✓</span><h2 id="test">Comprueba lo que has aprendido</h2></div>
+    <p class="vc-texto" style="margin-top:8px">Elige una respuesta en cada pregunta. Si fallas, la explicación te dice dónde está el error. En las preguntas con un modelo, gíralo antes de responder.</p>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T1" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T1')"></div></div>
+      <div>
+        <p>1. ¿A qué familia pertenece este aminoácido?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Apolar alifático" onclick="responder(this, false, 'Tiene la forma de la valina, ramificada en el carbono β, pero uno de los dos metilos se ha sustituido por un OH (en rojo). Es la treonina, un aminoácido polar sin carga.')">
+          <input type="button" value="Polar sin carga" data-ok="1" onclick="responder(this, true, 'Es la treonina: su cadena lateral tiene un OH que forma puentes de hidrógeno, pero no tiene carga a pH 7. Los dos oxígenos de la derecha son los del carboxilato de la parte común.')">
+          <input type="button" value="Con carga negativa" onclick="responder(this, false, 'El grupo cargado negativamente (COO⁻) es el de la parte común, el mismo en todos los aminoácidos. La cadena lateral, arriba, solo tiene un OH: es la treonina, polar sin carga.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>2. En una proteína soluble en agua, ¿dónde esperas encontrar la mayoría de las leucinas y de las lisinas?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Las dos, en la superficie" onclick="responder(this, false, 'La cadena lateral de la leucina es un hidrocarburo: el efecto hidrofóbico la lleva al interior. La lisina, con su NH₃⁺, sí queda en la superficie, rodeada de agua.')">
+        <input type="button" value="Las leucinas dentro y las lisinas fuera" data-ok="1" onclick="responder(this, true, 'La leucina es apolar y forma parte del núcleo hidrofóbico; la lisina está cargada y queda en contacto con el agua, como viste en la mioglobina del capítulo 1.')">
+        <input type="button" value="Las lisinas dentro y las leucinas fuera" onclick="responder(this, false, 'Es al revés. Una carga dentro de la proteína, lejos del agua, es muy desfavorable; las cadenas apolares, como la de la leucina, son las que quedan dentro.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T3" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T3')"></div></div>
+      <div>
+        <p>3. Es una D-glucopiranosa vista como en la proyección de Haworth, con el C1 a la derecha. ¿Qué anómero es?</p>
+        <div class="vc-opciones">
+          <input type="button" value="α" data-ok="1" onclick="responder(this, true, 'El OH del C1 apunta hacia abajo, al lado opuesto del CH₂OH (C6), que está arriba: OH anomérico en trans respecto al CH₂OH, anómero α.')">
+          <input type="button" value="β" onclick="responder(this, false, 'En el anómero β el OH del C1 queda del mismo lado que el CH₂OH del C5 (arriba). Aquí apunta hacia abajo, en trans: es el anómero α.')">
+          <input type="button" value="No se puede saber sin la proyección de Fischer" onclick="responder(this, false, 'El modelo basta: compara el OH del C1 con el CH₂OH (C6). Aquí están en lados opuestos del anillo, así que es el anómero α.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>4. La D-glucosa y la D-galactosa solo difieren en la configuración del C4. ¿Qué son?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Anómeros" onclick="responder(this, false, 'Los anómeros difieren solo en el carbono anomérico (el C1 en las aldosas), que se forma al cerrarse el anillo. La glucosa y la galactosa difieren en el C4: son epímeros.')">
+        <input type="button" value="Epímeros" data-ok="1" onclick="responder(this, true, 'Son estereoisómeros que difieren en la configuración de un solo carbono asimétrico, que no es el anomérico. La D-manosa es el epímero en C2 de la D-glucosa.')">
+        <input type="button" value="Enantiómeros" onclick="responder(this, false, 'Los enantiómeros son imágenes especulares: difieren en todos sus carbonos asimétricos, como la D- y la L-glucosa. La glucosa y la galactosa solo difieren en el C4: son epímeros.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T5" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T5')"></div></div>
+      <div>
+        <p>5. Este disacárido está formado por dos glucosas; la de la izquierda, con los carbonos en azul, aporta su C1 al enlace. ¿Qué enlace las une?</p>
+        <div class="vc-opciones">
+          <input type="button" value="α(1→4)" onclick="responder(this, false, 'En el enlace α(1→4) de la maltosa los dos anillos quedan en ángulo. Aquí el anillo de la izquierda está girado unos 180° respecto al de la derecha (fíjate en el O del anillo: abajo en uno, arriba en el otro) y la molécula queda recta: es el enlace β(1→4) de la celobiosa.')">
+          <input type="button" value="β(1→4)" data-ok="1" onclick="responder(this, true, 'Es la celobiosa. El enlace β(1→4) deja el anillo de la izquierda girado unos 180° respecto al de la derecha (el O del anillo está abajo en uno y arriba en el otro); repetido, da las cadenas rectas de la celulosa.')">
+          <input type="button" value="α(1→6)" onclick="responder(this, false, 'En un enlace (1→6) el puente de oxígeno sale del C6, el carbono del CH₂OH, que queda fuera del anillo. Aquí une el C1 con el C4, un carbono del anillo, y los anillos quedan en línea: es β(1→4).')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>6. ¿Por qué la sacarosa no es un azúcar reductor?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Porque contiene fructosa, que es una cetosa" onclick="responder(this, false, 'La fructosa libre sí es reductora. Lo que impide que la sacarosa lo sea es que el enlace une los dos carbonos anoméricos, y ninguno de sus anillos puede abrirse.')">
+        <input type="button" value="Porque el enlace une los dos carbonos anoméricos" data-ok="1" onclick="responder(this, true, 'El enlace α1↔β2 une el C1 de la glucosa con el C2 de la fructosa. Ninguno de los dos anillos puede abrirse para dar el grupo carbonilo que reduce a otros compuestos.')">
+        <input type="button" value="Porque sus anillos no tienen OH libres" onclick="responder(this, false, 'La sacarosa tiene ocho OH libres. Lo que importa es el carbono anomérico: en la sacarosa los dos están en el enlace glucosídico, y ningún anillo puede abrirse.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>7. La amilosa y la celulosa son polímeros lineales de D-glucosa unidos por enlaces (1→4). ¿Qué las diferencia?</p>
+      <div class="vc-opciones">
+        <input type="button" value="La configuración del C1 que forma el enlace" data-ok="1" onclick="responder(this, true, 'La amilosa repite el enlace α(1→4) y se enrolla en una hélice; la celulosa, el β(1→4), y forma cadenas rectas que se unen en láminas por puentes de hidrógeno.')">
+        <input type="button" value="La conformación de los anillos de glucosa" onclick="responder(this, false, 'Los anillos están en silla en las dos. La diferencia es de configuración: el C1 que forma el enlace es α en la amilosa y β en la celulosa, y no puede cambiar sin romper el enlace.')">
+        <input type="button" value="El número de glucosas de la cadena" onclick="responder(this, false, 'Las dos pueden tener miles de glucosas. Lo que cambia su forma es la configuración del C1 que forma el enlace: α en la amilosa (hélice) y β en la celulosa (cadena recta).')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>8. ¿Por qué la cadena del DHA (C22:6) es más flexible que la del palmitato (C16:0), si sus dobles enlaces no giran?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Porque sus dobles enlaces son trans" onclick="responder(this, false, 'Los seis dobles enlaces del DHA son cis. La flexibilidad viene de los enlaces sencillos de los metilenos que los separan, que giran con mucha facilidad.')">
+        <input type="button" value="Porque los enlaces sencillos entre los dobles enlaces giran con mucha facilidad" data-ok="1" onclick="responder(this, true, 'Cada doble enlace cis fija un codo, pero los enlaces sencillos de los metilenos que los separan (=CH–CH₂–CH=) tienen barreras de giro muy bajas: la cadena cambia de conformación sin cesar.')">
+        <input type="button" value="Porque es más corta" onclick="responder(this, false, 'El DHA tiene 22 carbonos y el palmitato, 16. Sus extremos suelen estar más cerca por los codos de los dobles enlaces cis y por lo fácil que giran los enlaces sencillos que los separan.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>9. ¿Qué mantiene juntos a los fosfolípidos de una bicapa?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Enlaces covalentes entre las cadenas" onclick="responder(this, false, 'No hay ningún enlace covalente entre los lípidos de una membrana: cada molécula puede moverse lateralmente. La bicapa se mantiene por el efecto hidrofóbico y por contactos de van der Waals.')">
+        <input type="button" value="Puentes de hidrógeno entre las cadenas de ácido graso" onclick="responder(this, false, 'Las cadenas son hidrocarburos, sin N–H ni O–H. Se agrupan por el efecto hidrofóbico y, una vez juntas, se estabilizan con contactos de van der Waals.')">
+        <input type="button" value="El efecto hidrofóbico y los contactos de van der Waals" data-ok="1" onclick="responder(this, true, 'El agua empuja las cadenas apolares a agruparse en el interior y deja las cabezas polares en contacto con ella. Entre las cadenas, muchos contactos de van der Waals, más numerosos cuanto más rectas son.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T10" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T10')"></div></div>
+      <div>
+        <p>10. ¿Qué molécula es? Cuenta los fosfatos y mira el C2′ de la pentosa.</p>
+        <div class="vc-opciones">
+          <input type="button" value="ATP" onclick="responder(this, false, 'Tiene tres fosfatos, como el ATP, pero el C2′ de la pentosa no tiene OH: lleva dos H. Es una desoxirribosa, y la molécula es el dATP, un sustrato de la síntesis de DNA.')">
+          <input type="button" value="dATP" data-ok="1" onclick="responder(this, true, 'Adenina, 2-desoxirribosa (sin OH en el C2′) y tres fosfatos en el 5′: desoxiadenosina 5′-trifosfato, un sustrato de la DNA polimerasa.')">
+          <input type="button" value="dADP" onclick="responder(this, false, 'La pentosa es una desoxirribosa, sí, pero hay tres fosfatos, no dos: es el dATP.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <p class="vc-marcador" id="marcador" aria-live="polite"></p>
+    <div class="vc-controles"><input type="button" value="Repetir el test" onclick="repetirTest()"></div>
+  </section>
+
+  <nav class="vc-nav" aria-label="Capítulos">
+    <a href="capitulo1.htm">← Capítulo 1 · Fundamentos</a>
+    <a href="./">Mapa de la visita</a>
+    <span>Capítulo 3 · Arquitectura de las proteínas (en construcción)</span>
+  </nav>
+</main>
+</body>
+</html>

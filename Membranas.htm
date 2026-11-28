@@ -89,7 +89,7 @@ function scriptMem() {
 	var s = "set antialiasDisplay true; set measurementUnits angstroms; set defaultDistanceLabel \"%0.1VALUE %UNITS\"; " +
 		"font measures 15; color measures [x6633CC]; set measureAllModels true; load \"" + d.url + "\"; background white; " + colores(d);
 	if (em.conj) return s + "frame all; " + estiloMem() + VISTA_MEM;
-	return s + estiloMem() + VISTA_MEM + " anim mode palindrome 0 0; anim fps 15; frame 1.1; " + (em.pausa ? "anim off;" : "anim on;");
+	return s + estiloMem() + VISTA_MEM + " anim mode palindrome 0 0; anim fps 5; frame 1.1; " + (em.pausa ? "anim off;" : "anim on;");
 }
 function visorMem() { return window.jmolAppletmem; }
 function marcarMem() {

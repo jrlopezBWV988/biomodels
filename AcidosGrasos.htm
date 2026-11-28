@@ -117,7 +117,7 @@ function scriptAG(k) {
 			"moveto 0 {0 0 1 0} 100 0 0 {0 0 0} " + RADIO_CONJ + ";";
 	}
 	return s + "load \"" + d.dm + "\"; background white; " + enlacesAG(k) + estiloAG(k) +
-		"moveto 0 {0 0 1 0} 100 0 0 {0 0 0} " + RADIO_DM + "; anim mode palindrome 0 0; anim fps 12; frame 1.1; " +
+		"moveto 0 {0 0 1 0} 100 0 0 {0 0 0} " + RADIO_DM + "; anim mode palindrome 0 0; anim fps 5; frame 1.1; " +
 		(e.pausa ? "anim off;" : "anim on;");
 }
 function visorAG(k) { return window["jmolApplet" + k]; }

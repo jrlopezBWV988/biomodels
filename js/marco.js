@@ -55,7 +55,7 @@
     { t: "Vitaminas y Coenzimas", href: "vitaminas.htm" },
     { cat: "Proteínas", items: [
       { t: "Aminoácidos", href: "aminoacidos.htm" },
-      { t: "Oligopéptidos", href: "oligopeptidos.htm" },
+      { t: "Péptidos", href: "EnlacePeptidico.htm", sub: "peptidos" },
       { grupo: "Estructura Secundaria", items: [
         { t: "Hélice alfa", href: "proteinas/helicealfa.htm" },
         { t: "Hoja beta", href: "proteinas/hojabeta.htm" }
@@ -114,6 +114,13 @@
         { t: "Fosfolípidos", href: "Fosfolipidos.htm" },
         { t: "Membranas", href: "Membranas.htm" },
         { t: "Isoprenoides", href: "Isoprenoides.htm" }
+      ]
+    },
+    peptidos: {
+      paginas: ["EnlacePeptidico.htm"],
+      enlaces: [
+        { t: "Ramachandran", href: "Ramachandran.htm" },
+        { t: "Oligopéptidos", href: "oligopeptidos.htm" }
       ]
     },
     globinas: {

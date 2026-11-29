@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<script src="js/marco.js?v=20261127.2"></script>
+<title>El enlace peptídico en 3D: formación, plano peptídico y ángulos φ y ψ | Atlas de estructuras</title>
+<meta name="description" content="Modelo 3D interactivo de la formación del enlace peptídico, su carácter parcial de doble enlace y el plano peptídico, y de los ángulos de torsión φ y ψ de la cadena polipeptídica.">
+<link rel="canonical" href="https://biomodels.es/EnlacePeptidico.htm">
+<meta property="og:title" content="El enlace peptídico en 3D: formación, plano peptídico y ángulos φ y ψ">
+<meta property="og:description" content="Modelo 3D interactivo de la formación del enlace peptídico, su carácter parcial de doble enlace y el plano peptídico, y de los ángulos de torsión φ y ψ de la cadena polipeptídica.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/EnlacePeptidico.htm">
+<meta property="og:locale" content="es_ES">
+<style>
+.ep-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.ep-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+/* Visor (con sus controles) a la izquierda; texto a la derecha; una sola columna en el móvil */
+.ep-fila { display:grid; grid-template-columns:minmax(300px, 500px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.ep-columna-visor { min-width:0; position:sticky; top:12px; }
+.ep-pasos { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
+.ep-pasos input[type="button"] { margin:0 !important; font-weight:600; }
+.ep-pasos input[type="button"].activo, .ep-controles input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.ep-visor { width:100%; aspect-ratio:1 / 1; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.ep-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.ep-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.ep-controles input[type="button"] { margin:0 !important; }
+.ep-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+.ep-deslizador { display:grid; grid-template-columns:auto minmax(0, 1fr) 3.6em; gap:8px; align-items:center; margin:6px 0; }
+.ep-deslizador input[type="range"] { width:100%; }
+.ep-deslizador b { text-align:right; }
+.ep-fi { color:#2a5bd7; } .ep-psi { color:#d4690f; }
+.ep-estado { border:1px solid #c9d3dc; background:#fff; padding:8px 12px; margin:8px 0; font-size:.95em; line-height:1.5; min-height:4.5em; }
+.ep-texto { min-width:0; }
+.ep-texto p { margin:0 0 10px; line-height:1.55; }
+.ep-texto h2 { font-size:1.2rem; margin:18px 0 6px; color:var(--title); }
+.ep-texto h2:first-child { margin-top:0; }
+.ep-figura { margin:6px 0 14px; }
+.ep-figura img { width:100%; max-width:460px; height:auto; display:block; background:#fff; border:1px solid #d5dde4; border-radius:6px; box-sizing:border-box; }
+.ep-figura figcaption { font-size:.88em; color:var(--muted); margin-top:6px; max-width:560px; line-height:1.45; }
+.ep-tabla-caja { overflow-x:auto; }
+table.ep-tabla { border-collapse:collapse; margin:6px 0 10px; font-size:.95em; }
+table.ep-tabla th, table.ep-tabla td { border:1px solid #9aa7b2; padding:4px 8px; text-align:left; vertical-align:top; }
+table.ep-tabla th { background:#e8eef3; }
+.ep-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.ep-fijate ul { margin:6px 0 0; padding-left:20px; }
+.ep-fijate li { margin:4px 0; line-height:1.5; }
+.ep-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; }
+.ep-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+@media (max-width:860px) {
+  .ep-fila { grid-template-columns:minmax(0, 1fr); gap:18px; }
+  .ep-columna-visor { width:100%; max-width:520px; margin:0 auto; position:static; }
+  .ep-figura img { margin:0 auto; }
+}
+@media (max-width:640px) {
+  .ep-titulo { font-size:1.3rem; }
+  table.ep-tabla { font-size:.88em; }
+}
+</style>
+<script src="jsmol/JSmol.min.js?v=20261113"></script>
+<script src="jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// Modelos construidos con la geometría estándar del enlace peptídico (Engh y Huber, 1991):
+	//   pdb/peptido/formacion.sdf: 11 fotogramas, de dos alaninas separadas a Ala-Ala + H2O.
+	//     El plano peptídico está en el plano xy, con el C1 en el origen y el N2 sobre el eje x.
+	//     Átomos: N1 1, CA1 2, C1 3, N2 11, O1 12, CA2 13, H2 14; el agua: O 24, H 25 y 26.
+	//   pdb/peptido/dipeptido.mol: Ala-Ala (el último fotograma, sin el agua), mismos números.
+	//   pdb/peptido/phipsi.mol: Ac-Ala-NHMe, una alanina entre dos enlaces peptídicos.
+	//     CH3 1, C0 2, N1 3, O0 4, CA 8, H1 9, C 10, N2 16, O1 17, CM 18, H2 19.
+	var paso = "formacion", forma = "hibrido", fi = 180, psi = 180;
+	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; "
+		+ "set labelFront true; font labels 14 bold; set measurementUnits angstroms; font measures 14 bold; "
+		+ "set defaultDistanceLabel '%0.2VALUE Å'; color measures [40,40,40]; set showMultipleBonds true; "
+		+ "spacefill 22%; wireframe 0.15; color cpk; ";
+	function plano(id, a, b, c, d, color) {
+		// cuadrilátero que pasa por fuera de los cuatro átomos (en orden alrededor del plano)
+		var p = function (n) { return "{atomno=" + n + "}.xyz"; };
+		return "var pa = " + p(a) + "; var pb = " + p(b) + "; var pc = " + p(c) + "; var pd = " + p(d) + "; "
+			+ "var pm = (pa + pb + pc + pd) / 4; "
+			+ "draw " + id + " @{pm + (pa - pm) * 1.4} @{pm + (pb - pm) * 1.4} @{pm + (pc - pm) * 1.4} @{pm + (pd - pm) * 1.4}; "
+			+ "color $" + id + " translucent 0.6 " + color + "; ";
+	}
+	function tamano() { var v = document.querySelector(".ep-visor"); return v && v.clientWidth < 420 ? 11 : 14; }
+	function texto(id, x, y, z, t, color) {
+		return "set echo " + id + " {" + x + " " + y + " " + z + "}; set echo " + id + " center; font echo " + tamano() + " bold; color echo " + color + "; background echo [255,255,255]; echo \"" + t + "\"; ";
+	}
+	function etiqueta(n, t, color, dx, dy) {
+		return "select atomno=" + n + "; " + (dx === undefined ? "" : "set labelOffset " + dx + " " + dy + "; ") + "label \"" + t + "\"; color label " + color + "; background labels [255,255,255]; ";
+	}
+	var GUION = {
+		formacion: function () { return "load pdb/peptido/formacion.sdf; " + ajustes
+			+ "select atomno=24 or atomno=25 or atomno=26; halos on; color halos [90,170,255]; "
+			+ etiqueta(4, "Ala 1", "[60,40,0]", -46, 26) + etiqueta(16, "Ala 2", "[60,40,0]", 22, -30)
+			+ "select none; reset; rotate x -55; zoom 115; anim mode once; anim fps 3; frame 1; "; },
+		plano: function () { return "load pdb/peptido/dipeptido.mol; " + ajustes
+			+ "select atomno=3 or atomno=11; color bonds [170,90,220]; select none; "
+			+ texto("dCN", 0.72, -0.95, 0, "1,33 Å", "[110,40,160]") + texto("dCO", -1.55, -0.2, 0, "1,23 Å", "[60,60,60]") + texto("dNCa", 2.6, -0.1, 0, "1,46 Å", "[60,60,60]")
+			+ plano("planoP", 2, 14, 13, 12, "[120,200,140]")
+			+ "spacefill 18%; select none; reset; center {0.4 0.1 0}; zoom 110; "; },
+		phipsi: function () { return "load pdb/peptido/phipsi.mol; " + ajustes
+			+ "select atomno=3 or atomno=8; color bonds [42,91,215]; wireframe 0.24; select atomno=8 or atomno=10; color bonds [212,105,15]; wireframe 0.24; "
+			+ "set labelOffset -24 -12; " + etiqueta(8, "Cα", "[60,40,0]")
+			+ "select none; reset; zoom 110; "; }
+	};
+	function planosPhiPsi() {
+		return texto("tFi", 0.85, -0.5, 0, "φ " + Math.round(fi) + "°", "[42,91,215]") + texto("tPsi", -1.15, 0.4, 0, "ψ " + Math.round(psi) + "°", "[212,105,15]") + plano("plano1", 1, 9, 8, 4, "[120,200,140]") + plano("plano2", 8, 19, 18, 17, "[140,175,235]");
+	}
+	function enlaces() {
+		// formas de resonancia en el modelo: orden de los enlaces C1–O1 y C1–N2 y cargas
+		var co = { f1: "double", f2: "single", hibrido: "partialDouble" }[forma];
+		var cn = { f1: "single", f2: "double", hibrido: "partialDouble" }[forma];
+		var s = "connect (atomno=3) (atomno=12) " + co + " modify; connect (atomno=3) (atomno=11) " + cn + " modify; "
+			+ "";
+		var d = { f1: "", f2: "", hibrido: "δ" }[forma], f1 = forma === "f1";
+		s += texto("cO", -1.4, -1.6, 0, f1 ? "" : d + "−", "[200,0,20]") + texto("cN", 0.85, 1.25, 0, f1 ? "" : d + "+", "[30,70,210]");
+		return s + "select none; ";
+	}
+	var ESTADO = {
+		formacion: "<b>Formación del enlace peptídico.</b> El grupo carboxilo de la primera alanina y el grupo amino de la segunda se unen y se libera una molécula de agua (con halo azul): el OH sale del carboxilo y el H, del amino. Pulsa «Reproducir» para ver la reacción.",
+		plano: { f1: "<b>Forma de resonancia 1.</b> Doble enlace C=O y enlace sencillo C–N.",
+			f2: "<b>Forma de resonancia 2.</b> El par de electrones del N forma un doble enlace C=N; el O queda con carga negativa y el N con carga positiva.",
+			hibrido: "<b>El enlace peptídico real</b> es un híbrido de las dos formas: el enlace C–N (violeta) tiene carácter parcial de doble enlace y es más corto que el enlace sencillo N–Cα. Los seis átomos del plano verde (Cα, C, O, N, H y Cα) quedan en un mismo plano, el plano peptídico." },
+		phipsi: "<b>Ángulos φ y ψ.</b> Los dos planos peptídicos (verde y azul) son rígidos y se unen por el Cα. La cadena solo puede girar alrededor del enlace N–Cα (ángulo φ, en azul) y del enlace Cα–C (ángulo ψ, en naranja)."
+	};
+	function estado() {
+		var t = paso === "plano" ? ESTADO.plano[forma] : ESTADO[paso];
+		if (paso === "phipsi") t += " Ahora: φ = " + Math.round(fi) + "°, ψ = " + Math.round(psi) + "°.";
+		document.getElementById("epEstado").innerHTML = t;
+		var b = ["formacion", "plano", "phipsi"];
+		for (var i = 0; i < b.length; i++) {
+			document.getElementById("epP_" + b[i]).className = paso === b[i] ? "activo" : "";
+			document.getElementById("epC_" + b[i]).style.display = paso === b[i] ? "" : "none";
+		}
+		var f = ["f1", "f2", "hibrido"];
+		for (var j = 0; j < f.length; j++) document.getElementById("epF_" + f[j]).className = forma === f[j] ? "activo" : "";
+	}
+	function cambiarPaso(p) {
+		paso = p;
+		document.getElementById("epRotacion").checked = false;
+		var s = "spin off; " + GUION[p]();
+		if (p === "plano") { forma = "hibrido"; s += enlaces(); }
+		if (p === "phipsi") { fi = 180; psi = 180; s += planosPhiPsi(); document.getElementById("epFi").value = 180; document.getElementById("epPsi").value = 180; valores(); }
+		Jmol.script(jmolApplet0, s);
+		estado();
+	}
+	function cambiarForma(f) { forma = f; Jmol.script(jmolApplet0, enlaces()); estado(); }
+	function reproducir() { Jmol.script(jmolApplet0, "frame 1; delay 0.6; frame play"); }
+	// --- giros de φ y ψ: se gira el grupo de un extremo y se comprueba el ángulo medido ---
+	var DIEDRO = { fi: "{atomno=2},{atomno=3},{atomno=8},{atomno=10}", psi: "{atomno=3},{atomno=8},{atomno=10},{atomno=16}" };
+	var GRUPO = { fi: "atomno=1 or atomno=2 or atomno=4 or atomno=5 or atomno=6 or atomno=7 or atomno=9", psi: "atomno>=16" };
+	var EJE = { fi: "{atomno=8} {atomno=3}", psi: "{atomno=8} {atomno=10}" };
+	function medir(t) { return parseFloat(Jmol.evaluateVar(jmolApplet0, "angle(" + DIEDRO[t] + ")")); }
+	function dif(a, b) { var d = a - b; while (d > 180) d -= 360; while (d < -180) d += 360; return d; }
+	function fijar(t, objetivo) {
+		var d = dif(objetivo, medir(t));
+		if (Math.abs(d) < 0.5) return;
+		Jmol.scriptWait(jmolApplet0, "select " + GRUPO[t] + "; rotateSelected " + EJE[t] + " " + d.toFixed(2) + "; select none");
+		if (Math.abs(dif(objetivo, medir(t))) > 1)
+			Jmol.scriptWait(jmolApplet0, "select " + GRUPO[t] + "; rotateSelected " + EJE[t] + " " + (-2 * d).toFixed(2) + "; select none");
+	}
+	function valores() {
+		document.getElementById("epFiValor").innerHTML = Math.round(fi) + "°";
+		document.getElementById("epPsiValor").innerHTML = Math.round(psi) + "°";
+	}
+	function girar(nuevoFi, nuevoPsi) {
+		fi = +nuevoFi; psi = +nuevoPsi;
+		fijar("fi", fi); fijar("psi", psi);
+		Jmol.script(jmolApplet0, planosPhiPsi());
+		document.getElementById("epFi").value = fi; document.getElementById("epPsi").value = psi;
+		valores(); estado();
+	}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<h1 class="ep-titulo">El enlace peptídico</h1>
+<p class="ep-lead">Los aminoácidos de un péptido o de una proteína están unidos por enlaces peptídicos: enlaces amida entre el grupo carboxilo de un aminoácido y el grupo amino del siguiente. La geometría de este enlace, plano y rígido, determina cómo puede plegarse la cadena polipeptídica.</p>
+
+<div class="ep-fila">
+  <div class="ep-columna-visor">
+    <div class="ep-pasos">
+      <input type="button" id="epP_formacion" value="1. Formación" onclick="cambiarPaso('formacion')">
+      <input type="button" id="epP_plano" value="2. Plano peptídico" onclick="cambiarPaso('plano')">
+      <input type="button" id="epP_phipsi" value="3. Ángulos φ y ψ" onclick="cambiarPaso('phipsi')">
+    </div>
+    <div class="ep-visor">
+    <script>
+      jmolInitialize("jsmol/js");
+      jmolSetParameter("UseCommandThread", "true");
+      jmolApplet(["100%","100%"], GUION.formacion());
+    </script>
+    </div>
+    <div class="ep-controles" id="epC_formacion">
+      <input type="button" value="Reproducir" onclick="reproducir()">
+      <input type="button" value="Antes" onclick="Jmol.script(jmolApplet0, 'frame 1')">
+      <input type="button" value="Después" onclick="Jmol.script(jmolApplet0, 'frame 11')">
+    </div>
+    <div class="ep-controles" id="epC_plano" style="display:none">
+      <input type="button" id="epF_f1" value="Forma 1: C=O" onclick="cambiarForma('f1')">
+      <input type="button" id="epF_f2" value="Forma 2: C=N⁺" onclick="cambiarForma('f2')">
+      <input type="button" id="epF_hibrido" value="Híbrido" onclick="cambiarForma('hibrido')">
+    </div>
+    <div id="epC_phipsi" style="display:none">
+      <div class="ep-deslizador"><label for="epFi" class="ep-fi"><b>φ</b> (N–Cα)</label><input type="range" id="epFi" min="-180" max="180" step="5" value="180" oninput="girar(this.value, psi)"><b id="epFiValor" class="ep-fi">180°</b></div>
+      <div class="ep-deslizador"><label for="epPsi" class="ep-psi"><b>ψ</b> (Cα–C)</label><input type="range" id="epPsi" min="-180" max="180" step="5" value="180" oninput="girar(fi, this.value)"><b id="epPsiValor" class="ep-psi">180°</b></div>
+      <div class="ep-controles">
+        <input type="button" value="Extendida" onclick="girar(180, 180)">
+        <input type="button" value="Hélice α" onclick="girar(-57, -47)">
+        <input type="button" value="Hoja β" onclick="girar(-139, 135)">
+      </div>
+    </div>
+    <div class="ep-controles">
+      <label><input type="checkbox" id="epRotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+    </div>
+    <div class="ep-estado" id="epEstado"></div>
+    <script>estado();</script>
+  </div>
+
+  <div class="ep-texto">
+    <h2>1. La formación del enlace peptídico</h2>
+    <p>El enlace peptídico se forma por condensación: el grupo carboxilo (–COOH) de un aminoácido reacciona con el grupo amino (–NH<sub>2</sub>) de otro y se libera una molécula de agua. En el visor, dos alaninas forman el dipéptido alanil-alanina (Ala-Ala). Para mostrar la reacción, los aminoácidos se representan sin carga; a pH fisiológico, los extremos del dipéptido están ionizados (–NH<sub>3</sub><sup>+</sup> y –COO<sup>−</sup>).</p>
+    <p>En agua, la reacción directa es desfavorable: lo que tiende a ocurrir es la hidrólisis del enlace. En la célula, los enlaces peptídicos se forman en el <a href="ribosoma.htm">ribosoma</a>, a partir de aminoácidos activados, unidos a su tRNA por las <a href="tRNASintetasas.htm">aminoacil-tRNA sintetasas</a>.</p>
+    <p>Una cadena de aminoácidos unidos así tiene dos extremos distintos: el extremo amino (N-terminal), con el grupo amino libre, y el extremo carboxilo (C-terminal). Las secuencias se escriben del extremo N al C: Ala-Gly no es el mismo péptido que Gly-Ala.</p>
+
+    <h2>2. Carácter parcial de doble enlace</h2>
+    <figure class="ep-figura">
+      <img src="images/peptido/resonancia.svg" alt="Formas de resonancia del enlace peptídico: con doble enlace C=O y enlace sencillo C–N, y con enlace sencillo C–O negativo y doble enlace C=N positivo">
+      <figcaption>Las dos formas de resonancia del enlace peptídico. El enlace C–N (en violeta) es sencillo en la primera y doble en la segunda.</figcaption>
+    </figure>
+    <p>El par de electrones no compartido del N se deslocaliza hacia el grupo carbonilo. El enlace peptídico real es un híbrido de dos formas de resonancia, y el enlace C–N tiene carácter parcial de doble enlace. Por eso:</p>
+    <ul>
+      <li>Es más corto que un enlace C–N sencillo. En el modelo mide 1,33 Å, frente a 1,46 Å del enlace sencillo N–Cα del mismo residuo.</li>
+      <li>No puede girar libremente. Como en el doble enlace del <a href="Configuracion-Conformacion.htm">2-buteno</a>, los seis átomos Cα, C, O, N, H y Cα quedan en un mismo plano, el plano peptídico (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.37.4.205">Pauling, Corey y Branson, 1951</a>).</li>
+      <li>Es polar: el O tiene una carga parcial negativa y el N una carga parcial positiva. El C=O y el N–H de los enlaces peptídicos forman los puentes de hidrógeno de la <a href="proteinas/helicealfa.htm">hélice α</a> y de la <a href="proteinas/hojabeta.htm">hoja β</a>.</li>
+    </ul>
+    <p>Casi todos los enlaces peptídicos de las proteínas están en configuración <b>trans</b>, con los dos Cα a lados opuestos del enlace C–N, como en el visor. En la configuración cis, las cadenas laterales de los dos residuos chocarían. La excepción son los enlaces que preceden a una prolina, que pueden estar en cis.</p>
+
+    <h2>3. Los ángulos de torsión φ y ψ</h2>
+    <p>La cadena principal de una proteína es una sucesión de planos peptídicos rígidos unidos por los carbonos α. Cada residuo solo puede girar alrededor de dos enlaces sencillos, a los lados de su Cα:</p>
+    <div class="ep-tabla-caja">
+    <table class="ep-tabla">
+      <tr><th>Ángulo</th><th>Enlace</th><th>Átomos que lo definen</th></tr>
+      <tr><td class="ep-fi"><b>φ (fi)</b></td><td>N–Cα</td><td>C<sub>i−1</sub> – N – Cα – C</td></tr>
+      <tr><td class="ep-psi"><b>ψ (psi)</b></td><td>Cα–C</td><td>N – Cα – C – N<sub>i+1</sub></td></tr>
+      <tr><td><b>ω (omega)</b></td><td>C–N (peptídico)</td><td>Cα – C – N – Cα<sub>i+1</sub>; vale 180° en el enlace trans</td></tr>
+    </table>
+    </div>
+    <p>Con φ = ψ = 180°, la cadena está totalmente extendida y los dos planos peptídicos coinciden. La conformación de la cadena principal queda definida por los pares de valores (φ, ψ) de todos sus residuos. Pero no todas las combinaciones son posibles: muchas acercan demasiado los átomos de dos planos vecinos o de la cadena lateral. Las combinaciones permitidas se representan en el diagrama de Ramachandran (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(63)80023-6">Ramachandran y col., 1963</a>), que se explica en la página <a href="Ramachandran.htm">Ramachandran</a>.</p>
+
+    <div class="ep-fijate">
+      <b>Fíjate en el visor</b>
+      <ul>
+        <li>En el paso 2, compara la longitud del enlace C–N peptídico con la del N–Cα y la del C=O, y cambia entre las formas de resonancia.</li>
+        <li>En el paso 3, mueve φ y ψ: cada plano gira entero, como un bloque, y sus seis átomos nunca salen de él.</li>
+        <li>Pulsa «Hélice α» y «Hoja β»: con dos ángulos por residuo se pasa de una estructura secundaria a otra.</li>
+      </ul>
+    </div>
+
+    <h2>Referencias</h2>
+    <ul class="ep-ref">
+      <li>Engh RA, Huber R. (1991). Accurate bond and angle parameters for X-ray protein structure refinement. <i>Acta Crystallogr A</i> 47: 392–400. <a target="_blank" rel="noopener" href="https://doi.org/10.1107/S0108767391001071">https://doi.org/10.1107/S0108767391001071</a>. Geometría de los modelos.</li>
+      <li>Pauling L, Corey RB, Branson HR. (1951). The structure of proteins: two hydrogen-bonded helical configurations of the polypeptide chain. <i>Proc Natl Acad Sci USA</i> 37: 205–211. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.37.4.205">https://doi.org/10.1073/pnas.37.4.205</a></li>
+      <li>Ramachandran GN, Ramakrishnan C, Sasisekharan V. (1963). Stereochemistry of polypeptide chain configurations. <i>J Mol Biol</i> 7: 95–99. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(63)80023-6">https://doi.org/10.1016/S0022-2836(63)80023-6</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

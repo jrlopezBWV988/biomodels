@@ -174,6 +174,18 @@ table.ep-tabla th { background:#e8eef3; }
 		psi: " <b>Vista a lo largo de Cα→C:</b> el Cα de la Ala 2 tapa a su C. ψ es el ángulo entre el enlace Cα–N (delante, hacia arriba) y el enlace C–N de la Ala 3 (detrás); los dos N llevan halo."
 	};
 	function mirar(v) { vista = v; Jmol.script(jmolApplet0, "spin off; " + VISTA[v]); document.getElementById("epRotacion").checked = false; estado(); }
+	// Botones bajo las proyecciones de Newman: ponen la trialanina como en el esquema (φ = −90°, ψ = +150°)
+	// y la miran a lo largo del enlace. Si hace falta, cargan antes el paso 3 y esperan a que esté el modelo.
+	function esquema(v) {
+		if (paso !== "phipsi") cambiarPaso("phipsi");
+		var intentos = 0;
+		(function aplicar() {
+			var listo = String(Jmol.evaluateVar(jmolApplet0, "_modelFile")).indexOf("phipsi") >= 0 && +Jmol.evaluateVar(jmolApplet0, "{*}.size") === 33;
+			if (!listo && ++intentos < 50) { setTimeout(aplicar, 200); return; }
+			girar(-90, 150); mirar(v);
+			if (window.innerWidth < 800) document.getElementById("epVisor").scrollIntoView({ behavior: "smooth", block: "start" });
+		})();
+	}
 	function cambiarForma(f) { forma = f; Jmol.script(jmolApplet0, enlaces()); estado(); }
 	function reproducir() { Jmol.script(jmolApplet0, "frame 1; delay 0.6; frame play"); }
 	// --- giros de φ y ψ: se gira el grupo de un extremo y se comprueba el ángulo medido ---
@@ -217,7 +229,7 @@ table.ep-tabla th { background:#e8eef3; }
       <input type="button" id="epP_plano" value="2. Plano peptídico" onclick="cambiarPaso('plano')">
       <input type="button" id="epP_phipsi" value="3. Ángulos φ y ψ" onclick="cambiarPaso('phipsi')">
     </div>
-    <div class="ep-visor">
+    <div class="ep-visor" id="epVisor">
     <script>
       jmolInitialize("jsmol/js");
       jmolSetParameter("UseCommandThread", "true");
@@ -288,8 +300,12 @@ table.ep-tabla th { background:#e8eef3; }
     <p>φ y ψ son ángulos de torsión, o diedros. Para medirlos se mira a lo largo del enlace que gira, de modo que el átomo de delante tapa al de detrás (proyección de Newman). El ángulo es el que forman, en esa vista, un enlace del átomo de delante y uno del átomo de detrás, los de la tabla. Por convenio (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00820a001">IUPAC-IUB, 1970</a>), es positivo si el enlace de delante tiene que girar en el sentido de las agujas del reloj para tapar al de detrás, y negativo si tiene que girar en sentido contrario; va de −180° a +180°. Con 180°, los dos enlaces quedan en lados opuestos; con 0°, uno tapa al otro.</p>
     <figure class="ep-figura">
       <img src="images/peptido/newman.svg" alt="Proyecciones de Newman de los ángulos φ (mirando de N a Cα, φ = −90°) y ψ (mirando de Cα a C, ψ = +150°), con el arco que va del enlace de delante al de detrás">
-      <figcaption>Proyecciones de Newman de la Ala 2. El punto es el átomo de delante (N para φ, Cα para ψ) y el círculo, el de detrás. Los enlaces de color son los que definen el ángulo. La flecha va del enlace de delante al de detrás: en sentido antihorario el ángulo es negativo (φ = −90°) y en sentido horario, positivo (ψ = +150°). En el visor, los botones «Mirar por N→Cα» y «Mirar por Cα→C» muestran estas mismas vistas.</figcaption>
+      <figcaption>Proyecciones de Newman de la Ala 2. El punto es el átomo de delante (N para φ, Cα para ψ) y el círculo, el de detrás. Los enlaces de color son los que definen el ángulo. La flecha va del enlace de delante al de detrás: en sentido antihorario el ángulo es negativo (φ = −90°) y en sentido horario, positivo (ψ = +150°). Los botones de debajo colocan la trialanina del visor como en cada esquema (φ = −90°, ψ = +150°) y la miran a lo largo del enlace.</figcaption>
     </figure>
+    <div class="ep-controles ep-esquema">
+      <input type="button" value="Ver como el esquema de φ" onclick="esquema('fi')">
+      <input type="button" value="Ver como el esquema de ψ" onclick="esquema('psi')">
+    </div>
     <p>Con φ = ψ = 180°, la cadena está totalmente extendida y los dos planos peptídicos coinciden. La conformación de la cadena principal queda definida por los pares de valores (φ, ψ) de todos sus residuos. Pero no todas las combinaciones son posibles: muchas acercan demasiado los átomos de dos planos vecinos o de la cadena lateral. Las combinaciones permitidas se representan en el diagrama de Ramachandran (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(63)80023-6">Ramachandran y col., 1963</a>), que se explica en la página <a href="Ramachandran.htm">Ramachandran</a>.</p>
 
     <div class="ep-fijate">

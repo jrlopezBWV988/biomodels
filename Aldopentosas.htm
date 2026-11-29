@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/glucidos.css?v=20261129.1">
 <script src="js/marco.js?v=20261127.2"></script>
 
 <title>Aldopentosas en 3D: ribosa, arabinosa, xilosa y lixosa | Atlas de estructuras</title>
@@ -24,18 +25,16 @@
 <body>
 <h1 class="solo-lectores">Aldopentosas en 3D: ribosa, arabinosa, xilosa y lixosa</h1>
 <font face="Tahoma">
-<TABLE border="0" cellspacing="5">
+<TABLE class="gl-tabla" border="0" cellspacing="5">
 <TR>
 	<TD>
-	<CENTER>
-	<form>
+	<div class="visor-gl">
 	<script>
 		  jmolInitialize("./jsmol/js");
 		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(350, "load ./pdb/glucidos/D-Ribosa.mol; cpk on; background aliceblue;reset;center {0.4826999999999999 -0.022749999999999937 0.10675000000000001}; rotate z 89.65; rotate y 49.44; rotate z 177.13; zoom 110.36; translate x -0.57; translate y 1.43; set rotationRadius 6.22");
-		  jmolBr();
+		  jmolApplet(["100%","100%"], "load ./pdb/glucidos/D-Ribosa.mol; cpk on; background aliceblue;reset;center {0.4826999999999999 -0.022749999999999937 0.10675000000000001}; rotate z 89.65; rotate y 49.44; rotate z 177.13; zoom 110.36; translate x -0.57; translate y 1.43; set rotationRadius 6.22");
 	</script>
-	</form></CENTER>
+	</div>
 	</TD>
 	<TD valign=center>
 		<script>
@@ -47,7 +46,7 @@
 			]);
 		</script>
 		<P>
-		Las <FONT COLOR="#6633CC"><B><u><i>Aldopentosas</i>s</u></b></FONT> tienen tres carbonos asimetricos, que determinan la existencia de 8 isomeros posibles (2<sup>#C asimetricos</sup>).
+		Las <FONT COLOR="#6633CC"><B><u><i>Aldopentosas</i></u></b></FONT> tienen tres carbonos asimetricos, que determinan la existencia de 8 isomeros posibles (2<sup>#C asimetricos</sup>).
 		<Br>
 		<i>En esta p&aacute;gina se muestran los 4 de la serie D (definida por la configuraci&oacute;n del C4).</i>
 		<p>
@@ -74,9 +73,9 @@
 			jmolButton("select *; colour cpk; spacefill 25%", "x");
 		</script>
 		) 
-		podr&iacute;a parecer que se trata de la D-Xilosa,<Br>  
+		podr&iacute;a parecer que se trata de la D-Xilosa,<br class="br-ancho">  
 		<b><i>pero eso ser&iacute;a interpretar erroneamente las proyecciones de Fisher.</i></b><Br>
-		Puede rotar los carbonos asim&eacute;tricos, uno a uno, de cada uno de los is&oacute;meros y comprobar que la disposici&oacute;n <Br>
+		Puede rotar los carbonos asim&eacute;tricos, uno a uno, de cada uno de los is&oacute;meros y comprobar que la disposici&oacute;n <br class="br-ancho">
 		espacial en cada caso es la que viene definida por la proyecci&oacute;n de Fisher correspondiente.<Br>
 		</FONT>
 		<p>
@@ -87,7 +86,7 @@
 </TR>
 </table>
 <b><i><font color="#FF373B">Proyecciones de Fisher:</font></i></b>
-<table border="1" cellspacing="2" width="800">
+<table class="gl-fischer" border="1" cellspacing="2" width="800">
 <tr valign="center">
 	<td style="border-color : #333300 #333300 #333300 #333300; border-style: solid;" colspan="8">
 	<FONT SIZE="-1"><i>

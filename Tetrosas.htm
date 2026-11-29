@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/glucidos.css?v=20261129.1">
 <script src="js/marco.js?v=20261127.2"></script>
 
 <link rel="stylesheet" type="text/css" href="biomodels.css">
@@ -65,7 +66,7 @@ function cargarAldo(sel) {
 <body>
 <h1 class="solo-lectores">Tetrosas en 3D: eritrosa, treosa y eritrulosa</h1>
 <font face="Tahoma">
-<TABLE border="0" cellspacing="5">
+<TABLE class="gl-tabla" border="0" cellspacing="5">
 <TR valign="top">
 	<TD align="center">
 	<b>Aldotetrosas</b><br>
@@ -73,12 +74,12 @@ function cargarAldo(sel) {
 		<option value="D-Eritrosa" selected>D-Eritrosa</option>
 		<option value="D-Treosa">D-Treosa</option>
 	</select>
-	<div id="JmolDiv_Aldo" style="width:350px; height:350px;"></div>
+	<div id="JmolDiv_Aldo" class="visor-gl"></div>
 	</TD>
 	<TD align="center">
 	<b>Cetotetrosa</b><br>
 	<span style="display:inline-block;padding:2px 0;">D-Eritrulosa</span>
-	<div id="JmolDiv_Ceto" style="width:350px; height:350px;"></div>
+	<div id="JmolDiv_Ceto" class="visor-gl"></div>
 	</TD>
 	<TD valign="center" align="left" style="text-align:left;">
 		<P>
@@ -101,7 +102,7 @@ function cargarAldo(sel) {
 </TR>
 </TABLE>
 <b><i><font color="#FF373B">Proyecciones de Fisher:</font></i></b>
-<table border="1" cellspacing="2" width="800">
+<table class="gl-fischer" border="1" cellspacing="2" width="800">
 <tr valign="center">
 	<td style="border-color : #333300 #333300 #333300 #333300; border-style: solid;" colspan="8">
 	<FONT SIZE="-1"><i>

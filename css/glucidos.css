@@ -1,0 +1,42 @@
+/* Páginas de monosacáridos (triosas, tetrosas, pentosas y hexosas):
+   visores de 350 px en pantallas anchas y diseño en una columna en el móvil */
+.visor-gl { width: 350px; height: 350px; margin: 0 auto; }
+
+@media (max-width: 759px) {
+	/* Las tablas de maquetación pasan a ser bloques, uno debajo de otro */
+	table.gl-tabla, table.gl-tabla > tbody, table.gl-tabla > tbody > tr, table.gl-tabla > tbody > tr > td,
+	table.gl-fischer, table.gl-fischer > tbody, table.gl-fischer > tbody > tr, table.gl-fischer > tbody > tr > td {
+		display: block; box-sizing: border-box; width: 100% !important; max-width: 100%;
+	}
+	table.gl-tabla > tbody > tr > td { padding: 6px 0; }
+	/* El visor ocupa el ancho disponible (hasta 350 px) y sigue siendo cuadrado */
+	.visor-gl { width: min(350px, 100%) !important; height: auto !important; aspect-ratio: 1 / 1; }
+	/* Proyecciones de Fischer: en filas de tres, sin desbordar la pantalla */
+	table.gl-fischer { border: 0; }
+	table.gl-fischer > tbody > tr + tr { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 6px; }
+	table.gl-fischer > tbody > tr + tr > td { width: calc(33.33% - 4px) !important; min-width: 96px; padding: 4px; text-align: center; }
+	table.gl-fischer > tbody > tr + tr > td img { width: 100% !important; max-width: 100px !important; height: auto; }
+	/* Los botones se ajustan a la anchura de la pantalla */
+	table.gl-tabla input[type="button"], table.gl-tabla select { max-width: 100%; white-space: normal; }
+
+	/* Triosas: cada molécula con sus botones justo encima de su visor */
+	table.gl-triosas > tbody { display: flex; flex-direction: column; }
+	table.gl-triosas > tbody > tr { display: contents; }
+	table.gl-triosas > tbody > tr:nth-child(1) > td:nth-child(1) { order: 1; }
+	table.gl-triosas > tbody > tr:nth-child(2) > td:nth-child(1) { order: 2; }
+	table.gl-triosas > tbody > tr:nth-child(1) > td:nth-child(2) { order: 3; }
+	table.gl-triosas > tbody > tr:nth-child(2) > td:nth-child(2) { order: 4; }
+	table.gl-triosas > tbody > tr:nth-child(3) > td:nth-child(1) { order: 5; }
+	table.gl-triosas > tbody > tr:nth-child(1) > td:nth-child(3) { order: 6; }
+	table.gl-triosas > tbody > tr:nth-child(2) > td:nth-child(3) { order: 7; }
+	table.gl-triosas > tbody > tr:nth-child(3) > td:nth-child(2) { order: 8; }
+	table.gl-triosas { border: 0; }
+	table.gl-triosas > tbody > tr > td { border: 0; }
+	table.gl-triosas > tbody > tr:nth-child(1) > td { padding-top: 14px; border-top: 1px solid var(--line, #dbe2e9); overflow: hidden; }
+}
+@media (max-width: 759px) {
+	/* Saltos de línea a mitad de frase, pensados para la columna de escritorio */
+	br.br-ancho { display: none; }
+	/* Los nombres de las proyecciones de Fischer no se parten */
+	table.gl-fischer a { white-space: nowrap; }
+}

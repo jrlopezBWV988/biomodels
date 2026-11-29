@@ -41,6 +41,12 @@ table.cc-resumen th { background:#e8eef3; }
   .cc-fila { grid-template-columns:1fr; }
   .cc-visor { height:290px; }
 }
+@media (max-width:640px) {
+  /* Tablas resumen: letra algo menor y palabras partidas con guion para que quepan en la pantalla */
+  table.cc-resumen { font-size:0.85em; width:100%; }
+  table.cc-resumen th, table.cc-resumen td { padding:4px 5px; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:anywhere; }
+  .referencias li { overflow-wrap:anywhere; }
+}
 </style>
 <script type="text/javascript">
 // Los visores se crean con su nombre como cadena; JSmol los guarda en window[nombre].

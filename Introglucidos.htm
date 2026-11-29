@@ -16,11 +16,26 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* En el móvil, la figura se divide en dos (aldosas y cetosas), una debajo de otra, para que se lea */
+.figura-movil { display: none; }
+@media (max-width: 759px) {
+	.figura-completa { display: none !important; }
+	.figura-movil { display: block; }
+	.figura-movil img { display: block; width: 100%; height: auto; margin: 0 0 12px; }
+	.nota-figura { font-size: .85em; color: var(--muted); margin: 0; }
+}
+</style>
 </HEAD>
 <body>
 <h1 class="solo-lectores">Monosacáridos: aldosas y cetosas</h1>
 <font face="Tahoma">
 <p class="descripcion-pagina">Los monosacáridos se clasifican en aldosas y cetosas según tengan un grupo aldehído o cetona, y por su número de carbonos. Desde el menú superior se accede a los modelos 3D interactivos de triosas, tetrosas, aldopentosas, aldohexosas, cetopentosas y cetohexosas, con sus carbonos asimétricos señalados, y las formas cíclicas (piranosas y furanosas, anómeros &alpha; y &beta;).</p>
-<img src="./pdb/glucidos/Carbohidratos.png" width="75%" style="display:block" alt="Aldosas y cetosas: isómeros ópticos de la serie D, de triosas a hexosas, con enantiómeros y epímeros">
+<img class="figura-completa" src="./pdb/glucidos/Carbohidratos.png" width="75%" style="display:block" alt="Aldosas y cetosas: isómeros ópticos de la serie D, de triosas a hexosas, con enantiómeros y epímeros">
+<div class="figura-movil">
+<a href="./pdb/glucidos/Carbohidratos.png"><img src="./pdb/glucidos/Carbohidratos-aldosas.png" alt="Aldosas: isómeros ópticos de la serie D, de triosas a hexosas, con enantiómeros y epímeros" loading="lazy"></a>
+<a href="./pdb/glucidos/Carbohidratos.png"><img src="./pdb/glucidos/Carbohidratos-cetosas.png" alt="Cetosas: isómeros ópticos de la serie D, de triosas a hexosas" loading="lazy"></a>
+<p class="nota-figura">Toca la figura para verla completa y ampliarla.</p>
+</div>
 </BODY>
 </HTML>

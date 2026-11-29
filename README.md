@@ -22,6 +22,7 @@ Autor y mantenimiento: José Ramón López López, Bioquímica y Biología Molec
 - `pdb/`: coordenadas moleculares (`.pdb.gz`, `.mol`, `.cif`) e imágenes de glúcidos.
 - `jsmol/`: biblioteca JSmol 16.5.7 (`JSmol.min.js`, `js/Jmol2.js` y `j2s/`). Todas las páginas usan el árbol completo `jsmol/j2s`; `js/Jmol2.js` incluye un ajuste local para que `jmolInitialize("…/jsmol/js")` apunte a él.
 - `css/moderno.css`: hoja de estilo común; se carga en todas las páginas.
+- `css/glucidos.css`: estilos de las páginas de monosacáridos (triosas, tetrosas, pentosas y hexosas); en el móvil pasan a una columna, con visores cuadrados al ancho de la pantalla.
 - `js/marco.js`: genera el índice lateral, los submenús de glúcidos, hemoglobina e inmunoglobulinas y el resaltado de la página activa, el botón de la visita guiada (en todas las páginas) y, en las páginas con modelos JSmol, el botón del ratón (junto al escudo de la UVa en el índice; en el móvil, a la derecha de la barra «Índice») que abre una ventana con el uso del ratón; el texto de esa ventana está en la lista `AYUDA_RATON`. Para añadir o cambiar un enlace del índice, se edita la lista `MENU` (o `SUBMENUS`) de este archivo.
 - `images/`: logotipos y fotografía.
 - `sitemap.xml`: lista de las páginas de contenido para los buscadores (se envía desde Google Search Console). Al añadir una página nueva, se añade también aquí.

@@ -14,101 +14,154 @@
 <meta property="og:url" content="https://biomodels.es/proteinas/TyR.htm">
 <meta property="og:locale" content="es_ES">
 <style>
-.tyr {
-	display: grid;
-	grid-template-columns: 422px minmax(170px, 210px) 422px;
-	column-gap: 24px;
-	row-gap: 28px;
-	align-items: start;
-	width: max-content;
-	max-width: 100%;
+.tr-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.tr-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+/* Visor (con sus controles) a la izquierda y texto a la derecha; una sola columna en el móvil */
+.tr-fila { display:grid; grid-template-columns:minmax(300px, 500px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.tr-columna-visor { min-width:0; }
+.tr-etiqueta { display:block; font-size:1.1em; font-weight:600; color:var(--ink); margin:0 0 4px; }
+.tr-menu { width:100%; font-size:1rem; padding:7px 10px; margin:0 0 8px; }
+.tr-visor { width:100%; aspect-ratio:1 / 1; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.tr-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.tr-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.tr-controles input[type="button"] { margin:0 !important; }
+.tr-controles input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.tr-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+#trAnimar { font-weight:700; }
+.tr-subtitulo { font-size:.95em; font-weight:600; color:var(--muted); margin:12px 0 0; }
+.tr-estado { border:1px solid #c9d3dc; background:#fff; padding:8px 12px; margin:8px 0; font-size:.95em; line-height:1.5; min-height:4.5em; }
+.tr-texto { min-width:0; }
+.tr-texto p { margin:0 0 10px; line-height:1.55; }
+.tr-texto h2 { font-size:1.2rem; margin:18px 0 6px; color:var(--title); }
+.tr-texto h2:first-child { margin-top:0; }
+.tr-figura { margin:6px 0 12px; }
+.tr-figura img { width:100%; max-width:560px; height:auto; background:#fff; border:1px solid #d5dde4; border-radius:6px; padding:6px; box-sizing:border-box; }
+.tr-figura figcaption { font-size:.88em; color:var(--muted); margin-top:4px; }
+table.tr-tabla { border-collapse:collapse; margin:6px 0 10px; font-size:.95em; }
+table.tr-tabla th, table.tr-tabla td { border:1px solid #9aa7b2; padding:4px 8px; text-align:left; vertical-align:top; }
+table.tr-tabla th { background:#e8eef3; }
+.tr-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.tr-fijate ul { margin:6px 0 0; padding-left:20px; }
+.tr-fijate li { margin:4px 0; line-height:1.5; }
+.tr-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; }
+.tr-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+@media (max-width:860px) {
+  .tr-fila { grid-template-columns:minmax(0, 1fr); gap:18px; }
+  .tr-columna-visor { width:100%; max-width:520px; margin:0 auto; }
 }
-.tyr-visor { text-align: center; }
-.tyr-visor h2 {
-	margin: 0 0 10px;
-	font-size: 26px;
-	font-weight: 500;
-	color: var(--ink);
+@media (max-width:640px) {
+  .tr-titulo { font-size:1.3rem; }
+  table.tr-tabla { font-size:.88em; }
+  table.tr-tabla th, table.tr-tabla td { padding:4px 5px; }
 }
-.tyr-centro {
-	align-self: center;
-	margin-top: 44px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 14px;
-}
-.tyr-botones {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 6px;
-	padding: 18px 14px;
-	background: var(--surface-soft);
-	border-radius: var(--radius);
-	width: 100%;
-	box-sizing: border-box;
-}
-.tyr-botones input[type="button"] { margin: 3px 0; min-width: 140px; }
-#botonRotacion, #botonInicial { min-width: 140px; margin: 0; }
-#botonRotacion.activo { background: var(--accent); border-color: var(--accent); color: #fff; }
-.tyr-puentes { grid-column: 1; }
-.tyr-equilibrio { grid-column: 2 / 4; align-self: center; text-align: center; }
-.tyr-puentes img { width: 100%; }
-.tyr-equilibrio img { width: 100%; max-width: 560px; }
 </style>
 <script src="../jsmol/JSmol.min.js?v=20261113"></script>
 <script src="../jsmol/js/Jmol2.js?v=20261113b"></script>
 <script>
-	// Colores de las cadenas (los mismos que el esquema de los puentes salinos)
-	// A = alfa1, B = beta1, C = alfa2, D = beta2
-	var colorCadenas = "select protein and :A; color [0,204,255]; "
-		+ "select protein and :B; color [255,0,0]; "
-		+ "select protein and :C; color [0,0,255]; "
-		+ "select protein and :D; color [255,102,0]; ";
+	// hemoglobina_TR.pdb.gz contiene 13 modelos:
+	//   1.1 = forma T (desoxihemoglobina, PDB 1A3N) y 1.11 = forma R (oxihemoglobina, PDB 1HHO, con O2),
+	//   superpuestas por los Calfa del dímero alfa1beta1 (cadenas A y B), que sirve de referencia fija;
+	//   1.2-1.10 = interpolación lineal entre las dos (esqueleto, hemos y residuos de los puentes salinos);
+	//   1.12 y 1.13 = trazas de Calfa de T y de R, que se muestran detrás como referencia.
+	// Cadenas: A = alfa1, B = beta1, C = alfa2, D = beta2.
+	var MORF = "(not (*/1.12 or */1.13))";
+	var colorCadenas = "select " + MORF + " and :A; color [0,204,255]; "
+		+ "select " + MORF + " and :B; color [255,0,0]; "
+		+ "select " + MORF + " and :C; color [0,0,255]; "
+		+ "select " + MORF + " and :D; color [255,102,0]; ";
+	// Trazas de referencia: finas, grises y translúcidas
+	var estiloReferencia = "select */1.12 or */1.13; spacefill off; wireframe off; cartoon off; trace 0.25; color translucent 0.55 [120,120,120]; ";
+	var estiloInicial = "measure delete; select *; spacefill off; wireframe off; backbone off; cartoon off; trace off; "
+		+ "select " + MORF + "; cartoon on; " + colorCadenas
+		+ "select " + MORF + " and hem; cartoon off; spacefill on; color cpk; "
+		+ estiloReferencia + "select none; ";
+	var orientacion = "moveto 0.0 {16 688 -725 179.36} 120.0 -2.86 0.24 {15.081 1.9395 13.5805} 38.176178644424915 {0 0 0} 0 0 0 3.0 0.0 0.0; ";
+	var ajustes = "background aliceblue; set spinX 0; set spinY 30; set spinZ 0; set spinFps 30; "
+		+ "set measurementUnits angstroms; font measures 15 bold; set defaultDistanceLabel '%0.1VALUE Å'; color measures [60,60,60]; ";
 
-	// Representación inicial: cartoon coloreado por cadenas y grupos hemo en esferas
-	var estiloInicial = "select *; spacefill off; wireframe off; backbone off; cartoon on; "
-		+ colorCadenas
-		+ "select hem; cartoon off; spacefill on; color cpk; select none; ";
+	// Puentes salinos de la forma T (los ocho del esquema, por pares simétricos).
+	// "pares" son los átomos cuya distancia se mide en cada modelo.
+	var PUENTES = [
+		{ residuos: "(:B or :D) and (146 or 94)",
+		  pares: [[":B and 146 and *.NE2", ":B and 94 and *.OD1"], [":D and 146 and *.NE2", ":D and 94 and *.OD1"]],
+		  texto: "<b>His146–Asp94, dentro de cada cadena &beta;.</b> El imidazol de la His146 (C-terminal) se une al carboxilato del Asp94 de su misma cadena: 2,7–2,8 Å en la forma T y unos 12,5 Å en la R." },
+		{ residuos: "((:B or :D) and 146) or ((:A or :C) and 40)",
+		  pares: [[":D and 146 and *.OXT", ":A and 40 and *.NZ"], [":B and 146 and *.OXT", ":C and 40 and *.NZ"]],
+		  texto: "<b>His146 (&beta;) – Lys40 (&alpha;), entre dímeros.</b> El carboxilo terminal de la His146 de &beta;2 se une a la Lys40 de &alpha;1 (y el de &beta;1 a la de &alpha;2): 2,7 Å en T y unos 13 Å en R." },
+		{ residuos: "(:A or :C) and (141 or 126)",
+		  pares: [[":A and 141 and *.NH1", ":C and 126 and *.OD2"], [":C and 141 and *.NH1", ":A and 126 and *.OD2"]],
+		  texto: "<b>Arg141 – Asp126, entre las dos cadenas &alpha;.</b> La guanidina de la Arg141 (C-terminal) de &alpha;1 se une al Asp126 de &alpha;2, y viceversa: 2,7–2,8 Å en T y unos 9 Å en R." },
+		{ residuos: "(:A or :C) and (141 or 1)",
+		  pares: [],
+		  texto: "<b>Arg141 – Val1, entre las dos cadenas &alpha;.</b> El carboxilo terminal de la Arg141 de cada &alpha; interacciona con el grupo amino de la Val1 de la otra &alpha; a través de un ion cloruro (que no está en el modelo); por eso no se marca la distancia." }
+	];
+	function medidas(pares) {
+		var cmd = "";
+		for (var m = 1; m <= 11; m++)
+			for (var i = 0; i < pares.length; i++)
+				cmd += "measure (" + pares[i][0] + " and */1." + m + ") (" + pares[i][1] + " and */1." + m + "); ";
+		return cmd;
+	}
 
-	// Orientaciones establecidas en los estados de JSmol (Forma T y Forma R)
-	var orientacionT = "moveto 0.0 {16 688 -725 179.36} 120.0 -2.86 0.24 {15.081 1.9395 13.5805} 38.176178644424915 {0 0 0} 0 0 0 3.0 0.0 0.0; ";
-	var orientacionR = "moveto 0.0 {-998 56 17 85.67} 120.0 0.0 0.0 {1.1105 0.0175 -0.1725} 37.72741976093302 {0 0 0} 0 0 0 3.0 0.0 0.0; ";
+	var forma = "T";      // conformación elegida en el desplegable
+	var animando = false;
+	var puenteActual = -1;
+	function referencia() {
+		var r = document.getElementById("trReferencia");
+		if (r && !r.checked) return "set backgroundModel 0; ";
+		return "set backgroundModel " + (forma === "T" ? "1.13" : "1.12") + "; ";
+	}
+	function marco() { return forma === "T" ? "frame 1.1; " : "frame 1.11; "; }
 
-	var ajustes = "background aliceblue; restrict not (solvent or PO4); set spinX 0; set spinY 30; set spinZ 0; set spinFps 30; ";
+	var ESTADO = {
+		T: "<b>Forma T (desoxihemoglobina, PDB 1A3N).</b> Sin O<sub>2</sub>. La traza gris es la forma R, superpuesta por el dímero &alpha;1&beta;1 (azul claro y rojo): compara la posición del dímero &alpha;2&beta;2 (azul oscuro y naranja).",
+		R: "<b>Forma R (oxihemoglobina, PDB 1HHO).</b> Con O<sub>2</sub> en los cuatro hemos. La traza gris es la forma T: el dímero &alpha;1&beta;1 coincide y el &alpha;2&beta;2 ha girado unos 13° respecto a él.",
+		anim: "<b>Transición T &rarr; R &rarr; T.</b> El dímero &alpha;1&beta;1 queda fijo y el &alpha;2&beta;2 gira y se desliza sobre él. Los fotogramas intermedios son una interpolación entre las dos estructuras, no un camino medido."
+	};
+	function estado(html) { document.getElementById("trEstado").innerHTML = html; }
 
-	// Vista de un puente salino: esqueleto coloreado, residuos en esferas y hemo en varillas
-	function puente(seleccion) {
-		return "select *; spacefill off; wireframe off; cartoon off; backbone on; "
+	function cambiarForma(f) {
+		forma = f;
+		pararAnimacion(false);
+		Jmol.script(jmolApplet0, marco() + referencia());
+		estado(puenteActual >= 0 ? textoPuente(puenteActual) : ESTADO[forma]);
+	}
+	function textoPuente(i) {
+		return PUENTES[i].texto + " Ahora ves la forma " + forma + "; cambia de forma o anima la transición para ver cómo se rompe.";
+	}
+	function animar() {
+		if (animando) { pararAnimacion(true); return; }
+		animando = true;
+		var b = document.getElementById("trAnimar");
+		b.value = "■ Detener"; b.className = "activo";
+		Jmol.script(jmolApplet0, "set backgroundModel " + (document.getElementById("trReferencia").checked ? "1.12" : "0") + "; "
+			+ "frame 1.1; animation fps 6; frame range 1.1 1.11; animation mode palindrome 0.6 0.6; frame play; ");
+		estado(puenteActual >= 0 ? PUENTES[puenteActual].texto + " Observa cómo cambia la distancia durante la transición." : ESTADO.anim);
+	}
+	function pararAnimacion(actualizar) {
+		if (!animando) return;
+		animando = false;
+		var b = document.getElementById("trAnimar");
+		b.value = "▶ Animar la transición T ⇄ R"; b.className = "";
+		Jmol.script(jmolApplet0, "animation off; " + marco() + referencia());
+		if (actualizar) estado(puenteActual >= 0 ? textoPuente(puenteActual) : ESTADO[forma]);
+	}
+	function verPuente(i) {
+		puenteActual = i;
+		var p = PUENTES[i];
+		Jmol.script(jmolApplet0, "measure delete; select " + MORF + "; spacefill off; wireframe off; cartoon off; trace off; backbone 0.4; "
 			+ colorCadenas
-			+ "select " + seleccion + "; spacefill on; color cpk; "
-			+ "select hem; spacefill off; wireframe 100; color cpk; select none";
+			+ "select " + MORF + " and (" + p.residuos + "); spacefill on; color cpk; "
+			+ "select " + MORF + " and hem; spacefill off; wireframe 0.15; color cpk; "
+			+ estiloReferencia + "select none; " + medidas(p.pares));
+		estado(animando ? p.texto + " Observa cómo cambia la distancia durante la transición." : textoPuente(i));
 	}
-
-	// Envía el mismo comando a los dos visores
-	function ambos(cmd) {
-		Jmol.script(jmolApplet0, cmd);
-		Jmol.script(jmolApplet1, cmd);
-	}
-
-	// Activa o detiene la rotación en los dos visores a la vez
-	var girando = false;
-	function rotacion(boton) {
-		girando = !girando;
-		ambos(girando ? "spin on" : "spin off");
-		boton.value = girando ? "Detener rotación" : "Activar rotación";
-		boton.className = girando ? "activo" : "";
-	}
-
-	// Recupera en los dos visores la representación y la orientación iniciales
 	function vistaInicial() {
-		girando = false;
-		var boton = document.getElementById("botonRotacion");
-		boton.value = "Activar rotación";
-		boton.className = "";
-		Jmol.script(jmolApplet0, "spin off; " + estiloInicial + orientacionT);
-		Jmol.script(jmolApplet1, "spin off; " + estiloInicial + orientacionR);
+		pararAnimacion(false);
+		puenteActual = -1;
+		var r = document.getElementById("trRotacion"); if (r) r.checked = false;
+		Jmol.script(jmolApplet0, "spin off; " + estiloInicial + marco() + referencia() + orientacion);
+		estado(ESTADO[forma]);
 	}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -116,45 +169,82 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
-<h1 class="solo-lectores">Hemoglobina: formas tensa (T) y relajada (R) en 3D</h1>
-<div class="tyr">
+<h1 class="tr-titulo">Hemoglobina: el cambio conformacional entre las formas T y R</h1>
+<p class="tr-lead">La hemoglobina es un tetrámero de dos dímeros &alpha;&beta; (&alpha;1&beta;1 y &alpha;2&beta;2). Sin O<sub>2</sub> predomina la forma <b>tensa (T)</b>, de baja afinidad; con O<sub>2</sub>, la forma <b>relajada (R)</b>, de alta afinidad. El visor carga las dos estructuras superpuestas por el dímero &alpha;1&beta;1, que sirve de referencia fija: así se ve que el cambio consiste sobre todo en el giro de un dímero respecto al otro.</p>
 
-	<div class="tyr-visor">
-		<h2>Conformación T</h2>
-		<script>
-			jmolInitialize("../jsmol/js");
-			jmolSetParameter("UseCommandThread", "true");
-			jmolApplet(420, "load ../pdb/deoxyhemoglobina.pdb.gz; " + ajustes + estiloInicial + orientacionT);
-		</script>
-	</div>
+<div class="tr-fila">
+  <div class="tr-columna-visor">
+    <label class="tr-etiqueta" for="trForma">Conformación</label>
+    <select id="trForma" class="tr-menu" onchange="cambiarForma(this.value)">
+      <option value="T" selected>T: desoxihemoglobina (PDB 1A3N)</option>
+      <option value="R">R: oxihemoglobina (PDB 1HHO)</option>
+    </select>
+    <div class="tr-visor">
+    <script>
+      jmolInitialize("../jsmol/js");
+      jmolSetParameter("UseCommandThread", "true");
+      jmolApplet(["100%","100%"], "load ../pdb/hemoglobina_TR.pdb.gz; " + ajustes + estiloInicial + "frame 1.1; set backgroundModel 1.13; " + orientacion);
+    </script>
+    </div>
+    <div class="tr-controles">
+      <input type="button" id="trAnimar" value="▶ Animar la transición T ⇄ R" onclick="animar()">
+      <input type="button" value="Vista inicial" onclick="vistaInicial()">
+    </div>
+    <div class="tr-controles">
+      <label><input type="checkbox" id="trReferencia" checked onclick="if (!animando) Jmol.script(jmolApplet0, referencia()); else Jmol.script(jmolApplet0, 'set backgroundModel ' + (this.checked ? '1.12' : '0'))"> Traza de referencia (la otra forma)</label>
+      <label><input type="checkbox" id="trRotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+    </div>
+    <p class="tr-subtitulo">Puentes salinos de la forma T</p>
+    <div class="tr-controles">
+      <input type="button" value="His146–Asp94" onclick="verPuente(0)">
+      <input type="button" value="His146–Lys40" onclick="verPuente(1)">
+      <input type="button" value="Arg141–Asp126" onclick="verPuente(2)">
+      <input type="button" value="Arg141–Val1" onclick="verPuente(3)">
+    </div>
+    <div class="tr-estado" id="trEstado"><b>Forma T (desoxihemoglobina, PDB 1A3N).</b> Sin O<sub>2</sub>. La traza gris es la forma R, superpuesta por el dímero &alpha;1&beta;1 (azul claro y rojo): compara la posición del dímero &alpha;2&beta;2 (azul oscuro y naranja).</div>
+  </div>
 
-	<div class="tyr-centro">
-		<div class="tyr-botones">
-			<input type="button" value="His146-Lys40" onclick="ambos(puente('(his146 or lys40) and protein'))">
-			<input type="button" value="Asp94-His146" onclick="ambos(puente('(asp94 or his146) and (:B or :D)'))">
-			<input type="button" value="Asp126-Arg141" onclick="ambos(puente('(asp126 or arg141) and (:A or :C)'))">
-			<input type="button" value="Val1-Arg141" onclick="ambos(puente('(val1 or arg141) and (:A or :C)'))">
-		</div>
-		<input type="button" id="botonRotacion" value="Activar rotación" onclick="rotacion(this)">
-		<input type="button" id="botonInicial" value="Vista inicial" onclick="vistaInicial()">
-	</div>
+  <div class="tr-texto">
+    <h2>El equilibrio entre las formas T y R</h2>
+    <figure class="tr-figura">
+      <img src="../images/equilibrio_TR.png" alt="Equilibrio entre la desoxihemoglobina (forma tensa, baja afinidad) y la oxihemoglobina (forma relajada, alta afinidad)">
+    </figure>
+    <p>Las dos formas están en equilibrio. La unión del O<sub>2</sub> desplaza el equilibrio hacia la forma R, y su liberación, hacia la T. Como cada molécula cambia de forma en bloque, la unión de las primeras moléculas de O<sub>2</sub> facilita la de las siguientes: es la <b>unión cooperativa</b> que da la curva sigmoidea de saturación (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(65)80285-6">Monod et al., 1965</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/228726a0">Perutz, 1970</a>).</p>
 
-	<div class="tyr-visor">
-		<h2>Conformación R</h2>
-		<script>
-			jmolApplet(420, "load ../pdb/oxyhemoglobina.pdb.gz; " + ajustes + estiloInicial + orientacionR);
-		</script>
-	</div>
+    <h2>Qué cambia al unirse el O<sub>2</sub></h2>
+    <p>En la forma T, el Fe<sup>2+</sup> está unos 0,4 Å fuera del plano del hemo, hacia la His proximal (F8). Al unirse el O<sub>2</sub>, el hierro entra en el plano del hemo y arrastra a la His F8 y a la hélice F. Ese pequeño movimiento se transmite a las superficies de contacto entre los dos dímeros: el contacto &alpha;1&beta;1 apenas cambia, mientras que en el contacto &alpha;1&beta;2 las cadenas se deslizan hasta una nueva posición estable. El resultado es que el dímero &alpha;2&beta;2 gira unos 15° respecto al &alpha;1&beta;1 (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(79)90277-8">Baldwin y Chothia, 1979</a>). Con los dos modelos de esta página, superpuestos por &alpha;1&beta;1, el giro es de unos 13°.</p>
+    <div class="tr-fijate">
+      <b>Fíjate en el visor</b>
+      <ul>
+        <li>Con la traza de referencia activada, el dímero &alpha;1&beta;1 coincide en las dos formas y el &alpha;2&beta;2 no.</li>
+        <li>Al animar la transición, el dímero &alpha;2&beta;2 gira en bloque sobre el &alpha;1&beta;1.</li>
+        <li>En la forma R hay O<sub>2</sub> unido a los cuatro hemos (esferas rojas sobre el hierro).</li>
+      </ul>
+    </div>
 
-	<div class="tyr-puentes">
-		<img src="../images/puentes_salinos.png" alt="La forma T está estabilizada por 8 puentes salinos entre las cadenas alfa1, alfa2, beta1 y beta2">
-	</div>
+    <h2>Los puentes salinos estabilizan la forma T</h2>
+    <figure class="tr-figura">
+      <img src="../images/puentes_salinos.png" alt="La forma T está estabilizada por 8 puentes salinos entre las cadenas alfa1, alfa2, beta1 y beta2">
+    </figure>
+    <p>En la forma T, los extremos C-terminales de las cuatro cadenas (Arg141 en &alpha; e His146 en &beta;) forman ocho puentes salinos, la mayoría entre subunidades. Estas interacciones actúan como amarres que mantienen la forma T. En la forma R, los extremos C-terminales quedan libres y los puentes salinos se rompen (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/228726a0">Perutz, 1970</a>). Los botones del visor muestran cada tipo de puente salino y miden la distancia entre los grupos cargados en cada forma y durante la transición.</p>
+    <table class="tr-tabla">
+      <tr><th>Puente salino</th><th>Cadenas</th><th>Forma T</th><th>Forma R</th></tr>
+      <tr><td>His146 – Asp94</td><td>dentro de &beta;1 y de &beta;2</td><td>2,7–2,8 Å</td><td>12,5 Å</td></tr>
+      <tr><td>His146 (COO<sup>–</sup>) – Lys40</td><td>&beta;2–&alpha;1 y &beta;1–&alpha;2</td><td>2,7 Å</td><td>13,2 Å</td></tr>
+      <tr><td>Arg141 – Asp126</td><td>&alpha;1–&alpha;2</td><td>2,7–2,8 Å</td><td>9,1 Å</td></tr>
+      <tr><td>Arg141 (COO<sup>–</sup>) – Val1</td><td>&alpha;1–&alpha;2</td><td colspan="2">a través de un ion cloruro en la forma T</td></tr>
+    </table>
+    <p>Las distancias están medidas en los modelos de esta página (1A3N y 1HHO). Para romper los puentes salinos hay que pagar energía, y esa energía se descuenta de la afinidad por el O<sub>2</sub>: por eso la forma T tiene baja afinidad. Al revés, todo lo que estabiliza estos puentes favorece la forma T y la liberación del O<sub>2</sub>. Así, la His146 del puente con el Asp94 capta un H<sup>+</sup> con más facilidad en la forma T, y los H<sup>+</sup> favorecen la forma T (efecto Bohr). El 2,3-bisfosfoglicerato también se une solo a la forma T (ver <a href="2.3.BPG.htm">2,3 Bisfosfoglicerato</a>).</p>
 
-	<div class="tyr-equilibrio">
-		<img src="../images/equilibrio_TR.png" alt="Equilibrio entre la desoxihemoglobina (forma Tensa, baja afinidad) y la oxihemoglobina (forma Relajada, alta afinidad)">
-	</div>
-
+    <h2>Referencias</h2>
+    <ul class="tr-ref">
+      <li>Baldwin J, Chothia C. (1979). Haemoglobin: the structural changes related to ligand binding and its allosteric mechanism. <i>J Mol Biol</i> 129: 175–220. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(79)90277-8">https://doi.org/10.1016/0022-2836(79)90277-8</a></li>
+      <li>Monod J, Wyman J, Changeux JP. (1965). On the nature of allosteric transitions: a plausible model. <i>J Mol Biol</i> 12: 88–118. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(65)80285-6">https://doi.org/10.1016/S0022-2836(65)80285-6</a></li>
+      <li>Perutz MF. (1970). Stereochemistry of cooperative effects in haemoglobin. <i>Nature</i> 228: 726–734. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/228726a0">https://doi.org/10.1038/228726a0</a></li>
+      <li>Shaanan B. (1983). Structure of human oxyhaemoglobin at 2.1 Å resolution. <i>J Mol Biol</i> 171: 31–59. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(83)80313-1">https://doi.org/10.1016/S0022-2836(83)80313-1</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1HHO">1HHO</a>.</li>
+      <li>Tame JRH, Vallone B. (2000). The structures of deoxy human haemoglobin and the mutant Hb Tyr&alpha;42His at 120 K. <i>Acta Crystallogr D</i> 56: 805–811. <a target="_blank" rel="noopener" href="https://doi.org/10.1107/S0907444900006387">https://doi.org/10.1107/S0907444900006387</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1A3N">1A3N</a>.</li>
+    </ul>
+  </div>
 </div>
-<p class="descripcion-pagina">Comparación en 3D de las dos conformaciones de la hemoglobina: la forma tensa (T, desoxihemoglobina) y la forma relajada (R, oxihemoglobina). La unión del oxígeno rompe puentes salinos entre las subunidades y provoca el cambio de conformación responsable de la unión cooperativa del oxígeno.</p>
 </body>
 </html>

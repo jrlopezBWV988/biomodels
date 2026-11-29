@@ -133,7 +133,7 @@ table.ep-tabla th { background:#e8eef3; }
 		var t = paso === "plano" ? ESTADO.plano[forma] : ESTADO[paso];
 		if (paso === "phipsi") t += " Ahora: φ = " + Math.round(fi) + "°, ψ = " + Math.round(psi) + "°." + (VISTA_TEXTO[vista] || "");
 		if (document.getElementById("epV_general"))
-			for (var v in VISTA_TEXTO) document.getElementById("epV_" + v).className = vista === v ? "activo" : "";
+			for (var v in VISTA_TEXTO) if (document.getElementById("epV_" + v)) document.getElementById("epV_" + v).className = vista === v ? "activo" : "";
 		document.getElementById("epEstado").innerHTML = t;
 		var b = ["formacion", "plano", "phipsi"];
 		for (var i = 0; i < b.length; i++) {
@@ -156,22 +156,31 @@ table.ep-tabla th { background:#e8eef3; }
 	// así que cada vista es una orientación fija: el átomo de delante tapa al de detrás y el enlace de
 	// referencia de detrás (Cα–C para φ, C–N3 para ψ) queda hacia arriba. Sin perspectiva, para que coincidan.
 	var VISTA = {
-		general: "set perspectiveDepth true; display *; select *; halos off; select none; draw * on; " + etiquetasGenerales() + "select none; moveto 0.8 {0 0 1} 0 82 0 0 {0.9 -0.3 0}; ",
-		fi: "set perspectiveDepth false; display atomno=3 or atomno=11 or atomno=13 or atomno=14 or atomno=15 or atomno=16 or atomno=17; draw * off; "
+		general: "set perspectiveDepth true; select *; color atoms opaque; color bonds opaque; display *; select *; halos off; select none; draw * on; " + etiquetasGenerales() + "select none; moveto 0.8 {0 0 1} 0 82 0 0 {0.9 -0.3 0}; ",
+		fi: "set perspectiveDepth false; select *; color atoms opaque; color bonds opaque; display atomno=3 or atomno=11 or atomno=13 or atomno=14 or atomno=15 or atomno=16 or atomno=17; draw * off; "
 			+ "select *; halos off; label off; select atomno=3 or atomno=15; halos on; color halos [42,91,215]; "
 			+ etiqueta(3, "C (Ala 1)", "[42,91,215]", 10, 6) + etiqueta(15, "C", "[42,91,215]", 10, 6) + etiqueta(14, "H", "[60,60,60]", 8, 6)
 			+ etiqueta(16, "Cβ", "[60,60,60]", 8, 6) + etiqueta(17, "Hα", "[60,60,60]", 6, -18)
 			+ "select none; moveto 0.8 {-0.6933 -0.1965 0.6933} 157.76 220 0 0 {-0.621 -0.383 0}; ",
-		psi: "set perspectiveDepth false; display atomno=11 or atomno=13 or atomno=15 or atomno=16 or atomno=17 or atomno=21 or atomno=22; draw * off; "
+		psi: "set perspectiveDepth false; select *; color atoms opaque; color bonds opaque; display atomno=11 or atomno=13 or atomno=15 or atomno=16 or atomno=17 or atomno=21 or atomno=22; draw * off; "
 			+ "select *; halos off; label off; select atomno=11 or atomno=21; halos on; color halos [212,105,15]; "
 			+ etiqueta(11, "N", "[212,105,15]", 10, 6) + etiqueta(21, "N (Ala 3)", "[212,105,15]", 10, 6) + etiqueta(22, "O", "[200,0,20]", -10, 6)
 			+ etiqueta(16, "Cβ", "[60,60,60]", 8, 6) + etiqueta(17, "Hα", "[60,60,60]", 8, 6)
 			+ "select none; moveto 0.8 {0.6879 -0.2312 -0.6879} 153.96 220 0 0 {0.608 -0.46 0}; "
 	};
+	// Las mismas orientaciones, con la trialanina completa (y sus planos), para los botones del esquema
+	VISTA.fiC = "set perspectiveDepth false; display *; draw * off; select not (atomno=3 or atomno=11 or atomno=13 or atomno=15); color atoms translucent 0.55; color bonds translucent 0.55; select *; halos off; label off; select atomno=3 or atomno=15; halos on; color halos [42,91,215]; "
+		+ etiqueta(3, "C (Ala 1)", "[42,91,215]", 10, 6) + etiqueta(15, "C (Ala 2)", "[42,91,215]", 10, 6) + etiqueta(11, "N", "[30,70,210]", -10, 8)
+		+ "select none; moveto 0.8 {-0.6933 -0.1965 0.6933} 157.76 125 0 0 {-0.621 -0.383 0}; ";
+	VISTA.psiC = "set perspectiveDepth false; display *; draw * off; select not (atomno=11 or atomno=13 or atomno=15 or atomno=21); color atoms translucent 0.55; color bonds translucent 0.55; select *; halos off; label off; select atomno=11 or atomno=21; halos on; color halos [212,105,15]; "
+		+ etiqueta(11, "N (Ala 2)", "[212,105,15]", 10, 6) + etiqueta(21, "N (Ala 3)", "[212,105,15]", 10, 6) + etiqueta(13, "Cα", "[60,60,60]", -10, 8)
+		+ "select none; moveto 0.8 {0.6879 -0.2312 -0.6879} 153.96 125 0 0 {0.608 -0.46 0}; ";
 	var VISTA_TEXTO = {
 		general: "",
 		fi: " <b>Vista a lo largo de N→Cα:</b> el N de la Ala 2 tapa a su Cα. φ es el ángulo entre el enlace N–C de la Ala 1 (delante) y el enlace Cα–C (detrás, hacia arriba); los dos C llevan halo.",
-		psi: " <b>Vista a lo largo de Cα→C:</b> el Cα de la Ala 2 tapa a su C. ψ es el ángulo entre el enlace Cα–N (delante, hacia arriba) y el enlace C–N de la Ala 3 (detrás); los dos N llevan halo."
+		psi: " <b>Vista a lo largo de Cα→C:</b> el Cα de la Ala 2 tapa a su C. ψ es el ángulo entre el enlace Cα–N (delante, hacia arriba) y el enlace C–N de la Ala 3 (detrás); los dos N llevan halo.",
+		fiC: " <b>Como el esquema de φ:</b> se mira a lo largo del enlace N→Cα de la Ala 2; el N tapa al Cα. φ es el ángulo entre el enlace N–C de la Ala 1 (delante) y el enlace Cα–C de la Ala 2 (detrás, hacia arriba); los dos C llevan halo azul.",
+		psiC: " <b>Como el esquema de ψ:</b> se mira a lo largo del enlace Cα→C de la Ala 2; el Cα tapa al C. ψ es el ángulo entre el enlace Cα–N de la Ala 2 (delante, hacia arriba) y el enlace C–N de la Ala 3 (detrás); los dos N llevan halo naranja."
 	};
 	function mirar(v) { vista = v; Jmol.script(jmolApplet0, "spin off; " + VISTA[v]); document.getElementById("epRotacion").checked = false; estado(); }
 	// Botones bajo las proyecciones de Newman: ponen la trialanina como en el esquema (φ = −90°, ψ = +150°)
@@ -182,7 +191,7 @@ table.ep-tabla th { background:#e8eef3; }
 		(function aplicar() {
 			var listo = String(Jmol.evaluateVar(jmolApplet0, "_modelFile")).indexOf("phipsi") >= 0 && +Jmol.evaluateVar(jmolApplet0, "{*}.size") === 33;
 			if (!listo && ++intentos < 50) { setTimeout(aplicar, 200); return; }
-			girar(-90, 150); mirar(v);
+			girar(-90, 150); mirar(v + "C");
 			if (window.innerWidth < 800) document.getElementById("epVisor").scrollIntoView({ behavior: "smooth", block: "start" });
 		})();
 	}

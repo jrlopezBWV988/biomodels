@@ -1,0 +1,246 @@
+data_HEM
+# 
+_chem_comp.id                                    HEM 
+_chem_comp.name                                  "PROTOPORPHYRIN IX CONTAINING FE" 
+_chem_comp.type                                  NON-POLYMER 
+_chem_comp.pdbx_type                             HETAIN 
+_chem_comp.formula                               "C34 H32 Fe N4 O4" 
+_chem_comp.mon_nstd_parent_comp_id               ? 
+_chem_comp.pdbx_synonyms                         HEME 
+_chem_comp.pdbx_formal_charge                    0 
+_chem_comp.pdbx_initial_date                     1999-07-08 
+_chem_comp.pdbx_modified_date                    2016-01-20 
+_chem_comp.pdbx_ambiguous_flag                   Y 
+_chem_comp.pdbx_release_status                   REL 
+_chem_comp.pdbx_replaced_by                      ? 
+_chem_comp.pdbx_replaces                         MHM 
+_chem_comp.formula_weight                        616.487 
+_chem_comp.one_letter_code                       ? 
+_chem_comp.three_letter_code                     HEM 
+_chem_comp.pdbx_model_coordinates_details        ? 
+_chem_comp.pdbx_model_coordinates_missing_flag   N 
+_chem_comp.pdbx_ideal_coordinates_details        Corina 
+_chem_comp.pdbx_ideal_coordinates_missing_flag   N 
+_chem_comp.pdbx_model_coordinates_db_code        3IA3 
+_chem_comp.pdbx_subcomponent_list                ? 
+_chem_comp.pdbx_processing_site                  RCSB 
+# 
+loop_
+_chem_comp_atom.comp_id 
+_chem_comp_atom.atom_id 
+_chem_comp_atom.alt_atom_id 
+_chem_comp_atom.type_symbol 
+_chem_comp_atom.charge 
+_chem_comp_atom.pdbx_align 
+_chem_comp_atom.pdbx_aromatic_flag 
+_chem_comp_atom.pdbx_leaving_atom_flag 
+_chem_comp_atom.pdbx_stereo_config 
+_chem_comp_atom.model_Cartn_x 
+_chem_comp_atom.model_Cartn_y 
+_chem_comp_atom.model_Cartn_z 
+_chem_comp_atom.pdbx_model_Cartn_x_ideal 
+_chem_comp_atom.pdbx_model_Cartn_y_ideal 
+_chem_comp_atom.pdbx_model_Cartn_z_ideal 
+_chem_comp_atom.pdbx_component_atom_id 
+_chem_comp_atom.pdbx_component_comp_id 
+_chem_comp_atom.pdbx_ordinal 
+HEM CHA CHA C 0 1 N N N -0.075 -3.359 0.015 -0.074 -3.216 -0.294 CHA HEM 1
+HEM CHB CHB C 0 1 N N N -3.456 0.040 0.019 -3.612 0.169 -0.216 CHB HEM 2
+HEM CHC CHC C 0 1 N N N -0.037 3.415 0.020 -0.257 3.672 -0.271 CHC HEM 3
+HEM CHD CHD C 0 1 N N N 3.349 0.016 -0.028 3.282 0.288 -0.251 CHD HEM 4
+HEM C1A C1A C 0 1 Y N N -1.297 -2.749 0.021 -1.298 -2.569 -0.179 C1A HEM 5
+HEM C2A C2A C 0 1 Y N N -2.590 -3.428 0.074 -2.530 -3.229 -0.010 C2A HEM 6
+HEM C3A C3A C 0 1 Y N N -3.533 -2.485 0.058 -3.511 -2.288 0.010 C3A HEM 7
+HEM C4A C4A C 0 1 Y N N -2.830 -1.202 0.017 -2.907 -1.023 -0.146 C4A HEM 8
+HEM CMA CMA C 0 1 N N N -5.021 -2.667 0.102 -4.986 -2.551 0.171 CMA HEM 9
+HEM CAA CAA C 0 1 N N N -2.793 -4.899 0.159 -2.727 -4.716 0.123 CAA HEM 10
+HEM CBA CBA C 0 1 N N N -2.715 -5.223 1.669 -2.657 -5.110 1.600 CBA HEM 11
+HEM CGA CGA C 0 1 N N N -2.877 -6.647 2.133 -2.854 -6.597 1.734 CGA HEM 12
+HEM O1A O1A O 0 1 N N N -3.879 -6.922 2.831 -3.031 -7.274 0.749 O1A HEM 13
+HEM O2A O2A O 0 1 N N N -1.995 -7.482 1.816 -2.831 -7.171 2.947 O2A HEM 14
+HEM C1B C1B C 0 1 N N N -2.846 1.257 0.021 -2.991 1.417 -0.346 C1B HEM 15
+HEM C2B C2B C 0 1 N N N -3.541 2.521 0.050 -3.708 2.631 -0.520 C2B HEM 16
+HEM C3B C3B C 0 1 N N N -2.569 3.471 0.058 -2.788 3.640 -0.537 C3B HEM 17
+HEM C4B C4B C 0 1 N N N -1.300 2.787 0.025 -1.468 2.988 -0.370 C4B HEM 18
+HEM CMB CMB C 0 1 N N N -5.043 2.692 0.080 -5.201 2.778 -0.659 CMB HEM 19
+HEM CAB CAB C 0 1 N N N -2.683 4.951 0.098 -3.053 5.082 -0.691 CAB HEM 20
+HEM CBB CBB C 0 1 N N N -3.441 5.729 -0.647 -3.981 5.670 0.058 CBB HEM 21
+HEM C1C C1C C 0 1 Y N N 1.216 2.821 0.001 0.973 3.029 -0.170 C1C HEM 22
+HEM C2C C2C C 0 1 Y N N 2.497 3.514 -0.047 2.195 3.701 -0.007 C2C HEM 23
+HEM C3C C3C C 0 1 Y N N 3.454 2.546 -0.071 3.201 2.750 0.015 C3C HEM 24
+HEM C4C C4C C 0 1 Y N N 2.749 1.268 -0.029 2.588 1.480 -0.156 C4C HEM 25
+HEM CMC CMC C 0 1 N N N 2.662 5.012 -0.073 2.378 5.193 0.120 CMC HEM 26
+HEM CAC CAC C 0 1 N N N 4.932 2.674 -0.131 4.642 3.009 0.185 CAC HEM 27
+HEM CBC CBC C 0 1 N N N 5.726 3.454 0.608 5.077 3.677 1.248 CBC HEM 28
+HEM C1D C1D C 0 1 N N N 2.734 -1.228 -0.004 2.651 -0.954 -0.405 C1D HEM 29
+HEM C2D C2D C 0 1 N N N 3.426 -2.496 -0.026 3.362 -2.210 -0.682 C2D HEM 30
+HEM C3D C3D C 0 1 N N N 2.446 -3.449 -0.032 2.427 -3.186 -0.695 C3D HEM 31
+HEM C4D C4D C 0 1 N N N 1.170 -2.762 0.014 1.138 -2.534 -0.424 C4D HEM 32
+HEM CMD CMD C 0 1 N N N 4.908 -2.694 -0.066 4.843 -2.377 -0.907 CMD HEM 33
+HEM CAD CAD C 0 1 N N N 2.632 -4.907 -0.107 2.660 -4.653 -0.940 CAD HEM 34
+HEM CBD CBD C 0 1 N N N 2.372 -5.157 -1.622 2.810 -5.377 0.399 CBD HEM 35
+HEM CGD CGD C 0 1 N N N 2.486 -6.570 -1.988 3.043 -6.846 0.154 CGD HEM 36
+HEM O1D O1D O 0 1 N N N 1.621 -7.379 -1.539 3.085 -7.271 -0.977 O1D HEM 37
+HEM O2D O2D O 0 1 N N N 3.447 -6.851 -2.765 3.203 -7.682 1.192 O2D HEM 38
+HEM NA NA N 0 1 Y N N -1.483 -1.401 0.002 -1.545 -1.214 -0.216 NA HEM 39
+HEM NB NB N 0 1 N N N -1.494 1.448 0.012 -1.682 1.672 -0.324 NB HEM 40
+HEM NC NC N 0 1 Y N N 1.426 1.484 0.002 1.226 1.677 -0.216 NC HEM 41
+HEM ND ND N 0 1 N N N 1.379 -1.437 0.012 1.347 -1.219 -0.324 ND HEM 42
+HEM FE FE FE 0 0 N N N 0.000 0.000 0.000 0.000 0.000 0.000 FE HEM 43
+HEM HHB HHB H 0 1 N N N -4.536 0.039 0.020 -4.700 0.133 -0.167 HHB HEM 44
+HEM HHC HHC H 0 1 N N N -0.047 4.494 0.034 -0.273 4.762 -0.272 HHC HEM 45
+HEM HHD HHD H 0 1 N N N 4.429 0.010 -0.049 4.370 0.314 -0.201 HHD HEM 46
+HEM HMA HMA H 0 1 N N N -5.358 -2.682 1.149 -5.244 -2.534 1.230 HMA HEM 47
+HEM HMAA HMAA H 0 0 N N N -5.509 -1.835 -0.428 -5.552 -1.780 -0.352 HMAA HEM 48
+HEM HMAB HMAB H 0 0 N N N -5.289 -3.618 -0.383 -5.229 -3.527 -0.247 HMAB HEM 49
+HEM HAA HAA H 0 1 N N N -3.776 -5.178 -0.247 -3.701 -4.991 -0.281 HAA HEM 50
+HEM HAAA HAAA H 0 0 N N N -2.003 -5.431 -0.393 -1.944 -5.238 -0.429 HAAA HEM 51
+HEM HBA HBA H 0 1 N N N -1.729 -4.883 2.019 -1.682 -4.833 2.003 HBA HEM 52
+HEM HBAA HBAA H 0 0 N N N -3.503 -4.634 2.162 -3.439 -4.588 2.151 HBAA HEM 53
+HEM HMB HMB H 0 1 N N N -5.290 3.764 0.098 -5.669 1.796 -0.607 HMB HEM 54
+HEM HMBA HMBA H 0 0 N N N -5.482 2.230 -0.816 -5.581 3.406 0.147 HMBA HEM 55
+HEM HMBB HMBB H 0 0 N N N -5.449 2.207 0.980 -5.432 3.241 -1.619 HMBB HEM 56
+HEM HAB HAB H 0 1 N N N -2.067 5.452 0.831 -2.494 5.659 -1.411 HAB HEM 57
+HEM HBB HBB H 0 1 N N N -3.421 6.800 -0.504 -4.244 6.702 -0.120 HBB HEM 58
+HEM HBBA HBBA H 0 0 N N N -4.083 5.297 -1.400 -4.472 5.115 0.844 HBBA HEM 59
+HEM HMC HMC H 0 1 N N N 3.732 5.263 -0.109 1.406 5.683 0.067 HMC HEM 60
+HEM HMCA HMCA H 0 0 N N N 2.160 5.421 -0.962 2.848 5.420 1.076 HMCA HEM 61
+HEM HMCB HMCB H 0 0 N N N 2.214 5.446 0.833 3.012 5.551 -0.691 HMCB HEM 62
+HEM HAC HAC H 0 1 N N N 5.428 2.058 -0.866 5.344 2.656 -0.556 HAC HEM 63
+HEM HBC HBC H 0 1 N N N 6.794 3.441 0.450 4.370 4.093 1.950 HBC HEM 64
+HEM HBCA HBCA H 0 0 N N N 5.300 4.098 1.363 6.138 3.801 1.410 HBCA HEM 65
+HEM HMD HMD H 0 1 N N N 5.135 -3.769 -0.076 5.333 -1.406 -0.833 HMD HEM 66
+HEM HMDA HMDA H 0 0 N N N 5.315 -2.225 -0.974 5.251 -3.049 -0.152 HMDA HEM 67
+HEM HMDB HMDB H 0 0 N N N 5.364 -2.230 0.821 5.014 -2.796 -1.898 HMDB HEM 68
+HEM HAD HAD H 0 1 N N N 3.653 -5.201 0.183 1.813 -5.070 -1.486 HAD HEM 69
+HEM HADA HADA H 0 0 N N N 1.905 -5.441 0.523 3.569 -4.784 -1.527 HADA HEM 70
+HEM HBD HBD H 0 1 N N N 1.357 -4.811 -1.866 3.657 -4.961 0.945 HBD HEM 71
+HEM HBDA HBDA H 0 0 N N N 3.106 -4.582 -2.205 1.900 -5.247 0.986 HBDA HEM 72
+HEM H2A H2A H 0 1 N N N -2.213 -8.330 2.186 -2.962 -8.128 2.983 H2A HEM 73
+HEM H2D H2D H 0 1 N N N 3.429 -7.779 -2.969 3.350 -8.615 0.985 H2D HEM 74
+HEM HHA HHA H 0 1 N N N -0.084 -4.439 0.012 -0.061 -4.306 -0.285 HHA HEM 75
+# 
+loop_
+_chem_comp_bond.comp_id 
+_chem_comp_bond.atom_id_1 
+_chem_comp_bond.atom_id_2 
+_chem_comp_bond.value_order 
+_chem_comp_bond.pdbx_aromatic_flag 
+_chem_comp_bond.pdbx_stereo_config 
+_chem_comp_bond.pdbx_ordinal 
+HEM CHA C1A  SING N N 1  
+HEM CHA C4D  DOUB N N 2  
+HEM CHA HHA  SING N N 3  
+HEM CHB C4A  SING N N 4  
+HEM CHB C1B  DOUB N N 5  
+HEM CHB HHB  SING N N 6  
+HEM CHC C4B  SING N N 7  
+HEM CHC C1C  DOUB N N 8  
+HEM CHC HHC  SING N N 9  
+HEM CHD C4C  DOUB N N 10 
+HEM CHD C1D  SING N N 11 
+HEM CHD HHD  SING N N 12 
+HEM C1A C2A  DOUB Y N 13 
+HEM C1A NA   SING Y N 14 
+HEM C2A C3A  SING Y N 15 
+HEM C2A CAA  SING N N 16 
+HEM C3A C4A  DOUB Y N 17 
+HEM C3A CMA  SING N N 18 
+HEM C4A NA   SING Y N 19 
+HEM CMA HMA  SING N N 20 
+HEM CMA HMAA SING N N 21 
+HEM CMA HMAB SING N N 22 
+HEM CAA CBA  SING N N 23 
+HEM CAA HAA  SING N N 24 
+HEM CAA HAAA SING N N 25 
+HEM CBA CGA  SING N N 26 
+HEM CBA HBA  SING N N 27 
+HEM CBA HBAA SING N N 28 
+HEM CGA O1A  DOUB N N 29 
+HEM CGA O2A  SING N N 30 
+HEM C1B C2B  SING N N 31 
+HEM C1B NB   SING N N 32 
+HEM C2B C3B  DOUB N N 33 
+HEM C2B CMB  SING N N 34 
+HEM C3B C4B  SING N N 35 
+HEM C3B CAB  SING N N 36 
+HEM C4B NB   DOUB N N 37 
+HEM CMB HMB  SING N N 38 
+HEM CMB HMBA SING N N 39 
+HEM CMB HMBB SING N N 40 
+HEM CAB CBB  DOUB N N 41 
+HEM CAB HAB  SING N N 42 
+HEM CBB HBB  SING N N 43 
+HEM CBB HBBA SING N N 44 
+HEM C1C C2C  SING Y N 45 
+HEM C1C NC   SING Y N 46 
+HEM C2C C3C  DOUB Y N 47 
+HEM C2C CMC  SING N N 48 
+HEM C3C C4C  SING Y N 49 
+HEM C3C CAC  SING N N 50 
+HEM C4C NC   SING Y N 51 
+HEM CMC HMC  SING N N 52 
+HEM CMC HMCA SING N N 53 
+HEM CMC HMCB SING N N 54 
+HEM CAC CBC  DOUB N N 55 
+HEM CAC HAC  SING N N 56 
+HEM CBC HBC  SING N N 57 
+HEM CBC HBCA SING N N 58 
+HEM C1D C2D  SING N N 59 
+HEM C1D ND   DOUB N N 60 
+HEM C2D C3D  DOUB N N 61 
+HEM C2D CMD  SING N N 62 
+HEM C3D C4D  SING N N 63 
+HEM C3D CAD  SING N N 64 
+HEM C4D ND   SING N N 65 
+HEM CMD HMD  SING N N 66 
+HEM CMD HMDA SING N N 67 
+HEM CMD HMDB SING N N 68 
+HEM CAD CBD  SING N N 69 
+HEM CAD HAD  SING N N 70 
+HEM CAD HADA SING N N 71 
+HEM CBD CGD  SING N N 72 
+HEM CBD HBD  SING N N 73 
+HEM CBD HBDA SING N N 74 
+HEM CGD O1D  DOUB N N 75 
+HEM CGD O2D  SING N N 76 
+HEM O2A H2A  SING N N 77 
+HEM O2D H2D  SING N N 78 
+HEM FE  NA   SING N N 79 
+HEM FE  NB   SING N N 80 
+HEM FE  NC   SING N N 81 
+HEM FE  ND   SING N N 82 
+# 
+loop_
+_pdbx_chem_comp_descriptor.comp_id 
+_pdbx_chem_comp_descriptor.type 
+_pdbx_chem_comp_descriptor.program 
+_pdbx_chem_comp_descriptor.program_version 
+_pdbx_chem_comp_descriptor.descriptor 
+HEM SMILES           ACDLabs              12.01 "C=1c3c(c(c4C=C5C(=C(C=6C=C7C(=C(C8=CC=2C(=C(C=1N=2[Fe](n34)(N5=6)N78)CCC(=O)O)C)\C=C)C)\C=C)C)C)CCC(=O)O" 
+HEM InChI            InChI                1.03  
+;InChI=1S/C34H34N4O4.Fe/c1-7-21-17(3)25-13-26-19(5)23(9-11-33(39)40)31(37-26)16-32-24(10-12-34(41)42)20(6)28(38-32)15-30-22(8-2)18(4)27(36-30)14-29(21)35-25;/h7-8,13-16H,1-2,9-12H2,3-6H3,(H4,35,36,37,38,39,40,41,42);/q;+2/p-2/b25-13-,26-13-,27-14-,28-15-,29-14-,30-15-,31-16-,32-16-;
+;
+HEM InChIKey         InChI                1.03  KABFMIBPWCXCRK-RGGAHWMASA-L 
+HEM SMILES_CANONICAL CACTVS               3.385 "CC1=C(CCC(O)=O)C2=Cc3n4[Fe]5|6|N2=C1C=c7n5c(=CC8=N|6C(=Cc4c(C)c3CCC(O)=O)C(=C8C=C)C)c(C)c7C=C" 
+HEM SMILES           CACTVS               3.385 "CC1=C(CCC(O)=O)C2=Cc3n4[Fe]5|6|N2=C1C=c7n5c(=CC8=N|6C(=Cc4c(C)c3CCC(O)=O)C(=C8C=C)C)c(C)c7C=C" 
+HEM SMILES_CANONICAL "OpenEye OEToolkits" 1.7.6 "Cc1c2n3c(c1CCC(=O)O)C=C4C(=C(C5=[N]4[Fe]36[N]7=C(C=C8N6C(=C5)C(=C8C)C=C)C(=C(C7=C2)C)C=C)C)CCC(=O)O" 
+HEM SMILES           "OpenEye OEToolkits" 1.7.6 "Cc1c2n3c(c1CCC(=O)O)C=C4C(=C(C5=[N]4[Fe]36[N]7=C(C=C8N6C(=C5)C(=C8C)C=C)C(=C(C7=C2)C)C=C)C)CCC(=O)O" 
+# 
+loop_
+_pdbx_chem_comp_identifier.comp_id 
+_pdbx_chem_comp_identifier.type 
+_pdbx_chem_comp_identifier.program 
+_pdbx_chem_comp_identifier.program_version 
+_pdbx_chem_comp_identifier.identifier 
+HEM "SYSTEMATIC NAME" "OpenEye OEToolkits" 1.6.1 "3-[(5Z,10Z,14Z,19Z)-18-(2-carboxyethyl)-8,13-bis(ethenyl)-3,7,12,17-tetramethyl-21,23-dihydroporphyrin-2-yl]propanoic acid" 
+HEM "SYSTEMATIC NAME" ACDLabs              12.01 "[3,3'-(7,12-diethenyl-3,8,13,17-tetramethylporphyrin-2,18-diyl-kappa~4~N~21~,N~22~,N~23~,N~24~)dipropanoato(2-)]iron"       
+# 
+loop_
+_pdbx_chem_comp_audit.comp_id 
+_pdbx_chem_comp_audit.action_type 
+_pdbx_chem_comp_audit.date 
+_pdbx_chem_comp_audit.processing_site 
+HEM "Create component"   1999-07-08 RCSB 
+HEM "Other modification" 2016-01-20 RCSB 
+# 

@@ -1,6 +1,6 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<HTML lang="es">
-<HEAD>
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
@@ -14,44 +14,209 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/proteinas/2.3.BPG.htm">
 <meta property="og:locale" content="es_ES">
-<META NAME="Generator" CONTENT="EditPlus 1.2">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </HEAD>
-<font face="Tahoma">
+<style>
+.bp-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.bp-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+/* Visor (con sus controles) a la izquierda y texto a la derecha; una sola columna en el móvil */
+.bp-fila { display:grid; grid-template-columns:minmax(300px, 500px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.bp-columna-visor { min-width:0; }
+.bp-etiqueta { display:block; font-size:1.1em; font-weight:600; color:var(--ink); margin:0 0 4px; }
+.bp-menu { width:100%; font-size:1rem; padding:7px 10px; margin:0 0 8px; }
+.bp-visor { width:100%; aspect-ratio:1 / 1; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.bp-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.bp-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.bp-controles input[type="button"] { margin:0 !important; }
+.bp-controles input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.bp-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+#bpBolsillo { font-weight:700; }
+.bp-estado { border:1px solid #c9d3dc; background:#fff; padding:8px 12px; margin:8px 0; font-size:.95em; line-height:1.5; min-height:4.5em; }
+.bp-estado ul { margin:4px 0 0; padding-left:20px; }
+.bp-texto { min-width:0; }
+.bp-texto p { margin:0 0 10px; line-height:1.55; }
+.bp-texto h2 { font-size:1.2rem; margin:18px 0 6px; color:var(--title); }
+.bp-texto h2:first-child { margin-top:0; }
+table.bp-tabla { border-collapse:collapse; margin:6px 0 10px; font-size:.95em; }
+table.bp-tabla th, table.bp-tabla td { border:1px solid #9aa7b2; padding:4px 8px; text-align:left; vertical-align:top; }
+table.bp-tabla th { background:#e8eef3; }
+.bp-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.bp-fijate ul { margin:6px 0 0; padding-left:20px; }
+.bp-fijate li { margin:4px 0; line-height:1.5; }
+.bp-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; }
+.bp-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+.c-a1 { color:#0099cc; font-weight:700; } .c-b1 { color:#d40000; font-weight:700; }
+.c-a2 { color:#0000cc; font-weight:700; } .c-b2 { color:#e05a00; font-weight:700; }
+@media (max-width:860px) {
+  .bp-fila { grid-template-columns:minmax(0, 1fr); gap:18px; }
+  .bp-columna-visor { width:100%; max-width:520px; margin:0 auto; }
+}
+@media (max-width:640px) {
+  .bp-titulo { font-size:1.3rem; }
+  table.bp-tabla { font-size:.88em; }
+  table.bp-tabla th, table.bp-tabla td { padding:4px 5px; }
+}
+</style>
 <script src="../jsmol/JSmol.min.js?v=20261113"></script>
 <script src="../jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// desoxiHb_BPG.pdb.gz: desoxihemoglobina con 2,3-BPG (PDB 1B86), con la numeración estándar
+	//   (alfa 1-141 en A y C; beta 1-146 en B y D; 2,3-BPG = DG2, cadena E). Ejes: origen en el
+	//   centro del tetrámero y z hacia el 2,3-BPG, de modo que la vista inicial mira la cavidad central.
+	// oxiHb_sobre_desoxiBPG.pdb.gz: oxihemoglobina sin 2,3-BPG (PDB 1HHO), superpuesta a 1B86 por los
+	//   Calfa del dímero alfa1beta1 y en los mismos ejes. En la forma R se carga también 1B86 (modelo 2.1)
+	//   para mostrar, si se pide, dónde estaría el 2,3-BPG.
+	// Cadenas: A = alfa1, B = beta1, C = alfa2, D = beta2.
+	var forma = "T", enBolsillo = false;
+	var PROT = "*/1.1";
+	var BPG_T = "(*/1.1 and DG2)", BPG_FANTASMA = "(*/2.1 and DG2)";
+	var BOLSILLO = "(" + PROT + " and (:B or :D) and (resno=1 or resno=2 or resno=82 or resno=143) and (sidechain or atomname=\"CA\" or (resno=1 and atomname=\"N\")))";
+	var colorCadenas = "select " + PROT + " and :A; color [0,204,255]; select " + PROT + " and :B; color [255,0,0]; "
+		+ "select " + PROT + " and :C; color [0,0,255]; select " + PROT + " and :D; color [255,102,0]; ";
+	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; "
+		+ "set cartoonFancy true; set labelFront true; font labels 13 bold; "
+		+ "set measurementUnits angstroms; font measures 14 bold; set defaultDistanceLabel '%0.1VALUE Å'; color measures [60,60,60]; ";
+	var CARGA = {
+		T: "load ../pdb/desoxiHb_BPG.pdb.gz; ",
+		R: "load files \"../pdb/oxiHb_sobre_desoxiBPG.pdb.gz\" \"../pdb/desoxiHb_BPG.pdb.gz\"; frame *; "
+	};
+	function fantasma() {
+		if (forma !== "R") return "";
+		var f = document.getElementById("bpFantasma");
+		var cmd = "hide */2.1 and not DG2; select " + BPG_FANTASMA + "; wireframe 0.15; spacefill 0.35; color translucent 0.45 [40,170,60]; ";
+		return cmd + (f && f.checked ? "display displayed or " + BPG_FANTASMA + "; " : "hide hidden or */2.1; ");
+	}
+	var estiloGeneral = "measure delete; select *; label off; spacefill off; wireframe off; cartoon off; trace off; "
+		+ "select " + PROT + " and protein; cartoon on; color cartoon none; " + colorCadenas
+		+ "select " + PROT + " and hetero and not DG2; spacefill on; color cpk; "
+		+ "select " + BPG_T + "; spacefill on; color cpk; select " + BPG_T + " and carbon; color [40,170,60]; select none; ";
+	// Contactos directos (< 3,5 Å) entre el 2,3-BPG y la proteína en 1B86
+	var CONTACTOS = [[":B and resno=2 and atomname=\"NE2\"", "O9"], [":B and resno=82 and atomname=\"NZ\"", "O14"],
+		[":D and resno=2 and atomname=\"NE2\"", "O13"], [":D and resno=82 and atomname=\"NZ\"", "O7"]];
+	var ETIQUETAS = [[":B", 1, "CA", "Val1 β1"], [":B", 2, "CA", "His2 β1"], [":B", 82, "CA", "Lys82 β1"], [":B", 143, "CA", "His143 β1"],
+		[":D", 1, "CA", "Val1 β2"], [":D", 2, "CA", "His2 β2"], [":D", 82, "CA", "Lys82 β2"], [":D", 143, "CA", "His143 β2"]];
+	function estiloBolsillo() {
+		var cmd = "measure delete; select *; label off; spacefill off; wireframe off; cartoon off; trace off; "
+			+ "select " + PROT + " and (:B or :D); cartoon on; " + colorCadenas
+			+ "select " + PROT + " and protein; color cartoon translucent 0.8; "
+			+ "select " + BOLSILLO + "; wireframe 0.22; spacefill 0.3; color cpk; "
+			+ "select " + BOLSILLO + " and :B and carbon; color [255,110,110]; "
+			+ "select " + BOLSILLO + " and :D and carbon; color [255,160,80]; "
+			+ "select " + BPG_T + "; wireframe 0.2; spacefill 0.45; color cpk; select " + BPG_T + " and carbon; color [40,170,60]; ";
+		for (var i = 0; i < ETIQUETAS.length; i++) {
+			var e = ETIQUETAS[i];
+			cmd += "select " + PROT + " and " + e[0] + " and resno=" + e[1] + " and atomname=\"" + e[2] + "\"; label \"" + e[3] + "\"; "
+				+ "color label " + (e[0] === ":B" ? "[170,0,0]" : "[150,60,0]") + "; background labels [255,255,255]; ";
+		}
+		cmd += "set labelOffset 8 8; font measures 13 bold; color measures [40,40,40]; ";
+		if (forma === "T") {
+			for (var j = 0; j < CONTACTOS.length; j++)
+				cmd += "measure (" + PROT + " and " + CONTACTOS[j][0] + ") (" + BPG_T + " and atomname=\"" + CONTACTOS[j][1] + "\"); ";
+		}
+		return cmd + "select none; ";
+	}
+	var VISTA_GENERAL = "reset; zoom 100; ";
+	var ESTADO = {
+		T: "<b>Forma T con 2,3-BPG (PDB 1B86).</b> Miras la hemoglobina por su eje de simetría, desde el lado de las cadenas β: el 2,3-BPG (esferas, carbonos verdes) está en la entrada de la cavidad central, entre las dos cadenas β. Pulsa «Bolsillo del 2,3-BPG» para ver los aminoácidos que lo forman.",
+		R: "<b>Forma R sin 2,3-BPG (PDB 1HHO).</b> Superpuesta a la forma T por el dímero α1β1. Al pasar a R, las dos cadenas β se acercan y la cavidad central se estrecha: el 2,3-BPG ya no cabe. Marca la casilla para ver en verde dónde estaría.",
+		bolsilloT: "<b>El bolsillo del 2,3-BPG en la forma T.</b> Lo tapizan cuatro residuos de cada cadena β, todos con carga positiva:<ul><li>Val1 (grupo α-amino del extremo N)</li><li>His2</li><li>Lys82</li><li>His143</li></ul>En este cristal, los contactos directos son con la His2 y la Lys82 de las dos cadenas β (líneas con la distancia). La His143 está a 4,0 Å (β1) y 5,3 Å (β2), y el grupo amino de la Val1, a 5,3–5,7 Å.",
+		bolsilloR: "<b>El mismo bolsillo en la forma R.</b> Las His143 de las dos cadenas β se acercan (sus Cα pasan de 19,2 a 12,4 Å) y la His143 de β2 ocupa el sitio del 2,3-BPG (fantasma verde). Las Lys82 también se acercan (de 19,5 a 14,9 Å). Sin espacio para el 2,3-BPG, la forma R no lo une."
+	};
+	function estado() {
+		document.getElementById("bpEstado").innerHTML = enBolsillo ? ESTADO["bolsillo" + forma] : ESTADO[forma];
+		document.getElementById("bpBolsillo").className = enBolsillo ? "activo" : "";
+		document.getElementById("bpFantasmaCaja").style.display = forma === "R" ? "" : "none";
+	}
+	function vistaGeneral() {
+		enBolsillo = false;
+		Jmol.script(jmolApplet0, estiloGeneral + fantasma() + VISTA_GENERAL);
+		estado();
+	}
+	function verBolsillo() {
+		enBolsillo = true;
+		var r = document.getElementById("bpRotacion"); if (r) r.checked = false;
+		Jmol.script(jmolApplet0, "spin off; " + estiloBolsillo() + fantasma() + "zoomTo 1.0 (" + BOLSILLO + " or " + BPG_T + " or " + BPG_FANTASMA + ") 0; ");
+		estado();
+	}
+	function cambiarForma(f) {
+		forma = f;
+		var r = document.getElementById("bpRotacion"); if (r) r.checked = false;
+		var final = enBolsillo ? estiloBolsillo() + fantasma() + "zoomTo 1.0 (" + BOLSILLO + " or " + BPG_T + " or " + BPG_FANTASMA + ") 0; " : estiloGeneral + fantasma() + VISTA_GENERAL;
+		Jmol.script(jmolApplet0, "spin off; " + CARGA[f] + ajustes + final);
+		estado();
+	}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
 <body>
-<h1 class="solo-lectores">Hemoglobina y 2,3-bisfosfoglicerato en 3D</h1>
-<table width="780">
-<tr>
-    <td valign=top>
-	<form>
-		<script>
-		  jmolInitialize("../jsmol/js");
-		  jmolApplet(420, "load ../pdb/Hb23BPG.pdb.gz; restrict not solvent; background aliceblue;spacefill on;colour chain; select hetero;spacefill off; select hem; spacefill on; colour cpk; select DG2; spacefill on; color cpk; spin on");
-		</script>
-		</form>
-	</td>
-    <td valign="top">
-       <hr>
-	  La hemoglobina est&aacute; formada por cuatro cadenas polipept&iacute;dicas (<font color='#33CCFF'><B>alfa<sub>1</sub></B></font>, <font color='#00FF99'><B>beta<sub>1</sub></B></font>, <font color='#FFCCFF'><B>alfa<sub>2</sub></B></font> y <font color='#FFFF00'><B>beta<sub>2</sub></B></font>), unidas entre s&iacute; de forma no covalente.</B> Existe un contacto estrecho entre las cadenas alfa y beta, mientras que apenas hay interacci&oacute;n entre alfa1 y alfa2 o beta1 y beta2.
-	  <hr>
-	<P>
-	<script>
-		jmolButton("moveTo 1 -447 557 700 130.4 331; spin off", "x");
-	</script>
-	El 2,3 Bisfosfoglicerato se une a la interfase entre las cadenas beta, estabilizando la forma T
-	<P>
-	<script>
-		jmolButton("moveTo 1 -447 557 700 130.4 331; spin off; restrict His145,Lys225,His545,Lys625,atomno>=4569 and atomno<=4583;spacefill off; cartoons off; wireframe 60; color cpk; select DG2; spacefill on;colour cpk; select *; select backbone; color chain", "x");
-	</script>
-	El 2,3BPG (muy cargado negativamente) se une a residuos con carga positiva: His143, Lys82.
-	<P>
-	<script>
-		jmolButton("load ../pdb/Hb23BPG.pdb.gz; restrict not solvent; restrict not solvent; moveTo 0 -95 -748 -657 171.8 110 0 -2; background aliceblue;spacefill on;colour chain; select hetero;spacefill off; select hem; spacefill on; colour cpk; select DG2; spacefill on; color cpk; spin on", "x");
-	</script>
-	Imagen original
-</BODY>
-</HTML>
+<h1 class="bp-titulo">Hemoglobina y 2,3-bisfosfoglicerato (2,3-BPG)</h1>
+<p class="bp-lead">El 2,3-bisfosfoglicerato es un regulador alostérico de la hemoglobina: se une a la forma T (desoxihemoglobina) y la estabiliza, con lo que disminuye la afinidad por el O<sub>2</sub> y favorece su liberación en los tejidos. El visor permite comparar la desoxihemoglobina con el 2,3-BPG unido y la oxihemoglobina, que no lo une, y acercarse al bolsillo donde se une.</p>
+
+<div class="bp-fila">
+  <div class="bp-columna-visor">
+    <label class="bp-etiqueta" for="bpForma">Forma</label>
+    <select id="bpForma" class="bp-menu" onchange="cambiarForma(this.value)">
+      <option value="T" selected>T: desoxihemoglobina + 2,3-BPG (1B86)</option>
+      <option value="R">R: oxihemoglobina sin 2,3-BPG (1HHO)</option>
+    </select>
+    <div class="bp-visor">
+    <script>
+      jmolInitialize("../jsmol/js");
+      jmolSetParameter("UseCommandThread", "true");
+      jmolApplet(["100%","100%"], CARGA.T + ajustes + estiloGeneral + VISTA_GENERAL);
+    </script>
+    </div>
+    <div class="bp-controles">
+      <input type="button" id="bpBolsillo" value="Bolsillo del 2,3-BPG" onclick="verBolsillo()">
+      <input type="button" value="Vista general" onclick="vistaGeneral()">
+      <label><input type="checkbox" id="bpRotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+    </div>
+    <div class="bp-controles" id="bpFantasmaCaja" style="display:none">
+      <label><input type="checkbox" id="bpFantasma" checked onclick="Jmol.script(jmolApplet0, fantasma())"> Posición del 2,3-BPG en la forma T</label>
+    </div>
+    <div class="bp-estado" id="bpEstado"></div>
+    <script>estado();</script>
+  </div>
+
+  <div class="bp-texto">
+    <h2>Un regulador alostérico</h2>
+    <p>La hemoglobina está formada por cuatro cadenas: <span class="c-a1">α1</span>, <span class="c-b1">β1</span>, <span class="c-a2">α2</span> y <span class="c-b2">β2</span> (los colores del visor). El 2,3-BPG se forma en el eritrocito a partir de un intermediario de la glucólisis, el 1,3-bisfosfoglicerato, y está muy cargado negativamente. Su efecto sobre la afinidad de la hemoglobina por el O<sub>2</sub> se descubrió en 1967 (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/0006-291X(67)90228-8">Benesch y Benesch, 1967</a>): en su presencia, la curva de saturación se desplaza a la derecha y la hemoglobina cede más O<sub>2</sub> en los tejidos.</p>
+
+    <h2>Dónde se une</h2>
+    <p>Se une una sola molécula de 2,3-BPG por tetrámero, en la entrada de la cavidad central de la hemoglobina, entre las dos cadenas β. El bolsillo está tapizado por grupos con carga positiva de las dos cadenas β, que se unen a los fosfatos y al carboxilato del 2,3-BPG (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/237146a0">Arnone, 1972</a>):</p>
+    <table class="bp-tabla">
+      <tr><th>Residuo (β1 y β2)</th><th>Grupo con carga positiva</th><th>Distancia al 2,3-BPG en 1B86</th></tr>
+      <tr><td>Val1</td><td>α-amino del extremo N</td><td>5,3–5,7 Å</td></tr>
+      <tr><td>His2</td><td>imidazol</td><td>2,6–2,9 Å</td></tr>
+      <tr><td>Lys82</td><td>ε-amino</td><td>3,0–3,2 Å</td></tr>
+      <tr><td>His143</td><td>imidazol</td><td>4,0–5,3 Å</td></tr>
+    </table>
+    <p>Las distancias son las más cortas entre el N del grupo cargado y un O del 2,3-BPG, medidas en el modelo de esta página (<a target="_blank" rel="noopener" href="https://doi.org/10.1006/jmbi.1993.1505">Richard et al., 1993</a>). En este cristal el sitio no es simétrico: las dos Lys82 interactúan a la vez con el 2,3-BPG.</p>
+
+    <div class="bp-fijate">
+      <b>Fíjate en el visor</b>
+      <ul>
+        <li>En la vista del bolsillo, los carbonos de los residuos de β1 son rojos y los de β2, naranjas; el 2,3-BPG tiene los carbonos verdes.</li>
+        <li>Cambia a la forma R sin salir del bolsillo: las dos cadenas β se acercan y el 2,3-BPG fantasma choca con la His143 de β2.</li>
+      </ul>
+    </div>
+
+    <h2>Por qué solo se une a la forma T</h2>
+    <p>En el paso de T a R, el dímero α2β2 gira respecto al α1β1 (ver <a href="TyR.htm">Formas tensa y relajada</a>) y la cavidad entre las dos cadenas β se estrecha. Con las dos estructuras superpuestas por α1β1, los Cα de las dos His143 pasan de 19,2 Å en T a 12,4 Å en R, y los de las dos Lys82, de 19,5 a 14,9 Å; en R, la His143 de β2 ocupa el sitio del 2,3-BPG. Por eso el 2,3-BPG solo cabe en la forma T: al unirse, añade puentes salinos que la estabilizan y desplaza el equilibrio T ⇄ R hacia la forma de baja afinidad.</p>
+    <p>La hemoglobina fetal (α<sub>2</sub>γ<sub>2</sub>) tiene una serina en lugar de la His143 en la cadena γ, une peor el 2,3-BPG y por eso tiene más afinidad por el O<sub>2</sub> que la del adulto, lo que facilita el paso del O<sub>2</sub> de la madre al feto.</p>
+
+    <h2>Referencias</h2>
+    <ul class="bp-ref">
+      <li>Arnone A. (1972). X-ray diffraction study of binding of 2,3-diphosphoglycerate to human deoxyhaemoglobin. <i>Nature</i> 237: 146–149. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/237146a0">https://doi.org/10.1038/237146a0</a></li>
+      <li>Benesch R, Benesch RE. (1967). The effect of organic phosphates from the human erythrocyte on the allosteric properties of hemoglobin. <i>Biochem Biophys Res Commun</i> 26: 162–167. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0006-291X(67)90228-8">https://doi.org/10.1016/0006-291X(67)90228-8</a></li>
+      <li>Richard V, Dodson GG, Mauguen Y. (1993). Human deoxyhaemoglobin-2,3-diphosphoglycerate complex low-salt structure at 2.5 Å resolution. <i>J Mol Biol</i> 233: 270–274. <a target="_blank" rel="noopener" href="https://doi.org/10.1006/jmbi.1993.1505">https://doi.org/10.1006/jmbi.1993.1505</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1B86">1B86</a>.</li>
+      <li>Shaanan B. (1983). Structure of human oxyhaemoglobin at 2.1 Å resolution. <i>J Mol Biol</i> 171: 31–59. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(83)80313-1">https://doi.org/10.1016/S0022-2836(83)80313-1</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1HHO">1HHO</a>.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

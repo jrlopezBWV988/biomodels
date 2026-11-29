@@ -66,8 +66,9 @@ table.ep-tabla th { background:#e8eef3; }
 	//     El plano peptídico está en el plano xy, con el C1 en el origen y el N2 sobre el eje x.
 	//     Átomos: N1 1, CA1 2, C1 3, N2 11, O1 12, CA2 13, H2 14; el agua: O 24, H 25 y 26.
 	//   pdb/peptido/dipeptido.mol: Ala-Ala (el último fotograma, sin el agua), mismos números.
-	//   pdb/peptido/phipsi.mol: Ac-Ala-NHMe, una alanina entre dos enlaces peptídicos.
-	//     CH3 1, C0 2, N1 3, O0 4, CA 8, H1 9, C 10, N2 16, O1 17, CM 18, H2 19.
+	//   pdb/peptido/phipsi.mol: trialanina (Ala-Ala-Ala) con φ = ψ = 180° en la Ala 2; CA2 en el origen,
+	//     extremo N a la izquierda (−x). N1 1, CA1 2, C1 3, CB1 4, N2 11, O1 12, CA2 13, H2 14, C2 15,
+	//     N3 21, O2 22, CA3 23, H3 24, C3 25, CB3 26, OXT 32.
 	var paso = "formacion", forma = "hibrido", fi = 180, psi = 180;
 	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; "
 		+ "set labelFront true; font labels 14 bold; set measurementUnits angstroms; font measures 14 bold; "
@@ -99,12 +100,13 @@ table.ep-tabla th { background:#e8eef3; }
 			+ plano("planoP", 2, 14, 13, 12, "[120,200,140]")
 			+ "spacefill 18%; select none; reset; center {0.4 0.1 0}; zoom 110; "; },
 		phipsi: function () { return "load pdb/peptido/phipsi.mol; " + ajustes
-			+ "select atomno=3 or atomno=8; color bonds [42,91,215]; wireframe 0.24; select atomno=8 or atomno=10; color bonds [212,105,15]; wireframe 0.24; "
-			+ "set labelOffset -24 -12; " + etiqueta(8, "Cα", "[60,40,0]")
-			+ "select none; reset; zoom 110; "; }
+			+ "select atomno=11 or atomno=13; color bonds [42,91,215]; wireframe 0.24; select atomno=13 or atomno=15; color bonds [212,105,15]; wireframe 0.24; "
+			+ etiqueta(4, "Ala 1", "[60,40,0]", -20, -24) + etiqueta(16, "Ala 2", "[60,40,0]", 12, 26) + etiqueta(26, "Ala 3", "[60,40,0]", 8, -24)
+			+ etiqueta(1, "extremo N", "[30,70,210]", 0, 24) + etiqueta(31, "extremo C", "[200,0,20]", 0, 22)
+			+ "select none; reset; center {0.9 -0.3 0}; zoom 82; "; }
 	};
 	function planosPhiPsi() {
-		return texto("tFi", 0.85, -0.5, 0, "φ " + Math.round(fi) + "°", "[42,91,215]") + texto("tPsi", -1.15, 0.4, 0, "ψ " + Math.round(psi) + "°", "[212,105,15]") + plano("plano1", 1, 9, 8, 4, "[120,200,140]") + plano("plano2", 8, 19, 18, 17, "[140,175,235]");
+		return plano("plano1", 2, 14, 13, 12, "[120,200,140]") + plano("plano2", 13, 24, 23, 22, "[140,175,235]");
 	}
 	function enlaces() {
 		// formas de resonancia en el modelo: orden de los enlaces C1–O1 y C1–N2 y cargas
@@ -121,7 +123,7 @@ table.ep-tabla th { background:#e8eef3; }
 		plano: { f1: "<b>Forma de resonancia 1.</b> Doble enlace C=O y enlace sencillo C–N.",
 			f2: "<b>Forma de resonancia 2.</b> El par de electrones del N forma un doble enlace C=N; el O queda con carga negativa y el N con carga positiva.",
 			hibrido: "<b>El enlace peptídico real</b> es un híbrido de las dos formas: el enlace C–N (violeta) tiene carácter parcial de doble enlace y es más corto que el enlace sencillo N–Cα. Los seis átomos del plano verde (Cα, C, O, N, H y Cα) quedan en un mismo plano, el plano peptídico." },
-		phipsi: "<b>Ángulos φ y ψ.</b> Los dos planos peptídicos (verde y azul) son rígidos y se unen por el Cα. La cadena solo puede girar alrededor del enlace N–Cα (ángulo φ, en azul) y del enlace Cα–C (ángulo ψ, en naranja)."
+		phipsi: "<b>Ángulos φ y ψ de la trialanina.</b> Ala-Ala-Ala, con el extremo N a la izquierda y el extremo C a la derecha. Sus dos planos peptídicos (verde y azul) son rígidos y se unen por el Cα de la Ala 2, que solo puede girar alrededor del enlace N–Cα (ángulo φ, en azul) y del enlace Cα–C (ángulo ψ, en naranja)."
 	};
 	function estado() {
 		var t = paso === "plano" ? ESTADO.plano[forma] : ESTADO[paso];
@@ -147,9 +149,10 @@ table.ep-tabla th { background:#e8eef3; }
 	function cambiarForma(f) { forma = f; Jmol.script(jmolApplet0, enlaces()); estado(); }
 	function reproducir() { Jmol.script(jmolApplet0, "frame 1; delay 0.6; frame play"); }
 	// --- giros de φ y ψ: se gira el grupo de un extremo y se comprueba el ángulo medido ---
-	var DIEDRO = { fi: "{atomno=2},{atomno=3},{atomno=8},{atomno=10}", psi: "{atomno=3},{atomno=8},{atomno=10},{atomno=16}" };
-	var GRUPO = { fi: "atomno=1 or atomno=2 or atomno=4 or atomno=5 or atomno=6 or atomno=7 or atomno=9", psi: "atomno>=16" };
-	var EJE = { fi: "{atomno=8} {atomno=3}", psi: "{atomno=8} {atomno=10}" };
+	var DIEDRO = { fi: "{atomno=3},{atomno=11},{atomno=13},{atomno=15}", psi: "{atomno=11},{atomno=13},{atomno=15},{atomno=21}" };
+	// φ: gira la Ala 1 con el C1, el O1 y el H2; ψ: gira el O2 y la Ala 3
+	var GRUPO = { fi: "atomno<=10 or atomno=12 or atomno=14", psi: "atomno>=21" };
+	var EJE = { fi: "{atomno=13} {atomno=11}", psi: "{atomno=13} {atomno=15}" };
 	function medir(t) { return parseFloat(Jmol.evaluateVar(jmolApplet0, "angle(" + DIEDRO[t] + ")")); }
 	function dif(a, b) { var d = a - b; while (d > 180) d -= 360; while (d < -180) d += 360; return d; }
 	function fijar(t, objetivo) {
@@ -239,6 +242,7 @@ table.ep-tabla th { background:#e8eef3; }
     <p>Casi todos los enlaces peptídicos de las proteínas están en configuración <b>trans</b>, con los dos Cα a lados opuestos del enlace C–N, como en el visor. En la configuración cis, las cadenas laterales de los dos residuos chocarían. La excepción son los enlaces que preceden a una prolina, que pueden estar en cis.</p>
 
     <h2>3. Los ángulos de torsión φ y ψ</h2>
+    <p>En el paso 3 del visor se muestra la trialanina (Ala-Ala-Ala), cuyos dos enlaces peptídicos dejan en medio el Cα de la Ala 2. Por convenio, la secuencia de un péptido se escribe del extremo amino (N-terminal) al extremo carboxilo (C-terminal), y así se coloca el modelo: la Ala 1, con el grupo amino libre, a la izquierda; la Ala 3, con el grupo carboxilo libre, a la derecha. Los ángulos se numeran también en ese sentido.</p>
     <p>La cadena principal de una proteína es una sucesión de planos peptídicos rígidos unidos por los carbonos α. Cada residuo solo puede girar alrededor de dos enlaces sencillos, a los lados de su Cα:</p>
     <div class="ep-tabla-caja">
     <table class="ep-tabla">

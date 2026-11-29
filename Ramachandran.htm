@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<script src="js/marco.js?v=20261127.2"></script>
+<title>El diagrama de Ramachandran en 3D: ángulos φ y ψ permitidos | Atlas de estructuras</title>
+<meta name="description" content="Diagrama de Ramachandran interactivo enlazado a un modelo 3D: mueve φ y ψ, mira qué átomos chocan, compara alanina y glicina y sitúa los residuos de la mioglobina y de un Fab.">
+<link rel="canonical" href="https://biomodels.es/Ramachandran.htm">
+<meta property="og:title" content="El diagrama de Ramachandran en 3D: ángulos φ y ψ permitidos">
+<meta property="og:description" content="Diagrama de Ramachandran interactivo enlazado a un modelo 3D: mueve φ y ψ, mira qué átomos chocan, compara alanina y glicina y sitúa los residuos de la mioglobina y de un Fab.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Ramachandran.htm">
+<meta property="og:locale" content="es_ES">
+<style>
+.rm-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.rm-lead { max-width:1080px; margin:0 0 16px; line-height:1.55; }
+/* Visor y diagrama, uno al lado del otro; debajo, el estado. En el móvil, todo en una columna */
+.rm-panel { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); grid-template-areas:"visor mapa" "ctrl leyenda" "estado estado"; gap:8px 22px; max-width:1080px; align-items:start; }
+.rm-visor { grid-area:visor; width:100%; aspect-ratio:1 / 1; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.rm-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.rm-mapa { grid-area:mapa; width:100%; aspect-ratio:1 / 1; box-sizing:border-box; border:1px solid #dbe2e9; border-radius:8px; background:#fff; }
+.rm-mapa svg { display:block; width:100%; height:100%; touch-action:none; cursor:crosshair; user-select:none; -webkit-user-select:none; }
+.rm-ctrl { grid-area:ctrl; min-width:0; }
+.rm-leyenda { grid-area:leyenda; min-width:0; }
+.rm-estado { grid-area:estado; border:1px solid #c9d3dc; background:#fff; padding:8px 12px; font-size:.95em; line-height:1.5; min-height:3em; }
+.rm-grupo { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0; }
+.rm-grupo input[type="button"] { margin:0 !important; }
+.rm-grupo input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.rm-grupo .rm-rotulo { font-weight:600; margin-right:2px; }
+.rm-deslizador { display:grid; grid-template-columns:auto minmax(0, 1fr) 3.6em; gap:8px; align-items:center; margin:6px 0; }
+.rm-deslizador input[type="range"] { width:100%; }
+.rm-deslizador b { text-align:right; }
+.rm-fi { color:#2a5bd7; } .rm-psi { color:#d4690f; }
+.rm-claves { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.88em; color:var(--muted); margin:4px 0 2px; }
+.rm-claves span { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.rm-claves span.rm-nota { white-space:normal; }
+.rm-cuadro { display:inline-block; width:13px; height:13px; border:1px solid #9aa7b2; }
+.rm-punto { display:inline-block; width:8px; height:8px; border-radius:50%; }
+.rm-ok { color:#1d6b35; font-weight:600; } .rm-limite { color:#9a6200; font-weight:600; } .rm-mal { color:#b3261e; font-weight:600; }
+.rm-texto { max-width:900px; margin-top:22px; }
+.rm-texto p { margin:0 0 10px; line-height:1.55; }
+.rm-texto h2 { font-size:1.2rem; margin:20px 0 6px; color:var(--title); }
+.rm-tabla-caja { overflow-x:auto; }
+table.rm-tabla { border-collapse:collapse; margin:6px 0 10px; font-size:.95em; }
+table.rm-tabla th, table.rm-tabla td { border:1px solid #9aa7b2; padding:4px 8px; text-align:left; vertical-align:top; }
+table.rm-tabla td.num { text-align:right; white-space:nowrap; }
+table.rm-tabla th { background:#e8eef3; }
+.rm-tablas { display:flex; flex-wrap:wrap; gap:0 26px; align-items:flex-start; }
+.rm-nota { font-size:.88em; color:var(--muted); margin:-4px 0 10px; line-height:1.45; }
+.rm-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.rm-fijate ul { margin:6px 0 0; padding-left:20px; }
+.rm-fijate li { margin:4px 0; line-height:1.5; }
+.rm-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; }
+.rm-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+@media (max-width:860px) {
+  .rm-panel { grid-template-columns:minmax(0, 1fr); grid-template-areas:"visor" "mapa" "leyenda" "ctrl" "estado"; max-width:520px; margin:0 auto; }
+}
+@media (max-width:640px) {
+  .rm-titulo { font-size:1.3rem; }
+  table.rm-tabla { font-size:.88em; }
+}
+</style>
+<script src="jsmol/JSmol.min.js?v=20261113"></script>
+<script src="jsmol/js/Jmol2.js?v=20261113b"></script>
+<script src="js/ramachandran-datos.js?v=20261129"></script>
+<script>
+	// Modelos (geometría de Engh y Huber, 1991; los mismos de EnlacePeptidico.htm):
+	//   pdb/peptido/phipsi.mol: Ala-Ala-Ala con φ = ψ = 180° en la Ala 2.
+	//   pdb/peptido/alaglyala.mol: Ala-Gly-Ala, igual pero con un H en lugar del Cβ de la Ala 2 (sin sus tres H).
+	// Para los choques se usan los átomos de la unidad que va del Cα del residuo 1 al Cα del residuo 3.
+	var MODELO = {
+		ala: { archivo: "pdb/peptido/phipsi.mol", nombre: "Ala", grupoPsi: "atomno>=21",
+			n: { CA1: 2, C1: 3, N2: 11, O1: 12, CA2: 13, H2: 14, C2: 15, CB2: 16, HA2: 17, N3: 21, O2: 22, CA3: 23, H3: 24 }, lado: 16 },
+		gly: { archivo: "pdb/peptido/alaglyala.mol", nombre: "Gly", grupoPsi: "atomno>=18",
+			n: { CA1: 2, C1: 3, N2: 11, O1: 12, CA2: 13, H2: 14, C2: 15, CB2: 16, HA2: 17, N3: 18, O2: 19, CA3: 20, H3: 21 }, lado: 13 }
+	};
+	// Tipo de átomo para los límites: M es un grupo CH3 (el Cβ de la alanina), "C(H)" en la tabla de 1968
+	var TIPO = { CA1: "C", C1: "C", O1: "O", N2: "N", H2: "H", CA2: "C", HA2: "H", CB2: "M", C2: "C", O2: "O", N3: "N", H3: "H", CA3: "C" };
+	// Límites normal y extremo (Å) de Ramachandran y Sasisekharan (1968), tabla VI
+	var LIM = { HH: [2.0, 1.9], HO: [2.4, 2.2], HN: [2.4, 2.2], CH: [2.4, 2.2], HM: [2.4, 2.2], OO: [2.7, 2.6], NO: [2.7, 2.6],
+		CO: [2.8, 2.7], MO: [2.8, 2.7], NN: [2.7, 2.6], CN: [2.9, 2.8], MN: [2.9, 2.8], CC: [3.0, 2.9], CM: [3.2, 3.0], MM: [3.2, 3.0] };
+	// Pares de átomos cuya distancia depende de φ o de ψ
+	var PARES = [["CA1","HA2"],["CA1","CB2"],["CA1","C2"],["CA1","O2"],["CA1","N3"],["CA1","H3"],["CA1","CA3"],["C1","HA2"],["C1","CB2"],["C1","C2"],
+		["C1","O2"],["C1","N3"],["C1","H3"],["C1","CA3"],["O1","HA2"],["O1","CB2"],["O1","C2"],["O1","O2"],["O1","N3"],["O1","H3"],["O1","CA3"],
+		["N2","O2"],["N2","N3"],["N2","H3"],["N2","CA3"],["H2","HA2"],["H2","CB2"],["H2","C2"],["H2","O2"],["H2","N3"],["H2","H3"],["H2","CA3"],
+		["HA2","O2"],["HA2","N3"],["HA2","H3"],["HA2","CA3"],["CB2","O2"],["CB2","N3"],["CB2","H3"],["CB2","CA3"]];
+	var res = "ala", fi = -139, psi = 135, proteina = "ninguna", seleccion = "";
+	var ajustes = "background aliceblue; set perspectiveDepth true; set antialiasDisplay true; set labelFront true; font labels 14 bold; "
+		+ "set measurementUnits angstroms; set defaultDistanceLabel '%0.2VALUE Å'; font measures 13 bold; color measures [179,38,30]; "
+		+ "set measureAllModels false; spacefill 22%; wireframe 0.15; color cpk; ";
+	function nombreAtomo(k) {
+		var r2 = MODELO[res].nombre + " 2";
+		return { CA1: "Cα (Ala 1)", C1: "C (Ala 1)", O1: "O (Ala 1)", N2: "N (" + r2 + ")", H2: "H del N (" + r2 + ")", CA2: "Cα (" + r2 + ")",
+			HA2: "Hα (" + r2 + ")", CB2: res === "ala" ? "Cβ (Ala 2)" : "segundo Hα (Gly 2)", C2: "C (" + r2 + ")", O2: "O (" + r2 + ")",
+			N3: "N (Ala 3)", H3: "H del N (Ala 3)", CA3: "Cα (Ala 3)" }[k];
+	}
+	function tipo(k) { return res === "gly" && k === "CB2" ? "H" : TIPO[k]; }
+	function limites(a, b) { return LIM[[tipo(a), tipo(b)].sort().join("")]; }
+	function etiqueta(n, t, color, dx, dy) {
+		return "select atomno=" + n + "; set labelOffset " + dx + " " + dy + "; label \"" + t + "\"; color label " + color + "; background labels [255,255,255]; ";
+	}
+	function plano(id, a, b, c, d, color) {
+		var p = function (n) { return "{atomno=" + n + "}.xyz"; };
+		return "var pa = " + p(a) + "; var pb = " + p(b) + "; var pc = " + p(c) + "; var pd = " + p(d) + "; "
+			+ "var pm = (pa + pb + pc + pd) / 4; "
+			+ "draw " + id + " @{pm + (pa - pm) * 1.4} @{pm + (pb - pm) * 1.4} @{pm + (pc - pm) * 1.4} @{pm + (pd - pm) * 1.4}; "
+			+ "color $" + id + " translucent 0.6 " + color + "; ";
+	}
+	function planos() {
+		var n = MODELO[res].n;
+		return plano("plano1", n.CA1, n.H2, n.CA2, n.O1, "[120,200,140]") + plano("plano2", n.CA2, n.H3, n.CA3, n.O2, "[140,175,235]");
+	}
+	function guion() {
+		var m = MODELO[res], n = m.n;
+		return "load " + m.archivo + "; " + ajustes
+			+ "select atomno=" + n.N2 + " or atomno=" + n.CA2 + "; color bonds [42,91,215]; wireframe 0.24; "
+			+ "select atomno=" + n.CA2 + " or atomno=" + n.C2 + "; color bonds [212,105,15]; wireframe 0.24; "
+			+ etiqueta(4, "Ala 1", "[60,40,0]", -20, -24) + etiqueta(m.lado, m.nombre + " 2", "[60,40,0]", 12, 26)
+			+ etiqueta(res === "ala" ? 26 : 23, "Ala 3", "[60,40,0]", 8, -24)
+			+ "select none; reset; center {0.9 -0.3 0}; zoom 100; ";
+	}
+	// --- giros de φ y ψ (como en EnlacePeptidico.htm): se gira un extremo y se comprueba el ángulo medido ---
+	function diedro(t) {
+		var n = MODELO[res].n, a = function (k) { return "{atomno=" + n[k] + "}"; };
+		return t === "fi" ? a("C1") + "," + a("N2") + "," + a("CA2") + "," + a("C2") : a("N2") + "," + a("CA2") + "," + a("C2") + "," + a("N3");
+	}
+	function grupo(t) { return t === "fi" ? "atomno<=10 or atomno=12 or atomno=14" : MODELO[res].grupoPsi; }
+	function eje(t) { var n = MODELO[res].n; return "{atomno=" + n.CA2 + "} {atomno=" + (t === "fi" ? n.N2 : n.C2) + "}"; }
+	function medir(t) { return parseFloat(Jmol.evaluateVar(jmolApplet0, "angle(" + diedro(t) + ")")); }
+	function dif(a, b) { var d = a - b; while (d > 180) d -= 360; while (d < -180) d += 360; return d; }
+	function fijar(t, objetivo) {
+		var d = dif(objetivo, medir(t));
+		if (Math.abs(d) < 0.5) return;
+		Jmol.scriptWait(jmolApplet0, "select " + grupo(t) + "; rotateSelected " + eje(t) + " " + d.toFixed(2) + "; select none");
+		if (Math.abs(dif(objetivo, medir(t))) > 1)
+			Jmol.scriptWait(jmolApplet0, "select " + grupo(t) + "; rotateSelected " + eje(t) + " " + (-2 * d).toFixed(2) + "; select none");
+	}
+	// --- choques: distancias de los pares de la unidad, comparadas con los límites ---
+	function coordenadas() {
+		var n = MODELO[res].n, ks = Object.keys(n), e = "\"\"";
+		ks.forEach(function (k) { e += "+{atomno=" + n[k] + "}.x+\" \"+{atomno=" + n[k] + "}.y+\" \"+{atomno=" + n[k] + "}.z+\" \""; });
+		var v = String(Jmol.evaluateVar(jmolApplet0, e)).trim().split(/\s+/).map(parseFloat), c = {};
+		ks.forEach(function (k, i) { c[k] = [v[3 * i], v[3 * i + 1], v[3 * i + 2]]; });
+		return c;
+	}
+	function choques() {
+		var c = coordenadas(), lista = [];
+		PARES.forEach(function (p) {
+			var a = c[p[0]], b = c[p[1]], d = Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2)), l = limites(p[0], p[1]);
+			if (d < l[0]) lista.push({ a: p[0], b: p[1], d: d, normal: l[0], extremo: l[1], grave: d < l[1] });
+		});
+		lista.sort(function (x, y) { return (x.d - x.normal) - (y.d - y.normal); });
+		return lista;
+	}
+	function coma(x, dec) { return x.toFixed(dec).replace(".", ","); }
+	function mostrarChoques(lista) {
+		var n = MODELO[res].n, s = "measure delete; select *; halos off; ";
+		lista.forEach(function (x, i) { s += "measure {atomno=" + n[x.a] + "} {atomno=" + n[x.b] + "}" + (i ? " \" \"" : "") + "; "; });
+		var graves = [], leves = [];
+		lista.forEach(function (x) { (x.grave ? graves : leves).push(n[x.a], n[x.b]); });
+		if (leves.length) s += "select atomno=" + leves.join(" or atomno=") + "; halos on; color halos [240,170,40]; ";
+		if (graves.length) s += "select atomno=" + graves.join(" or atomno=") + "; halos on; color halos [215,40,30]; ";
+		return s + "select none; ";
+	}
+	function girar(nuevoFi, nuevoPsi, sel) {
+		fi = Math.round(+nuevoFi); psi = Math.round(+nuevoPsi); seleccion = sel || "";
+		fijar("fi", fi); fijar("psi", psi);
+		var lista = choques();
+		Jmol.script(jmolApplet0, planos() + mostrarChoques(lista));
+		document.getElementById("rmFi").value = fi; document.getElementById("rmPsi").value = psi;
+		document.getElementById("rmFiValor").innerHTML = fi + "°"; document.getElementById("rmPsiValor").innerHTML = psi + "°";
+		marcador(); estado(lista);
+	}
+	function estado(lista) {
+		var r = res === "ala" ? "Ala-<b>Ala</b>-Ala" : "Ala-<b>Gly</b>-Ala", t = "";
+		if (seleccion) t += "<b>" + seleccion + "</b>. ";
+		t += r + " con φ = " + fi + "°, ψ = " + psi + "°: ";
+		var graves = lista.filter(function (x) { return x.grave; });
+		if (!lista.length) t += "<span class=\"rm-ok\">conformación totalmente permitida</span>. Ningún par de átomos se acerca más que el límite normal.";
+		else {
+			t += graves.length ? "<span class=\"rm-mal\">conformación prohibida</span>. " : "<span class=\"rm-limite\">permitida solo en el límite extremo</span>. ";
+			t += (lista.length === 1 ? "Contacto demasiado corto" : "Contactos demasiado cortos") + " (línea discontinua; halo rojo si está por debajo del límite extremo, naranja si está entre los dos límites): ";
+			t += lista.slice(0, 4).map(function (x) {
+				return nombreAtomo(x.a) + " ··· " + nombreAtomo(x.b) + ", " + coma(x.d, 2) + "&nbsp;Å (límite normal " + coma(x.normal, 1) + "&nbsp;Å, extremo " + coma(x.extremo, 1) + "&nbsp;Å)";
+			}).join("; ") + (lista.length > 4 ? "; y " + (lista.length - 4) + " más" : "") + ".";
+		}
+		document.getElementById("rmEstado").innerHTML = t;
+		["ala", "gly"].forEach(function (k) { document.getElementById("rmR_" + k).className = res === k ? "activo" : ""; });
+		["ninguna", "mio", "fab"].forEach(function (k) { document.getElementById("rmP_" + k).className = proteina === k ? "activo" : ""; });
+	}
+	// Cambio de residuo: se carga el otro modelo y se le dan los mismos φ y ψ
+	function cambiarResiduo(r, f, p, sel) {
+		if (r === res && f === undefined) return;
+		var recargar = r !== res;
+		res = r; pintarMapa();
+		if (recargar) Jmol.scriptWait(jmolApplet0, guion());
+		var intentos = 0;
+		(function aplicar() {
+			var listo = String(Jmol.evaluateVar(jmolApplet0, "_modelFile")).indexOf(MODELO[res].archivo.split("/").pop()) >= 0;
+			if (!listo && ++intentos < 50) { setTimeout(aplicar, 200); return; }
+			girar(f === undefined ? fi : f, p === undefined ? psi : p, sel);
+		})();
+	}
+	// --- el diagrama (SVG) ---
+	var SVGNS = "http://www.w3.org/2000/svg", X0 = 46, Y0 = 10, LADO = 344;
+	function x(f) { return X0 + (f + 180) / 360 * LADO; }
+	function y(p) { return Y0 + (180 - p) / 360 * LADO; }
+	function el(tag, at, padre) {
+		var e = document.createElementNS(SVGNS, tag);
+		for (var k in at) e.setAttribute(k, at[k]);
+		if (padre) padre.appendChild(e);
+		return e;
+	}
+	var COLOR_REGION = { "2": "#4f86c6", "1": "#b9d3ee" };
+	function pintarMapa() {
+		var g = document.getElementById("rmRegiones"); g.innerHTML = "";
+		var filas = RM_MAPA[res], n = filas.length, c = LADO / n;
+		filas.forEach(function (fila, i) {
+			var col = 0;
+			fila.split(",").forEach(function (tramo) {
+				var k = tramo.charAt(0), l = +tramo.slice(1);
+				if (k !== "0") el("rect", { x: (X0 + col * c).toFixed(2), y: (Y0 + i * c).toFixed(2), width: (l * c + 0.4).toFixed(2), height: (c + 0.4).toFixed(2), fill: COLOR_REGION[k] }, g);
+				col += l;
+			});
+		});
+	}
+	var COLOR_PUNTO = { gly: "#1f9d45", pro: "#8e44ad", otro: "#26323b" };
+	function pintarProteina() {
+		var g = document.getElementById("rmPuntos"); g.innerHTML = "";
+		if (proteina === "ninguna") return;
+		RM_PROTEINAS[proteina].forEach(function (d) {
+			var k = /^Gly/.test(d[2]) ? "gly" : /^Pro/.test(d[2]) ? "pro" : "otro";
+			el("circle", { cx: x(d[0]).toFixed(1), cy: y(d[1]).toFixed(1), r: k === "otro" ? 2.3 : 2.9, fill: COLOR_PUNTO[k], "fill-opacity": 0.8 }, g);
+		});
+	}
+	function marcador() {
+		var m = document.getElementById("rmMarcador");
+		m.setAttribute("transform", "translate(" + x(fi).toFixed(1) + " " + y(psi).toFixed(1) + ")");
+		document.getElementById("rmGuiaV").setAttribute("x1", x(fi).toFixed(1)); document.getElementById("rmGuiaV").setAttribute("x2", x(fi).toFixed(1));
+		document.getElementById("rmGuiaH").setAttribute("y1", y(psi).toFixed(1)); document.getElementById("rmGuiaH").setAttribute("y2", y(psi).toFixed(1));
+	}
+	function montarMapa() {
+		var s = document.getElementById("rmSvg");
+		el("rect", { x: X0, y: Y0, width: LADO, height: LADO, fill: "#fff" }, s);
+		el("g", { id: "rmRegiones", "shape-rendering": "crispEdges" }, s);
+		var rej = el("g", { stroke: "#5b6b78", "stroke-width": 0.6, "stroke-dasharray": "3 3", "stroke-opacity": 0.55 }, s);
+		[-120, -60, 0, 60, 120].forEach(function (v) {
+			el("line", { x1: x(v), y1: Y0, x2: x(v), y2: Y0 + LADO }, rej);
+			el("line", { x1: X0, y1: y(v), x2: X0 + LADO, y2: y(v) }, rej);
+		});
+		el("rect", { x: X0, y: Y0, width: LADO, height: LADO, fill: "none", stroke: "#33414d", "stroke-width": 1 }, s);
+		var txt = el("g", { "font-size": 12, fill: "#33414d", "font-family": "inherit" }, s);
+		[-180, -120, -60, 0, 60, 120, 180].forEach(function (v) {
+			var t = el("text", { x: x(v), y: Y0 + LADO + 15, "text-anchor": "middle" }, txt); t.textContent = v;
+			t = el("text", { x: X0 - 5, y: y(v) + 4, "text-anchor": "end" }, txt); t.textContent = v;
+		});
+		var t = el("text", { x: X0 + LADO / 2, y: Y0 + LADO + 33, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#2a5bd7" }, s); t.textContent = "φ (grados)";
+		t = el("text", { x: 13, y: Y0 + LADO / 2, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#d4690f", transform: "rotate(-90 13 " + (Y0 + LADO / 2) + ")" }, s); t.textContent = "ψ (grados)";
+		var reg = el("g", { "font-size": 14, "font-weight": 700, fill: "#14324f", "font-family": "inherit", "pointer-events": "none" }, s);
+		[["β", -160, 165], ["α", -100, -45], ["αL", 75, 45]].forEach(function (r) {
+			var e = el("text", { x: x(r[1]), y: y(r[2]), "text-anchor": "middle", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, reg); e.textContent = r[0];
+		});
+		el("g", { id: "rmPuntos", "pointer-events": "none" }, s);
+		var guia = el("g", { stroke: "#e08a2c", "stroke-width": 1, "stroke-opacity": 0.7, "pointer-events": "none" }, s);
+		el("line", { id: "rmGuiaV", x1: 0, y1: Y0, x2: 0, y2: Y0 + LADO }, guia);
+		el("line", { id: "rmGuiaH", x1: X0, y1: 0, x2: X0 + LADO, y2: 0 }, guia);
+		var m = el("g", { id: "rmMarcador", "pointer-events": "none" }, s);
+		el("circle", { r: 7, fill: "#f6c48d", stroke: "#b35c00", "stroke-width": 2 }, m);
+		el("circle", { r: 1.6, fill: "#b35c00" }, m);
+		pintarMapa(); marcador();
+		// clic o arrastre en el diagrama: se coloca el residuo en ese punto (o en el residuo de proteína más cercano)
+		var arrastrando = false, pendiente = null;
+		function punto(ev) {
+			var r = s.getBoundingClientRect(), k = 400 / r.width;
+			return [(ev.clientX - r.left) * k, (ev.clientY - r.top) * k];
+		}
+		function aAngulos(p) {
+			return [Math.max(-180, Math.min(180, (p[0] - X0) / LADO * 360 - 180)), Math.max(-180, Math.min(180, 180 - (p[1] - Y0) / LADO * 360))];
+		}
+		function cercano(p) {
+			if (proteina === "ninguna") return null;
+			var mejor = null, dmin = 6;
+			RM_PROTEINAS[proteina].forEach(function (d) {
+				var dd = Math.hypot(x(d[0]) - p[0], y(d[1]) - p[1]);
+				if (dd < dmin) { dmin = dd; mejor = d; }
+			});
+			return mejor;
+		}
+		function aplicar() {
+			var p = pendiente; pendiente = null;
+			if (!p) return;
+			if (p.residuo) {
+				var d = p.residuo, r = /^Gly/.test(d[2]) ? "gly" : "ala";
+				var sel = d[2] + " de " + (proteina === "mio" ? "la mioglobina" : "el Fab") + (/^Pro/.test(d[2]) ? " (la prolina se muestra como alanina)" : "");
+				cambiarResiduo(r, d[0], d[1], sel);
+			} else girar(p.a[0], p.a[1]);
+		}
+		s.addEventListener("pointerdown", function (ev) {
+			var p = punto(ev), d = cercano(p);
+			if (d) { pendiente = { residuo: d }; aplicar(); return; }
+			arrastrando = true; s.setPointerCapture(ev.pointerId);
+			pendiente = { a: aAngulos(p) }; requestAnimationFrame(aplicar);
+		});
+		s.addEventListener("pointermove", function (ev) {
+			if (!arrastrando) return;
+			var vacio = !pendiente; pendiente = { a: aAngulos(punto(ev)) };
+			if (vacio) requestAnimationFrame(aplicar);
+		});
+		function soltar() { arrastrando = false; }
+		s.addEventListener("pointerup", soltar); s.addEventListener("pointercancel", soltar);
+	}
+	function verProteina(p) { proteina = p; pintarProteina(); estado(choques()); }
+	function inicio() { montarMapa(); girar(fi, psi); }
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<h1 class="rm-titulo">El diagrama de Ramachandran</h1>
+<p class="rm-lead">Cada residuo de una proteína tiene dos ángulos de torsión en la cadena principal, φ y ψ (se definen en la página <a href="EnlacePeptidico.htm">Enlace peptídico</a>). El diagrama de Ramachandran representa cada residuo como un punto (φ, ψ) y muestra qué combinaciones son posibles y cuáles no, porque acercarían demasiado unos átomos a otros.</p>
+
+<div class="rm-panel">
+  <div class="rm-visor" id="rmVisor">
+  <script>
+    jmolInitialize("jsmol/js");
+    jmolSetParameter("UseCommandThread", "true");
+    jmolApplet(["100%","100%"], guion());
+    (function esperar() {
+      var listo = false;
+      try { listo = String(Jmol.evaluateVar(jmolApplet0, "_modelFile")).indexOf("phipsi") >= 0; } catch (e) {}
+      if (listo) inicio(); else setTimeout(esperar, 200);
+    })();
+  </script>
+  </div>
+  <div class="rm-mapa"><svg id="rmSvg" viewBox="0 0 400 400" role="img" aria-label="Diagrama de Ramachandran: φ en el eje horizontal y ψ en el vertical, de −180° a +180°, con las regiones permitidas en azul"></svg></div>
+  <div class="rm-ctrl">
+    <div class="rm-deslizador"><label for="rmFi" class="rm-fi"><b>φ</b> (N–Cα)</label><input type="range" id="rmFi" min="-180" max="180" step="1" value="-139" oninput="girar(this.value, psi)"><b id="rmFiValor" class="rm-fi">-139°</b></div>
+    <div class="rm-deslizador"><label for="rmPsi" class="rm-psi"><b>ψ</b> (Cα–C)</label><input type="range" id="rmPsi" min="-180" max="180" step="1" value="135" oninput="girar(fi, this.value)"><b id="rmPsiValor" class="rm-psi">135°</b></div>
+    <div class="rm-grupo">
+      <span class="rm-rotulo">Residuo 2:</span>
+      <input type="button" id="rmR_ala" value="Alanina" onclick="cambiarResiduo('ala')">
+      <input type="button" id="rmR_gly" value="Glicina" onclick="cambiarResiduo('gly')">
+    </div>
+    <div class="rm-grupo">
+      <input type="button" value="Hélice α" onclick="girar(-57, -47)">
+      <input type="button" value="Hoja β antiparalela" onclick="girar(-139, 135)">
+      <input type="button" value="Hoja β paralela" onclick="girar(-119, 113)">
+      <input type="button" value="Poliprolina II" onclick="girar(-78, 149)">
+      <input type="button" value="Hélice α levógira" onclick="girar(57, 47)">
+    </div>
+  </div>
+  <div class="rm-leyenda">
+    <div class="rm-claves">
+      <span><i class="rm-cuadro" style="background:#4f86c6"></i>totalmente permitida</span>
+      <span><i class="rm-cuadro" style="background:#b9d3ee"></i>permitida en el límite extremo</span>
+      <span><i class="rm-cuadro" style="background:#fff"></i>prohibida</span>
+    </div>
+    <div class="rm-grupo">
+      <span class="rm-rotulo">Residuos de una proteína:</span>
+      <input type="button" id="rmP_ninguna" value="Ninguna" onclick="verProteina('ninguna')">
+      <input type="button" id="rmP_mio" value="Mioglobina" onclick="verProteina('mio')">
+      <input type="button" id="rmP_fab" value="Fab" onclick="verProteina('fab')">
+    </div>
+    <div class="rm-claves">
+      <span><i class="rm-punto" style="background:#26323b"></i>residuo</span>
+      <span><i class="rm-punto" style="background:#1f9d45"></i>glicina</span>
+      <span><i class="rm-punto" style="background:#8e44ad"></i>prolina</span>
+      <span class="rm-nota">Pulsa o arrastra en el diagrama; pulsa un punto para ver ese residuo.</span>
+    </div>
+  </div>
+  <div class="rm-estado" id="rmEstado">Cargando el modelo…</div>
+</div>
+
+<div class="rm-texto">
+  <h2>1. Qué representa el diagrama</h2>
+  <p>Los enlaces peptídicos son planos y rígidos, así que la forma de la cadena principal depende solo de los giros alrededor de los dos enlaces sencillos de cada Cα: φ (N–Cα) y ψ (Cα–C). Un par de valores (φ, ψ) por residuo describe toda la cadena principal. El diagrama de Ramachandran tiene φ en el eje horizontal y ψ en el vertical, los dos de −180° a +180°; cada residuo es un punto. Como −180° y +180° son el mismo ángulo, el borde derecho del diagrama continúa en el izquierdo y el superior en el inferior.</p>
+  <p>En el visor está la trialanina de la página <a href="EnlacePeptidico.htm">Enlace peptídico</a>. Al pulsar o arrastrar en el diagrama, o con los deslizadores, la Ala 2 toma esos valores de φ y ψ y el punto naranja del diagrama se mueve con ella. Si dos átomos quedan demasiado cerca, el visor los une con una línea discontinua que indica su distancia.</p>
+
+  <h2>2. Por qué hay combinaciones prohibidas</h2>
+  <p>Ramachandran, Ramakrishnan y Sasisekharan (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(63)80023-6">1963</a>) trataron los átomos como esferas rígidas: una conformación es imposible si dos átomos no enlazados entre sí quedan más cerca de lo que se observa en los cristales de moléculas pequeñas. Para cada tipo de contacto dieron dos distancias mínimas: un límite normal y un límite extremo, algo más corto. Con ellos, cada punto del diagrama queda en una de tres clases:</p>
+  <ul>
+    <li><b>Totalmente permitida</b> (azul oscuro): todas las distancias superan el límite normal.</li>
+    <li><b>Permitida en el límite extremo</b> (azul claro): alguna distancia está entre los dos límites.</li>
+    <li><b>Prohibida</b> (blanco): alguna distancia es menor que el límite extremo.</li>
+  </ul>
+  <div class="rm-tabla-caja">
+  <table class="rm-tabla">
+    <tr><th>Contacto</th><th>Límite normal (Å)</th><th>Límite extremo (Å)</th></tr>
+    <tr><td>H···H</td><td class="num">2,0</td><td class="num">1,9</td></tr>
+    <tr><td>H···O, H···N, H···C</td><td class="num">2,4</td><td class="num">2,2</td></tr>
+    <tr><td>O···O, O···N, N···N</td><td class="num">2,7</td><td class="num">2,6</td></tr>
+    <tr><td>O···C</td><td class="num">2,8</td><td class="num">2,7</td></tr>
+    <tr><td>N···C</td><td class="num">2,9</td><td class="num">2,8</td></tr>
+    <tr><td>C···C</td><td class="num">3,0</td><td class="num">2,9</td></tr>
+    <tr><td>C···C(H), C(H)···C(H)</td><td class="num">3,2</td><td class="num">3,0</td></tr>
+  </table>
+  </div>
+  <p class="rm-nota">Límites de Ramachandran y Sasisekharan (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0065-3233(08)60402-7">1968</a>), tabla VI. C(H) es un grupo CH<sub>2</sub> o CH<sub>3</sub>; aquí, el Cβ de la alanina.</p>
+  <p>El diagrama de esta página está calculado con esos límites para los átomos que van del Cα de la Ala 1 al Cα de la Ala 3, incluidos el Cβ y los H de la Ala 2, con la misma geometría del modelo. En este cálculo, el 4,5 % del diagrama de la alanina es totalmente permitido y el 22 % queda dentro del límite extremo. Ramachandran y Sasisekharan (1968) obtuvieron un 7,5 % y un 22,5 % con un ángulo N–Cα–C de 110°; el modelo usa 111,2° (<a target="_blank" rel="noopener" href="https://doi.org/10.1107/S0108767391001071">Engh y Huber, 1991</a>).</p>
+  <p>Los choques que prohíben más superficie del diagrama de la alanina son:</p>
+  <ul>
+    <li>El Cβ de la Ala 2 con el C y el O de la Ala 1: impiden casi todos los φ positivos (la mitad derecha del diagrama).</li>
+    <li>El C y el O de la Ala 1 con el C de la Ala 2, cuando φ se acerca a 0°.</li>
+    <li>El Cβ de la Ala 2 con el N de la Ala 3, que limita ψ.</li>
+    <li>El O de la Ala 1 con el O, el N y el H de la Ala 3, cuando los dos planos peptídicos quedan enfrentados.</li>
+  </ul>
+
+  <h2>3. Las regiones permitidas y la estructura secundaria</h2>
+  <p>Las dos grandes regiones permitidas están en la mitad izquierda (φ negativo). La de arriba (ψ positivo) corresponde a las cadenas extendidas: las hojas β y la hélice de poliprolina II. La de abajo corresponde a la hélice α dextrógira. Con φ positivo solo queda una pequeña región, la de la hélice α levógira, que para la alanina solo es posible en el límite extremo.</p>
+  <div class="rm-tabla-caja">
+  <table class="rm-tabla">
+    <tr><th>Estructura</th><th>φ</th><th>ψ</th></tr>
+    <tr><td>Hélice α (dextrógira)</td><td class="num">−57°</td><td class="num">−47°</td></tr>
+    <tr><td>Hélice α levógira</td><td class="num">+57°</td><td class="num">+47°</td></tr>
+    <tr><td>Hoja β paralela</td><td class="num">−119°</td><td class="num">+113°</td></tr>
+    <tr><td>Hoja β antiparalela</td><td class="num">−139°</td><td class="num">+135°</td></tr>
+    <tr><td>Poliprolina II</td><td class="num">−78°</td><td class="num">+149°</td></tr>
+  </table>
+  </div>
+  <p class="rm-nota">Valores aproximados de la <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00820a001">IUPAC-IUB (1970)</a>, tabla II. Los botones del visor colocan la Ala 2 en cada uno.</p>
+  <p>El modelo de esferas rígidas solo dice qué conformaciones son posibles; no tiene en cuenta los puentes de hidrógeno ni las atracciones entre átomos, que deciden cuáles se forman. En este cálculo, la hélice α (−57°, −47°) queda justo en el borde de la región totalmente permitida: el C de la Ala 1 y el C de la Ala 2 quedan a 2,98 Å, apenas por debajo del límite normal de 3,0 Å.</p>
+
+  <h2>4. Glicina y prolina</h2>
+  <p><b>Glicina.</b> Su cadena lateral es un H, así que desaparecen todos los choques del Cβ. Su diagrama (botón «Glicina») es mucho más amplio: en este cálculo, el 58 % queda dentro del límite extremo, frente al 61 % de Ramachandran y Sasisekharan (1968). Además es casi simétrico respecto al centro, porque la glicina no es quiral: la mitad derecha (φ positivo) es tan accesible como la izquierda. Por eso la glicina aparece a menudo en giros y lazos con conformaciones que otros residuos no pueden adoptar.</p>
+  <p><b>Prolina.</b> Su cadena lateral se cierra en un anillo sobre el N de la cadena principal, lo que impide el giro alrededor del enlace N–Cα: φ queda casi fijo. En las dos proteínas de esta página, los φ de las prolinas van de −92° a −49°. Además, la prolina no tiene H en el N, así que no puede donar un puente de hidrógeno a la cadena principal.</p>
+
+  <h2>5. Los residuos de proteínas reales</h2>
+  <p>Los botones «Mioglobina» y «Fab» añaden al diagrama los φ y ψ de todos los residuos de dos estructuras de alta resolución. Al pulsar un punto, el visor pone la Ala 2 (o la Gly 2, si el residuo es una glicina) en sus valores de φ y ψ.</p>
+  <ul>
+    <li><b>Mioglobina</b> de cachalote (<a target="_blank" rel="noopener" href="https://doi.org/10.2210/pdb1A6M/pdb">PDB 1A6M</a>, 1,0 Å; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0006-3495(99)77056-6">Vojtěchovský y col., 1999</a>): una proteína casi toda en hélice α. De sus 149 residuos con φ y ψ, la gran mayoría forma una nube compacta en la región de la hélice α.</li>
+    <li><b>Fab</b> del anticuerpo MS6-12 (<a target="_blank" rel="noopener" href="https://doi.org/10.2210/pdb1MJU/pdb">PDB 1MJU</a>, 1,22 Å; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(03)00902-1">Ruzheinikov y col., 2003</a>): sus cuatro dominios de inmunoglobulina son sándwiches de hojas β, y la mayoría de sus 424 residuos con φ y ψ caen en la región β.</li>
+  </ul>
+  <p>Fuera de las glicinas, nueve de cada diez residuos de las dos proteínas caen dentro de las regiones permitidas de la alanina. Los demás quedan cerca de sus bordes: las regiones que se observan en las proteínas no coinciden exactamente con las del modelo de esferas rígidas (<a target="_blank" rel="noopener" href="https://doi.org/10.1110/ps.03235203">Ho y col., 2003</a>). Las glicinas son otra cosa: muchas de las del Fab están en la mitad derecha del diagrama, que solo es accesible para la glicina, y algunas quedan cerca de φ = 90°, ψ = 0°, fuera incluso de las regiones de la glicina calculadas con esferas rígidas.</p>
+
+  <div class="rm-fijate">
+    <b>Fíjate en el visor</b>
+    <ul>
+      <li>Arrastra el punto hacia la mitad derecha del diagrama: aparece enseguida el choque del Cβ de la Ala 2 con el O o el C de la Ala 1.</li>
+      <li>Pulsa «Glicina» y repite: sin Cβ, gran parte de la mitad derecha queda permitida.</li>
+      <li>Lleva φ a 0°: el C de la Ala 1 y el C de la Ala 2 quedan enfrentados y casi se tocan, sea cual sea ψ.</li>
+      <li>Pulsa «Mioglobina» y luego «Fab»: la nube de puntos se desplaza de la región α a la región β.</li>
+    </ul>
+  </div>
+
+  <h2>Referencias</h2>
+  <ul class="rm-ref">
+    <li>Engh RA, Huber R. (1991). Accurate bond and angle parameters for X-ray protein structure refinement. <i>Acta Crystallogr A</i> 47: 392–400. <a target="_blank" rel="noopener" href="https://doi.org/10.1107/S0108767391001071">https://doi.org/10.1107/S0108767391001071</a>. Geometría de los modelos.</li>
+    <li>Ho BK, Thomas A, Brasseur R. (2003). Revisiting the Ramachandran plot: hard-sphere repulsion, electrostatics, and H-bonding in the α-helix. <i>Protein Sci</i> 12: 2508–2522. <a target="_blank" rel="noopener" href="https://doi.org/10.1110/ps.03235203">https://doi.org/10.1110/ps.03235203</a></li>
+    <li>IUPAC-IUB Commission on Biochemical Nomenclature. (1970). Abbreviations and symbols for the description of the conformation of polypeptide chains. Tentative rules (1969). <i>Biochemistry</i> 9: 3471–3479. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00820a001">https://doi.org/10.1021/bi00820a001</a></li>
+    <li>Ramachandran GN, Ramakrishnan C, Sasisekharan V. (1963). Stereochemistry of polypeptide chain configurations. <i>J Mol Biol</i> 7: 95–99. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(63)80023-6">https://doi.org/10.1016/S0022-2836(63)80023-6</a></li>
+    <li>Ramachandran GN, Sasisekharan V. (1968). Conformation of polypeptides and proteins. <i>Adv Protein Chem</i> 23: 283–437. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0065-3233(08)60402-7">https://doi.org/10.1016/S0065-3233(08)60402-7</a></li>
+    <li>Ruzheinikov SN, Muranova TA, Sedelnikova SE, Partridge LJ, Blackburn GM, Murray IA, Kakinuma H, Takahashi-Ando N, Shimazaki K, Sun J, Nishi Y, Rice DW. (2003). High-resolution crystal structure of the Fab-fragments of a family of mouse catalytic antibodies with esterase activity. <i>J Mol Biol</i> 332: 423–435. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(03)00902-1">https://doi.org/10.1016/S0022-2836(03)00902-1</a>. Estructura PDB 1MJU.</li>
+    <li>Vojtěchovský J, Chu K, Berendzen J, Sweet RM, Schlichting I. (1999). Crystal structures of myoglobin-ligand complexes at near-atomic resolution. <i>Biophys J</i> 77: 2153–2174. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0006-3495(99)77056-6">https://doi.org/10.1016/S0006-3495(99)77056-6</a>. Estructura PDB 1A6M.</li>
+  </ul>
+</div>
+</body>
+</html>

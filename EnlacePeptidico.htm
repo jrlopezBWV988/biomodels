@@ -36,6 +36,7 @@
 .ep-texto p { margin:0 0 10px; line-height:1.55; }
 .ep-texto h2 { font-size:1.2rem; margin:18px 0 6px; color:var(--title); }
 .ep-texto h2:first-child { margin-top:0; }
+.ep-texto h3.ep-sub { font-size:1.05rem; margin:14px 0 6px; color:var(--title); }
 .ep-figura { margin:6px 0 14px; }
 .ep-figura img { width:100%; max-width:460px; height:auto; display:block; background:#fff; border:1px solid #d5dde4; border-radius:6px; box-sizing:border-box; }
 .ep-figura figcaption { font-size:.88em; color:var(--muted); margin-top:6px; max-width:560px; line-height:1.45; }
@@ -69,8 +70,8 @@ table.ep-tabla th { background:#e8eef3; }
 	//   pdb/peptido/phipsi.mol: trialanina (Ala-Ala-Ala) con φ = ψ = 180° en la Ala 2; CA2 en el origen,
 	//     extremo N a la izquierda (−x). N1 1, CA1 2, C1 3, CB1 4, N2 11, O1 12, CA2 13, H2 14, C2 15,
 	//     N3 21, O2 22, CA3 23, H3 24, C3 25, CB3 26, OXT 32.
-	var paso = "formacion", forma = "hibrido", fi = 180, psi = 180;
-	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; "
+	var paso = "formacion", forma = "hibrido", fi = 180, psi = 180, vista = "general";
+	var ajustes = "background aliceblue; set perspectiveDepth true; set antialiasDisplay true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; "
 		+ "set labelFront true; font labels 14 bold; set measurementUnits angstroms; font measures 14 bold; "
 		+ "set defaultDistanceLabel '%0.2VALUE Å'; color measures [40,40,40]; set showMultipleBonds true; "
 		+ "spacefill 22%; wireframe 0.15; color cpk; ";
@@ -101,10 +102,13 @@ table.ep-tabla th { background:#e8eef3; }
 			+ "spacefill 18%; select none; reset; center {0.4 0.1 0}; zoom 110; "; },
 		phipsi: function () { return "load pdb/peptido/phipsi.mol; " + ajustes
 			+ "select atomno=11 or atomno=13; color bonds [42,91,215]; wireframe 0.24; select atomno=13 or atomno=15; color bonds [212,105,15]; wireframe 0.24; "
-			+ etiqueta(4, "Ala 1", "[60,40,0]", -20, -24) + etiqueta(16, "Ala 2", "[60,40,0]", 12, 26) + etiqueta(26, "Ala 3", "[60,40,0]", 8, -24)
-			+ etiqueta(1, "extremo N", "[30,70,210]", 0, 24) + etiqueta(31, "extremo C", "[200,0,20]", 0, 22)
+			+ etiquetasGenerales()
 			+ "select none; reset; center {0.9 -0.3 0}; zoom 82; "; }
 	};
+	function etiquetasGenerales() {
+		return "select *; label off; " + etiqueta(4, "Ala 1", "[60,40,0]", -20, -24) + etiqueta(16, "Ala 2", "[60,40,0]", 12, 26) + etiqueta(26, "Ala 3", "[60,40,0]", 8, -24)
+			+ etiqueta(1, "extremo N", "[30,70,210]", 0, 24) + etiqueta(31, "extremo C", "[200,0,20]", 0, 22);
+	}
 	function planosPhiPsi() {
 		return plano("plano1", 2, 14, 13, 12, "[120,200,140]") + plano("plano2", 13, 24, 23, 22, "[140,175,235]");
 	}
@@ -127,7 +131,9 @@ table.ep-tabla th { background:#e8eef3; }
 	};
 	function estado() {
 		var t = paso === "plano" ? ESTADO.plano[forma] : ESTADO[paso];
-		if (paso === "phipsi") t += " Ahora: φ = " + Math.round(fi) + "°, ψ = " + Math.round(psi) + "°.";
+		if (paso === "phipsi") t += " Ahora: φ = " + Math.round(fi) + "°, ψ = " + Math.round(psi) + "°." + (VISTA_TEXTO[vista] || "");
+		if (document.getElementById("epV_general"))
+			for (var v in VISTA_TEXTO) document.getElementById("epV_" + v).className = vista === v ? "activo" : "";
 		document.getElementById("epEstado").innerHTML = t;
 		var b = ["formacion", "plano", "phipsi"];
 		for (var i = 0; i < b.length; i++) {
@@ -142,10 +148,32 @@ table.ep-tabla th { background:#e8eef3; }
 		document.getElementById("epRotacion").checked = false;
 		var s = "spin off; " + GUION[p]();
 		if (p === "plano") { forma = "hibrido"; s += enlaces(); }
-		if (p === "phipsi") { fi = 180; psi = 180; s += planosPhiPsi(); document.getElementById("epFi").value = 180; document.getElementById("epPsi").value = 180; valores(); }
+		if (p === "phipsi") { fi = 180; psi = 180; vista = "general"; s += planosPhiPsi(); document.getElementById("epFi").value = 180; document.getElementById("epPsi").value = 180; valores(); }
 		Jmol.script(jmolApplet0, s);
 		estado();
 	}
+	// Vistas a lo largo del enlace (proyección de Newman). El eje N2–CA2 y el CA2–C2 no se mueven al girar,
+	// así que cada vista es una orientación fija: el átomo de delante tapa al de detrás y el enlace de
+	// referencia de detrás (Cα–C para φ, C–N3 para ψ) queda hacia arriba. Sin perspectiva, para que coincidan.
+	var VISTA = {
+		general: "set perspectiveDepth true; display *; select *; halos off; select none; draw * on; " + etiquetasGenerales() + "select none; moveto 0.8 {0 0 1} 0 82 0 0 {0.9 -0.3 0}; ",
+		fi: "set perspectiveDepth false; display atomno=3 or atomno=11 or atomno=13 or atomno=14 or atomno=15 or atomno=16 or atomno=17; draw * off; "
+			+ "select *; halos off; label off; select atomno=3 or atomno=15; halos on; color halos [42,91,215]; "
+			+ etiqueta(3, "C (Ala 1)", "[42,91,215]", 10, 6) + etiqueta(15, "C", "[42,91,215]", 10, 6) + etiqueta(14, "H", "[60,60,60]", 8, 6)
+			+ etiqueta(16, "Cβ", "[60,60,60]", 8, 6) + etiqueta(17, "Hα", "[60,60,60]", 6, -18)
+			+ "select none; moveto 0.8 {-0.6933 -0.1965 0.6933} 157.76 220 0 0 {-0.621 -0.383 0}; ",
+		psi: "set perspectiveDepth false; display atomno=11 or atomno=13 or atomno=15 or atomno=16 or atomno=17 or atomno=21 or atomno=22; draw * off; "
+			+ "select *; halos off; label off; select atomno=11 or atomno=21; halos on; color halos [212,105,15]; "
+			+ etiqueta(11, "N", "[212,105,15]", 10, 6) + etiqueta(21, "N (Ala 3)", "[212,105,15]", 10, 6) + etiqueta(22, "O", "[200,0,20]", -10, 6)
+			+ etiqueta(16, "Cβ", "[60,60,60]", 8, 6) + etiqueta(17, "Hα", "[60,60,60]", 8, 6)
+			+ "select none; moveto 0.8 {0.6879 -0.2312 -0.6879} 153.96 220 0 0 {0.608 -0.46 0}; "
+	};
+	var VISTA_TEXTO = {
+		general: "",
+		fi: " <b>Vista a lo largo de N→Cα:</b> el N de la Ala 2 tapa a su Cα. φ es el ángulo entre el enlace N–C de la Ala 1 (delante) y el enlace Cα–C (detrás, hacia arriba); los dos C llevan halo.",
+		psi: " <b>Vista a lo largo de Cα→C:</b> el Cα de la Ala 2 tapa a su C. ψ es el ángulo entre el enlace Cα–N (delante, hacia arriba) y el enlace C–N de la Ala 3 (detrás); los dos N llevan halo."
+	};
+	function mirar(v) { vista = v; Jmol.script(jmolApplet0, "spin off; " + VISTA[v]); document.getElementById("epRotacion").checked = false; estado(); }
 	function cambiarForma(f) { forma = f; Jmol.script(jmolApplet0, enlaces()); estado(); }
 	function reproducir() { Jmol.script(jmolApplet0, "frame 1; delay 0.6; frame play"); }
 	// --- giros de φ y ψ: se gira el grupo de un extremo y se comprueba el ángulo medido ---
@@ -169,7 +197,7 @@ table.ep-tabla th { background:#e8eef3; }
 	function girar(nuevoFi, nuevoPsi) {
 		fi = +nuevoFi; psi = +nuevoPsi;
 		fijar("fi", fi); fijar("psi", psi);
-		Jmol.script(jmolApplet0, planosPhiPsi());
+		Jmol.script(jmolApplet0, planosPhiPsi() + (vista === "general" ? "" : "draw * off; "));
 		document.getElementById("epFi").value = fi; document.getElementById("epPsi").value = psi;
 		valores(); estado();
 	}
@@ -214,6 +242,11 @@ table.ep-tabla th { background:#e8eef3; }
         <input type="button" value="Hélice α" onclick="girar(-57, -47)">
         <input type="button" value="Hoja β" onclick="girar(-139, 135)">
       </div>
+      <div class="ep-controles">
+        <input type="button" id="epV_general" value="Vista general" onclick="mirar('general')">
+        <input type="button" id="epV_fi" value="Mirar por N→Cα (φ)" onclick="mirar('fi')">
+        <input type="button" id="epV_psi" value="Mirar por Cα→C (ψ)" onclick="mirar('psi')">
+      </div>
     </div>
     <div class="ep-controles">
       <label><input type="checkbox" id="epRotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
@@ -246,12 +279,17 @@ table.ep-tabla th { background:#e8eef3; }
     <p>La cadena principal de una proteína es una sucesión de planos peptídicos rígidos unidos por los carbonos α. Cada residuo solo puede girar alrededor de dos enlaces sencillos, a los lados de su Cα:</p>
     <div class="ep-tabla-caja">
     <table class="ep-tabla">
-      <tr><th>Ángulo</th><th>Enlace</th><th>Átomos que lo definen</th></tr>
-      <tr><td class="ep-fi"><b>φ (fi)</b></td><td>N–Cα</td><td>C<sub>i−1</sub> – N – Cα – C</td></tr>
-      <tr><td class="ep-psi"><b>ψ (psi)</b></td><td>Cα–C</td><td>N – Cα – C – N<sub>i+1</sub></td></tr>
-      <tr><td><b>ω (omega)</b></td><td>C–N (peptídico)</td><td>Cα – C – N – Cα<sub>i+1</sub>; vale 180° en el enlace trans</td></tr>
+      <tr><th>Ángulo</th><th>Se mira a lo largo de</th><th>Enlace de delante</th><th>Enlace de detrás</th></tr>
+      <tr><td class="ep-fi"><b>φ (fi)</b></td><td>N → Cα</td><td>N–C del residuo anterior</td><td>Cα–C</td></tr>
+      <tr><td class="ep-psi"><b>ψ (psi)</b></td><td>Cα → C</td><td>Cα–N</td><td>C–N del residuo siguiente</td></tr>
     </table>
     </div>
+    <h3 class="ep-sub">Cómo se miden</h3>
+    <p>φ y ψ son ángulos de torsión, o diedros. Para medirlos se mira a lo largo del enlace que gira, de modo que el átomo de delante tapa al de detrás (proyección de Newman). El ángulo es el que forman, en esa vista, un enlace del átomo de delante y uno del átomo de detrás, los de la tabla. Por convenio (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00820a001">IUPAC-IUB, 1970</a>), es positivo si el enlace de delante tiene que girar en el sentido de las agujas del reloj para tapar al de detrás, y negativo si tiene que girar en sentido contrario; va de −180° a +180°. Con 180°, los dos enlaces quedan en lados opuestos; con 0°, uno tapa al otro.</p>
+    <figure class="ep-figura">
+      <img src="images/peptido/newman.svg" alt="Proyecciones de Newman de los ángulos φ (mirando de N a Cα, φ = −90°) y ψ (mirando de Cα a C, ψ = +150°), con el arco que va del enlace de delante al de detrás">
+      <figcaption>Proyecciones de Newman de la Ala 2. El punto es el átomo de delante (N para φ, Cα para ψ) y el círculo, el de detrás. Los enlaces de color son los que definen el ángulo. La flecha va del enlace de delante al de detrás: en sentido antihorario el ángulo es negativo (φ = −90°) y en sentido horario, positivo (ψ = +150°). En el visor, los botones «Mirar por N→Cα» y «Mirar por Cα→C» muestran estas mismas vistas.</figcaption>
+    </figure>
     <p>Con φ = ψ = 180°, la cadena está totalmente extendida y los dos planos peptídicos coinciden. La conformación de la cadena principal queda definida por los pares de valores (φ, ψ) de todos sus residuos. Pero no todas las combinaciones son posibles: muchas acercan demasiado los átomos de dos planos vecinos o de la cadena lateral. Las combinaciones permitidas se representan en el diagrama de Ramachandran (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(63)80023-6">Ramachandran y col., 1963</a>), que se explica en la página <a href="Ramachandran.htm">Ramachandran</a>.</p>
 
     <div class="ep-fijate">
@@ -259,6 +297,7 @@ table.ep-tabla th { background:#e8eef3; }
       <ul>
         <li>En el paso 2, compara la longitud del enlace C–N peptídico con la del N–Cα y la del C=O, y cambia entre las formas de resonancia.</li>
         <li>En el paso 3, mueve φ y ψ: cada plano gira entero, como un bloque, y sus seis átomos nunca salen de él.</li>
+        <li>Pulsa «Mirar por N→Cα» y mueve φ: el C de la Ala 1 (con halo) gira delante del C de la Ala 2. Comprueba el signo del ángulo con el sentido del giro.</li>
         <li>Pulsa «Hélice α» y «Hoja β»: con dos ángulos por residuo se pasa de una estructura secundaria a otra.</li>
       </ul>
     </div>
@@ -266,6 +305,7 @@ table.ep-tabla th { background:#e8eef3; }
     <h2>Referencias</h2>
     <ul class="ep-ref">
       <li>Engh RA, Huber R. (1991). Accurate bond and angle parameters for X-ray protein structure refinement. <i>Acta Crystallogr A</i> 47: 392–400. <a target="_blank" rel="noopener" href="https://doi.org/10.1107/S0108767391001071">https://doi.org/10.1107/S0108767391001071</a>. Geometría de los modelos.</li>
+      <li>IUPAC-IUB Commission on Biochemical Nomenclature. (1970). Abbreviations and symbols for the description of the conformation of polypeptide chains. Tentative rules (1969). <i>Biochemistry</i> 9: 3471–3479. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00820a001">https://doi.org/10.1021/bi00820a001</a></li>
       <li>Pauling L, Corey RB, Branson HR. (1951). The structure of proteins: two hydrogen-bonded helical configurations of the polypeptide chain. <i>Proc Natl Acad Sci USA</i> 37: 205–211. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.37.4.205">https://doi.org/10.1073/pnas.37.4.205</a></li>
       <li>Ramachandran GN, Ramakrishnan C, Sasisekharan V. (1963). Stereochemistry of polypeptide chain configurations. <i>J Mol Biol</i> 7: 95–99. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(63)80023-6">https://doi.org/10.1016/S0022-2836(63)80023-6</a></li>
     </ul>

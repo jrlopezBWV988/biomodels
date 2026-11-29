@@ -153,29 +153,82 @@ function ohSiguiente() { if (ohPaso < OH_PASOS.length - 1) ohVer(ohPaso + 1); }
 function ohReiniciar() { Jmol.script(Mb, ohInicio); ohVer(0); }
 
 // ---------------------------------------------------------------
-// 2. Hemoglobina: hemo de la cadena beta con la hélice F, sin O2 (2HHD) y con O2 (1HHO).
-// Átomos 2283 y 2284: los dos O del O2 en el modelo oxigenado.
+// 2. Hemoglobina: hemo de la cadena β1 con la hélice F, sin O2 (1A3N) y con O2 (1HHO).
+// pdb/hemo_desoxi_oxi.pdb.gz: 1HHO superpuesta a 1A3N por los 24 átomos del anillo de
+// porfirina, de modo que el hemo queda fijo y solo se mueven el Fe, la His92 y la hélice F.
+// Modelos 1 (T) a 11 (R): interpolación lineal; 12 = T y 13 = R, como referencia.
+// Ejes: origen en el centro de los cuatro N del pirrol; eje y normal al plano, hacia el lado distal.
+// Fe respecto al plano de los N del pirrol: −0,34 Å en T (lado proximal) y +0,16 Å en R.
 // ---------------------------------------------------------------
-var HB_ESTILO = 'restrict not solvent; select *; spacefill off; wireframe off; cartoons on; colour cpk; '
-  + 'select hem; cartoons off; wireframe 0.2; select atomno=2283 or atomno=2284; spacefill on; '
-  + 'select iron; spacefill on; select His92; cartoons off; wireframe 0.2; select none; ';
-var HB = {
-  desoxi: ['load ../pdb/hemo-deOxy-HeliceF.pdb.gz; ' + HB_ESTILO + 'moveTo 0 -912 406 55 34.9 150; zoom 85; ',
-           '<b>Desoxihemoglobina.</b> Sin O<sub>2</sub>, el Fe<sup>2+</sup> tiene solo cinco enlaces y queda algo por debajo del plano del anillo, hacia la His92 (F8).'],
-  oxi:    ['load ../pdb/hemo-Oxy-HeliceF.pdb.gz; ' + HB_ESTILO + 'moveTo 0 -922 219 -319 37.1 150; zoom 85; ',
-           '<b>Oxihemoglobina.</b> Al unirse el O<sub>2</sub> (esferas rojas), el Fe<sup>2+</sup> forma el sexto enlace y entra en el plano del anillo, arrastrando consigo la His92 y la hélice F.']
+var HB_FE_PLANO = [-0.34, -0.29, -0.24, -0.19, -0.14, -0.09, -0.04, 0.01, 0.06, 0.11, 0.16];
+var HB_ORIENTACION = 'reset; center {-4.5 -5.5 0}; rotate y -15; rotate x 13; zoom 120; ';
+var HB_ESTILO = 'set antialiasDisplay true; set cartoonFancy true; set hermiteLevel 4; set ribbonAspectRatio 12; '
+  + 'set labelFront true; select *; spacefill off; wireframe off; cartoons off; trace off; '
+  + 'select model<12 and protein and resno>=81 and resno<=94; cartoons 1.4; color cartoons [64,128,200]; '
+  + 'select model<12 and protein and (resno=80 or resno>=94); trace 0.3; color trace [126,170,214]; '
+  + 'select model<12 and resno=92 and (sidechain or atomname="CA"); wireframe 0.2; spacefill 0.22; color cpk; '
+  + 'select model<12 and resno=92 and carbon and (sidechain or atomname="CA"); color [240,150,60]; '
+  + 'select model<12 and hem; wireframe 0.14; spacefill 0.15; color cpk; '
+  + 'select model<12 and hem and carbon; color [150,150,150]; '
+  + 'select model<12 and hem and elemno=7; spacefill 0.28; '
+  + 'select model<12 and hem and (atomname="O1" or atomname="O2"); spacefill 0.45; wireframe 0.2; '
+  + 'select model<12 and iron; spacefill 0.38; color [224,102,0]; '
+  + 'select model>=12 and protein and not (resno=92 and sidechain); trace 0.25; color translucent 0.55 [130,130,130]; '
+  + 'select model>=12 and resno=92 and (sidechain or atomname="CA"); wireframe 0.12; color translucent 0.5 [130,130,130]; '
+  + 'select model>=12 and iron; spacefill 0.3; color translucent 0.4 [130,130,130]; '
+  + 'font labels 15 bold; select none; ';
+for (var hm = 1; hm <= 11; hm++) {
+  var hd = HB_FE_PLANO[hm - 1];
+  HB_ESTILO += 'select model=' + hm + ' and iron; label "Fe: ' + Math.abs(hd).toFixed(2).replace('.', ',') + ' Å|'
+    + (Math.abs(hd) < 0.02 ? 'en el plano' : (hd < 0 ? 'bajo el plano' : 'sobre el plano')) + '"; ';
+}
+HB_ESTILO += 'select model<12 and iron; color labels [176,72,0]; set labelOffset 26 44; '
+  + 'select model<12 and resno=92 and atomname="NE2"; label "His92 (F8)"; color labels [190,100,20]; set labelOffset 30 -10; '
+  + 'select model<12 and resno=86 and atomname="CA"; label "Hélice F"; color labels [40,90,160]; set labelOffset 0 -30; select none; ';
+var HB_PLANO = '';
+for (var hm = 1; hm <= 11; hm++) HB_PLANO += 'frame ' + hm + '; draw hbPlano' + hm + ' polygon 4 {-5 0 0} {0 0 -5} {5 0 0} {0 0 5} translucent 0.5 [120,165,225]; ';
+var hbForma = 'desoxi', hbAnimando = false;
+var HB_TEXTO = {
+  desoxi: '<b>Desoxihemoglobina (forma T).</b> Sin O<sub>2</sub>, el Fe<sup>2+</sup> tiene solo cinco enlaces y queda 0,34 Å por debajo del plano de los cuatro N del pirrol, hacia la His92 (F8).',
+  oxi:    '<b>Oxihemoglobina (forma R).</b> Al unirse el O<sub>2</sub> (esferas rojas), el Fe<sup>2+</sup> forma el sexto enlace y se coloca prácticamente en el plano del anillo. Arrastra consigo la His92 y la hélice F (comparadas con la traza gris de la forma T).',
+  anim:   '<b>Transición T → R.</b> Con el hemo fijo, observa cómo el Fe<sup>2+</sup> sube hasta el plano del anillo y la hélice F lo sigue. El desplazamiento es pequeño (de unos 0,5 Å en el Fe y de hasta 2 Å en el codo FG, al final de la hélice), pero basta para iniciar el cambio de las formas T a R.'
 };
-function hbVer(modo, boton) {
-  Jmol.script(Hb, HB[modo][0]);
-  document.getElementById('hbEstado').innerHTML = HB[modo][1];
+function hbReferencia() {
+  var r = document.getElementById('hbReferencia');
+  if (r && !r.checked) return 'set backgroundModel 0; ';
+  return 'set backgroundModel ' + (hbForma === 'desoxi' ? '13' : '12') + '; ';
+}
+function hbPlano() {
+  var p = document.getElementById('hbPlanoCb');
+  return (p && !p.checked) ? 'draw hbPlano* off; ' : 'draw hbPlano* on; ';
+}
+function hbBotones(id) {
   var bs = document.querySelectorAll('#hbModos input[type="button"]');
-  for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i] === boton) ? 'activo' : '';
+  for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].id === id) ? 'activo' : '';
+}
+function hbVer(modo) {
+  hbForma = modo; hbAnimando = false;
+  Jmol.script(Hb, 'animation off; frame ' + (modo === 'desoxi' ? 1 : 11) + '; ' + hbReferencia() + hbPlano());
+  document.getElementById('hbEstado').innerHTML = HB_TEXTO[modo];
+  hbBotones(modo === 'desoxi' ? 'hbDesoxi' : 'hbOxi');
+}
+function hbAnimar() {
+  hbAnimando = true;
+  var r = document.getElementById('hbReferencia').checked;
+  Jmol.script(Hb, 'set backgroundModel ' + (r ? '12' : '0') + '; ' + hbPlano()
+    + 'frame 1; animation fps 5; frame range 1 11; animation mode palindrome 0.8 0.8; frame play; ');
+  document.getElementById('hbEstado').innerHTML = HB_TEXTO.anim;
+  hbBotones('hbAnimar');
+}
+function hbInicio() {
+  Jmol.script(Hb, 'load ../pdb/hemo_desoxi_oxi.pdb.gz; ' + HB_ESTILO + HB_PLANO + HB_ORIENTACION);
+  hbVer('desoxi');
 }
 
 $(document).ready(function () {
   $('#JmolDiv_Mb').html(Jmol.getAppletHtml(Mb, JmolInfo));
   $('#JmolDiv_Hb').html(Jmol.getAppletHtml(Hb, JmolInfo));
-  setTimeout(function () { ohReiniciar(); hbVer('desoxi', document.getElementById('hbDesoxi')); }, 300);
+  setTimeout(function () { ohReiniciar(); hbInicio(); }, 300);
 });
 </script>
 </head>
@@ -246,14 +299,27 @@ $(document).ready(function () {
   <div>
     <div id="JmolDiv_Hb" class="oh-visor"></div>
     <div class="oh-controles" id="hbModos">
-      <input type="button" id="hbDesoxi" value="Desoxihemoglobina" onclick="hbVer('desoxi', this)">
-      <input type="button" value="Oxihemoglobina" onclick="hbVer('oxi', this)">
+      <input type="button" id="hbDesoxi" value="Desoxihemoglobina (T)" onclick="hbVer('desoxi')">
+      <input type="button" id="hbOxi" value="Oxihemoglobina (R)" onclick="hbVer('oxi')">
+      <input type="button" id="hbAnimar" value="▶ Animar T ⇄ R" onclick="hbAnimar()">
+      <input type="button" value="Vista inicial" onclick="hbInicio()">
+    </div>
+    <div class="oh-controles">
+      <label><input type="checkbox" id="hbReferencia" checked onclick="Jmol.script(Hb, hbAnimando ? 'set backgroundModel ' + (this.checked ? '12' : '0') : hbReferencia())"> Traza de referencia (la otra forma)</label>
+      <label><input type="checkbox" id="hbPlanoCb" checked onclick="Jmol.script(Hb, hbPlano())"> Plano del anillo</label>
     </div>
     <div class="oh-estado" id="hbEstado"></div>
   </div>
   <div class="oh-texto">
-    <p>El modelo muestra el hemo de una cadena β de la hemoglobina con la hélice F, sin O<sub>2</sub> y con O<sub>2</sub>. En la cadena β, la histidina proximal es la His92 (F8), equivalente a la His93 de la mioglobina.</p>
-    <p>El hierro ferroso se une mediante seis enlaces coordinados a los cuatro nitrógenos del anillo de porfirina, al nitrógeno imidazólico de la His92 y al oxígeno molecular. Sin O<sub>2</sub> solo hay cinco, y el Fe<sup>2+</sup> queda algo fuera del plano; al unirse el O<sub>2</sub>, entra en el plano y desplaza la hélice F. Ese pequeño movimiento se transmite a las otras subunidades y es el origen de la cooperatividad de la hemoglobina.</p>
+    <p>El modelo muestra el hemo de la cadena β1 de la hemoglobina humana con la hélice F, sin O<sub>2</sub> (PDB 1A3N) y con O<sub>2</sub> (PDB 1HHO). En la cadena β, la histidina proximal es la His92 (F8), equivalente a la His93 de la mioglobina. Las dos estructuras están superpuestas por el anillo de porfirina, de modo que el hemo queda fijo y lo que se ve moverse es el hierro, la His92 y la hélice F. El disco azul marca el plano de los cuatro N del pirrol.</p>
+    <p>El hierro ferroso se une mediante seis enlaces coordinados a los cuatro nitrógenos del anillo de porfirina, al nitrógeno imidazólico de la His92 y al oxígeno molecular. Sin O<sub>2</sub> solo hay cinco, y el Fe<sup>2+</sup> queda unos 0,3–0,4 Å fuera del plano, hacia la His92; al unirse el O<sub>2</sub>, entra en el plano y desplaza la hélice F. Ese pequeño movimiento se transmite a las otras subunidades y es el origen de la cooperatividad de la hemoglobina (véase <a href="TyR.htm">Formas tensa y relajada</a>).</p>
+    <div class="oh-fijate">
+      <b>Fíjate en el visor</b>
+      <ul>
+        <li>La etiqueta del Fe da su distancia al plano de los N del pirrol en cada fotograma.</li>
+        <li>Con la traza de referencia, la hélice F de la otra forma aparece en gris: el desplazamiento crece hacia el codo FG, al final de la hélice.</li>
+      </ul>
+    </div>
   </div>
 </div>
 

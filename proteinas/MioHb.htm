@@ -1,67 +1,300 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<HTML lang="es">
-<HEAD>
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
 <script src="../js/marco.js?v=20261127.2"></script>
-
-<title>Mioglobina y hemoglobina en 3D | Atlas de estructuras</title>
-<meta name="description" content="Modelos 3D interactivos de la mioglobina y la hemoglobina: estructura todo alfa, grupo hemo y estructura cuaternaria.">
+<title>Mioglobina y hemoglobina en 3D: parecidos y diferencias | Atlas de estructuras</title>
+<meta name="description" content="Modelos 3D de la mioglobina y la hemoglobina: el plegamiento de las globinas, las hélices A–H, el bolsillo del hemo, la estructura cuaternaria y la cooperatividad.">
 <link rel="canonical" href="https://biomodels.es/proteinas/MioHb.htm">
-<meta property="og:title" content="Mioglobina y hemoglobina en 3D">
-<meta property="og:description" content="Modelos 3D interactivos de la mioglobina y la hemoglobina: estructura todo alfa, grupo hemo y estructura cuaternaria.">
+<meta property="og:title" content="Mioglobina y hemoglobina en 3D: parecidos y diferencias">
+<meta property="og:description" content="Modelos 3D de la mioglobina y la hemoglobina: el plegamiento de las globinas, las hélices A–H, el bolsillo del hemo, la estructura cuaternaria y la cooperatividad.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/proteinas/MioHb.htm">
 <meta property="og:locale" content="es_ES">
-<META NAME="Generator" CONTENT="EditPlus 1.2">
+<style>
+.mh-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.mh-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+/* Visor (con sus controles) a la izquierda y texto a la derecha; una sola columna en el móvil */
+.mh-fila { display:grid; grid-template-columns:minmax(300px, 500px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.mh-columna-visor { min-width:0; }
+.mh-etiqueta { display:block; font-size:1.1em; font-weight:600; color:var(--ink); margin:0 0 4px; }
+.mh-menu { width:100%; font-size:1rem; padding:7px 10px; margin:0 0 8px; }
+.mh-visor { width:100%; aspect-ratio:1 / 1; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.mh-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.mh-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.mh-controles input[type="button"] { margin:0 !important; }
+.mh-controles input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.mh-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+.mh-estado { border:1px solid #c9d3dc; background:#fff; padding:8px 12px; margin:8px 0; font-size:.95em; line-height:1.5; min-height:4.5em; }
+.mh-leyenda { display:flex; flex-wrap:wrap; gap:4px 10px; margin:6px 0 0; }
+.mh-leyenda span { display:inline-flex; align-items:center; gap:4px; font-weight:700; }
+.mh-leyenda i { display:inline-block; width:14px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.25); }
+.mh-texto { min-width:0; }
+.mh-texto p { margin:0 0 10px; line-height:1.55; }
+.mh-texto h2 { font-size:1.2rem; margin:18px 0 6px; color:var(--title); }
+.mh-texto h2:first-child { margin-top:0; }
+.mh-tabla-caja { overflow-x:auto; }
+table.mh-tabla { border-collapse:collapse; margin:6px 0 10px; font-size:.95em; width:100%; }
+table.mh-tabla th, table.mh-tabla td { border:1px solid #9aa7b2; padding:4px 8px; text-align:left; vertical-align:top; }
+table.mh-tabla th { background:#e8eef3; }
+table.mh-tabla td:first-child { font-weight:600; }
+.mh-figura { margin:6px 0 12px; }
+.mh-curva { width:100%; max-width:560px; height:auto; background:#fff; border:1px solid #d5dde4; border-radius:6px; box-sizing:border-box; display:block; }
+.mh-figura figcaption { font-size:.88em; color:var(--muted); margin-top:4px; max-width:560px; }
+.mh-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.mh-fijate ul { margin:6px 0 0; padding-left:20px; }
+.mh-fijate li { margin:4px 0; line-height:1.5; }
+.mh-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; }
+.mh-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+.c-a1 { color:#0099cc; font-weight:700; } .c-b1 { color:#d40000; font-weight:700; }
+.c-a2 { color:#0000cc; font-weight:700; } .c-b2 { color:#e05a00; font-weight:700; }
+.c-mb { color:#1e8a3e; font-weight:700; }
+@media (max-width:860px) {
+  .mh-fila { grid-template-columns:minmax(0, 1fr); gap:18px; }
+  .mh-columna-visor { width:100%; max-width:520px; margin:0 auto; }
+}
+@media (max-width:640px) {
+  .mh-titulo { font-size:1.3rem; }
+  table.mh-tabla { font-size:.88em; }
+  table.mh-tabla th, table.mh-tabla td { padding:4px 5px; }
+}
+</style>
+<script src="../jsmol/JSmol.min.js?v=20261113"></script>
+<script src="../jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// mioglobina_hemoglobina.pdb.gz tiene dos modelos en los mismos ejes:
+	//   1.1 = oxihemoglobina humana (PDB 1HHO); cadenas A = alfa1, B = beta1, C = alfa2, D = beta2.
+	//   1.2 = oximioglobina de cachalote (PDB 1MBO), cadena M, superpuesta a la cadena beta1 por los Calfa.
+	// Ejes: origen en el centro del tetrámero y z = eje binario de la hemoglobina.
+	// Los registros HELIX dan las hélices A-H de 1MBO y sus posiciones equivalentes en alfa y beta.
+	var HB = "*/1.1", MB = "*/1.2";
+	var modelo = "MB", vista = "cadenas";
+	var HELICES = {"M":[["A",3,18],["B",20,35],["C",36,42],["D",51,57],["E",58,77],["F",86,95],["G",100,118],["H",124,149]],"A":[["A",3,18],["B",20,35],["C",36,42],["E",52,71],["F",80,89],["G",95,112],["H",118,141]],"B":[["A",4,19],["B",21,34],["C",35,41],["D",50,56],["E",57,76],["F",85,94],["G",99,117],["H",123,146]],"C":[["A",3,18],["B",20,35],["C",36,42],["E",52,71],["F",80,89],["G",95,112],["H",118,141]],"D":[["A",4,19],["B",21,34],["C",35,41],["D",50,56],["E",57,76],["F",85,94],["G",99,117],["H",123,146]]};
+	var COLOR_HELICE = { A:"[78,121,167]", B:"[242,142,43]", C:"[225,87,89]", D:"[118,183,178]", E:"[89,161,79]", F:"[237,201,72]", G:"[176,122,161]", H:"[255,157,167]" };
+	var colorCadenas = "select " + HB + " and :A; color [0,204,255]; select " + HB + " and :B; color [255,0,0]; "
+		+ "select " + HB + " and :C; color [0,0,255]; select " + HB + " and :D; color [255,102,0]; "
+		+ "select " + MB + "; color [40,170,70]; ";
+	function colorHelices() {
+		var cmd = "select protein; color [205,205,205]; ";
+		for (var h in COLOR_HELICE) {
+			var partes = [];
+			for (var ch in HELICES) {
+				var lista = HELICES[ch];
+				for (var i = 0; i < lista.length; i++)
+					if (lista[i][0] === h) partes.push("(" + (ch === "M" ? MB : HB) + " and :" + ch + " and resno>=" + lista[i][1] + " and resno<=" + lista[i][2] + ")");
+			}
+			if (partes.length) cmd += "select protein and (" + partes.join(" or ") + "); color " + COLOR_HELICE[h] + "; ";
+		}
+		return cmd;
+	}
+	// His distal (E7) y proximal (F8): mioglobina 64 y 93; cadena beta 63 y 92
+	var HIS_MB = "(" + MB + " and (resno=64 or resno=93) and sidechain)";
+	var HIS_B = "(" + HB + " and :B and (resno=63 or resno=92) and sidechain)";
+	// Hélices E y F, que rodean el hemo (mioglobina 58-77 y 86-95; beta 57-76 y 85-94)
+	var EF = "((" + MB + " and (resno>=58 and resno<=77 or resno>=86 and resno<=95)) or (" + HB + " and :B and (resno>=57 and resno<=76 or resno>=85 and resno<=94)))";
+	var HEMO_MB = "(" + MB + " and hetero)", HEMO_B = "(" + HB + " and :B and hetero)";
+	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; "
+		+ "set cartoonFancy true; set labelFront true; font labels 13 bold; frame all; ";
+	function visibles() {
+		if (modelo === "MB") return "(" + MB + ")";
+		if (modelo === "HB") return "(" + HB + ")";
+		return "(" + MB + " or " + HB + ")";
+	}
+	function guion() {
+		var cmd = "spin off; select *; label off; spacefill off; wireframe off; cartoon off; trace off; color cartoon none; "
+			+ "display " + visibles() + "; ";
+		var prot = (modelo === "MB") ? MB : (modelo === "HB") ? HB : "(" + MB + " or (" + HB + " and :B))";
+		if (vista === "esferas") {
+			cmd += "select " + prot + "; spacefill on; " + colorCadenas + "select " + prot + " and hetero; color cpk; ";
+		} else {
+			cmd += "select " + prot + " and protein; cartoon on; " + (vista === "helices" ? colorHelices() : colorCadenas);
+			if (vista === "hemo") cmd += "select " + prot + " and protein and not " + EF + "; cartoon off; select " + prot + " and protein; color cartoon translucent 0.6; ";
+			cmd += "select " + prot + " and hetero; " + (vista === "hemo" ? "wireframe 0.18; spacefill 0.25; " : "spacefill on; ") + "color cpk; ";
+		}
+		if (modelo === "SUP") {
+			// el resto de la hemoglobina, como traza gris de referencia
+			cmd += "select " + HB + " and not :B and protein; trace 0.3; color translucent 0.6 [150,150,150]; ";
+			if (vista !== "cadenas" && vista !== "helices") cmd += "select " + HB + " and not :B and protein; trace off; ";
+		}
+		if (vista === "hemo") {
+			var his = (modelo === "MB") ? HIS_MB : (modelo === "HB") ? HIS_B : "(" + HIS_MB + " or " + HIS_B + ")";
+			cmd += "select " + his + "; wireframe 0.25; spacefill 0.3; color cpk; "
+				+ "select " + his + " and carbon; color " + (modelo === "HB" ? "[255,120,120]" : "[90,190,110]") + "; ";
+			if (modelo === "SUP") cmd += "select " + HIS_B + " and carbon; color [255,120,120]; select " + HEMO_B + " and carbon; color [230,140,140]; ";
+			var et = [];
+			if (modelo === "MB") et.push([MB + " and resno=64", "His64 (E7)", "[20,110,45]"], [MB + " and resno=93", "His93 (F8)", "[20,110,45]"]);
+			else if (modelo === "HB") et.push([HB + " and :B and resno=63", "His63 (E7) β1", "[170,0,0]"], [HB + " and :B and resno=92", "His92 (F8) β1", "[170,0,0]"]);
+			else et.push([MB + " and resno=64", "E7: His64 Mb / His63 β1", "[40,40,40]"], [MB + " and resno=93", "F8: His93 Mb / His92 β1", "[40,40,40]"]);
+			for (var i = 0; i < et.length; i++)
+				cmd += "select " + et[i][0] + " and atomname=\"CA\"; label \"" + et[i][1] + "\"; color label " + et[i][2] + "; background labels [255,255,255]; ";
+			// el O2 unido (átomos O1 y O2 del residuo HEM), algo más grande
+			cmd += "select " + prot + " and hetero and (atomname=\"O1\" or atomname=\"O2\"); spacefill 0.4; wireframe 0.25; color [230,0,0]; ";
+			cmd += "set labelOffset 8 8; ";
+			var foco = (modelo === "MB") ? "(" + HEMO_MB + " or " + HIS_MB + ")" : (modelo === "HB") ? "(" + HEMO_B + " or " + HIS_B + ")" : "(" + HEMO_MB + " or " + HEMO_B + " or " + HIS_MB + " or " + HIS_B + ")";
+			cmd += "select none; reset; zoomTo 0 " + foco + " 0; zoom *0.85; ";
+		} else {
+			cmd += "select none; reset; zoomTo 0 " + (modelo === "SUP" ? (vista === "esferas" ? prot : "(" + HB + ")") : visibles()) + " 0; " + (modelo === "MB" ? "zoom *1.2; " : "");
+		}
+		return cmd;
+	}
+	var ESTADO_MODELO = {
+		MB: "<b>Mioglobina (PDB 1MBO).</b> Una sola cadena de 153 aminoácidos con un grupo hemo, que en este cristal tiene O<sub>2</sub> unido.",
+		HB: "<b>Hemoglobina (PDB 1HHO).</b> Cuatro cadenas, <span class=\"c-a1\">α1</span>, <span class=\"c-b1\">β1</span>, <span class=\"c-a2\">α2</span> y <span class=\"c-b2\">β2</span>, cada una con su hemo y su O<sub>2</sub>. Miras la molécula a lo largo de su eje de simetría binario.",
+		SUP: "<b><span class=\"c-mb\">Mioglobina</span> superpuesta a la cadena <span class=\"c-b1\">β1</span>.</b> 131 Cα de la mioglobina quedan a menos de 3 Å de sus equivalentes en β1, con una desviación media (RMSD) de 1,4 Å, aunque solo son idénticos el 25 % de los aminoácidos alineados. El resto de la hemoglobina se ve como una traza gris."
+	};
+	var ESTADO_VISTA = {
+		cadenas: "",
+		helices: "Las hélices A–H tienen el mismo color en la mioglobina y en las cadenas α y β; en gris, los tramos sin hélice. La cadena α no tiene hélice D.",
+		esferas: "Esferas de van der Waals: el interior de cada globina está compactamente empaquetado y el hemo solo asoma por una hendidura.",
+		hemo: "Solo se muestran las hélices E y F, que rodean el hemo. El Fe se une a la His proximal (F8), de la hélice F; al otro lado del hemo, la His distal (E7), de la hélice E, queda junto al O<sub>2</sub> unido. Las dos histidinas ocupan la misma posición en la mioglobina y en la hemoglobina."
+	};
+	function estado() {
+		var t = ESTADO_MODELO[modelo] + (ESTADO_VISTA[vista] ? " " + ESTADO_VISTA[vista] : "");
+		document.getElementById("mhEstado").innerHTML = t;
+		document.getElementById("mhLeyenda").style.display = vista === "helices" ? "" : "none";
+		var b = ["cadenas", "helices", "esferas", "hemo"];
+		for (var i = 0; i < b.length; i++) document.getElementById("mhV_" + b[i]).className = (vista === b[i]) ? "activo" : "";
+	}
+	function aplicar() {
+		var r = document.getElementById("mhRotacion"); if (r) r.checked = false;
+		Jmol.script(jmolApplet0, guion());
+		estado();
+	}
+	function cambiarModelo(m) { modelo = m; aplicar(); }
+	function cambiarVista(v) { vista = v; aplicar(); }
+</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</HEAD>
-<font face="Tahoma">
-<script src="../jsmol/JSmol.min.js?v=20261113"></script>
-<script src="../jsmol/js/Jmol2.js?v=20261113b"></script>
+</head>
 <body>
-<h1 class="solo-lectores">Mioglobina y hemoglobina en 3D</h1>
-<table width="780" valign="top">
-<tr>
-    <td valign=top>
-	<form>
-		<script>
-		  jmolInitialize("../jsmol/js");
-		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(420, "load ../pdb/mioglobinaO2.pdb.gz;restrict not solvent; moveTo 0 -95 -748 -657 171.8 110 0 -2; background aliceblue; spacefill on; spin on");
-		</script>
-		</form>
-	</td>
-    <td valign="top">
-       <hr>
-	   <B>
-	   <script>
-	  jmolRadioGroup([
-		  ["load ../pdb/mioglobinaO2.pdb.gz; restrict not solvent; moveTo 0 -95 -748 -657 171.8 110 0 -2; background aliceblue; spacefill on; spin on",  "Mioglobina", "checked"],
-		  ["load ../pdb/2hhd.pdb.gz;restrict not solvent; moveTo 0 -95 -748 -657 171.8 110 0 -2; background aliceblue; spacefill on; spin on",  "Hemoglobina"]
-		]);
-	  </script>
-	  <BR></B>
-	  <I>(Esferas de Van der Walls. Colores cpk. No se muestran los &aacute;tomos de Hidrogeno.)</I>
-	  <hr>
-	<P>
-	<script>
-		jmolButton("select *;spacefill off; cartoons on; wireframe off; set hetero off; colour group", "x");
-	</script>
-	Estructura secundaria: prote&iacute;nas "todo alfa"
-	<P>
-	<script>
-		jmolButton("select *;spacefill off;cartoons on;wireframe off;set hetero on;colour group;select hem;spacefill on;colour cpk", "x");
-	</script>
-	Grupo prost&eacute;tico: HEMO
-	<P>
-	<script>
-		jmolButton("select *;spacefill on;colour chain;set hetero on; select hetero;spacefill off; select hem; spacefill on; colour cpk", "x");
-	</script>
-	La mioglobina est&aacute; formada por un &uacute;nico polip&eacute;ptido. 
-	La hemoglobina est&aacute; formada por cuatro cadenas polipept&iacute;dicas (<font color='#33CCFF'><B>alfa<sub>1</sub></B></font>, <font color='#00FF99'><B>beta<sub>1</sub></B></font>, <font color='#FFCCFF'><B>alfa<sub>2</sub></B></font> y <font color='#FFFF00'><B>beta<sub>2</sub></B></font>), unidas entre s&iacute; de forma no covalente.</B> Existe un contacto estrecho entre las cadenas alfa y beta, mientras que apenas hay interacci&oacute;n entre alfa1 y alfa2 o beta1 y beta2. 
-</BODY>
-</HTML>
+<h1 class="mh-titulo">Mioglobina y hemoglobina</h1>
+<p class="mh-lead">La mioglobina y la hemoglobina fueron las primeras proteínas cuya estructura se resolvió por difracción de rayos X (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/181662a0">Kendrew et al., 1958</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/185416a0">Perutz et al., 1960</a>). Las dos unen O<sub>2</sub> de forma reversible con un grupo hemo y tienen el mismo plegamiento, pero la mioglobina es un monómero que almacena y reparte el O<sub>2</sub> dentro del músculo, y la hemoglobina, un tetrámero que lo transporta en la sangre y lo une de forma cooperativa.</p>
+
+<div class="mh-fila">
+  <div class="mh-columna-visor">
+    <label class="mh-etiqueta" for="mhModelo">Modelo</label>
+    <select id="mhModelo" class="mh-menu" onchange="cambiarModelo(this.value)">
+      <option value="MB" selected>Mioglobina (1MBO)</option>
+      <option value="HB">Hemoglobina (1HHO)</option>
+      <option value="SUP">Mioglobina sobre la cadena β1</option>
+    </select>
+    <div class="mh-visor">
+    <script>
+      jmolInitialize("../jsmol/js");
+      jmolSetParameter("UseCommandThread", "true");
+      jmolApplet(["100%","100%"], "load ../pdb/mioglobina_hemoglobina.pdb.gz; " + ajustes + guion());
+    </script>
+    </div>
+    <div class="mh-controles">
+      <input type="button" id="mhV_cadenas" value="Cadenas" onclick="cambiarVista('cadenas')">
+      <input type="button" id="mhV_helices" value="Hélices A–H" onclick="cambiarVista('helices')">
+      <input type="button" id="mhV_esferas" value="Esferas" onclick="cambiarVista('esferas')">
+      <input type="button" id="mhV_hemo" value="Bolsillo del hemo" onclick="cambiarVista('hemo')">
+      <label><input type="checkbox" id="mhRotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+    </div>
+    <div class="mh-estado"><span id="mhEstado"></span>
+      <div class="mh-leyenda" id="mhLeyenda" style="display:none">
+        <span><i style="background:rgb(78,121,167)"></i>A</span><span><i style="background:rgb(242,142,43)"></i>B</span>
+        <span><i style="background:rgb(225,87,89)"></i>C</span><span><i style="background:rgb(118,183,178)"></i>D</span>
+        <span><i style="background:rgb(89,161,79)"></i>E</span><span><i style="background:rgb(237,201,72)"></i>F</span>
+        <span><i style="background:rgb(176,122,161)"></i>G</span><span><i style="background:rgb(255,157,167)"></i>H</span>
+      </div>
+    </div>
+    <script>estado();</script>
+  </div>
+
+  <div class="mh-texto">
+    <h2>Lo que comparten: el plegamiento de las globinas</h2>
+    <p>La mioglobina (153 aminoácidos) y cada cadena de la hemoglobina (α, 141; β, 146) tienen el mismo plegamiento, llamado <b>plegamiento de las globinas</b>: ocho hélices α, nombradas de la A a la H, que forman una caja hidrofóbica donde se aloja el hemo, entre las hélices E y F. Son proteínas «todo α»: no tienen hoja β. Por eso los residuos se nombran también por su posición en las hélices, lo que permite comparar globinas con distinta numeración.</p>
+    <p>En las tres cadenas, el Fe<sup>2+</sup> del hemo está unido a la <b>His proximal (F8)</b>: la His93 de la mioglobina, la His87 de la α y la His92 de la β. Al otro lado del hemo, la <b>His distal (E7)</b> (His64, His58 y His63) forma un puente de hidrógeno con el O<sub>2</sub> unido (ver <a href="O2Hem.htm">Unión del oxígeno al hemo</a>).</p>
+    <p>El parecido estructural es mucho mayor que el de secuencia. En el alineamiento de los modelos de esta página, solo el 25 % de los aminoácidos de la mioglobina son idénticos a los de la cadena β y el 28 %, a los de la α (entre α y β, el 46 %). Aun así, al superponer la mioglobina a la cadena β1, 131 Cα coinciden con una desviación media de 1,4 Å. Entre los pocos residuos idénticos en las tres están las dos histidinas del hemo y la Phe CD1 (Phe43 de la mioglobina y la α y Phe42 de la β), que se apoya sobre el anillo del hemo.</p>
+
+    <div class="mh-fijate">
+      <b>Fíjate en el visor</b>
+      <ul>
+        <li>Con «Hélices A–H», compara la mioglobina con la cadena β1: cada hélice ocupa el mismo lugar. Busca el hueco de la hélice D en las cadenas α.</li>
+        <li>Con «Mioglobina sobre la cadena β1» y «Bolsillo del hemo», los dos hemos y sus histidinas casi coinciden.</li>
+        <li>En la hemoglobina, cada hemo queda en un bolsillo propio, lejos de los demás: los Fe más próximos están a 25 Å. Las cadenas no se comunican a través de los hemos, sino de los contactos entre subunidades.</li>
+      </ul>
+    </div>
+
+    <h2>En qué se diferencian</h2>
+    <div class="mh-tabla-caja">
+    <table class="mh-tabla">
+      <tr><th></th><th>Mioglobina</th><th>Hemoglobina</th></tr>
+      <tr><td>Estructura</td><td>Monómero: una cadena y un hemo (unos 17 kDa)</td><td>Tetrámero α<sub>2</sub>β<sub>2</sub>: cuatro cadenas y cuatro hemos (unos 64 kDa)</td></tr>
+      <tr><td>Localización</td><td>Citoplasma del músculo cardiaco y esquelético</td><td>Eritrocitos</td></tr>
+      <tr><td>Función</td><td>Reserva de O<sub>2</sub> y difusión facilitada hasta las mitocondrias</td><td>Transporte de O<sub>2</sub> de los pulmones a los tejidos, y de H<sup>+</sup> y CO<sub>2</sub> en sentido contrario</td></tr>
+      <tr><td>Curva de saturación</td><td>Hiperbólica</td><td>Sigmoidea</td></tr>
+      <tr><td>Afinidad por el O<sub>2</sub> (P<sub>50</sub>, valor típico)</td><td>Alta, unos 3 mmHg</td><td>Menor, unos 26 mmHg</td></tr>
+      <tr><td>Cooperatividad (coeficiente de Hill)</td><td>No (n = 1)</td><td>Sí (n ≈ 2,8)</td></tr>
+      <tr><td>Regulación alostérica</td><td>No</td><td>Sí: H<sup>+</sup> y CO<sub>2</sub> (efecto Bohr) y 2,3-BPG</td></tr>
+      <tr><td>Conformaciones</td><td>Una; la unión del O<sub>2</sub> solo cambia el entorno del hemo</td><td>Dos estructuras cuaternarias, T y R</td></tr>
+    </table>
+    </div>
+
+    <figure class="mh-figura">
+      <svg class="mh-curva" viewBox="0 0 560 340" role="img" aria-label="Curvas de saturación por O2 de la mioglobina y la hemoglobina">
+      <line x1="56.0" y1="14.0" x2="56.0" y2="288.0" stroke="#e3e8ed"/>
+      <text x="56.0" y="306" text-anchor="middle" font-size="13" fill="#44515c">0</text>
+      <line x1="153.6" y1="14.0" x2="153.6" y2="288.0" stroke="#e3e8ed"/>
+      <text x="153.6" y="306" text-anchor="middle" font-size="13" fill="#44515c">20</text>
+      <line x1="251.2" y1="14.0" x2="251.2" y2="288.0" stroke="#e3e8ed"/>
+      <text x="251.2" y="306" text-anchor="middle" font-size="13" fill="#44515c">40</text>
+      <line x1="348.8" y1="14.0" x2="348.8" y2="288.0" stroke="#e3e8ed"/>
+      <text x="348.8" y="306" text-anchor="middle" font-size="13" fill="#44515c">60</text>
+      <line x1="446.4" y1="14.0" x2="446.4" y2="288.0" stroke="#e3e8ed"/>
+      <text x="446.4" y="306" text-anchor="middle" font-size="13" fill="#44515c">80</text>
+      <line x1="544.0" y1="14.0" x2="544.0" y2="288.0" stroke="#e3e8ed"/>
+      <text x="544.0" y="306" text-anchor="middle" font-size="13" fill="#44515c">100</text>
+      <line x1="56" y1="288.0" x2="544" y2="288.0" stroke="#e3e8ed"/>
+      <text x="50" y="292.0" text-anchor="end" font-size="13" fill="#44515c">0</text>
+      <line x1="56" y1="219.5" x2="544" y2="219.5" stroke="#e3e8ed"/>
+      <text x="50" y="223.5" text-anchor="end" font-size="13" fill="#44515c">25</text>
+      <line x1="56" y1="151.0" x2="544" y2="151.0" stroke="#e3e8ed"/>
+      <text x="50" y="155.0" text-anchor="end" font-size="13" fill="#44515c">50</text>
+      <line x1="56" y1="82.5" x2="544" y2="82.5" stroke="#e3e8ed"/>
+      <text x="50" y="86.5" text-anchor="end" font-size="13" fill="#44515c">75</text>
+      <line x1="56" y1="14.0" x2="544" y2="14.0" stroke="#e3e8ed"/>
+      <text x="50" y="18.0" text-anchor="end" font-size="13" fill="#44515c">100</text>
+      <line x1="56" y1="288" x2="544" y2="288" stroke="#44515c"/><line x1="56" y1="14" x2="56" y2="288" stroke="#44515c"/>
+      <text x="300.0" y="330" text-anchor="middle" font-size="14" fill="#1f2a33">pO₂ (mmHg)</text>
+      <text transform="translate(16 151.0) rotate(-90)" text-anchor="middle" font-size="14" fill="#1f2a33">Saturación (%)</text>
+      <line x1="544.0" y1="14" x2="544.0" y2="288" stroke="#8a96a0" stroke-dasharray="4 4"/>
+      <line x1="251.2" y1="14" x2="251.2" y2="288" stroke="#8a96a0" stroke-dasharray="4 4"/>
+      <line x1="153.6" y1="14" x2="153.6" y2="288" stroke="#8a96a0" stroke-dasharray="4 4"/>
+      <path d="M56.0,288.0 L57.0,269.7 L58.0,253.8 L58.9,239.6 L59.9,227.1 L60.9,215.9 L61.9,205.8 L62.8,196.7 L63.8,188.4 L64.8,180.8 L65.8,173.8 L66.7,167.4 L67.7,161.5 L68.7,156.1 L69.7,151.0 L70.6,146.3 L71.6,141.9 L72.6,137.7 L73.6,133.9 L74.5,130.2 L75.5,126.8 L76.5,123.6 L77.5,120.6 L78.4,117.7 L79.4,114.9 L80.4,112.4 L81.4,109.9 L82.4,107.6 L83.3,105.3 L84.3,103.2 L85.3,101.2 L86.3,99.2 L87.2,97.4 L88.2,95.6 L89.2,93.9 L90.2,92.3 L91.1,90.7 L92.1,89.2 L93.1,87.8 L94.1,86.4 L95.0,85.0 L96.0,83.7 L97.0,82.5 L98.0,81.3 L98.9,80.1 L99.9,79.0 L100.9,77.9 L101.9,76.9 L102.8,75.9 L103.8,74.9 L104.8,73.9 L109.7,69.6 L114.6,65.8 L119.4,62.6 L124.3,59.7 L129.2,57.1 L134.1,54.8 L139.0,52.7 L143.8,50.9 L148.7,49.2 L153.6,47.6 L158.5,46.2 L163.4,44.9 L168.2,43.7 L173.1,42.6 L178.0,41.6 L182.9,40.6 L187.8,39.7 L192.6,38.9 L197.5,38.1 L202.4,37.4 L207.3,36.7 L212.2,36.0 L217.0,35.4 L221.9,34.8 L226.8,34.3 L231.7,33.8 L236.6,33.3 L241.4,32.8 L246.3,32.4 L251.2,31.9 L256.1,31.5 L261.0,31.1 L265.8,30.8 L270.7,30.4 L275.6,30.1 L280.5,29.7 L285.4,29.4 L290.2,29.1 L295.1,28.8 L300.0,28.5 L304.9,28.3 L309.8,28.0 L314.6,27.7 L319.5,27.5 L324.4,27.3 L329.3,27.0 L334.2,26.8 L339.0,26.6 L343.9,26.4 L348.8,26.2 L353.7,26.0 L358.6,25.8 L363.4,25.7 L368.3,25.5 L373.2,25.3 L378.1,25.2 L383.0,25.0 L387.8,24.8 L392.7,24.7 L397.6,24.5 L402.5,24.4 L407.4,24.3 L412.2,24.1 L417.1,24.0 L422.0,23.9 L426.9,23.7 L431.8,23.6 L436.6,23.5 L441.5,23.4 L446.4,23.3 L451.3,23.2 L456.2,23.0 L461.0,22.9 L465.9,22.8 L470.8,22.7 L475.7,22.6 L480.6,22.5 L485.4,22.4 L490.3,22.4 L495.2,22.3 L500.1,22.2 L505.0,22.1 L509.8,22.0 L514.7,21.9 L519.6,21.8 L524.5,21.8 L529.4,21.7 L534.2,21.6 L539.1,21.5 L544.0,21.5" fill="none" stroke="#1e9e46" stroke-width="3"/>
+      <path d="M56.0,288.0 L57.0,288.0 L58.0,288.0 L58.9,288.0 L59.9,288.0 L60.9,288.0 L61.9,288.0 L62.8,287.9 L63.8,287.9 L64.8,287.8 L65.8,287.8 L66.7,287.7 L67.7,287.7 L68.7,287.6 L69.7,287.5 L70.6,287.4 L71.6,287.2 L72.6,287.1 L73.6,286.9 L74.5,286.7 L75.5,286.6 L76.5,286.3 L77.5,286.1 L78.4,285.9 L79.4,285.6 L80.4,285.3 L81.4,285.0 L82.4,284.7 L83.3,284.3 L84.3,284.0 L85.3,283.6 L86.3,283.1 L87.2,282.7 L88.2,282.2 L89.2,281.7 L90.2,281.2 L91.1,280.7 L92.1,280.1 L93.1,279.5 L94.1,278.9 L95.0,278.3 L96.0,277.6 L97.0,276.9 L98.0,276.2 L98.9,275.4 L99.9,274.6 L100.9,273.8 L101.9,273.0 L102.8,272.1 L103.8,271.3 L104.8,270.3 L109.7,265.4 L114.6,259.8 L119.4,253.6 L124.3,246.9 L129.2,239.6 L134.1,232.0 L139.0,224.1 L143.8,215.9 L148.7,207.6 L153.6,199.2 L158.5,190.8 L163.4,182.5 L168.2,174.3 L173.1,166.3 L178.0,158.5 L182.9,151.0 L187.8,143.8 L192.6,136.8 L197.5,130.2 L202.4,123.9 L207.3,117.9 L212.2,112.3 L217.0,106.9 L221.9,101.8 L226.8,97.1 L231.7,92.6 L236.6,88.3 L241.4,84.4 L246.3,80.6 L251.2,77.1 L256.1,73.8 L261.0,70.7 L265.8,67.8 L270.7,65.1 L275.6,62.5 L280.5,60.1 L285.4,57.9 L290.2,55.7 L295.1,53.7 L300.0,51.8 L304.9,50.1 L309.8,48.4 L314.6,46.8 L319.5,45.3 L324.4,43.9 L329.3,42.6 L334.2,41.4 L339.0,40.2 L343.9,39.1 L348.8,38.0 L353.7,37.0 L358.6,36.1 L363.4,35.2 L368.3,34.4 L373.2,33.6 L378.1,32.8 L383.0,32.1 L387.8,31.4 L392.7,30.7 L397.6,30.1 L402.5,29.5 L407.4,29.0 L412.2,28.4 L417.1,27.9 L422.0,27.4 L426.9,27.0 L431.8,26.5 L436.6,26.1 L441.5,25.7 L446.4,25.3 L451.3,24.9 L456.2,24.6 L461.0,24.2 L465.9,23.9 L470.8,23.6 L475.7,23.3 L480.6,23.0 L485.4,22.7 L490.3,22.5 L495.2,22.2 L500.1,22.0 L505.0,21.7 L509.8,21.5 L514.7,21.3 L519.6,21.1 L524.5,20.9 L529.4,20.7 L534.2,20.5 L539.1,20.3 L544.0,20.2" fill="none" stroke="#d40000" stroke-width="3"/>
+      <text x="95.0" y="26.7" font-size="14" font-weight="700" fill="#1e7a38">Mioglobina</text>
+      <text x="265.8" y="118.1" font-size="14" font-weight="700" fill="#b00000">Hemoglobina</text>
+      <text x="540.0" y="271.6" font-size="12" fill="#5b6873" text-anchor="end">pulmón</text>
+      <text x="255.2" y="271.6" font-size="12" fill="#5b6873" text-anchor="start">tejidos</text>
+      <text x="157.6" y="271.6" font-size="12" fill="#5b6873" text-anchor="start">ejercicio</text>
+      </svg>
+      <figcaption>Curvas de saturación calculadas con la ecuación de Hill a partir de los valores típicos de la tabla. Entre el pulmón (100 mmHg) y los tejidos en reposo (40 mmHg), la hemoglobina cede algo más del 20 % de su O<sub>2</sub>, y en el músculo en ejercicio (20 mmHg), dos tercios. La mioglobina sigue casi saturada a esas presiones: cede el O<sub>2</sub> en el interior de la fibra muscular, donde la pO<sub>2</sub> es de unos 2,5 mmHg.</figcaption>
+    </figure>
+
+    <h2>Funciones distintas</h2>
+    <p>La mioglobina toma el O<sub>2</sub> que cede la hemoglobina en los capilares y lo lleva hacia las mitocondrias. En el músculo que trabaja de forma sostenida, mantiene la pO<sub>2</sub> del citoplasma estable, en torno a 2,5 mmHg, y facilita la difusión del O<sub>2</sub>; además, la oximioglobina elimina el óxido nítrico al oxidarlo a nitrato (<a target="_blank" rel="noopener" href="https://doi.org/10.1242/jeb.00243">Wittenberg y Wittenberg, 2003</a>). Su alta afinidad le permite cargarse a la pO<sub>2</sub> a la que la hemoglobina ya ha cedido buena parte del suyo.</p>
+    <p>La hemoglobina necesita lo contrario: cargarse casi por completo en el pulmón y descargar mucho O<sub>2</sub> en los tejidos con una caída de presión moderada. Una curva sigmoidea lo consigue: la afinidad es baja a la pO<sub>2</sub> de los tejidos y alta a la del pulmón.</p>
+
+    <h2>Por qué solo la hemoglobina es cooperativa</h2>
+    <p>La química del hemo es la misma en las dos proteínas. La diferencia está en la estructura cuaternaria. En la hemoglobina, las cadenas α y β forman dos dímeros, α1β1 y α2β2, con un contacto α1β1 amplio y estable; en cambio, entre las dos α y entre las dos β apenas hay contacto. Al unirse el O<sub>2</sub>, el Fe entra en el plano del hemo y arrastra la His F8 y la hélice F; ese movimiento se transmite a la interfase α1β2, y el tetrámero pasa de la forma T, de baja afinidad, a la R, de alta afinidad (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/228726a0">Perutz, 1970</a>; ver <a href="TyR.htm">Formas tensa y relajada</a>). Los efectores alostéricos actúan sobre ese equilibrio: el 2,3-BPG, por ejemplo, se une en la cavidad central, que solo existe en el tetrámero (ver <a href="2.3.BPG.htm">Hemoglobina y 2,3-BPG</a>).</p>
+    <p>La mioglobina, con una sola cadena, no tiene interfases que comunicar: cada molécula une su O<sub>2</sub> con independencia de las demás, y la curva es hiperbólica. Las cadenas α y β aisladas se comportan como ella, con alta afinidad y sin cooperatividad.</p>
+
+    <h2>Referencias</h2>
+    <ul class="mh-ref">
+      <li>Kendrew JC, Bodo G, Dintzis HM, Parrish RG, Wyckoff H, Phillips DC. (1958). A three-dimensional model of the myoglobin molecule obtained by X-ray analysis. <i>Nature</i> 181: 662–666. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/181662a0">https://doi.org/10.1038/181662a0</a></li>
+      <li>Perutz MF, Rossmann MG, Cullis AF, Muirhead H, Will G, North ACT. (1960). Structure of haemoglobin: a three-dimensional Fourier synthesis at 5.5-Å resolution, obtained by X-ray analysis. <i>Nature</i> 185: 416–422. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/185416a0">https://doi.org/10.1038/185416a0</a></li>
+      <li>Perutz MF. (1970). Stereochemistry of cooperative effects in haemoglobin: haem–haem interaction and the problem of allostery. <i>Nature</i> 228: 726–734. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/228726a0">https://doi.org/10.1038/228726a0</a></li>
+      <li>Phillips SEV. (1980). Structure and refinement of oxymyoglobin at 1.6 Å resolution. <i>J Mol Biol</i> 142: 531–554. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(80)90262-4">https://doi.org/10.1016/0022-2836(80)90262-4</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1MBO">1MBO</a>.</li>
+      <li>Shaanan B. (1983). Structure of human oxyhaemoglobin at 2.1 Å resolution. <i>J Mol Biol</i> 171: 31–59. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(83)80313-1">https://doi.org/10.1016/S0022-2836(83)80313-1</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1HHO">1HHO</a>.</li>
+      <li>Wittenberg JB, Wittenberg BA. (2003). Myoglobin function reassessed. <i>J Exp Biol</i> 206: 2011–2020. <a target="_blank" rel="noopener" href="https://doi.org/10.1242/jeb.00243">https://doi.org/10.1242/jeb.00243</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

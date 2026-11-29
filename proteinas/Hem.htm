@@ -60,41 +60,54 @@ table.he-tabla th { background:#e8eef3; }
 <script src="../jsmol/JSmol.min.js?v=20261113"></script>
 <script src="../jsmol/js/Jmol2.js?v=20261113b"></script>
 <script>
-	// Los tres modelos comparten los ejes: el Fe en el origen, el hemo en el plano xy y los anillos
+	// Los seis modelos comparten los ejes: el Fe en el origen, el hemo en el plano xy y los anillos
 	// A-D (numeración de Fischer) donde están en la fórmula; z es la normal al hemo.
-	//   hemo_b.cif: hemo b ideal (componente HEM del PDB).
+	//   hemo_a.cif, hemo_b.cif, hemo_c.cif: componentes HEA, HEM y HEC del PDB.
+	//   hemo_citocromooxidasa.pdb.gz: subunidad I de la citocromo c oxidasa bovina (PDB 5B1A);
+	//     HEA 601 = hemo a, HEA 602 = hemo a3 (el del origen), CU 603 = CuB, PER 606 = peróxido.
 	//   hemo_mioglobina.pdb.gz: oximioglobina (PDB 1MBO); O2 = residuo OXY.
 	//   hemo_citocromoc.pdb.gz: citocromo c de caballo (PDB 1HRC); hemo c = residuo HEC.
-	//   hemo_a.cif: hemo a (componente HEA del PDB); el formilo es CMA/OMA y la cadena de hidroxietilfarnesilo, C11-C27.
 	// Los nombres de los átomos son los del PDB, cuyos anillos A-D no son los de Fischer:
-	// los vinilos son CAB/CBB y CAC/CBC; los propionatos, CAA-CGA y CAD-CGD.
+	// los vinilos son CAB/CBB y CAC/CBC; los propionatos, CAA-CGA y CAD-CGD; en el hemo a,
+	// el formilo es CMA/OMA y la cadena de hidroxietilfarnesilo, C11-C27.
 	var modelo = "HB", vista = "bolas";
+	var BORRAR_H = "delete (atomName=\"H2A\" or atomName=\"H2D\"); ";
 	var CARGA = {
-		HB: "load ../pdb/hemo_b.cif; delete (atomName=\"H2A\" or atomName=\"H2D\"); ",
+		HA: "load ../pdb/hemo_a.cif; " + BORRAR_H,
+		HB: "load ../pdb/hemo_b.cif; " + BORRAR_H,
+		HC: "load ../pdb/hemo_c.cif; " + BORRAR_H + "delete (atomName=\"H1\" or atomName=\"H2\"); ",
+		CO: "load ../pdb/hemo_citocromooxidasa.pdb.gz; ",
 		MB: "load ../pdb/hemo_mioglobina.pdb.gz; ",
-		CC: "load ../pdb/hemo_citocromoc.pdb.gz; ",
-		HA: "load ../pdb/hemo_a.cif; delete (atomName=\"H2A\" or atomName=\"H2D\"); "
+		CC: "load ../pdb/hemo_citocromoc.pdb.gz; "
 	};
+	var TIPO = { HA: "a", CO: "a", HB: "b", MB: "b", HC: "c", CC: "c" };
+	function esProteina(m) { return m === "CO" || m === "MB" || m === "CC"; }
 	function nombres(l) { var s = []; for (var i = 0; i < l.length; i++) s.push("atomName=\"" + l[i] + "\""); return "(" + s.join(" or ") + ")"; }
 	var HEMO = "(HEM or HEC or HEA)";
-	var METILOS = "(" + HEMO + " and " + nombres(["CMA","CMB","CMC","CMD","HMA","HMAA","HMAB","HMB","HMBA","HMBB","HMC","HMCA","HMCB","HMD","HMDA","HMDB","HMB1","HMB2","HMB3","HMC1","HMC2","HMC3","HMD1","HMD2","HMD3"]) + " and not (HEA and (atomName=\"CMA\" or atomName=\"HMA\")))";
-	var VINILOS = "(" + HEMO + " and " + nombres(["CAB","CBB","CAC","CBC","HAB","HBB","HBBA","HAC","HBC","HBCA","HBC1","HBC2"]) + ")";
+	var METILOS = "(" + HEMO + " and " + nombres(["CMA","CMB","CMC","CMD","HMA","HMAA","HMAB","HMB","HMBA","HMBB","HMC","HMCA","HMCB","HMD","HMDA","HMDB","HMA1","HMA2","HMA3","HMB1","HMB2","HMB3","HMC1","HMC2","HMC3","HMD1","HMD2","HMD3"]) + " and not (HEA and (atomName=\"CMA\" or atomName=\"HMA\")))";
+	var VINILOS = "(" + HEMO + " and " + nombres(["CAB","CBB","CAC","CBC","HAB","HBB","HBBA","HAC","HBC","HBCA","HBB1","HBB2","HBB3","HBC1","HBC2","HBC3"]) + ")";
 	var PROPIONATOS = "(" + HEMO + " and " + nombres(["CAA","CBA","CGA","O1A","O2A","CAD","CBD","CGD","O1D","O2D","HAA","HAAA","HBA","HBAA","HAD","HADA","HBD","HBDA","HAA1","HAA2","HBA1","HBA2","HAD1","HAD2","HBD1","HBD2"]) + ")";
 	var FORMILO = "(HEA and " + nombres(["CMA","OMA","HMA"]) + ")";
 	var FARNESILO = "(HEA and " + nombres(["C11","O11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C21","C22","C23","C24","C25","C26","C27","H11","HO1","H121","H122","H131","H132","H14","H161","H162","H171","H172","H18","H201","H202","H211","H212","H22","H241","H242","H243","H251","H252","H253","H261","H262","H263","H271","H272","H273"]) + ")";
 	var LIGANDOS = {
+		CO: "((resno=376 or resno=240 or resno=290 or resno=291 or resno=61 or resno=378) and sidechain or CU or PER)",
 		MB: "((resno=93 or resno=64) and sidechain or OXY)",
 		CC: "((resno=18 or resno=80 or resno=14 or resno=17) and sidechain)"
 	};
 	var ETIQUETAS = {
+		CO: [["resno=376 and atomName=\"CB\"", "His376"], ["CU", "CuB"], ["resno=601 and atomName=\"CMC\"", "hemo a"], ["resno=602 and atomName=\"CMA\"", "hemo a₃"]],
 		MB: [["resno=93 and atomName=\"CB\"", "His93 (proximal)"], ["resno=64 and atomName=\"CB\"", "His64 (distal)"], ["OXY and atomName=\"O2\"", "O₂"]],
 		CC: [["resno=18 and atomName=\"CB\"", "His18"], ["resno=80 and atomName=\"CE\"", "Met80"], ["resno=14 and atomName=\"CB\"", "Cys14"], ["resno=17 and atomName=\"CB\"", "Cys17"]]
 	};
+	var FE = { CO: "resno=602 and atomName=\"FE\"", MB: "atomName=\"FE\"", CC: "atomName=\"FE\"" };
 	var MEDIDAS = {
-		MB: [["resno=93 and atomName=\"NE2\"", "OXY and atomName=\"O1\""]],
-		CC: [["resno=18 and atomName=\"NE2\"", "resno=80 and atomName=\"SD\""]]
+		CO: ["resno=376 and atomName=\"NE2\""],
+		MB: ["resno=93 and atomName=\"NE2\"", "OXY and atomName=\"O1\""],
+		CC: ["resno=18 and atomName=\"NE2\"", "resno=80 and atomName=\"SD\""]
 	};
-	var GIRO_ESFERAS = { MB: "rotate x -65; rotate y -25; ", CC: "rotate y -90; " };
+	// en la citocromo c oxidasa, la vista de canto se centra en el hemo a3 y el CuB, sin las colas de farnesilo
+	var ZOOM_ENTORNO = { CO: "(resno=602 and not " + FARNESILO + ") or CU or PER or (resno=376 and sidechain) or (resno=601 and not " + FARNESILO + ")" };
+	var GIRO_ESFERAS = { CO: "", MB: "rotate x -65; rotate y -25; ", CC: "rotate y -90; " };
 	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; "
 		+ "set cartoonFancy true; set labelFront true; font labels 13 bold; "
 		+ "set measurementUnits angstroms; font measures 13 bold; set defaultDistanceLabel '%0.1VALUE Å'; color measures [40,40,40]; ";
@@ -103,12 +116,12 @@ table.he-tabla th { background:#e8eef3; }
 	}
 	function guion() {
 		var cmd = "spin off; measure delete; select *; label off; spacefill off; wireframe off; cartoon off; color cpk; select none; ";
-		var proteina = modelo === "MB" || modelo === "CC";
+		var proteina = esProteina(modelo);
 		if (vista === "entorno" && !proteina) vista = "bolas";
 		var estiloHemo = { esferas: "spacefill on; ", bolas: "wireframe 0.15; spacefill 0.28; ", varillas: "wireframe 0.18; spacefill off; ",
 			sustituyentes: "wireframe 0.15; spacefill 0.28; ", entorno: "wireframe 0.15; spacefill 0.22; " }[vista];
 		if (proteina) {
-			if (vista === "esferas") cmd += "select protein; spacefill on; color [200,208,220]; ";
+			if (vista === "esferas") cmd += "select protein or FME; spacefill on; color [200,208,220]; ";
 			else cmd += "select protein; cartoon on; color cartoon [170,185,205]; color cartoon translucent " + (vista === "bolas" || vista === "varillas" ? "0.5" : "0.75") + "; ";
 		}
 		cmd += "select " + HEMO + "; " + estiloHemo;
@@ -117,15 +130,16 @@ table.he-tabla th { background:#e8eef3; }
 		if (proteina && (vista === "entorno" || vista === "sustituyentes")) {
 			cmd += "select " + LIGANDOS[modelo] + "; wireframe 0.2; spacefill 0.25; color cpk; select " + LIGANDOS[modelo] + " and carbon; color [235,205,60]; ";
 			if (modelo === "MB") cmd += "select OXY; spacefill 0.4; color [230,0,0]; ";
+			if (modelo === "CO") cmd += "select CU; spacefill 0.55; color [200,120,50]; select PER; spacefill 0.35; ";
 		}
 		if (proteina && vista === "entorno") {
 			var e = ETIQUETAS[modelo];
 			for (var i = 0; i < e.length; i++) cmd += "select " + e[i][0] + "; label \"" + e[i][1] + "\"; color label [60,40,0]; background labels [255,255,255]; ";
 			cmd += "set labelOffset 8 8; ";
 			var m = MEDIDAS[modelo];
-			for (var j = 0; j < m.length; j++) cmd += "measure (" + m[j][0] + ") (atomName=\"FE\"); measure (" + m[j][1] + ") (atomName=\"FE\"); ";
+			for (var j = 0; j < m.length; j++) cmd += "measure (" + m[j] + ") (" + FE[modelo] + "); ";
 			// vista de canto: el hemo horizontal y la His proximal debajo
-			cmd += "select none; reset; rotate x " + (modelo === "MB" ? "90" : "-90") + "; zoomTo 0 (" + HEMO + " or " + LIGANDOS[modelo] + ") 0; zoom *0.9; ";
+			cmd += "select none; reset; rotate x " + (modelo === "MB" ? "90" : "-90") + "; " + "zoomTo 0 (" + (ZOOM_ENTORNO[modelo] || (HEMO + " or " + LIGANDOS[modelo])) + ") 0; zoom *0.9; ";
 		} else {
 			// en esferas, la proteína se gira para que mire al observador el borde del hemo expuesto al agua
 			cmd += "select none; reset; " + (proteina && vista === "esferas" ? GIRO_ESFERAS[modelo] + "zoomTo 0 (*) 0; " : "zoomTo 0 (" + HEMO + ") 0; " + (proteina ? "zoom *0.85; " : ""));
@@ -133,16 +147,23 @@ table.he-tabla th { background:#e8eef3; }
 		return cmd;
 	}
 	var ESTADO_MODELO = {
-		HB: "<b>Hemo b (Fe-protoporfirina IX).</b> Modelo ideal del componente HEM del PDB, visto de frente, con los anillos A–D en la misma posición que en la fórmula.",
+		HA: "<b>Hemo a.</b> Modelo del componente HEA del PDB, visto de frente, con los anillos A–D en la misma posición que en la fórmula.",
+		HB: "<b>Hemo b (Fe-protoporfirina IX).</b> Modelo del componente HEM del PDB, visto de frente, con los anillos A–D en la misma posición que en la fórmula.",
+		HC: "<b>Hemo c.</b> Modelo del componente HEC del PDB, visto de frente, con los anillos A–D en la misma posición que en la fórmula.",
+		CO: "<b>Los hemos de la citocromo c oxidasa (PDB 5B1A).</b> Subunidad I de la enzima bovina, con sus dos hemos a: el hemo a y el hemo a<sub>3</sub>, que está en el centro de la vista.",
 		MB: "<b>El hemo de la mioglobina (PDB 1MBO).</b> Un hemo b, sin enlaces covalentes con la proteína, en un bolsillo hidrofóbico.",
-		HA: "<b>Hemo a.</b> Modelo del componente HEA del PDB, con la misma orientación que el hemo b de la fórmula. Es el hemo de la citocromo c oxidasa (hemos a y a<sub>3</sub>).",
 		CC: "<b>El hemo c del citocromo c (PDB 1HRC).</b> El hemo está unido covalentemente a la proteína por dos enlaces tioéter."
 	};
 	var ESTADO_VISTA = {
-		HB: { esferas: "Esferas de van der Waals: el macrociclo es plano, con el Fe en el centro.", bolas: "", varillas: "",
-			sustituyentes: "Metilos en azul, vinilos en verde y propionatos en naranja, los colores de la fórmula. Los propionatos están ionizados, como a pH fisiológico." },
 		HA: { esferas: "La larga cadena hidrofóbica del anillo A ancla el hemo a en el interior de la citocromo c oxidasa, una proteína de membrana.", bolas: "", varillas: "",
 			sustituyentes: "Respecto al hemo b, cambian dos sustituyentes: en el anillo D, un formilo (rosa) en lugar de un metilo, y en el anillo A, una cadena de hidroxietilfarnesilo (violeta) en lugar de un vinilo. Metilos en azul, vinilo en verde y propionatos en naranja." },
+		HB: { esferas: "Esferas de van der Waals: el macrociclo es plano, con el Fe en el centro.", bolas: "", varillas: "",
+			sustituyentes: "Metilos en azul, vinilos en verde y propionatos en naranja, los colores de la fórmula. Los propionatos están ionizados, como a pH fisiológico." },
+		HC: { esferas: "", bolas: "", varillas: "",
+			sustituyentes: "En verde, los dos grupos que en el hemo b son vinilos: aquí están saturados, y su C unido al anillo se une en la proteína al S de una cisteína (enlace tioéter). Metilos en azul y propionatos en naranja." },
+		CO: { esferas: "Con la proteína en esferas, los dos hemos quedan completamente ocultos en el interior de la subunidad I, dentro de la membrana.", bolas: "", varillas: "",
+			sustituyentes: "Las cadenas de hidroxietilfarnesilo (violeta) de los dos hemos se extienden entre las hélices de la proteína, en el interior de la membrana.",
+			entorno: "Visto de canto. El hemo a<sub>3</sub> se une a una sola His (His376) y deja libre la sexta posición, frente al ion de cobre CuB (Fe···Cu, 4,8 Å), unido a tres His. En este centro se une y se reduce el O<sub>2</sub>; en la estructura, de la enzima oxidada, hay un peróxido entre el Fe y el Cu. El hemo a, a la derecha, tiene dos His axiales (His61 e His378) y transfiere electrones." },
 		MB: { esferas: "Con la proteína en esferas, el hemo queda casi oculto: solo asoma por el borde de los propionatos.", bolas: "", varillas: "",
 			sustituyentes: "Los metilos y los vinilos quedan hacia el interior hidrofóbico; los propionatos, hacia la superficie. En amarillo, la His proximal y la distal; en rojo, el O<sub>2</sub>.",
 			entorno: "Visto de canto. El Fe<sup>2+</sup> tiene cinco ligandos fijos (los cuatro N del anillo y la His93, His proximal) y deja libre la sexta posición, donde se une el O<sub>2</sub> (Fe–O, 1,8 Å). La His64 (His distal) forma un puente de hidrógeno con el O<sub>2</sub>." },
@@ -150,20 +171,42 @@ table.he-tabla th { background:#e8eef3; }
 			sustituyentes: "Los dos vinilos (verde) ya no son vinilos: cada uno forma un enlace tioéter con el S de una cisteína, la Cys14 y la Cys17 (amarillo).",
 			entorno: "Visto de canto. Las dos posiciones axiales del Fe están ocupadas, por la His18 y por el S de la Met80 (Fe–S, 2,3 Å). Sin una posición libre, el hemo no une O<sub>2</sub>: el Fe pasa de Fe<sup>3+</sup> a Fe<sup>2+</sup> y viceversa al aceptar y ceder un electrón." }
 	};
+	var FORMULAS = {
+		a: { alt: "Fórmula del hemo a: un formilo en el anillo D y una cadena de hidroxietilfarnesilo en el anillo A",
+			leyenda: [["rgb(140,204,255)", "metilos"], ["rgb(179,235,153)", "vinilo"], ["rgb(255,191,140)", "propionatos"], ["rgb(255,179,217)", "formilo"], ["rgb(209,189,245)", "hidroxietilfarnesilo"]],
+			pie: "Hemo a. Frente al hemo b, el anillo D lleva un formilo en lugar de un metilo y el anillo A, una cadena de hidroxietilfarnesilo en lugar de un vinilo." },
+		b: { alt: "Fórmula del hemo b: protoporfirina IX con un átomo de hierro unido a los cuatro nitrógenos de los anillos A, B, C y D",
+			leyenda: [["rgb(140,204,255)", "metilos"], ["rgb(179,235,153)", "vinilos"], ["rgb(255,191,140)", "propionatos"]],
+			pie: "Hemo b (Fe-protoporfirina IX)." },
+		c: { alt: "Fórmula del hemo c unido por dos enlaces tioéter a dos cisteínas de la proteína",
+			leyenda: [["rgb(140,204,255)", "metilos"], ["rgb(179,235,153)", "tioéteres (antes vinilos)"], ["rgb(255,191,140)", "propionatos"]],
+			pie: "Hemo c. Los dos vinilos del hemo b forman enlaces tioéter con el S de dos cisteínas de la proteína (Cys)." }
+	};
+	function formula() {
+		var t = TIPO[modelo], f = FORMULAS[t], img = document.getElementById("heFormula");
+		if (!img || img.getAttribute("data-tipo") === t) return;
+		img.src = "../images/hemo/hemo_" + t + ".svg"; img.alt = f.alt; img.setAttribute("data-tipo", t);
+		document.getElementById("heFormulaEnlace").href = img.src;
+		var l = "";
+		for (var i = 0; i < f.leyenda.length; i++) l += "<span><i style=\"background:" + f.leyenda[i][0] + "\"></i>" + f.leyenda[i][1] + "</span>";
+		document.getElementById("heLeyenda").innerHTML = l;
+		document.getElementById("hePie").innerHTML = f.pie + " Los anillos pirrólicos A–D y la orientación son los del visor. El Fe<sup>2+</sup> se une a los cuatro N del anillo; las flechas indican los dos enlaces de coordinación de los N sin carga.";
+	}
 	function estado() {
 		var v = ESTADO_VISTA[modelo][vista];
 		document.getElementById("heEstado").innerHTML = ESTADO_MODELO[modelo] + (v ? " " + v : "");
 		var b = ["esferas", "bolas", "varillas", "sustituyentes", "entorno"];
 		for (var i = 0; i < b.length; i++) document.getElementById("heV_" + b[i]).className = (vista === b[i]) ? "activo" : "";
-		document.getElementById("heV_entorno").style.display = (modelo === "MB" || modelo === "CC") ? "" : "none";
+		document.getElementById("heV_entorno").style.display = esProteina(modelo) ? "" : "none";
+		formula();
 	}
 	function aplicar(cargar) {
 		var r = document.getElementById("heRotacion"); if (r) r.checked = false;
-		if (vista === "entorno" && !(modelo === "MB" || modelo === "CC")) vista = "bolas";
+		if (vista === "entorno" && !esProteina(modelo)) vista = "bolas";
 		Jmol.script(jmolApplet0, (cargar ? CARGA[modelo] + ajustes : "") + guion());
 		estado();
 	}
-	function cambiarModelo(m) { modelo = m; if ((m === "MB" || m === "CC") && vista !== "esferas") vista = "entorno"; aplicar(true); }
+	function cambiarModelo(m) { modelo = m; if (esProteina(m) && vista !== "esferas") vista = "entorno"; aplicar(true); }
 	function cambiarVista(v) { vista = v; aplicar(false); }
 </script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -178,10 +221,12 @@ table.he-tabla th { background:#e8eef3; }
   <div class="he-columna-visor">
     <label class="he-etiqueta" for="heModelo">Modelo</label>
     <select id="heModelo" class="he-menu" onchange="cambiarModelo(this.value)">
-      <option value="HB" selected>Hemo b aislado</option>
-      <option value="HA">Hemo a aislado</option>
-      <option value="MB">Hemo de la mioglobina: une O₂ (1MBO)</option>
-      <option value="CC">Hemo c del citocromo c: redox (1HRC)</option>
+      <option value="HA">Hemo a</option>
+      <option value="HB" selected>Hemo b</option>
+      <option value="HC">Hemo c</option>
+      <option value="CO">Hemo a (citocromo c oxidasa, 5B1A)</option>
+      <option value="MB">Hemo b (mioglobina, 1MBO)</option>
+      <option value="CC">Hemo c (citocromo c, 1HRC)</option>
     </select>
     <div class="he-visor">
     <script>
@@ -204,13 +249,13 @@ table.he-tabla th { background:#e8eef3; }
 
   <div class="he-texto">
     <figure class="he-formula">
-      <a href="../images/hemo/hemo_b.svg" target="_blank" title="Ampliar la fórmula"><img src="../images/hemo/hemo_b.svg" alt="Fórmula del hemo b: protoporfirina IX con un átomo de hierro unido a los cuatro nitrógenos de los anillos A, B, C y D"></a>
-      <div class="he-leyenda">
+      <a id="heFormulaEnlace" href="../images/hemo/hemo_b.svg" target="_blank" title="Ampliar la fórmula"><img id="heFormula" data-tipo="b" src="../images/hemo/hemo_b.svg" alt="Fórmula del hemo b: protoporfirina IX con un átomo de hierro unido a los cuatro nitrógenos de los anillos A, B, C y D"></a>
+      <div class="he-leyenda" id="heLeyenda">
         <span><i style="background:rgb(140,204,255)"></i>metilos</span>
         <span><i style="background:rgb(179,235,153)"></i>vinilos</span>
         <span><i style="background:rgb(255,191,140)"></i>propionatos</span>
       </div>
-      <figcaption>Hemo b (Fe-protoporfirina IX). Los anillos pirrólicos A–D y la orientación son los del visor. El Fe<sup>2+</sup> se une a los cuatro N del anillo; las flechas indican los dos enlaces de coordinación de los N sin carga.</figcaption>
+      <figcaption id="hePie">Hemo b (Fe-protoporfirina IX). Los anillos pirrólicos A–D y la orientación son los del visor. El Fe<sup>2+</sup> se une a los cuatro N del anillo; las flechas indican los dos enlaces de coordinación de los N sin carga.</figcaption>
     </figure>
 
     <h2>La estructura: una porfirina con hierro</h2>
@@ -235,7 +280,7 @@ table.he-tabla th { background:#e8eef3; }
     <h2>Unir O<sub>2</sub> o transferir electrones: lo decide la proteína</h2>
     <p><b>Unión del O<sub>2</sub>.</b> En la hemoglobina y la mioglobina, el Fe<sup>2+</sup> está unido a una sola histidina, la His proximal, y la sexta posición queda libre para el O<sub>2</sub> (ver <a href="O2Hem.htm">Unión del oxígeno al hemo</a> y <a href="MioHb.htm">Mioglobina y hemoglobina</a>). El O<sub>2</sub> se une de forma reversible solo si el hierro está como Fe<sup>2+</sup>; si se oxida a Fe<sup>3+</sup> (metahemoglobina), ya no une O<sub>2</sub>. El bolsillo hidrofóbico de la proteína protege al hierro de esa oxidación.</p>
     <p><b>Transferencia de electrones.</b> En los citocromos de transporte electrónico, las dos posiciones axiales están ocupadas por cadenas laterales de la proteína: His y Met en el citocromo c, dos His en los citocromos b. El hemo no puede unir O<sub>2</sub>; su hierro pasa de Fe<sup>3+</sup> a Fe<sup>2+</sup> al aceptar un electrón y vuelve a Fe<sup>3+</sup> al cederlo. Así funcionan los citocromos b, c<sub>1</sub> y c de la cadena respiratoria. El entorno de cada hemo ajusta su potencial de reducción, y con él el orden en que pasan los electrones.</p>
-    <p><b>Activación del O<sub>2</sub>.</b> Algunas enzimas combinan las dos capacidades: unen O<sub>2</sub> en una posición axial libre y le ceden electrones. En la citocromo c oxidasa, el hemo a<sub>3</sub> y un ion de cobre reducen el O<sub>2</sub> a agua al final de la cadena respiratoria; en el citocromo P450, el ligando proximal es una cisteína, y el O<sub>2</sub> activado hidroxila fármacos, esteroides y otras moléculas (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr0206115">Reedy y Gibney, 2004</a>).</p>
+    <p><b>Activación del O<sub>2</sub>.</b> Algunas enzimas combinan las dos capacidades: unen O<sub>2</sub> en una posición axial libre y le ceden electrones. En la citocromo c oxidasa, el hemo a<sub>3</sub> y un ion de cobre (CuB) reducen el O<sub>2</sub> a agua al final de la cadena respiratoria (<a target="_blank" rel="noopener" href="https://doi.org/10.1074/jbc.M115.711770">Yano y col., 2016</a>); en el citocromo P450, el ligando proximal es una cisteína, y el O<sub>2</sub> activado hidroxila fármacos, esteroides y otras moléculas (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr0206115">Reedy y Gibney, 2004</a>).</p>
     <div class="he-tabla-caja">
     <table class="he-tabla">
       <tr><th>Proteína</th><th>Hemo</th><th>Ligandos axiales del Fe</th><th>Función</th></tr>
@@ -251,7 +296,7 @@ table.he-tabla th { background:#e8eef3; }
     <div class="he-fijate">
       <b>Fíjate en el visor</b>
       <ul>
-        <li>Con «Ligandos del Fe», compara la mioglobina con el citocromo c: en la mioglobina, encima del hemo está el O<sub>2</sub>; en el citocromo c, la Met80.</li>
+        <li>Con «Ligandos del Fe», compara la mioglobina, la citocromo c oxidasa y el citocromo c: encima del hemo está el O<sub>2</sub>, el CuB o la Met80.</li>
         <li>Con «Sustituyentes» en el citocromo c, sigue los vinilos del hemo b hasta las dos cisteínas a las que se unen en el hemo c.</li>
         <li>Con «Esferas», compara cuánto hemo queda a la vista en cada proteína.</li>
       </ul>
@@ -263,6 +308,7 @@ table.he-tabla th { background:#e8eef3; }
       <li>Bushnell GW, Louie GV, Brayer GD. (1990). High-resolution three-dimensional structure of horse heart cytochrome c. <i>J Mol Biol</i> 214: 585–595. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(90)90200-6">https://doi.org/10.1016/0022-2836(90)90200-6</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1HRC">1HRC</a>.</li>
       <li>Phillips SEV. (1980). Structure and refinement of oxymyoglobin at 1.6 Å resolution. <i>J Mol Biol</i> 142: 531–554. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(80)90262-4">https://doi.org/10.1016/0022-2836(80)90262-4</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1MBO">1MBO</a>.</li>
       <li>Reedy CJ, Gibney BR. (2004). Heme protein assemblies. <i>Chem Rev</i> 104: 617–650. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr0206115">https://doi.org/10.1021/cr0206115</a></li>
+      <li>Yano N, Muramoto K, Shimada A, Takemura S, Baba J, Fujisawa H, Mochizuki M, Shinzawa-Itoh K, Yamashita E, Tsukihara T, Yoshikawa S. (2016). The Mg<sup>2+</sup>-containing water cluster of mammalian cytochrome c oxidase collects four pumping proton equivalents in each catalytic cycle. <i>J Biol Chem</i> 291: 23882–23894. <a target="_blank" rel="noopener" href="https://doi.org/10.1074/jbc.M115.711770">https://doi.org/10.1074/jbc.M115.711770</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/5B1A">5B1A</a>.</li>
     </ul>
   </div>
 </div>

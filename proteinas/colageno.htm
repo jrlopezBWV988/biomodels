@@ -1,11 +1,10 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<HTML lang="es">
-<HEAD>
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
 <script src="../js/marco.js?v=20261130"></script>
-
 <title>Triple hélice del colágeno en 3D | Atlas de estructuras</title>
 <meta name="description" content="Modelo 3D interactivo de la triple hélice del colágeno: superhélice dextrorsa y glicina cada tres residuos.">
 <link rel="canonical" href="https://biomodels.es/proteinas/colageno.htm">
@@ -14,72 +13,116 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/proteinas/colageno.htm">
 <meta property="og:locale" content="es_ES">
-<font face="Tahoma">
-<script src="../jsmol/JSmol.min.js?v=20261113"></script>
-<script src="../jsmol/js/Jmol2.js?v=20261113b"></script>
-<META NAME="Generator" CONTENT="Microsoft FrontPage 4.0">
-<META NAME="Author" CONTENT="Jose Ramon Lopez Lopez">
+<meta name="author" content="José Ramón López López">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</HEAD>
-<BODY BGCOLOR="#FFFFFF">
-<TABLE width=780>
-<TR>
-	<TD>
-	<CENTER>
-	<h1 class="titulo-pagina"><FONT SIZE="+2" COLOR="#3333CC"><B>Col&aacute;geno</B></FONT></h1><Br>
-	<form>
+<script src="../jsmol/JSmol.min.js?v=20261113"></script>
+<script src="../jsmol/js/Jmol2.js?v=20261113b"></script>
+<style>
+.co-pagina { max-width: 1080px; }
+.co-titulo { margin: 0 0 8px; font-size: 1.6rem; color: var(--title); line-height: 1.25; }
+.co-uso { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; line-height: 1.5; margin: 0 0 14px; max-width: 78ch; }
+.co-cuerpo { display: grid; grid-template-columns: minmax(280px, 440px) minmax(0, 1fr); column-gap: 22px; align-items: start; padding: 14px 16px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.co-columna-visor { min-width: 0; }
+.co-visor { width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: aliceblue; }
+.co-controles { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0; }
+.co-controles input[type="button"] { margin: 0 !important; font-size: .88em; padding: 5px 10px; }
+.co-controles input[type="button"].activo { background: #f6c48d; border-color: #e08a2c; }
+.co-pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.co-paso { margin: 0 !important; width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; text-align: left; padding: 8px 10px !important; border-radius: 8px !important; border: 1px solid var(--line) !important; background: #fff !important; color: var(--ink); font: inherit; line-height: 1.45; cursor: pointer; }
+.co-paso:hover { border-color: var(--accent) !important; }
+.co-paso .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: .9em; }
+.co-paso.activo { background: #fdf0e1 !important; border-color: #e08a2c !important; }
+.co-paso.activo .num { background: #f6c48d; color: #5a3200; }
+.co-modelo { font-size: .88em; color: var(--muted); line-height: 1.45; margin: 12px 0 0; }
+.co-pie { margin: 26px 0 0; font-size: .9em; color: var(--muted); line-height: 1.45; }
+.co-pie h2 { font-size: 1.05rem; color: var(--title); margin: 14px 0 6px; }
+.co-pie ol { padding-left: 20px; margin: 0; }
+@media (max-width: 820px) {
+  .co-cuerpo { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  /* En el móvil el visor no ocupa todo el ancho: queda margen para desplazar la página con el dedo */
+  .co-visor { width: min(86%, 46vh); margin: 0 auto; }
+  /* El visor queda fijo arriba mientras se recorren los pasos */
+  .co-columna-visor { position: sticky; top: var(--co-arriba, 0px); z-index: 2; background: var(--surface); padding: 6px 0 8px; border-bottom: 1px solid var(--line); }
+  .co-controles { justify-content: center; }
+}
+@media (max-width: 640px) {
+  .co-titulo { font-size: 1.35rem; }
+  .co-cuerpo { padding: 12px 10px 14px; }
+}
+</style>
+<script>
+	var INICIAL = "moveTo 0 -642 -646 413 136.2 124; select *;wireframe off; background aliceblue;colour cpk;spacefill on;labels off";
+	var PASOS = [
+		"moveTo 0 -642 -646 413 136.2 124; select *; slab off;spacefill on; wireframe off;colour chain; labels off",
+		"moveTo 0 -642 -646 413 136.2 124; slab off;restrict :A;spacefill on; wireframe off;colour cpk",
+		"moveTo 1 -642 -646 413 136.2 373 1 61;restrict :A; spacefill on; colour chain;select [Gly]:A;spacefill on; wireframe off;colour cpk",
+		"moveTo 0 -642 -646 413 136.2 373 1 61; select *;spacefill off; color chain; trace 0.5; select Gly; spacefill on; colour cpk;",
+		"moveTo 1 551 508 662 119.0 200;select *; color chain; spacefill on",
+		"moveTo 1 551 508 662 119.0 200; select *;cartoons off;spacefill on;colour chain; select Ala;spacefill on; wireframe off;colour cpk"
+	];
+	var girando = true;
+	function limpiar() { return "select *; trace off; cartoons off; "; }
+	function marcar(i) {
+		var bs = document.querySelectorAll(".co-paso");
+		for (var k = 0; k < bs.length; k++) {
+			bs[k].classList.toggle("activo", k == i);
+			bs[k].setAttribute("aria-pressed", k == i);
+		}
+		var r = document.getElementById("coRotacion");
+		r.classList.toggle("activo", girando);
+	}
+	function fijarArriba() {
+		var barra = document.querySelector("header, .marco-barra, nav");
+		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
+		document.documentElement.style.setProperty("--co-arriba", Math.max(0, h) + "px");
+	}
+	window.addEventListener("load", fijarArriba);
+	window.addEventListener("resize", fijarArriba);
+	function paso(i) { Jmol.script(jmolApplet0, limpiar() + PASOS[i]); marcar(i); }
+	function rotacion() { girando = !girando; Jmol.script(jmolApplet0, girando ? "spin on" : "spin off"); marcar(document.querySelector(".co-paso.activo") ? [].indexOf.call(document.querySelectorAll(".co-paso"), document.querySelector(".co-paso.activo")) : -1); }
+	function vistaInicial() { girando = true; Jmol.script(jmolApplet0, limpiar() + INICIAL + "; spin on"); marcar(-1); }
+</script>
+</head>
+<body>
+<div class="co-pagina">
+<h1 class="co-titulo">Colágeno</h1>
+<p class="co-uso">Pulsa cada paso para verlo en el modelo. Debajo del visor, <b>Rotación</b> detiene o reanuda el giro y <b>Vista inicial</b> vuelve al modelo de partida.</p>
+
+<div class="co-cuerpo">
+	<div class="co-columna-visor">
+		<div class="co-visor" id="coVisor">
 		<script>
-		  jmolInitialize("../jsmol/js");
-		  jmolApplet(420, "load ../pdb/colageno.pdb.gz; moveTo 0 -642 -646 413 136.2 124; select *;wireframe off; background aliceblue;colour cpk;spacefill on;labels off; spin on");
-		  jmolBr();
-		  jmolBr();
-		  jmolButton("moveTo 0 -642 -646 413 136.2 124; select *;wireframe off; background aliceblue;colour cpk;spacefill on;labels off; spin on", "imagen original");
-		  </script>
-		</form>
-	</CENTER>
-	</TD>
-	<TD valign="top">
-	<P>
-	<script>
-		jmolButton("moveTo 0 -642 -646 413 136.2 124; select *; slab off;spacefill on; wireframe off;colour chain; labels off", "x");
-	</script>
-	Las tres h&eacute;lices de colageno se superenrrollan en una superhelice dextrorsa
-	</P>
-	<P>
-	<script>
-		jmolButton("moveTo 0 -642 -646 413 136.2 124; slab off;restrict :A;spacefill on; wireframe off;colour cpk", "x");
-	</script>
-	Cada h&eacute;lice es una helice sinistrorsa con una paso de 3 aminoacidos por vuelta.
-	</P>
-	<P>
-	<script>
-		jmolButton("moveTo 1 -642 -646 413 136.2 373 1 61;restrict :A; spacefill on; colour chain;select [Gly]:A;spacefill on; wireframe off;colour cpk", "x");
-	</script>
-	Cada 3 amino&aacute;cidos se repite un residuo de Glicina (colores cpk).
-	</P>
-	<P>
-	<script>
-		jmolButton("moveTo 0 -642 -646 413 136.2 373 1 61; select *;spacefill off; color chain; trace 0.5; select Gly; spacefill on; colour cpk;", "x");
-	</script>
-	Las cadenas laterales de la glicina (&aacute;tomos de H, no mostrados) se disponen <I>hacia el interior </I>de la triple helice.
-	</P>
-	<P>
-	<script>
-		jmolButton("moveTo 1 551 508 662 119.0 200;select *; color chain; spacefill on", "x");
-	</script>
-	Esto hace que sea una estructura muy compacta.
-	</P>
-	<P>
-	<script>
-		jmolButton("moveTo 1 551 508 662 119.0 200; select *;cartoons off;spacefill on;colour chain; select Ala;spacefill on; wireframe off;colour cpk", "x");
-	</script>
-	En este modelo, una <B>Gly</B> de cada cada cadena ha sido sustituida por una <B>Ala</B> (colores cpk). El grupo metilo de la cadena lateral de la <B>Ala</B>, m&aacute;s voluminoso que el H de la <B>Gly</B>, es suficiente para separar la triple h&eacute;lice, haciendo que en ese punto sea menos compacta.
-	</P>
-	</TD>
-</TR>
-</TABLE>
-</font>
-</BODY>
-</HTML>
+			jmolInitialize("../jsmol/js");
+			jmolSetParameter("UseCommandThread", "true");
+			jmolApplet(["100%", "100%"], "load ../pdb/colageno.pdb.gz; " + INICIAL + "; spin on");
+		</script>
+		</div>
+		<div class="co-controles">
+			<input type="button" value="Rotación" id="coRotacion" class="activo" onclick="rotacion()">
+			<input type="button" value="Vista inicial" onclick="vistaInicial()">
+		</div>
+	</div>
+	<div class="co-texto">
+		<ol class="co-pasos">
+			<li><button type="button" class="co-paso" onclick="paso(0)" aria-pressed="false"><span class="num">1</span><span>Las tres hélices del colágeno se superenrollan en una <b>superhélice dextrorsa</b>.</span></button></li>
+			<li><button type="button" class="co-paso" onclick="paso(1)" aria-pressed="false"><span class="num">2</span><span>Cada hélice es una <b>hélice sinistrorsa</b> con un paso de 3 aminoácidos por vuelta.</span></button></li>
+			<li><button type="button" class="co-paso" onclick="paso(2)" aria-pressed="false"><span class="num">3</span><span>Cada 3 aminoácidos se repite un residuo de <b>glicina</b> (colores CPK).</span></button></li>
+			<li><button type="button" class="co-paso" onclick="paso(3)" aria-pressed="false"><span class="num">4</span><span>Las cadenas laterales de la glicina (átomos de H, no mostrados) se disponen <i>hacia el interior</i> de la triple hélice.</span></button></li>
+			<li><button type="button" class="co-paso" onclick="paso(4)" aria-pressed="false"><span class="num">5</span><span>Esto hace que sea una estructura muy <b>compacta</b>.</span></button></li>
+			<li><button type="button" class="co-paso" onclick="paso(5)" aria-pressed="false"><span class="num">6</span><span>En este modelo, una <b>Gly</b> de cada cadena ha sido sustituida por una <b>Ala</b> (colores CPK). El grupo metilo de la cadena lateral de la <b>Ala</b>, más voluminoso que el H de la <b>Gly</b>, es suficiente para separar la triple hélice, haciendo que en ese punto sea menos compacta.</span></button></li>
+		</ol>
+		<p class="co-modelo">Modelo: péptido similar al colágeno (Pro-Hyp-Gly)<sub>4</sub>-Pro-Hyp-Ala-(Pro-Hyp-Gly)<sub>5</sub>, estructura cristalográfica a 1,85 Å (PDB <a href="https://doi.org/10.2210/pdb1CAG/pdb">1CAG</a>). Hyp: 4-hidroxiprolina.</p>
+	</div>
+</div>
+
+<div class="co-pie">
+<h2>Referencias</h2>
+<ol>
+<li>Bella J, Eaton M, Brodsky B, Berman HM (1994). Crystal and molecular structure of a collagen-like peptide at 1.9 Å resolution. <i>Science</i> 266: 75–81. <a href="https://doi.org/10.1126/science.7695699">https://doi.org/10.1126/science.7695699</a> (PDB <a href="https://doi.org/10.2210/pdb1CAG/pdb">1CAG</a>).</li>
+</ol>
+</div>
+</div>
+</body>
+</html>

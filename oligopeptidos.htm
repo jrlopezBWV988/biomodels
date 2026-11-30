@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
 <script src="js/marco.js?v=20261127.2"></script>
-<title>Oligopéptidos en 3D: glutatión, vasopresina y angiotensinas | Atlas de estructuras</title>
-<meta name="description" content="Modelos moleculares 3D interactivos de oligopéptidos (glutatión reducido y oxidado, vasopresina, angiotensina I y angiotensina II) con su secuencia, sus enlaces peptídicos, los puentes disulfuro y los extremos N y C.">
+<title>Oligopéptidos en 3D: glutatión, hormonas y neuropéptidos | Atlas de estructuras</title>
+<meta name="description" content="Modelos moleculares 3D interactivos de 18 oligopéptidos, de la carnosina al péptido natriurético auricular: glutatión, TRH, encefalinas, angiotensinas, CCK-8, oxitocina, vasopresina, bradicinina, GnRH, sustancia P, somatostatina, endotelina 1 y hepcidina, con su secuencia, sus enlaces peptídicos, los puentes disulfuro y los extremos N y C.">
 <link rel="canonical" href="https://biomodels.es/oligopeptidos.htm">
-<meta property="og:title" content="Oligopéptidos en 3D: glutatión, vasopresina y angiotensinas">
+<meta property="og:title" content="Oligopéptidos en 3D: glutatión, hormonas y neuropéptidos">
 <meta property="og:description" content="Modelos moleculares 3D interactivos de oligopéptidos con su secuencia, sus enlaces peptídicos, los puentes disulfuro y los extremos N y C.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/oligopeptidos.htm">
@@ -18,15 +18,16 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
-<script src="js/oligopeptidos-datos.js?v=20261129"></script>
+<script src="js/oligopeptidos-datos.js?v=20261130"></script>
 <style>
 .ol-pagina { max-width: 1080px; }
 .ol-titulo { margin: 0 0 8px; font-size: 1.6rem; color: var(--title); line-height: 1.25; }
 .ol-intro p { line-height: 1.5; margin: 0 0 10px; max-width: 78ch; }
 .ol-intro .uso { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; }
-.ol-moleculas { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }
-.ol-moleculas input[type="button"] { margin: 0 !important; }
-.ol-moleculas input[type="button"].activo, .ol-controles input[type="button"].activo { background: #f6c48d; border-color: #e08a2c; }
+.ol-moleculas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 12px; }
+.ol-moleculas label { font-weight: 600; color: var(--title); }
+.ol-moleculas select { font-size: 15px; min-width: 0; }
+.ol-controles input[type="button"].activo { background: #f6c48d; border-color: #e08a2c; }
 .ol-cuerpo { display: grid; grid-template-columns: minmax(280px, 440px) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "visor cab" "visor ficha"; column-gap: 20px; row-gap: 0; align-items: start; padding: 14px 16px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .ol-columna-visor { min-width: 0; grid-area: visor; }
 .ol-cabecera { min-width: 0; grid-area: cab; }
@@ -50,6 +51,9 @@
 .ol-res.sel span { color: inherit; }
 .ol-puente { border: 2px solid #c9a400; border-top: 0; height: 9px; border-radius: 0 0 6px 6px; margin: 0 14px; position: relative; }
 .ol-puente i { position: absolute; left: 50%; top: 3px; transform: translateX(-50%); font-style: normal; font-size: .78em; font-weight: 700; color: #8a7000; background: var(--surface); padding: 0 4px; white-space: nowrap; }
+.ol-res em { font-style: normal; font-weight: 700; color: #8a7000; }
+.ol-ssley { font-size: .8em; color: #8a7000; margin: 2px 0 4px; line-height: 1.4; }
+.ol-ssley b { font-weight: 700; }
 .ol-ss { text-align: center; font-size: .78em; font-weight: 700; color: #8a7000; line-height: 1.1; }
 .ol-extremos { display: flex; justify-content: space-between; font-size: .8em; color: var(--muted); margin: 0 0 10px; }
 .ol-uno { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
@@ -71,7 +75,7 @@
 @media (max-width: 640px) {
   .ol-titulo { font-size: 1.35rem; }
   .ol-cuerpo { padding: 12px 10px 14px; }
-  .ol-moleculas input[type="button"] { font-size: .9em; padding: 5px 9px; }
+  .ol-moleculas select { flex: 1 1 100%; }
   .ol-res { font-size: .78em !important; }
 }
 </style>
@@ -90,7 +94,7 @@
 			s += "select " + r.b + "; color " + rgb(colorRes(r)) + "; select ({" + r.ca + "}); label \"" + nombreRes(r) + "\"; ";
 		});
 		if (e.pep) s += "select " + d.pep + "; halos on; color halos [255,190,0]; set bondmode and; select " + d.pepCN + "; color bonds [230,120,0]; wireframe 0.3; set bondmode or; ";
-		if (e.ss && d.ss) s += "select " + d.ss + "; halos on; color halos [235,215,0]; set bondmode and; color bonds [210,170,0]; wireframe 0.35; set bondmode or; select ({" + d.ss.match(/\d+/)[0] + "}); label \"S–S\"; ";
+		if (e.ss && d.ss) s += "select " + d.ss + "; halos on; color halos [235,215,0]; set bondmode and; color bonds [210,170,0]; wireframe 0.35; set bondmode or; select ({" + d.ssl.join(" ") + "}); label \"S–S\"; ";
 		if (e.term) d.term.forEach(function (t) {
 			s += "select ({" + t[1] + "}); label \"" + (t[0] == "N" ? "extremo N" : "extremo C") + "\"; color label " + (t[0] == "N" ? "[30,80,200]" : "[190,40,40]") + "; ";
 		});
@@ -109,9 +113,9 @@
 		var d = OLI[actual], t = [];
 		if (e.res) t.push("Cada residuo con su color, como en la secuencia, y su nombre sobre el Cα.");
 		if (e.pep) t.push("En naranja, los " + d.np + " enlaces C–N peptídicos; en dorado, los átomos del grupo –CO–NH–" +
-			(actual == "GSH" || actual == "GSSG" ? " (el enlace γ-Glu–Cys es una amida con el carboxilo γ del glutamato)." : "."));
-		if (e.ss && d.ss) t.push("En amarillo, el puente disulfuro –S–S– entre dos cisteínas.");
-		if (e.term) t.push(actual == "AVP" ? "El extremo N es el grupo amino de la Cys 1; el extremo C, la glicinamida." : "Extremo N: el grupo amino libre; extremo C: el carboxilo libre.");
+			(d.pepNota || "."));
+		if (e.ss && d.ss) t.push(d.ssl.length > 1 ? "En amarillo, los " + d.ssl.length + " puentes disulfuro –S–S– entre cisteínas." : "En amarillo, el puente disulfuro –S–S– entre dos cisteínas.");
+		if (e.term) t.push(d.termN || "Extremo N: el grupo amino libre; extremo C: el carboxilo libre.");
 		if (sel >= 0 && !e.res) t.push("Resaltado: " + nombreRes(d.res[sel]) + ".");
 		document.getElementById("olAviso").textContent = t.join(" ");
 	}
@@ -122,8 +126,7 @@
 			bs[i].className = (op == "esferas" || op == "bolas" || op == "varillas" ? e.rep == op : e[op]) ? "activo" : "";
 		}
 		document.getElementById("olB_ss").disabled = !OLI[actual].ss;
-		var ms = document.querySelectorAll("#olMoleculas input");
-		for (var j = 0; j < ms.length; j++) ms[j].className = ms[j].getAttribute("data-k") == actual ? "activo" : "";
+		document.getElementById("olSelect").value = actual;
 	}
 	function aplicar() { Jmol.script(jmolApplet0, scriptEstilo()); marcarBotones(); aviso(); pintarSecuencia(); }
 	function opcion(op) {
@@ -138,26 +141,44 @@
 	}
 	function elegirResiduo(i) { sel = sel == i ? -1 : i; aplicar(); }
 	function pintarSecuencia() {
-		var d = OLI[actual], cad = [[]], h = "";
+		var d = OLI[actual], cad = [[]], h = "", ley = "";
 		d.res.forEach(function (r, i) { (cad[r.c] = cad[r.c] || []).push(i); });
-		var n = cad[0].length, filas = [];
+		var n = cad[0].length;
+		/* Columnas: toda la secuencia en una fila si cabe; si no, filas iguales (máx. 14 en el escritorio y 10 en el móvil) */
+		var max = window.innerWidth < 640 ? 10 : 14, cols = n <= max ? n : Math.ceil(n / Math.ceil(n / max));
+		var ssp = cad.length > 1 ? [] : (d.ssp || []), letra = {}, corchete = null;
+		if (ssp.length == 1 && Math.floor((ssp[0][0] - 1) / cols) == Math.floor((ssp[0][1] - 1) / cols)) corchete = ssp[0];
+		else ssp.forEach(function (p, k) {
+			var l = "abcdefgh".charAt(k);
+			letra[p[0]] = letra[p[1]] = l;
+			ley += (k ? "; " : "") + "<b>" + l + "</b> Cys " + p[0] + "–Cys " + p[1];
+		});
 		function chips(lista) {
 			return lista.map(function (i) {
-				var r = d.res[i];
-				return "<button type=\"button\" class=\"ol-res" + (sel == i ? " sel" : "") + "\" style=\"--c:" + colorRes(r) + "\" onclick=\"elegirResiduo(" + i + ")\" aria-pressed=\"" + (sel == i) + "\" title=\"Resaltar " + nombreRes(r) + "\"><b>" + r.n + "</b><span>" + r.i + "</span></button>";
+				var r = d.res[i], l = cad.length > 1 ? "" : letra[r.i];
+				return "<button type=\"button\" class=\"ol-res" + (sel == i ? " sel" : "") + "\" style=\"--c:" + colorRes(r) + "\" onclick=\"elegirResiduo(" + i + ")\" aria-pressed=\"" + (sel == i) + "\" title=\"Resaltar " + nombreRes(r) + "\"><b>" + r.n + "</b><span>" + r.i + (l ? " <em>" + l + "</em>" : "") + "</span></button>";
 			}).join("");
 		}
-		h += chips(cad[0]);
-		if (actual == "AVP") h += "<div class=\"ol-puente\" style=\"grid-column:1 / 7\"><i>S–S</i></div>";
+		for (var f = 0; f * cols < n; f++) {
+			h += chips(cad[0].slice(f * cols, (f + 1) * cols));
+			if (corchete && Math.floor((corchete[0] - 1) / cols) == f) {
+				var a = (corchete[0] - 1) % cols + 1, b = (corchete[1] - 1) % cols + 2;
+				h += "<div class=\"ol-puente\" style=\"grid-column:" + a + " / " + b + "\"><i>S–S</i></div>";
+			}
+		}
 		if (cad.length > 1) {
 			for (var k = 0; k < n; k++) h += d.res[cad[0][k]].n == "Cys" ? "<div class=\"ol-ss\">│<br>S–S<br>│</div>" : "<div></div>";
 			h += chips(cad[1]);
 		}
 		var s = document.getElementById("olSecuencia");
-		s.style.gridTemplateColumns = "repeat(" + n + ", minmax(0, 52px))";
+		s.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 52px))";
 		s.innerHTML = h;
-		document.getElementById("olExtremos").style.maxWidth = (n * 55) + "px";
-		document.getElementById("olExtremoC").textContent = actual == "AVP" ? "extremo C (amida) →" : "extremo C →";
+		var ly = document.getElementById("olSSLeyenda");
+		ly.innerHTML = ley ? "Puentes disulfuro: " + ley : "";
+		ly.style.display = ley ? "" : "none";
+		document.getElementById("olExtremos").style.maxWidth = Math.max(cols * 55, 250) + "px";
+		document.getElementById("olExtremoN").textContent = d.pglu ? "← extremo N (pGlu)" : "← extremo N";
+		document.getElementById("olExtremoC").textContent = d.amida ? "extremo C (amida) →" : "extremo C →";
 	}
 	function cargar(k) {
 		actual = k; sel = -1;
@@ -181,16 +202,32 @@
 <div class="ol-pagina">
 <h1 class="ol-titulo">Oligopéptidos</h1>
 <div class="ol-intro">
-<p>Los oligopéptidos son cadenas cortas de aminoácidos unidos por <a href="EnlacePeptidico.htm">enlaces peptídicos</a>. Muchos tienen funciones propias: el glutatión protege a las células de la oxidación, y la vasopresina y las angiotensinas son hormonas que regulan el agua del organismo y la presión arterial. Sus modelos tridimensionales permiten observar la geometría del enlace peptídico y la disposición de las cadenas laterales.</p>
-<p class="uso">Elige un oligopéptido. Debajo del visor, <b>Esferas</b>, <b>Bolas y varillas</b> y <b>Varillas</b> cambian la representación; <b>Residuos</b> colorea cada aminoácido como en la secuencia; <b>Enlaces peptídicos</b> marca los grupos –CO–NH–; <b>Puente disulfuro</b> marca el enlace –S–S– (en el glutatión oxidado y la vasopresina); <b>Extremos N y C</b> señala el principio y el final de la cadena. Pulsa un residuo de la secuencia para verlo en el modelo.</p>
+<p>Los oligopéptidos son cadenas cortas de aminoácidos unidos por <a href="EnlacePeptidico.htm">enlaces peptídicos</a>. Muchos tienen funciones propias: el glutatión protege a las células de la oxidación; otros son hormonas, como la vasopresina, las angiotensinas o la hepcidina, o neurotransmisores, como las encefalinas y la sustancia P. La lista va del más corto al más largo, de 2 a 28 residuos. Sus modelos tridimensionales permiten observar la geometría del enlace peptídico y la disposición de las cadenas laterales.</p>
+<p class="uso">Elige un oligopéptido en la lista. Debajo del visor, <b>Esferas</b>, <b>Bolas y varillas</b> y <b>Varillas</b> cambian la representación; <b>Residuos</b> colorea cada aminoácido como en la secuencia; <b>Enlaces peptídicos</b> marca los grupos –CO–NH–; <b>Puente disulfuro</b> marca los enlaces –S–S– (en el glutatión oxidado, la oxitocina, la vasopresina, la somatostatina, la endotelina 1, la hepcidina y el ANP); <b>Extremos N y C</b> señala el principio y el final de la cadena. Pulsa un residuo de la secuencia para verlo en el modelo.</p>
 </div>
 
-<div class="ol-moleculas" id="olMoleculas" role="group" aria-label="Oligopéptido">
-	<input type="button" value="Glutatión reducido" data-k="GSH" class="activo" onclick="cargar('GSH')">
-	<input type="button" value="Glutatión oxidado" data-k="GSSG" onclick="cargar('GSSG')">
-	<input type="button" value="Vasopresina" data-k="AVP" onclick="cargar('AVP')">
-	<input type="button" value="Angiotensina I" data-k="AngI" onclick="cargar('AngI')">
-	<input type="button" value="Angiotensina II" data-k="AngII" onclick="cargar('AngII')">
+<div class="ol-moleculas" id="olMoleculas">
+	<label for="olSelect">Oligopéptido:</label>
+	<select id="olSelect" onchange="cargar(this.value)">
+		<option value="Carnosina">Carnosina · 2 residuos</option>
+		<option value="GSH" selected>Glutatión reducido (GSH) · 3 residuos</option>
+		<option value="TRH">TRH · 3 residuos</option>
+		<option value="LeuEncefalina">Leu-encefalina · 5 residuos</option>
+		<option value="MetEncefalina">Met-encefalina · 5 residuos</option>
+		<option value="GSSG">Glutatión oxidado (GSSG) · 2 × 3 residuos</option>
+		<option value="AngII">Angiotensina II · 8 residuos</option>
+		<option value="CCK8">Colecistocinina 8 (CCK-8) · 8 residuos</option>
+		<option value="Oxitocina">Oxitocina · 9 residuos</option>
+		<option value="Bradicinina">Bradicinina · 9 residuos</option>
+		<option value="AVP">Vasopresina · 9 residuos</option>
+		<option value="GnRH">GnRH · 10 residuos</option>
+		<option value="AngI">Angiotensina I · 10 residuos</option>
+		<option value="SustanciaP">Sustancia P · 11 residuos</option>
+		<option value="Somatostatina">Somatostatina · 14 residuos</option>
+		<option value="Endotelina1">Endotelina 1 · 21 residuos</option>
+		<option value="Hepcidina">Hepcidina · 25 residuos</option>
+		<option value="ANP">Péptido natriurético auricular (ANP) · 28 residuos</option>
+	</select>
 </div>
 
 <div class="ol-cuerpo">
@@ -221,7 +258,8 @@
 		<h2 id="olNombre">Glutatión reducido (GSH)</h2>
 		<p class="ol-etiqueta">Secuencia</p>
 		<div class="ol-sec" id="olSecuencia"></div>
-		<div class="ol-extremos" id="olExtremos"><span>← extremo N</span><span id="olExtremoC">extremo C →</span></div>
+		<p class="ol-ssley" id="olSSLeyenda"></p>
+		<div class="ol-extremos" id="olExtremos"><span id="olExtremoN">← extremo N</span><span id="olExtremoC">extremo C →</span></div>
 	</div>
 	<div class="ol-ficha">
 		<div class="ol-datos" id="olDatos"></div>
@@ -233,7 +271,17 @@
 <div class="ol-pie">
 <h2>Referencias</h2>
 <ol>
+<li>Anoop A, Ranganathan S, Dhaked BD, Jha NN, Pratihar S, Ghosh S, Sahay S, Kumar S, Das S, Kombrabail M, Agarwal K, Jacob RS, Singru P, Bhaumik P, Padinhateeri R, Kumar A, Maji SK (2014). Elucidating the Role of Disulfide Bond on Amyloid Formation and Fibril Reversibility of Somatostatin-14. <i>J Biol Chem</i> 289: 16884–16903. <a href="https://doi.org/10.1074/jbc.M114.548354">https://doi.org/10.1074/jbc.M114.548354</a> (PDB <a href="https://doi.org/10.2210/pdb2MI1/pdb">2MI1</a>).</li>
+<li>Gayen A, Goswami SK, Mukhopadhyay C (2011). NMR evidence of GM1-induced conformational change of Substance P using isotropic bicelles. <i>Biochim Biophys Acta</i> 1808: 127–139. <a href="https://doi.org/10.1016/j.bbamem.2010.09.023">https://doi.org/10.1016/j.bbamem.2010.09.023</a> (PDB <a href="https://doi.org/10.2210/pdb2KS9/pdb">2KS9</a>).</li>
+<li>Janes RW, Peapus DH, Wallace BA (1994). The crystal structure of human endothelin. <i>Nat Struct Biol</i> 1: 311–319. <a href="https://doi.org/10.1038/nsb0594-311">https://doi.org/10.1038/nsb0594-311</a> (PDB <a href="https://doi.org/10.2210/pdb1EDN/pdb">1EDN</a>).</li>
+<li>Jordan JB, Poppe L, Haniu M, Arvedson T, Syed R, Li V, Kohno H, Kim H, Schnier PD, Harvey TS, Miranda LP, Cheetham J, Sasu BJ (2009). Hepcidin Revisited, Disulfide Connectivity, Dynamics, and Structure. <i>J Biol Chem</i> 284: 24155–24167. <a href="https://doi.org/10.1074/jbc.M109.017764">https://doi.org/10.1074/jbc.M109.017764</a> (PDB <a href="https://doi.org/10.2210/pdb2KEF/pdb">2KEF</a>).</li>
+<li>Koehbach J, O’Brien M, Muttenthaler M, Miazzo M, Akcan M, Elliott AG, Daly NL, Harvey PJ, Arrowsmith S, Gunasekera S, Smith TJ, Wray S, Göransson U, Dawson PE, Craik DJ, Freissmuth M, Gruber CW (2013). Oxytocic plant cyclotides as templates for peptide G protein-coupled receptor ligand design. <i>Proc Natl Acad Sci USA</i> 110: 21183–21188. <a href="https://doi.org/10.1073/pnas.1311183110">https://doi.org/10.1073/pnas.1311183110</a> (PDB <a href="https://doi.org/10.2210/pdb2MGO/pdb">2MGO</a>).</li>
+<li>Liu Q, Yang D, Zhuang Y, Croll TI, Cai X, Dai A, He X, Duan J, Yin W, Ye C, Zhou F, Wu B, Zhao Q, Xu HE, Wang MW, Jiang Y (2021). Ligand recognition and G-protein coupling selectivity of cholecystokinin A receptor. <i>Nat Chem Biol</i> 17: 1238–1244. <a href="https://doi.org/10.1038/s41589-021-00841-3">https://doi.org/10.1038/s41589-021-00841-3</a> (PDB <a href="https://doi.org/10.2210/pdb7EZM/pdb">7EZM</a>).</li>
+<li>Marcotte I, Separovic F, Auger M, Gagné SM (2004). A Multidimensional 1H NMR Investigation of the Conformation of Methionine-Enkephalin in Fast-Tumbling Bicelles. <i>Biophys J</i> 86: 1587–1600. <a href="https://doi.org/10.1016/S0006-3495(04)74226-5">https://doi.org/10.1016/S0006-3495(04)74226-5</a> (PDB <a href="https://doi.org/10.2210/pdb1PLW/pdb">1PLW</a>).</li>
+<li>Ogawa H (2021). Atrial natriuretic peptide receptor complexed with human atrial natriuretic peptide. Entrada del Protein Data Bank, sin artículo asociado. <a href="https://doi.org/10.2210/pdb7BRH/pdb">https://doi.org/10.2210/pdb7BRH/pdb</a>.</li>
+<li>Shen S, He X, Liu H, Hu W, Xu HE, Duan J (2025). Cryo-EM structures of GnRHR: Foundations for next-generation therapeutics. <i>Proc Natl Acad Sci USA</i> 122: e2500112122. <a href="https://doi.org/10.1073/pnas.2500112122">https://doi.org/10.1073/pnas.2500112122</a> (PDB <a href="https://doi.org/10.2210/pdb9U4W/pdb">9U4W</a>).</li>
 <li>Spyroulias GA, Nikolakopoulou P, Tzakos A, Gerothanassis IP, Magafa V, Manessi-Zoupa E, Cordopatis P (2003). Comparison of the solution structures of angiotensin I &amp; II. Implication for structure-function relationship. <i>Eur J Biochem</i> 270: 2163–2173. <a href="https://doi.org/10.1046/j.1432-1033.2003.03573.x">https://doi.org/10.1046/j.1432-1033.2003.03573.x</a> (PDB <a href="https://doi.org/10.2210/pdb1N9U/pdb">1N9U</a> y <a href="https://doi.org/10.2210/pdb1N9V/pdb">1N9V</a>).</li>
+<li>Yin YL, Ye C, Zhou F, Wang J, Yang D, Yin W, Wang MW, Xu HE, Jiang Y (2021). Molecular basis for kinin selectivity and activation of the human bradykinin receptors. <i>Nat Struct Mol Biol</i> 28: 755–761. <a href="https://doi.org/10.1038/s41594-021-00645-y">https://doi.org/10.1038/s41594-021-00645-y</a> (PDB <a href="https://doi.org/10.2210/pdb7F2O/pdb">7F2O</a>).</li>
 </ol>
 </div>
 </div>

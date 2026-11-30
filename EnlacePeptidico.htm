@@ -20,6 +20,7 @@
 .ep-mas span { font-weight:600; }
 a.ep-boton { display:inline-block; font-size:13.5px; font-weight:500; line-height:1.3; color:var(--accent-strong); background:var(--surface); border:1px solid #c4d3df; border-radius:999px; padding:6px 14px; text-decoration:none; transition:background .15s ease, border-color .15s ease; }
 a.ep-boton:hover { background:var(--accent-soft); border-color:var(--accent); }
+a.ep-boton.ep-actual { background:var(--accent-soft); border-color:var(--accent); font-weight:600; }
 a.ep-boton:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 /* Visor (con sus controles) a la izquierda; texto a la derecha; una sola columna en el móvil */
 .ep-fila { display:grid; grid-template-columns:minmax(300px, 500px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
@@ -235,7 +236,7 @@ table.ep-tabla th { background:#e8eef3; }
 <body>
 <h1 class="ep-titulo">El enlace peptídico</h1>
 <p class="ep-lead">Los aminoácidos de un péptido o de una proteína están unidos por enlaces peptídicos: enlaces amida entre el grupo carboxilo de un aminoácido y el grupo amino del siguiente. La geometría de este enlace, plano y rígido, determina cómo puede plegarse la cadena polipeptídica.</p>
-<nav class="ep-mas" aria-label="Páginas relacionadas"><span>Más sobre la cadena peptídica:</span> <a class="ep-boton" href="Ramachandran.htm">Diagrama de Ramachandran →</a> <a class="ep-boton" href="oligopeptidos.htm">Oligopéptidos →</a></nav>
+<nav class="ep-mas" aria-label="Páginas relacionadas"><a class="ep-boton ep-actual" href="EnlacePeptidico.htm" aria-current="page">Enlace Peptídico</a> <a class="ep-boton" href="Ramachandran.htm">Diagrama de Ramachandran →</a> <a class="ep-boton" href="oligopeptidos.htm">Oligopéptidos →</a></nav>
 
 <div class="ep-fila">
   <div class="ep-columna-visor">

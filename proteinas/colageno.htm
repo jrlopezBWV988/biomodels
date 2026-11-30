@@ -35,6 +35,34 @@
 .co-paso .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: .9em; }
 .co-paso.activo { background: #fdf0e1 !important; border-color: #e08a2c !important; }
 .co-paso.activo .num { background: #f6c48d; color: #5a3200; }
+.co-gly, .co-xaa, .co-yaa { display: inline-block; padding: 0 5px; border-radius: 4px; font-weight: 700; line-height: 1.35; }
+.co-gly { background: #d72d2d; color: #fff; }
+.co-xaa { background: #f0c31e; color: #3a2a00; }
+.co-yaa { background: #f5f5f5; color: #333; border: 1px solid #c9c9c9; }
+.co-esquema { margin: 18px 0 0; padding: 14px 16px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.co-esquema h2 { font-size: 1.15rem; color: var(--title); margin: 0 0 10px; }
+.co-esq-intro { margin: 0 0 8px; line-height: 1.5; }
+.co-esq-paneles { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.co-esquema figure { margin: 0; }
+.co-esquema svg { width: 100%; height: auto; display: block; }
+.co-esquema figcaption { line-height: 1.5; margin-top: 4px; }
+.co-esquema .nota { font-size: .88em; color: var(--muted); line-height: 1.45; margin: 12px 0 0; }
+.co-clave { display: inline-block; width: 28px; border-top: 3px dashed #006ee6; vertical-align: middle; margin-right: 4px; }
+.esq-cadena { fill: #dfe6e9; stroke: #b8c4c9; stroke-width: 1.5; }
+.esq-centro { fill: #fff7d6; stroke: #d9b84a; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.esq-ha { stroke: #c62020; stroke-width: 2.5; }
+.esq-metilo { fill: rgba(120,120,120,.6); stroke: #c62020; stroke-width: 2.5; }
+.esq-metilot { font: 700 14px sans-serif; fill: #fff; }
+.esq-nombre { font: 700 17px sans-serif; fill: #22313a; }
+.esq-pro { fill: #e08a2c; opacity: .85; }
+.esq-enlace { stroke: #555; stroke-width: 3.2; stroke-linecap: round; }
+.esq-atomo { stroke: #222; stroke-width: 1; }
+.esq-puente { stroke: #006ee6; stroke-width: 3; stroke-dasharray: 5 4; stroke-linecap: round; }
+.esq-peq { font: italic 13px sans-serif; fill: #333; }
+.esq-hypt { font: 700 13px sans-serif; fill: #7a6a2a; paint-order: stroke; stroke: #dfe6e9; stroke-width: 4; }
+.esq-gly { font: 700 15px sans-serif; fill: #c62020; paint-order: stroke; stroke: #dfe6e9; stroke-width: 4; }
+.esq-res { font: 700 14px sans-serif; fill: #111; }
+.esq-eje line { stroke: #22313a; stroke-width: 2; }
 .co-modelo { font-size: .88em; color: var(--muted); line-height: 1.45; margin: 12px 0 0; }
 .co-pie { margin: 26px 0 0; font-size: .9em; color: var(--muted); line-height: 1.45; }
 .co-pie h2 { font-size: 1.05rem; color: var(--title); margin: 14px 0 6px; }
@@ -46,6 +74,8 @@
   /* El visor queda fijo arriba mientras se recorren los pasos */
   .co-columna-visor { position: sticky; top: var(--co-arriba, 0px); z-index: 2; background: var(--surface); padding: 6px 0 8px; border-bottom: 1px solid var(--line); }
   .co-controles { justify-content: center; }
+  .co-esq-paneles { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .co-esquema svg { max-width: 420px; margin: 0 auto; }
 }
 @media (max-width: 640px) {
   .co-titulo { font-size: 1.35rem; }
@@ -53,26 +83,50 @@
 }
 </style>
 <script>
+	var ORIGINAL = "../pdb/colageno.pdb.gz", EJE = "../pdb/colageno_eje.pdb.gz";
 	var INICIAL = "moveTo 0 -642 -646 413 136.2 124; select *;wireframe off; background aliceblue;colour cpk;spacefill on;labels off";
+	/* Colores por posición en el triplete Gly-Xaa-Yaa (Xaa = Pro, Yaa = Hyp) */
+	var POSICION = "select gly or ala; color [215,45,45]; select pro; color [240,195,30]; select hyp; color [245,245,245]; ";
+	/* Un triplete de cada cadena, a la misma altura del eje */
+	var CAPA = "9-11:A or 40-42:B or 70-72:C";
+	/* N-H de la Gly → C=O de la Pro (Xaa) de la cadena adyacente: A→B, B→C, C→A */
+	/* Tres tripletes de cada cadena, lejos de la Ala, para el corte transversal */
+	var CORTE = "6-14:A or 36-44:B or 66-74:C";
+	/* Zona de la sustitución Gly→Ala */
+	var ZONA_ALA = "13-17:A or 44-48:B or 73-78:C";
+	var PUENTES = "connect (9:A.H) (40:B.O) hbond; connect (42:B.H) (70:C.O) hbond; connect (72:C.H) (10:A.O) hbond; ";
 	var PASOS = [
-		"moveTo 0 -642 -646 413 136.2 124; select *; slab off;spacefill on; wireframe off;colour chain; labels off",
-		"moveTo 0 -642 -646 413 136.2 124; slab off;restrict :A;spacefill on; wireframe off;colour cpk",
-		"moveTo 1 -642 -646 413 136.2 373 1 61;restrict :A; spacefill on; colour chain;select [Gly]:A;spacefill on; wireframe off;colour cpk",
-		"moveTo 0 -642 -646 413 136.2 373 1 61; select *;spacefill off; color chain; trace 0.5; select Gly; spacefill on; colour cpk;",
-		"moveTo 1 551 508 662 119.0 200;select *; color chain; spacefill on",
-		"moveTo 1 551 508 662 119.0 200; select *;cartoons off;spacefill on;colour chain; select Ala;spacefill on; wireframe off;colour cpk"
+		[ORIGINAL, "moveTo 0 -642 -646 413 136.2 124; select *; slab off;spacefill on; wireframe off;colour chain; labels off"],
+		[ORIGINAL, "moveTo 0 -642 -646 413 136.2 124; slab off;restrict :A;spacefill on; wireframe off;colour cpk"],
+		[ORIGINAL, "moveTo 1 -642 -646 413 136.2 373 1 61;restrict :A; spacefill on; colour chain;select [Gly]:A;spacefill on; wireframe off;colour cpk"],
+		[ORIGINAL, "moveTo 0 -642 -646 413 136.2 373 1 61; select *;spacefill off; color chain; trace 0.5; select Gly; spacefill on; colour cpk;"],
+		[ORIGINAL, "moveTo 1 551 508 662 119.0 200;select *; color chain; spacefill on"],
+		[ORIGINAL, "moveTo 1 551 508 662 119.0 200; select *;cartoons off;spacefill on;colour chain; select Ala;spacefill on; wireframe off;colour cpk"],
+		[EJE, "select *; display *; hbonds off; labels off; spacefill on; wireframe off; " + POSICION + "select hydrogen; spacefill off; wireframe off; moveTo 1 {1 0 0} -90 260"],
+		[EJE, "hbonds off; labels off; restrict " + CORTE + "; spacefill on; wireframe off; " + POSICION + "select hydrogen; spacefill off; select *; moveTo 0 {0 0 1} 0; zoomTo 1 (" + CORTE + ") 0; zoom *1.7"],
+		[EJE, "labels off; restrict " + CAPA + "; spacefill 22%; wireframe 0.16; color cpk; select (" + CAPA + ") and carbon; color [150,150,150]; select (" + CAPA + ") and pro and carbon; color [225,140,40]; select *; " + PUENTES + "hbonds 0.12; color hbonds [0,110,230]; select (9:A or 42:B or 72:C or 10:A or 40:B or 70:C) and *.CA; set labelFront; font label 14 sansserif bold; color labels black; label %n; select *; moveTo 0 {0 0 1} 0; zoomTo 1 (" + CAPA + ") 0; zoom *1.3"]
+,
+		[EJE, "labels off; restrict " + ZONA_ALA + "; spacefill 22%; wireframe 0.16; color cpk; select (" + ZONA_ALA + ") and carbon; color [150,150,150]; select (" + ZONA_ALA + ") and pro and carbon; color [225,140,40]; select ala and *.CB; spacefill on; color [120,120,120]; hbonds off; select ala and *.CA; set labelFront; font label 14 sansserif bold; color labels black; label %n; select *; moveTo 0 {0 0 1} 0; zoomTo 1 (" + ZONA_ALA + ") 0; zoom *1.3"]
 	];
+	var modelo = ORIGINAL;
 	var girando = true;
-	function limpiar() { return "select *; trace off; cartoons off; "; }
+	function limpiar() { return "select *; trace off; cartoons off; set spinX 0; set spinY 30; set spinZ 0; "; }
+	function cargar(fichero) {
+		/* Vuelve a cargar el modelo solo si hace falta el otro fichero */
+		if (fichero == modelo) return limpiar();
+		modelo = fichero;
+		return "load " + fichero + "; background aliceblue; " + (girando ? "spin on; " : "") + limpiar();
+	}
 	function marcar(i) {
 		var bs = document.querySelectorAll(".co-paso");
 		for (var k = 0; k < bs.length; k++) {
-			bs[k].classList.toggle("activo", k == i);
-			bs[k].setAttribute("aria-pressed", k == i);
+			var si = bs[k].dataset.paso == i;
+			bs[k].classList.toggle("activo", si);
+			bs[k].setAttribute("aria-pressed", si);
 		}
-		var r = document.getElementById("coRotacion");
-		r.classList.toggle("activo", girando);
+		document.getElementById("coRotacion").classList.toggle("activo", girando);
 	}
+	function pasoActivo() { var b = document.querySelector(".co-paso.activo"); return b ? +b.dataset.paso : -1; }
 	function fijarArriba() {
 		var barra = document.querySelector("header, .marco-barra, nav");
 		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
@@ -80,9 +134,14 @@
 	}
 	window.addEventListener("load", fijarArriba);
 	window.addEventListener("resize", fijarArriba);
-	function paso(i) { Jmol.script(jmolApplet0, limpiar() + PASOS[i]); marcar(i); }
-	function rotacion() { girando = !girando; Jmol.script(jmolApplet0, girando ? "spin on" : "spin off"); marcar(document.querySelector(".co-paso.activo") ? [].indexOf.call(document.querySelectorAll(".co-paso"), document.querySelector(".co-paso.activo")) : -1); }
-	function vistaInicial() { girando = true; Jmol.script(jmolApplet0, limpiar() + INICIAL + "; spin on"); marcar(-1); }
+	function paso(i) {
+		/* En los cortes transversales el modelo gira alrededor del eje de la triple hélice */
+		var giro = i >= 7 ? "; set spinY 0; set spinZ 20" : "";
+		Jmol.script(jmolApplet0, cargar(PASOS[i][0]) + PASOS[i][1] + giro + (girando ? "; spin on" : ""));
+		marcar(i);
+	}
+	function rotacion() { girando = !girando; Jmol.script(jmolApplet0, girando ? "spin on" : "spin off"); marcar(pasoActivo()); }
+	function vistaInicial() { girando = true; Jmol.script(jmolApplet0, cargar(ORIGINAL) + INICIAL + "; spin on"); marcar(-1); }
 </script>
 </head>
 <body>
@@ -96,7 +155,7 @@
 		<script>
 			jmolInitialize("../jsmol/js");
 			jmolSetParameter("UseCommandThread", "true");
-			jmolApplet(["100%", "100%"], "load ../pdb/colageno.pdb.gz; " + INICIAL + "; spin on");
+			jmolApplet(["100%", "100%"], "load " + ORIGINAL + "; " + INICIAL + "; spin on");
 		</script>
 		</div>
 		<div class="co-controles">
@@ -106,21 +165,265 @@
 	</div>
 	<div class="co-texto">
 		<ol class="co-pasos">
-			<li><button type="button" class="co-paso" onclick="paso(0)" aria-pressed="false"><span class="num">1</span><span>Las tres hélices del colágeno se superenrollan en una <b>superhélice dextrorsa</b>.</span></button></li>
-			<li><button type="button" class="co-paso" onclick="paso(1)" aria-pressed="false"><span class="num">2</span><span>Cada hélice es una <b>hélice sinistrorsa</b> con un paso de 3 aminoácidos por vuelta.</span></button></li>
-			<li><button type="button" class="co-paso" onclick="paso(2)" aria-pressed="false"><span class="num">3</span><span>Cada 3 aminoácidos se repite un residuo de <b>glicina</b> (colores CPK).</span></button></li>
-			<li><button type="button" class="co-paso" onclick="paso(3)" aria-pressed="false"><span class="num">4</span><span>Las cadenas laterales de la glicina (átomos de H, no mostrados) se disponen <i>hacia el interior</i> de la triple hélice.</span></button></li>
-			<li><button type="button" class="co-paso" onclick="paso(4)" aria-pressed="false"><span class="num">5</span><span>Esto hace que sea una estructura muy <b>compacta</b>.</span></button></li>
-			<li><button type="button" class="co-paso" onclick="paso(5)" aria-pressed="false"><span class="num">6</span><span>En este modelo, una <b>Gly</b> de cada cadena ha sido sustituida por una <b>Ala</b> (colores CPK). El grupo metilo de la cadena lateral de la <b>Ala</b>, más voluminoso que el H de la <b>Gly</b>, es suficiente para separar la triple hélice, haciendo que en ese punto sea menos compacta.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="0" onclick="paso(0)" aria-pressed="false"><span class="num">1</span><span>Las tres hélices del colágeno se superenrollan en una <b>superhélice dextrorsa</b>.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="1" onclick="paso(1)" aria-pressed="false"><span class="num">2</span><span>Cada hélice es una <b>hélice sinistrorsa</b> con un paso de 3 aminoácidos por vuelta.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="2" onclick="paso(2)" aria-pressed="false"><span class="num">3</span><span>Cada 3 aminoácidos se repite un residuo de <b>glicina</b> (colores CPK).</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="3" onclick="paso(3)" aria-pressed="false"><span class="num">4</span><span>Las cadenas laterales de la glicina (átomos de H, no mostrados) se disponen <i>hacia el interior</i> de la triple hélice.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="4" onclick="paso(4)" aria-pressed="false"><span class="num">5</span><span>Esto hace que sea una estructura muy <b>compacta</b>.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="6" onclick="paso(6)" aria-pressed="false"><span class="num">6</span><span>La secuencia se repite en tripletes <b>Gly-Xaa-Yaa</b>: cada tres residuos debe haber una glicina (<span class="co-gly">Gly</span>). En este modelo Xaa es prolina (<span class="co-xaa">Pro</span>) e Yaa es 4-hidroxiprolina (<span class="co-yaa">Hyp</span>).</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="7" onclick="paso(7)" aria-pressed="false"><span class="num">7</span><span>Corte transversal (tres tripletes de cada cadena, vistos a lo largo del eje): las cadenas laterales de los residuos <b>Xaa</b> e <b>Yaa</b> se disponen hacia el exterior de la triple hélice, mientras que la <b>Gly</b> se coloca en el centro.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="8" onclick="paso(8)" aria-pressed="false"><span class="num">8</span><span>La unión entre las tres hélices se estabiliza por <b>puentes de hidrógeno</b> (líneas azules) entre el N–H de la <b>Gly</b> y el C=O del residuo <b>Xaa</b> (Pro, carbonos naranjas) de la cadena adyacente. (Ver el esquema más abajo.)</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="5" onclick="paso(5)" aria-pressed="false"><span class="num">9</span><span>En este modelo, una <b>Gly</b> de cada cadena ha sido sustituida por una <b>Ala</b> (colores CPK). El grupo metilo de la cadena lateral de la <b>Ala</b>, más voluminoso que el H de la <b>Gly</b>, es suficiente para separar la triple hélice, haciendo que en ese punto sea menos compacta.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="9" onclick="paso(9)" aria-pressed="false"><span class="num">10</span><span><b>¿Se rompen los puentes de hidrógeno?</b> Sí. Visto a lo largo del eje, el metilo de la <b>Ala</b> (esferas grises) no cabe en el centro: la triple hélice se distorsiona y se rompen los puentes de hidrógeno intercatenarios que la estabilizan.</span></button></li>
 		</ol>
 		<p class="co-modelo">Modelo: péptido similar al colágeno (Pro-Hyp-Gly)<sub>4</sub>-Pro-Hyp-Ala-(Pro-Hyp-Gly)<sub>5</sub>, estructura cristalográfica a 1,85 Å (PDB <a href="https://doi.org/10.2210/pdb1CAG/pdb">1CAG</a>). Hyp: 4-hidroxiprolina.</p>
 	</div>
 </div>
 
+<section class="co-esquema" id="esquema">
+<h2>Esquema de los puentes de hidrógeno</h2>
+<p class="co-esq-intro">Corte transversal de la triple hélice, visto a lo largo de su eje (×): un triplete de cada cadena. Las prolinas quedan hacia el exterior.</p>
+<div class="co-esq-paneles">
+<figure>
+<svg viewBox="70 90 500 440" role="img" aria-labelledby="esqGly">
+<title id="esqGly">Con Gly: los H de las tres glicinas se empaquetan en el centro y cada N–H de Gly forma un puente de hidrógeno con el C=O de la Pro de la cadena adyacente</title>
+<circle cx="254.6" cy="363.3" r="105.7" class="esq-cadena"/>
+<text x="190.6" y="472.8" class="esq-nombre" text-anchor="middle">Cadena A</text>
+<circle cx="259.2" cy="214.1" r="105.7" class="esq-cadena"/>
+<text x="201.6" y="112.9" class="esq-nombre" text-anchor="middle">Cadena B</text>
+<circle cx="386.2" cy="292.6" r="105.7" class="esq-cadena"/>
+<text x="507.8" y="302.4" class="esq-nombre" text-anchor="middle">Cadena C</text>
+<circle cx="300" cy="290" r="34" class="esq-centro"/>
+<polygon points="252.4,377.5 227.1,389.8 230.7,420.0 259.1,429.1 272.6,400.5" class="esq-pro"/>
+<polygon points="248.0,205.0 250.0,177.0 222.0,165.0 200.0,185.0 218.0,211.0" class="esq-pro"/>
+<polygon points="399.6,287.5 422.9,303.2 447.3,285.0 440.9,255.9 409.4,258.5" class="esq-pro"/>
+<line x1="230.1" y1="274.9" x2="192.0" y2="253.0" class="esq-puente"/>
+<line x1="348.0" y1="237.0" x2="386.0" y2="215.0" class="esq-puente"/>
+<line x1="321.9" y1="358.1" x2="322.0" y2="402.0" class="esq-puente"/>
+<line x1="199.0" y1="309.1" x2="224.5" y2="301.3" class="esq-enlace"/>
+<line x1="224.5" y1="301.3" x2="230.1" y2="274.9" class="esq-enlace"/>
+<line x1="224.5" y1="301.3" x2="250.6" y2="318.5" class="esq-enlace"/>
+<line x1="250.6" y1="318.5" x2="273.2" y2="305.5" class="esq-enlace"/>
+<line x1="250.6" y1="318.5" x2="252.5" y2="349.7" class="esq-enlace"/>
+<line x1="251.2" y1="347.1" x2="226.0" y2="359.3" class="esq-enlace"/><line x1="253.8" y1="352.4" x2="228.6" y2="364.7" class="esq-enlace"/>
+<line x1="252.5" y1="349.7" x2="252.4" y2="377.5" class="esq-enlace"/>
+<line x1="252.4" y1="377.5" x2="227.1" y2="389.8" class="esq-enlace"/>
+<line x1="227.1" y1="389.8" x2="230.7" y2="420.0" class="esq-enlace"/>
+<line x1="230.7" y1="420.0" x2="259.1" y2="429.1" class="esq-enlace"/>
+<line x1="259.1" y1="429.1" x2="272.6" y2="400.5" class="esq-enlace"/>
+<line x1="272.6" y1="400.5" x2="252.4" y2="377.5" class="esq-enlace"/>
+<line x1="272.6" y1="400.5" x2="298.8" y2="390.0" class="esq-enlace"/>
+<line x1="297.4" y1="392.6" x2="320.6" y2="404.7" class="esq-enlace"/><line x1="300.2" y1="387.3" x2="323.3" y2="399.4" class="esq-enlace"/>
+<line x1="298.8" y1="390.0" x2="299.7" y2="419.5" class="esq-enlace"/>
+<circle cx="224.5" cy="301.3" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="230.1" cy="274.9" r="6" fill="#ffffff" class="esq-atomo"/>
+<circle cx="250.6" cy="318.5" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="273.2" cy="305.5" r="6" fill="#ffffff" class="esq-atomo esq-ha"/>
+<circle cx="252.5" cy="349.7" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="227.3" cy="362.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<circle cx="252.4" cy="377.5" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="227.1" cy="389.8" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="230.7" cy="420.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="259.1" cy="429.1" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="272.6" cy="400.5" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="298.8" cy="390.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="322.0" cy="402.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<text x="248.4" y="408.4" class="esq-res" text-anchor="middle">Pro</text>
+<text x="234.0" y="330.8" class="esq-gly" text-anchor="middle">Gly</text>
+<text x="199.0" y="314.1" class="esq-hypt" text-anchor="middle">Hyp</text>
+<text x="299.7" y="424.5" class="esq-hypt" text-anchor="middle">Hyp</text>
+<line x1="334.0" y1="193.0" x2="328.0" y2="219.0" class="esq-enlace"/>
+<line x1="328.0" y1="219.0" x2="348.0" y2="237.0" class="esq-enlace"/>
+<line x1="328.0" y1="219.0" x2="300.0" y2="233.0" class="esq-enlace"/>
+<line x1="300.0" y1="233.0" x2="300.0" y2="259.0" class="esq-enlace"/>
+<line x1="300.0" y1="233.0" x2="272.0" y2="219.0" class="esq-enlace"/>
+<line x1="275.0" y1="219.2" x2="277.0" y2="191.2" class="esq-enlace"/><line x1="269.0" y1="218.8" x2="271.0" y2="190.8" class="esq-enlace"/>
+<line x1="272.0" y1="219.0" x2="248.0" y2="205.0" class="esq-enlace"/>
+<line x1="248.0" y1="205.0" x2="250.0" y2="177.0" class="esq-enlace"/>
+<line x1="250.0" y1="177.0" x2="222.0" y2="165.0" class="esq-enlace"/>
+<line x1="222.0" y1="165.0" x2="200.0" y2="185.0" class="esq-enlace"/>
+<line x1="200.0" y1="185.0" x2="218.0" y2="211.0" class="esq-enlace"/>
+<line x1="218.0" y1="211.0" x2="248.0" y2="205.0" class="esq-enlace"/>
+<line x1="218.0" y1="211.0" x2="214.0" y2="239.0" class="esq-enlace"/>
+<line x1="212.4" y1="236.5" x2="190.4" y2="250.5" class="esq-enlace"/><line x1="215.6" y1="241.5" x2="193.6" y2="255.5" class="esq-enlace"/>
+<line x1="214.0" y1="239.0" x2="188.0" y2="225.0" class="esq-enlace"/>
+<circle cx="328.0" cy="219.0" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="348.0" cy="237.0" r="6" fill="#ffffff" class="esq-atomo"/>
+<circle cx="300.0" cy="233.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="300.0" cy="259.0" r="6" fill="#ffffff" class="esq-atomo esq-ha"/>
+<circle cx="272.0" cy="219.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="274.0" cy="191.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<circle cx="248.0" cy="205.0" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="250.0" cy="177.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="222.0" cy="165.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="200.0" cy="185.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="218.0" cy="211.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="214.0" cy="239.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="192.0" cy="253.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<text x="227.6" y="193.6" class="esq-res" text-anchor="middle">Pro</text>
+<text x="302.0" y="220.0" class="esq-gly" text-anchor="middle">Gly</text>
+<text x="334.0" y="198.0" class="esq-hypt" text-anchor="middle">Hyp</text>
+<text x="188.0" y="230.0" class="esq-hypt" text-anchor="middle">Hyp</text>
+<line x1="367.0" y1="367.9" x2="347.5" y2="349.7" class="esq-enlace"/>
+<line x1="347.5" y1="349.7" x2="321.9" y2="358.1" class="esq-enlace"/>
+<line x1="347.5" y1="349.7" x2="349.4" y2="318.5" class="esq-enlace"/>
+<line x1="349.4" y1="318.5" x2="326.8" y2="305.5" class="esq-enlace"/>
+<line x1="349.4" y1="318.5" x2="375.5" y2="301.3" class="esq-enlace"/>
+<line x1="373.8" y1="303.7" x2="397.1" y2="319.5" class="esq-enlace"/><line x1="377.2" y1="298.8" x2="400.4" y2="314.5" class="esq-enlace"/>
+<line x1="375.5" y1="301.3" x2="399.6" y2="287.5" class="esq-enlace"/>
+<line x1="399.6" y1="287.5" x2="422.9" y2="303.2" class="esq-enlace"/>
+<line x1="422.9" y1="303.2" x2="447.3" y2="285.0" class="esq-enlace"/>
+<line x1="447.3" y1="285.0" x2="440.9" y2="255.9" class="esq-enlace"/>
+<line x1="440.9" y1="255.9" x2="409.4" y2="258.5" class="esq-enlace"/>
+<line x1="409.4" y1="258.5" x2="399.6" y2="287.5" class="esq-enlace"/>
+<line x1="409.4" y1="258.5" x2="387.2" y2="241.0" class="esq-enlace"/>
+<line x1="390.2" y1="240.9" x2="389.0" y2="214.8" class="esq-enlace"/><line x1="384.2" y1="241.2" x2="383.0" y2="215.1" class="esq-enlace"/>
+<line x1="387.2" y1="241.0" x2="412.3" y2="225.5" class="esq-enlace"/>
+<circle cx="347.5" cy="349.7" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="321.9" cy="358.1" r="6" fill="#ffffff" class="esq-atomo"/>
+<circle cx="349.4" cy="318.5" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="326.8" cy="305.5" r="6" fill="#ffffff" class="esq-atomo esq-ha"/>
+<circle cx="375.5" cy="301.3" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="398.7" cy="317.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<circle cx="399.6" cy="287.5" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="422.9" cy="303.2" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="447.3" cy="285.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="440.9" cy="255.9" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="409.4" cy="258.5" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="387.2" cy="241.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="386.0" cy="215.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<text x="424.0" y="283.0" class="esq-res" text-anchor="middle">Pro</text>
+<text x="364.0" y="334.2" class="esq-gly" text-anchor="middle">Gly</text>
+<text x="367.0" y="372.9" class="esq-hypt" text-anchor="middle">Hyp</text>
+<text x="412.3" y="230.5" class="esq-hypt" text-anchor="middle">Hyp</text>
+<g class="esq-eje"><line x1="295" y1="285" x2="305" y2="295"/><line x1="295" y1="295" x2="305" y2="285"/></g>
+</svg>
+<figcaption><b>Gly-Xaa-Yaa.</b> Uno de los H del Cα de la <b>Gly</b> (borde rojo), que es toda su cadena lateral, apunta al eje: los tres H, uno de cada cadena, se empaquetan en el estrecho centro de la triple hélice (zona amarilla). <span class="co-clave"></span>El N–H de la Gly forma un puente de hidrógeno con el C=O de la Pro (Xaa) de la cadena adyacente: A → B, B → C y C → A, uno por triplete, como en el modelo II de Rich y Crick.</figcaption>
+</figure>
+<figure>
+<svg viewBox="70 90 500 440" role="img" aria-labelledby="esqAla">
+<title id="esqAla">Con Ala: el metilo no cabe en el centro, la triple hélice se distorsiona y se rompe el puente de hidrógeno entre las cadenas</title>
+<circle cx="230.7" cy="377.1" r="105.6" class="esq-cadena"/>
+<text x="155.0" y="478.3" class="esq-nombre" text-anchor="middle">Cadena A</text>
+<circle cx="259.2" cy="214.1" r="105.7" class="esq-cadena"/>
+<text x="201.6" y="112.9" class="esq-nombre" text-anchor="middle">Cadena B</text>
+<circle cx="386.2" cy="292.6" r="105.7" class="esq-cadena"/>
+<text x="507.8" y="302.4" class="esq-nombre" text-anchor="middle">Cadena C</text>
+<circle cx="300" cy="290" r="34" class="esq-centro"/>
+<polygon points="228.1,391.5 202.9,403.8 206.5,434.0 234.8,443.1 248.3,414.5" class="esq-pro"/>
+<polygon points="248.0,205.0 250.0,177.0 222.0,165.0 200.0,185.0 218.0,211.0" class="esq-pro"/>
+<polygon points="399.6,287.5 422.9,303.2 447.3,285.0 440.9,255.9 409.4,258.5" class="esq-pro"/>
+<line x1="348.0" y1="237.0" x2="386.0" y2="215.0" class="esq-puente"/>
+<line x1="321.9" y1="358.1" x2="297.7" y2="416.0" class="esq-puente"/>
+<line x1="174.7" y1="323.1" x2="200.3" y2="315.3" class="esq-enlace"/>
+<line x1="200.3" y1="315.3" x2="205.9" y2="288.9" class="esq-enlace"/>
+<line x1="200.3" y1="315.3" x2="226.4" y2="332.5" class="esq-enlace"/>
+<line x1="226.4" y1="332.5" x2="254.1" y2="316.5" class="esq-enlace"/>
+<line x1="226.4" y1="332.5" x2="228.3" y2="363.7" class="esq-enlace"/>
+<line x1="227.0" y1="361.1" x2="201.7" y2="373.3" class="esq-enlace"/><line x1="229.6" y1="366.4" x2="204.3" y2="378.7" class="esq-enlace"/>
+<line x1="228.3" y1="363.7" x2="228.1" y2="391.5" class="esq-enlace"/>
+<line x1="228.1" y1="391.5" x2="202.9" y2="403.8" class="esq-enlace"/>
+<line x1="202.9" y1="403.8" x2="206.5" y2="434.0" class="esq-enlace"/>
+<line x1="206.5" y1="434.0" x2="234.8" y2="443.1" class="esq-enlace"/>
+<line x1="234.8" y1="443.1" x2="248.3" y2="414.5" class="esq-enlace"/>
+<line x1="248.3" y1="414.5" x2="228.1" y2="391.5" class="esq-enlace"/>
+<line x1="248.3" y1="414.5" x2="274.6" y2="404.0" class="esq-enlace"/>
+<line x1="273.2" y1="406.6" x2="296.3" y2="418.7" class="esq-enlace"/><line x1="276.0" y1="401.3" x2="299.1" y2="413.4" class="esq-enlace"/>
+<line x1="274.6" y1="404.0" x2="275.5" y2="433.5" class="esq-enlace"/>
+<circle cx="200.3" cy="315.3" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="205.9" cy="288.9" r="6" fill="#ffffff" class="esq-atomo"/>
+<circle cx="226.4" cy="332.5" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="254.1" cy="316.5" r="25" class="esq-metilo"/><text x="254.1" y="321.5" class="esq-metilot" text-anchor="middle">CH₃</text>
+<circle cx="228.3" cy="363.7" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="203.0" cy="376.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<circle cx="228.1" cy="391.5" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="202.9" cy="403.8" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="206.5" cy="434.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="234.8" cy="443.1" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="248.3" cy="414.5" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="274.6" cy="404.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="297.7" cy="416.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<text x="224.1" y="422.4" class="esq-res" text-anchor="middle">Pro</text>
+<text x="209.8" y="344.8" class="esq-gly" text-anchor="middle">Ala</text>
+<text x="174.7" y="328.1" class="esq-hypt" text-anchor="middle">Hyp</text>
+<text x="275.5" y="438.5" class="esq-hypt" text-anchor="middle">Hyp</text>
+<line x1="334.0" y1="193.0" x2="328.0" y2="219.0" class="esq-enlace"/>
+<line x1="328.0" y1="219.0" x2="348.0" y2="237.0" class="esq-enlace"/>
+<line x1="328.0" y1="219.0" x2="300.0" y2="233.0" class="esq-enlace"/>
+<line x1="300.0" y1="233.0" x2="300.0" y2="259.0" class="esq-enlace"/>
+<line x1="300.0" y1="233.0" x2="272.0" y2="219.0" class="esq-enlace"/>
+<line x1="275.0" y1="219.2" x2="277.0" y2="191.2" class="esq-enlace"/><line x1="269.0" y1="218.8" x2="271.0" y2="190.8" class="esq-enlace"/>
+<line x1="272.0" y1="219.0" x2="248.0" y2="205.0" class="esq-enlace"/>
+<line x1="248.0" y1="205.0" x2="250.0" y2="177.0" class="esq-enlace"/>
+<line x1="250.0" y1="177.0" x2="222.0" y2="165.0" class="esq-enlace"/>
+<line x1="222.0" y1="165.0" x2="200.0" y2="185.0" class="esq-enlace"/>
+<line x1="200.0" y1="185.0" x2="218.0" y2="211.0" class="esq-enlace"/>
+<line x1="218.0" y1="211.0" x2="248.0" y2="205.0" class="esq-enlace"/>
+<line x1="218.0" y1="211.0" x2="214.0" y2="239.0" class="esq-enlace"/>
+<line x1="212.4" y1="236.5" x2="190.4" y2="250.5" class="esq-enlace"/><line x1="215.6" y1="241.5" x2="193.6" y2="255.5" class="esq-enlace"/>
+<line x1="214.0" y1="239.0" x2="188.0" y2="225.0" class="esq-enlace"/>
+<circle cx="328.0" cy="219.0" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="348.0" cy="237.0" r="6" fill="#ffffff" class="esq-atomo"/>
+<circle cx="300.0" cy="233.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="300.0" cy="259.0" r="6" fill="#ffffff" class="esq-atomo esq-ha"/>
+<circle cx="272.0" cy="219.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="274.0" cy="191.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<circle cx="248.0" cy="205.0" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="250.0" cy="177.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="222.0" cy="165.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="200.0" cy="185.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="218.0" cy="211.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="214.0" cy="239.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="192.0" cy="253.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<text x="227.6" y="193.6" class="esq-res" text-anchor="middle">Pro</text>
+<text x="302.0" y="220.0" class="esq-gly" text-anchor="middle">Gly</text>
+<text x="334.0" y="198.0" class="esq-hypt" text-anchor="middle">Hyp</text>
+<text x="188.0" y="230.0" class="esq-hypt" text-anchor="middle">Hyp</text>
+<line x1="367.0" y1="367.9" x2="347.5" y2="349.7" class="esq-enlace"/>
+<line x1="347.5" y1="349.7" x2="321.9" y2="358.1" class="esq-enlace"/>
+<line x1="347.5" y1="349.7" x2="349.4" y2="318.5" class="esq-enlace"/>
+<line x1="349.4" y1="318.5" x2="326.8" y2="305.5" class="esq-enlace"/>
+<line x1="349.4" y1="318.5" x2="375.5" y2="301.3" class="esq-enlace"/>
+<line x1="373.8" y1="303.7" x2="397.1" y2="319.5" class="esq-enlace"/><line x1="377.2" y1="298.8" x2="400.4" y2="314.5" class="esq-enlace"/>
+<line x1="375.5" y1="301.3" x2="399.6" y2="287.5" class="esq-enlace"/>
+<line x1="399.6" y1="287.5" x2="422.9" y2="303.2" class="esq-enlace"/>
+<line x1="422.9" y1="303.2" x2="447.3" y2="285.0" class="esq-enlace"/>
+<line x1="447.3" y1="285.0" x2="440.9" y2="255.9" class="esq-enlace"/>
+<line x1="440.9" y1="255.9" x2="409.4" y2="258.5" class="esq-enlace"/>
+<line x1="409.4" y1="258.5" x2="399.6" y2="287.5" class="esq-enlace"/>
+<line x1="409.4" y1="258.5" x2="387.2" y2="241.0" class="esq-enlace"/>
+<line x1="390.2" y1="240.9" x2="389.0" y2="214.8" class="esq-enlace"/><line x1="384.2" y1="241.2" x2="383.0" y2="215.1" class="esq-enlace"/>
+<line x1="387.2" y1="241.0" x2="412.3" y2="225.5" class="esq-enlace"/>
+<circle cx="347.5" cy="349.7" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="321.9" cy="358.1" r="6" fill="#ffffff" class="esq-atomo"/>
+<circle cx="349.4" cy="318.5" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="326.8" cy="305.5" r="6" fill="#ffffff" class="esq-atomo esq-ha"/>
+<circle cx="375.5" cy="301.3" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="398.7" cy="317.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<circle cx="399.6" cy="287.5" r="8" fill="#2b5fd9" class="esq-atomo"/>
+<circle cx="422.9" cy="303.2" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="447.3" cy="285.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="440.9" cy="255.9" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="409.4" cy="258.5" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="387.2" cy="241.0" r="7" fill="#3a3a3a" class="esq-atomo"/>
+<circle cx="386.0" cy="215.0" r="8" fill="#e0362c" class="esq-atomo"/>
+<text x="424.0" y="283.0" class="esq-res" text-anchor="middle">Pro</text>
+<text x="364.0" y="334.2" class="esq-gly" text-anchor="middle">Gly</text>
+<text x="367.0" y="372.9" class="esq-hypt" text-anchor="middle">Hyp</text>
+<text x="412.3" y="230.5" class="esq-hypt" text-anchor="middle">Hyp</text>
+<g class="esq-eje"><line x1="295" y1="285" x2="305" y2="295"/><line x1="295" y1="295" x2="305" y2="285"/></g>
+</svg>
+<figcaption><b>Gly → Ala.</b> El <b>CH₃</b> de la Ala no cabe en el centro: la triple hélice se distorsiona y se rompen los puentes de hidrógeno intercatenarios que la estabilizan.</figcaption>
+</figure>
+</div>
+<p class="nota">Esquema simplificado. En 1CAG (paso 8 del visor) los puentes N–H···O=C tienen distancias N···O de unos 2,8–3,0 Å. En la zona de la Ala, el N–H de la Ala de cada cadena y el de la Gly siguiente de la cadena B quedan a 4,4–4,9 Å del C=O correspondiente, demasiado lejos para formar el puente. Los H de los N–H no están en las coordenadas cristalográficas; se han añadido con geometría ideal.</p>
+</section>
+
 <div class="co-pie">
 <h2>Referencias</h2>
 <ol>
 <li>Bella J, Eaton M, Brodsky B, Berman HM (1994). Crystal and molecular structure of a collagen-like peptide at 1.9 Å resolution. <i>Science</i> 266: 75–81. <a href="https://doi.org/10.1126/science.7695699">https://doi.org/10.1126/science.7695699</a> (PDB <a href="https://doi.org/10.2210/pdb1CAG/pdb">1CAG</a>).</li>
+<li>Rich A, Crick FHC (1961). The molecular structure of collagen. <i>J Mol Biol</i> 3: 483–506. <a href="https://doi.org/10.1016/s0022-2836(61)80016-8">https://doi.org/10.1016/s0022-2836(61)80016-8</a></li>
 </ol>
 </div>
 </div>

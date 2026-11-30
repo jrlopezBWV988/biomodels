@@ -6,10 +6,10 @@
 <link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
 <script src="../js/marco.js?v=20261130"></script>
 <title>Triple hélice del colágeno en 3D | Atlas de estructuras</title>
-<meta name="description" content="Modelo 3D interactivo de la triple hélice del colágeno: superhélice dextrorsa y glicina cada tres residuos.">
+<meta name="description" content="Colágeno en 3D: estructura primaria, secundaria y terciaria, triple hélice dextrorsa, tripletes Gly-Xaa-Yaa, puentes de hidrógeno entre cadenas y efecto de una sustitución Gly→Ala.">
 <link rel="canonical" href="https://biomodels.es/proteinas/colageno.htm">
 <meta property="og:title" content="Triple hélice del colágeno en 3D">
-<meta property="og:description" content="Modelo 3D interactivo de la triple hélice del colágeno: superhélice dextrorsa y glicina cada tres residuos.">
+<meta property="og:description" content="Colágeno en 3D: estructura primaria, secundaria y terciaria, triple hélice dextrorsa, tripletes Gly-Xaa-Yaa, puentes de hidrógeno entre cadenas y efecto de una sustitución Gly→Ala.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/proteinas/colageno.htm">
 <meta property="og:locale" content="es_ES">
@@ -63,10 +63,32 @@
 .esq-gly { font: 700 15px sans-serif; fill: #c62020; paint-order: stroke; stroke: #dfe6e9; stroke-width: 4; }
 .esq-res { font: 700 14px sans-serif; fill: #111; }
 .esq-eje line { stroke: #22313a; stroke-width: 2; }
+.co-intro { max-width: 78ch; line-height: 1.55; margin: 0 0 14px; }
+.co-intro p { margin: 0 0 8px; }
+.co-intro ul { margin: 0 0 4px; padding-left: 20px; }
+.co-intro li { margin: 0 0 6px; }
+.co-seccion { margin: 18px 0 0; padding: 14px 16px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.co-seccion h2 { font-size: 1.15rem; color: var(--title); margin: 0 0 10px; }
+.co-sec-cuerpo { display: grid; grid-template-columns: minmax(260px, 400px) minmax(0, 1fr); column-gap: 22px; row-gap: 12px; align-items: start; margin-top: 10px; }
+.co-visor2 { width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: aliceblue; }
+.co-deslizador { width: 100%; margin: 4px 0 0; accent-color: #e08a2c; }
+.co-marcas { position: relative; height: 1.4em; font-size: .85em; color: var(--muted); }
+.co-marcas span { position: absolute; top: 0; white-space: nowrap; }
+.co-marcas .ala { transform: translateX(-50%); color: #b8560c; font-weight: 700; }
+.co-marcas .fin { right: 0; }
+.co-lectura { margin: 8px 0 6px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; line-height: 1.4; }
+.co-lectura dt { color: var(--muted); }
+.co-lectura dd { margin: 0; font-weight: 700; }
+.co-lectura dd.roto { color: #b8560c; }
+.co-perfil { width: 100%; max-width: 440px; height: auto; display: block; margin: 4px 0 0; cursor: pointer; }
+.co-perfil text { font: 11px sans-serif; fill: #44525a; }
+.co-seccion .nota { font-size: .88em; color: var(--muted); line-height: 1.45; margin: 8px 0 0; }
+.co-cad { display: inline-block; width: .9em; height: .9em; border-radius: 50%; vertical-align: -1px; margin: 0 2px 0 4px; }
 .co-modelo { font-size: .88em; color: var(--muted); line-height: 1.45; margin: 12px 0 0; }
 .co-pie { margin: 26px 0 0; font-size: .9em; color: var(--muted); line-height: 1.45; }
 .co-pie h2 { font-size: 1.05rem; color: var(--title); margin: 14px 0 6px; }
 .co-pie ol { padding-left: 20px; margin: 0; }
+.co-pie a { overflow-wrap: anywhere; }
 @media (max-width: 820px) {
   .co-cuerpo { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
   /* En el móvil el visor no ocupa todo el ancho: queda margen para desplazar la página con el dedo */
@@ -75,6 +97,8 @@
   .co-columna-visor { position: sticky; top: var(--co-arriba, 0px); z-index: 2; background: var(--surface); padding: 6px 0 8px; border-bottom: 1px solid var(--line); }
   .co-controles { justify-content: center; }
   .co-esq-paneles { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .co-sec-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .co-visor2 { width: min(86%, 46vh); margin: 0 auto; }
   .co-esquema svg { max-width: 420px; margin: 0 auto; }
 }
 @media (max-width: 640px) {
@@ -95,22 +119,23 @@
 	/* Zona de la sustitución Gly→Ala */
 	var ZONA_ALA = "13-17:A or 44-48:B or 73-78:C";
 	var PUENTES = "connect (9:A.H) (40:B.O) hbond; connect (42:B.H) (70:C.O) hbond; connect (72:C.H) (10:A.O) hbond; ";
+	/* Átomos del metilo de las Ala (Cβ y sus tres H) */
+	var METILO = "ala and (*.CB or *.HB1 or *.HB2 or *.HB3)";
+	/* Cada paso: [fichero, guion, giro alrededor del eje de la triple hélice] */
 	var PASOS = [
 		[ORIGINAL, "moveTo 0 -642 -646 413 136.2 124; select *; slab off;spacefill on; wireframe off;colour chain; labels off"],
 		[ORIGINAL, "moveTo 0 -642 -646 413 136.2 124; slab off;restrict :A;spacefill on; wireframe off;colour cpk"],
-		[ORIGINAL, "moveTo 1 -642 -646 413 136.2 373 1 61;restrict :A; spacefill on; colour chain;select [Gly]:A;spacefill on; wireframe off;colour cpk"],
 		[ORIGINAL, "moveTo 0 -642 -646 413 136.2 373 1 61; select *;spacefill off; color chain; trace 0.5; select Gly; spacefill on; colour cpk;"],
 		[ORIGINAL, "moveTo 1 551 508 662 119.0 200;select *; color chain; spacefill on"],
-		[ORIGINAL, "moveTo 1 551 508 662 119.0 200; select *;cartoons off;spacefill on;colour chain; select Ala;spacefill on; wireframe off;colour cpk"],
-		[EJE, "select *; display *; hbonds off; labels off; spacefill on; wireframe off; " + POSICION + "select hydrogen; spacefill off; wireframe off; moveTo 1 {1 0 0} -90 260"],
-		[EJE, "hbonds off; labels off; restrict " + CORTE + "; spacefill on; wireframe off; " + POSICION + "select hydrogen; spacefill off; select *; moveTo 0 {0 0 1} 0; zoomTo 1 (" + CORTE + ") 0; zoom *1.7"],
-		[EJE, "labels off; restrict " + CAPA + "; spacefill 22%; wireframe 0.16; color cpk; select (" + CAPA + ") and carbon; color [150,150,150]; select (" + CAPA + ") and pro and carbon; color [225,140,40]; select *; " + PUENTES + "hbonds 0.12; color hbonds [0,110,230]; select (9:A or 42:B or 72:C or 10:A or 40:B or 70:C) and *.CA; set labelFront; font label 14 sansserif bold; color labels black; label %n; select *; moveTo 0 {0 0 1} 0; zoomTo 1 (" + CAPA + ") 0; zoom *1.3"]
-,
-		[EJE, "labels off; restrict " + ZONA_ALA + "; spacefill 22%; wireframe 0.16; color cpk; select (" + ZONA_ALA + ") and carbon; color [150,150,150]; select (" + ZONA_ALA + ") and pro and carbon; color [225,140,40]; select ala and *.CB; spacefill on; color [120,120,120]; hbonds off; select ala and *.CA; set labelFront; font label 14 sansserif bold; color labels black; label %n; select *; moveTo 0 {0 0 1} 0; zoomTo 1 (" + ZONA_ALA + ") 0; zoom *1.3"]
+		[EJE, "select *; dots off; hbonds off; labels off; restrict " + CORTE + "; spacefill on; wireframe off; " + POSICION + "select *; moveTo 0 {0 0 1} 0; moveTo 1 {1 0 0} -90; zoomTo 1 (" + CORTE + ") 0; zoom *1.25"],
+		[EJE, "select *; dots off; hbonds off; labels off; restrict " + CORTE + "; spacefill on; wireframe off; " + POSICION + "select *; moveTo 0 {0 0 1} 0; zoomTo 1 (" + CORTE + ") 0; zoom *1.7", true],
+		[EJE, "select *; dots off; labels off; restrict " + CAPA + "; spacefill 22%; wireframe 0.16; color cpk; select (" + CAPA + ") and hydrogen; spacefill 15%; select (" + CAPA + ") and carbon; color [150,150,150]; select (" + CAPA + ") and pro and carbon; color [225,140,40]; select *; " + PUENTES + "hbonds 0.12; color hbonds [0,110,230]; select (9:A or 42:B or 72:C or 10:A or 40:B or 70:C) and *.CA; set labelFront; font label 14 sansserif bold; color labels black; label %n; select *; moveTo 0 {0 0 1} 0; zoomTo 1 (" + CAPA + ") 0; zoom *1.3", true],
+		[EJE, "select *; dots off; hbonds off; labels off; display *; spacefill on; wireframe off; color chain; select ala; color cpk; select *; moveTo 0 {0 0 1} 0; moveTo 1 {1 0 0} -90; zoomTo 1 (ala) 220"],
+		[EJE, "select *; labels off; hbonds off; restrict " + ZONA_ALA + "; spacefill 22%; wireframe 0.16; color cpk; select (" + ZONA_ALA + ") and hydrogen; spacefill 15%; select (" + ZONA_ALA + ") and carbon; color [150,150,150]; select (" + ZONA_ALA + ") and pro and carbon; color [225,140,40]; select " + METILO + "; spacefill 30%; wireframe 0.2; dots on; color dots [224,138,44]; select ala and *.CB; set labelFront; font label 14 sansserif bold; color labels black; set labelOffset 0 0; label %n%R; select *; moveTo 0 {0 0 1} 0; zoomTo 1 (" + ZONA_ALA + ") 0; zoom *1.3", true]
 	];
 	var modelo = ORIGINAL;
 	var girando = true;
-	function limpiar() { return "select *; trace off; cartoons off; set spinX 0; set spinY 30; set spinZ 0; "; }
+	function limpiar() { return "select *; trace off; cartoons off; dots off; set spinX 0; set spinY 30; set spinZ 0; "; }
 	function cargar(fichero) {
 		/* Vuelve a cargar el modelo solo si hace falta el otro fichero */
 		if (fichero == modelo) return limpiar();
@@ -136,17 +161,93 @@
 	window.addEventListener("resize", fijarArriba);
 	function paso(i) {
 		/* En los cortes transversales el modelo gira alrededor del eje de la triple hélice */
-		var giro = i >= 7 ? "; set spinY 0; set spinZ 20" : "";
+		var giro = PASOS[i][2] ? "; set spinY 0; set spinZ 20" : "";
 		Jmol.script(jmolApplet0, cargar(PASOS[i][0]) + PASOS[i][1] + giro + (girando ? "; spin on" : ""));
 		marcar(i);
 	}
 	function rotacion() { girando = !girando; Jmol.script(jmolApplet0, girando ? "spin on" : "spin off"); marcar(pasoActivo()); }
+	/* Sección transversal: cortes de un triplete por cadena (unos 8,6 Å a lo largo del eje), centrados en cada Gly o Ala.
+	   z: altura del Cα central (Å); c: residuos Gly/Ala del corte; r: radio medio de los Cα al eje (Å); hb: distancias N···O de los puentes del corte (Å) */
+	var NIVELES = [{z:-29.09,c:["Gly3","Gly36","Gly66"],r:3.1,hb:[2.9,3.0]},{z:-26.32,c:["Gly36","Gly66","Gly6"],r:3.09,hb:[2.9,3.0]},{z:-23.29,c:["Gly66","Gly6","Gly39"],r:3.02,hb:[2.9,3.0]},{z:-20.44,c:["Gly6","Gly39","Gly69"],r:2.97,hb:[3.0,3.0]},{z:-18.02,c:["Gly39","Gly69","Gly9"],r:3.04,hb:[2.9,3.0]},{z:-15.04,c:["Gly69","Gly9","Gly42"],r:3.08,hb:[2.9,2.9]},{z:-12.07,c:["Gly9","Gly42","Gly72"],r:3.05,hb:[2.8,2.9]},{z:-9.31,c:["Gly42","Gly72","Gly12"],r:3.04,hb:[2.8,2.9]},{z:-6.54,c:["Gly72","Gly12","Ala45"],r:3.38,hb:[2.9]},{z:-3.3,c:["Gly12","Ala45","Ala75"],r:3.81,hb:[]},{z:-0.81,c:["Ala45","Ala75","Ala15"],r:4.01,hb:[]},{z:1.65,c:["Ala75","Ala15","Gly48"],r:3.71,hb:[]},{z:4.77,c:["Ala15","Gly48","Gly78"],r:3.31,hb:[2.8]},{z:7.56,c:["Gly48","Gly78","Gly18"],r:3.03,hb:[2.8,2.8]},{z:10.43,c:["Gly78","Gly18","Gly51"],r:3.0,hb:[2.8,2.9]},{z:13.12,c:["Gly18","Gly51","Gly81"],r:2.99,hb:[2.9,2.9]},{z:16.1,c:["Gly51","Gly81","Gly21"],r:2.99,hb:[2.9,3.0]},{z:18.81,c:["Gly81","Gly21","Gly54"],r:2.94,hb:[2.8,3.0]},{z:21.52,c:["Gly21","Gly54","Gly84"],r:2.99,hb:[2.8,3.0]},{z:24.48,c:["Gly54","Gly84","Gly24"],r:3.01,hb:[3.0,3.0]},{z:27.39,c:["Gly84","Gly24","Gly57"],r:3.01,hb:[2.8,3.0]},{z:30.13,c:["Gly24","Gly57","Gly87"],r:2.91,hb:[2.7,2.8]},{z:32.8,c:["Gly57","Gly87","Gly27"],r:2.93,hb:[2.7,2.9]}];
+	/* Puentes N–H(Gly)···O=C(Xaa) entre cadenas en el modelo (H···O < 2,7 Å, ángulo > 120°) */
+	var PUENTES_MODELO = [["3:A","34:B"],["6:A","37:B"],["9:A","40:B"],["12:A","43:B"],["18:A","49:B"],["21:A","52:B"],["24:A","55:B"],["27:A","58:B"],["36:B","64:C"],["39:B","67:C"],["42:B","70:C"],["51:B","79:C"],["54:B","82:C"],["57:B","85:C"],["60:B","88:C"],["63:C","1:A"],["66:C","4:A"],["69:C","7:A"],["72:C","10:A"],["78:C","16:A"],["81:C","19:A"],["84:C","22:A"],["87:C","25:A"]];
+	var NIVEL_ALA = 10, nivel = 4, bolas = true, recorrido = null;
+	var COLOR_CADENA = "select carbon and :A; color [80,130,225]; select carbon and :B; color [60,165,85]; select carbon and :C; color [215,95,140]; ";
+	function estiloCorte() {
+		return "select *; color cpk; " + COLOR_CADENA + (bolas
+			? "select *; spacefill 22%; wireframe 0.16; select hydrogen; spacefill 15%; select " + METILO + "; spacefill 30%; wireframe 0.2; dots on; color dots [224,138,44]; select *; hbonds 0.16; "
+			: "select *; spacefill on; wireframe off; dots off; hbonds off; ") + "select *; ";
+	}
+	function guionNivel(k) {
+		var n = NIVELES[k];
+		return "display within(group, *.CA and atomZ >= " + (n.z - 4.3).toFixed(2) + " and atomZ < " + (n.z + 4.3).toFixed(2) + "); center {0 0 " + n.z + "}; ";
+	}
+	function fijarNivel(k) {
+		nivel = k;
+		document.getElementById("coDeslizador").value = k;
+		if (window.jmolApplet1) Jmol.script(jmolApplet1, guionNivel(k));
+		var n = NIVELES[k];
+		document.getElementById("coResiduos").textContent = n.c.join(" · ");
+		document.getElementById("coRadio").textContent = n.r.toFixed(1).replace(".", ",") + " Å";
+		var pu = document.getElementById("coPuentes");
+		pu.textContent = n.hb.length ? n.hb.length + " (N···O " + n.hb.map(function (x) { return x.toFixed(1).replace(".", ","); }).join(" y ") + " Å)" : "ninguno";
+		pu.classList.toggle("roto", !n.hb.length);
+		dibujarPerfil();
+	}
+	function dibujarPerfil() {
+		var s = document.getElementById("coPerfil"), N = NIVELES.length, x0 = 34, x1 = 310, y0 = 96, y1 = 12, rmin = 2.8, rmax = 4.2;
+		function X(k) { return x0 + (x1 - x0) * k / (N - 1); }
+		function Y(r) { return y0 - (y0 - y1) * (r - rmin) / (rmax - rmin); }
+		var h = '<rect x="' + X(NIVEL_ALA - 1.5) + '" y="' + y1 + '" width="' + (X(NIVEL_ALA + 1.5) - X(NIVEL_ALA - 1.5)) + '" height="' + (y0 - y1) + '" fill="#fdf0e1"/>';
+		[3, 4].forEach(function (r) { h += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(r) + '" y2="' + Y(r) + '" stroke="#d5dde1"/><text x="' + (x0 - 4) + '" y="' + (Y(r) + 4) + '" text-anchor="end">' + r + ' Å</text>'; });
+		h += '<polyline fill="none" stroke="#22313a" stroke-width="1.6" points="' + NIVELES.map(function (n, k) { return X(k) + "," + Y(n.r); }).join(" ") + '"/>';
+		NIVELES.forEach(function (n, k) { h += '<circle cx="' + X(k) + '" cy="' + Y(n.r) + '" r="' + (k == nivel ? 5.5 : 2.6) + '" fill="' + (k == nivel ? "#e08a2c" : (n.hb.length ? "#22313a" : "#b8560c")) + '"/>'; });
+		h += '<text x="' + x0 + '" y="113">extremo N</text><text x="' + X(NIVEL_ALA) + '" y="113" text-anchor="middle" fill="#b8560c">Ala</text><text x="' + x1 + '" y="113" text-anchor="end">extremo C</text>';
+		s.innerHTML = h;
+	}
+	function clicPerfil(ev) {
+		var b = document.getElementById("coPerfil").getBoundingClientRect();
+		var x = (ev.clientX - b.left) * 320 / b.width, k = Math.round((x - 34) / (310 - 34) * (NIVELES.length - 1));
+		fijarNivel(Math.max(0, Math.min(NIVELES.length - 1, k)));
+	}
+	function recorrer() {
+		var b = document.getElementById("coRecorrer");
+		if (recorrido) { clearInterval(recorrido); recorrido = null; b.classList.remove("activo"); return; }
+		b.classList.add("activo");
+		if (nivel >= NIVELES.length - 1) fijarNivel(0);
+		recorrido = setInterval(function () {
+			if (nivel >= NIVELES.length - 1) { recorrer(); return; }
+			fijarNivel(nivel + 1);
+		}, 900);
+	}
+	function representacion(esBolas) {
+		bolas = esBolas;
+		document.getElementById("coBolas").classList.toggle("activo", bolas);
+		document.getElementById("coEsferas").classList.toggle("activo", !bolas);
+		Jmol.script(jmolApplet1, estiloCorte() + guionNivel(nivel));
+	}
+	function vistaEje() { Jmol.script(jmolApplet1, "moveTo 0.5 {0 0 1} 0; zoom 580; " + guionNivel(nivel)); }
+	function inicioCorte() {
+		return "load " + EJE + "; background aliceblue; set perspectiveDepth false; " + PUENTES_MODELO.map(function (p) { return "connect (" + p[0] + ".H) (" + p[1] + ".O) hbond; "; }).join("")
+			+ "color hbonds [0,110,230]; draw eje {0 0 -45} {0 0 45} diameter 0.5 color [30,30,30]; select " + METILO + " and *.CB; set labelFront; font label 13 sansserif bold; color labels black; label %n%R; "
+			+ estiloCorte() + "moveTo 0 {0 0 1} 0; zoom 580; " + guionNivel(nivel);
+	}
+	window.addEventListener("load", function () { fijarNivel(nivel); });
 	function vistaInicial() { girando = true; Jmol.script(jmolApplet0, cargar(ORIGINAL) + INICIAL + "; spin on"); marcar(-1); }
 </script>
 </head>
 <body>
 <div class="co-pagina">
 <h1 class="co-titulo">Colágeno</h1>
+<div class="co-intro">
+<p>El <b>colágeno</b> es la proteína más abundante de los animales: en el ser humano supone un tercio de la proteína total y es el componente principal de la matriz extracelular, que da resistencia mecánica a la piel, los tendones, el hueso y el cartílago. En los vertebrados se conocen 28 tipos de colágeno, formados por al menos 46 cadenas polipeptídicas distintas (<a href="#ref-shoulders">Shoulders y Raines, 2009</a>).</p>
+<ul>
+<li><b>Estructura primaria.</b> La secuencia repite el triplete <b>Gly-Xaa-Yaa</b>: cada tercer residuo es una glicina. Xaa suele ser prolina e Yaa, 4-hidroxiprolina (Hyp); Pro-Hyp-Gly es el triplete más frecuente (10,5 %). La Hyp se forma después de la traducción, cuando la prolil 4-hidroxilasa hidroxila las prolinas de la posición Yaa.</li>
+<li><b>Estructura secundaria.</b> Cada cadena adopta una hélice extendida <b>sinistrorsa</b>, del tipo de la poliprolina II, con unos tres residuos por vuelta.</li>
+<li><b>Estructura terciaria.</b> Tres cadenas paralelas, desplazadas un residuo entre sí, se enrollan en una <b>triple hélice dextrorsa</b>, estabilizada por un puente de hidrógeno N–H(Gly)···O=C(Xaa) entre cadenas en cada triplete. En el colágeno de tipo I, cada triple hélice (tropocolágeno) mide unos 300 nm de largo y menos de 2 nm de diámetro. Las tres cadenas pueden ser iguales, aunque es más frecuente que no lo sean.</li>
+</ul>
+<p>Fuera de la célula, las moléculas de tropocolágeno se asocian en fibrillas, que se refuerzan con enlaces covalentes cruzados entre lisinas e hidroxilisinas formados con ayuda de la lisil oxidasa.</p>
+</div>
 <p class="co-uso">Pulsa cada paso para verlo en el modelo. Debajo del visor, <b>Rotación</b> detiene o reanuda el giro y <b>Vista inicial</b> vuelve al modelo de partida.</p>
 
 <div class="co-cuerpo">
@@ -167,18 +268,47 @@
 		<ol class="co-pasos">
 			<li><button type="button" class="co-paso" data-paso="0" onclick="paso(0)" aria-pressed="false"><span class="num">1</span><span>Las tres hélices del colágeno se superenrollan en una <b>superhélice dextrorsa</b>.</span></button></li>
 			<li><button type="button" class="co-paso" data-paso="1" onclick="paso(1)" aria-pressed="false"><span class="num">2</span><span>Cada hélice es una <b>hélice sinistrorsa</b> con un paso de 3 aminoácidos por vuelta.</span></button></li>
-			<li><button type="button" class="co-paso" data-paso="2" onclick="paso(2)" aria-pressed="false"><span class="num">3</span><span>Cada 3 aminoácidos se repite un residuo de <b>glicina</b> (colores CPK).</span></button></li>
-			<li><button type="button" class="co-paso" data-paso="3" onclick="paso(3)" aria-pressed="false"><span class="num">4</span><span>Las cadenas laterales de la glicina (átomos de H, no mostrados) se disponen <i>hacia el interior</i> de la triple hélice.</span></button></li>
-			<li><button type="button" class="co-paso" data-paso="4" onclick="paso(4)" aria-pressed="false"><span class="num">5</span><span>Esto hace que sea una estructura muy <b>compacta</b>.</span></button></li>
-			<li><button type="button" class="co-paso" data-paso="6" onclick="paso(6)" aria-pressed="false"><span class="num">6</span><span>La secuencia se repite en tripletes <b>Gly-Xaa-Yaa</b>: cada tres residuos debe haber una glicina (<span class="co-gly">Gly</span>). En este modelo Xaa es prolina (<span class="co-xaa">Pro</span>) e Yaa es 4-hidroxiprolina (<span class="co-yaa">Hyp</span>).</span></button></li>
-			<li><button type="button" class="co-paso" data-paso="7" onclick="paso(7)" aria-pressed="false"><span class="num">7</span><span>Corte transversal (tres tripletes de cada cadena, vistos a lo largo del eje): las cadenas laterales de los residuos <b>Xaa</b> e <b>Yaa</b> se disponen hacia el exterior de la triple hélice, mientras que la <b>Gly</b> se coloca en el centro.</span></button></li>
-			<li><button type="button" class="co-paso" data-paso="8" onclick="paso(8)" aria-pressed="false"><span class="num">8</span><span>La unión entre las tres hélices se estabiliza por <b>puentes de hidrógeno</b> (líneas azules) entre el N–H de la <b>Gly</b> y el C=O del residuo <b>Xaa</b> (Pro, carbonos naranjas) de la cadena adyacente. (Ver el esquema más abajo.)</span></button></li>
-			<li><button type="button" class="co-paso" data-paso="5" onclick="paso(5)" aria-pressed="false"><span class="num">9</span><span>En este modelo, una <b>Gly</b> de cada cadena ha sido sustituida por una <b>Ala</b> (colores CPK). El grupo metilo de la cadena lateral de la <b>Ala</b>, más voluminoso que el H de la <b>Gly</b>, es suficiente para separar la triple hélice, haciendo que en ese punto sea menos compacta.</span></button></li>
-			<li><button type="button" class="co-paso" data-paso="9" onclick="paso(9)" aria-pressed="false"><span class="num">10</span><span><b>¿Se rompen los puentes de hidrógeno?</b> Sí. Visto a lo largo del eje, el metilo de la <b>Ala</b> (esferas grises) no cabe en el centro: la triple hélice se distorsiona y se rompen los puentes de hidrógeno intercatenarios que la estabilizan.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="2" onclick="paso(2)" aria-pressed="false"><span class="num">3</span><span>Las cadenas laterales de la glicina (átomos de H, no mostrados) se disponen <i>hacia el interior</i> de la triple hélice.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="3" onclick="paso(3)" aria-pressed="false"><span class="num">4</span><span>Esto hace que sea una estructura muy <b>compacta</b>.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="4" onclick="paso(4)" aria-pressed="false"><span class="num">5</span><span>La secuencia se repite en tripletes <b>Gly-Xaa-Yaa</b>: cada tres residuos debe haber una glicina (<span class="co-gly">Gly</span>). En este modelo Xaa es prolina (<span class="co-xaa">Pro</span>) e Yaa es 4-hidroxiprolina (<span class="co-yaa">Hyp</span>). En esta zona compacta (tres tripletes de cada cadena, con sus átomos de H), las <b>Gly</b> quedan en el centro.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="5" onclick="paso(5)" aria-pressed="false"><span class="num">6</span><span>Corte transversal de la misma zona, visto a lo largo del eje: las cadenas laterales de los residuos <b>Xaa</b> e <b>Yaa</b> se disponen hacia el exterior de la triple hélice, mientras que la <b>Gly</b>, con sus dos H, se coloca en el centro.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="6" onclick="paso(6)" aria-pressed="false"><span class="num">7</span><span>La unión entre las tres hélices se estabiliza por <b>puentes de hidrógeno</b> (líneas azules) entre el N–H de la <b>Gly</b> y el C=O del residuo <b>Xaa</b> (Pro, carbonos naranjas) de la cadena adyacente. (Ver el esquema más abajo.)</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="7" onclick="paso(7)" aria-pressed="false"><span class="num">8</span><span>En este modelo, una <b>Gly</b> de cada cadena ha sido sustituida por una <b>Ala</b> (colores CPK). El grupo metilo de la cadena lateral de la <b>Ala</b>, más voluminoso que el H de la <b>Gly</b>, es suficiente para separar la triple hélice, haciendo que en ese punto sea menos compacta.</span></button></li>
+			<li><button type="button" class="co-paso" data-paso="8" onclick="paso(8)" aria-pressed="false"><span class="num">9</span><span><b>¿Se rompen los puentes de hidrógeno?</b> Sí. Visto a lo largo del eje, el metilo de la <b>Ala</b> (–CH₃, con su superficie de van der Waals punteada) no cabe en el centro: la triple hélice se distorsiona y se rompen los puentes de hidrógeno intercatenarios que la estabilizan.</span></button></li>
 		</ol>
-		<p class="co-modelo">Modelo: péptido similar al colágeno (Pro-Hyp-Gly)<sub>4</sub>-Pro-Hyp-Ala-(Pro-Hyp-Gly)<sub>5</sub>, estructura cristalográfica a 1,85 Å (PDB <a href="https://doi.org/10.2210/pdb1CAG/pdb">1CAG</a>). Hyp: 4-hidroxiprolina.</p>
+		<p class="co-modelo">Modelo: péptido similar al colágeno (Pro-Hyp-Gly)<sub>4</sub>-Pro-Hyp-Ala-(Pro-Hyp-Gly)<sub>5</sub>, estructura cristalográfica a 1,85 Å (PDB <a href="https://doi.org/10.2210/pdb1CAG/pdb">1CAG</a>). Hyp: 4-hidroxiprolina. En los pasos 5–9 y en la sección transversal se han añadido todos los átomos de H con geometría ideal.</p>
 	</div>
 </div>
+
+<section class="co-seccion" id="seccion">
+<h2>Sección transversal: de la Gly a la Ala</h2>
+<p class="co-esq-intro">Mueve el deslizador para recorrer la triple hélice desde el extremo N hasta el extremo C. El visor muestra, a lo largo del eje (punto negro), un corte de unos 8,6 Å de grosor: un triplete de cada cadena (carbonos de la cadena A<span class="co-cad" style="background:#5082e1"></span>, B<span class="co-cad" style="background:#3ca555"></span> y C<span class="co-cad" style="background:#d75f8c"></span>), con sus átomos de H y los puentes de hidrógeno entre cadenas (líneas azules). Al llegar a la <b>Ala</b>, las tres cadenas se separan y los puentes desaparecen.</p>
+<div class="co-sec-cuerpo">
+	<div>
+		<div class="co-visor2">
+		<script>jmolApplet(["100%", "100%"], inicioCorte());</script>
+		</div>
+		<div class="co-controles">
+			<input type="button" value="Recorrer" id="coRecorrer" onclick="recorrer()">
+			<input type="button" value="Bolas y varillas" id="coBolas" class="activo" onclick="representacion(true)">
+			<input type="button" value="Esferas" id="coEsferas" onclick="representacion(false)">
+			<input type="button" value="Vista a lo largo del eje" onclick="vistaEje()">
+		</div>
+	</div>
+	<div>
+		<label for="coDeslizador"><b>Posición a lo largo del eje</b></label>
+		<input type="range" class="co-deslizador" id="coDeslizador" min="0" max="22" step="1" value="4" oninput="fijarNivel(+this.value)">
+		<div class="co-marcas"><span>extremo N</span><span class="ala" style="left:45.5%">Ala</span><span class="fin">extremo C</span></div>
+		<dl class="co-lectura">
+			<dt>Gly o Ala del corte</dt><dd id="coResiduos"></dd>
+			<dt>Radio medio (Cα–eje)</dt><dd id="coRadio"></dd>
+			<dt>Puentes de hidrógeno</dt><dd id="coPuentes"></dd>
+		</dl>
+		<svg class="co-perfil" id="coPerfil" viewBox="0 0 320 118" role="img" aria-label="Radio medio de la triple hélice a lo largo del eje" onclick="clicPerfil(event)"></svg>
+		<p class="nota">Radio medio de los Cα del corte respecto al eje de la triple hélice. Con Gly es de unos 3,0 Å; en la zona de la Ala (sombreada) sube hasta 4,0 Å y no queda ningún puente de hidrógeno entre cadenas (puntos naranjas). Pulsa sobre la gráfica para ir a ese corte.</p>
+	</div>
+</div>
+</section>
 
 <section class="co-esquema" id="esquema">
 <h2>Esquema de los puentes de hidrógeno</h2>
@@ -416,7 +546,7 @@
 <figcaption><b>Gly → Ala.</b> El <b>CH₃</b> de la Ala no cabe en el centro: la triple hélice se distorsiona y se rompen los puentes de hidrógeno intercatenarios que la estabilizan.</figcaption>
 </figure>
 </div>
-<p class="nota">Esquema simplificado. En 1CAG (paso 8 del visor) los puentes N–H···O=C tienen distancias N···O de unos 2,8–3,0 Å. En la zona de la Ala, el N–H de la Ala de cada cadena y el de la Gly siguiente de la cadena B quedan a 4,4–4,9 Å del C=O correspondiente, demasiado lejos para formar el puente. Los H de los N–H no están en las coordenadas cristalográficas; se han añadido con geometría ideal.</p>
+<p class="nota">Esquema simplificado. En 1CAG (paso 7 del visor) los puentes N–H···O=C tienen distancias N···O de unos 2,8–3,0 Å. En la zona de la Ala, el N–H de la Ala de cada cadena y el de la Gly siguiente de la cadena B quedan a 4,4–4,9 Å del C=O correspondiente, demasiado lejos para formar el puente. Los átomos de H no están en las coordenadas cristalográficas; se han añadido con geometría ideal.</p>
 </section>
 
 <div class="co-pie">
@@ -424,6 +554,7 @@
 <ol>
 <li>Bella J, Eaton M, Brodsky B, Berman HM (1994). Crystal and molecular structure of a collagen-like peptide at 1.9 Å resolution. <i>Science</i> 266: 75–81. <a href="https://doi.org/10.1126/science.7695699">https://doi.org/10.1126/science.7695699</a> (PDB <a href="https://doi.org/10.2210/pdb1CAG/pdb">1CAG</a>).</li>
 <li>Rich A, Crick FHC (1961). The molecular structure of collagen. <i>J Mol Biol</i> 3: 483–506. <a href="https://doi.org/10.1016/s0022-2836(61)80016-8">https://doi.org/10.1016/s0022-2836(61)80016-8</a></li>
+<li id="ref-shoulders">Shoulders MD, Raines RT (2009). Collagen structure and stability. <i>Annu Rev Biochem</i> 78: 929–958. <a href="https://doi.org/10.1146/annurev.biochem.77.032207.120833">https://doi.org/10.1146/annurev.biochem.77.032207.120833</a></li>
 </ol>
 </div>
 </div>

@@ -167,20 +167,27 @@
 	}
 	function rotacion() { girando = !girando; Jmol.script(jmolApplet0, girando ? "spin on" : "spin off"); marcar(pasoActivo()); }
 	/* Sección transversal: cortes de un triplete por cadena (unos 8,6 Å a lo largo del eje), centrados en cada Gly o Ala.
-	   z: altura del Cα central (Å); c: residuos Gly/Ala del corte; r: radio medio de los Cα al eje (Å); hb: distancias N···O de los puentes del corte (Å) */
-	var NIVELES = [{z:-29.09,c:["Gly3","Gly36","Gly66"],r:3.1,hb:[2.9,3.0]},{z:-26.32,c:["Gly36","Gly66","Gly6"],r:3.09,hb:[2.9,3.0]},{z:-23.29,c:["Gly66","Gly6","Gly39"],r:3.02,hb:[2.9,3.0]},{z:-20.44,c:["Gly6","Gly39","Gly69"],r:2.97,hb:[3.0,3.0]},{z:-18.02,c:["Gly39","Gly69","Gly9"],r:3.04,hb:[2.9,3.0]},{z:-15.04,c:["Gly69","Gly9","Gly42"],r:3.08,hb:[2.9,2.9]},{z:-12.07,c:["Gly9","Gly42","Gly72"],r:3.05,hb:[2.8,2.9]},{z:-9.31,c:["Gly42","Gly72","Gly12"],r:3.04,hb:[2.8,2.9]},{z:-6.54,c:["Gly72","Gly12","Ala45"],r:3.38,hb:[2.9]},{z:-3.3,c:["Gly12","Ala45","Ala75"],r:3.81,hb:[]},{z:-0.81,c:["Ala45","Ala75","Ala15"],r:4.01,hb:[]},{z:1.65,c:["Ala75","Ala15","Gly48"],r:3.71,hb:[]},{z:4.77,c:["Ala15","Gly48","Gly78"],r:3.31,hb:[2.8]},{z:7.56,c:["Gly48","Gly78","Gly18"],r:3.03,hb:[2.8,2.8]},{z:10.43,c:["Gly78","Gly18","Gly51"],r:3.0,hb:[2.8,2.9]},{z:13.12,c:["Gly18","Gly51","Gly81"],r:2.99,hb:[2.9,2.9]},{z:16.1,c:["Gly51","Gly81","Gly21"],r:2.99,hb:[2.9,3.0]},{z:18.81,c:["Gly81","Gly21","Gly54"],r:2.94,hb:[2.8,3.0]},{z:21.52,c:["Gly21","Gly54","Gly84"],r:2.99,hb:[2.8,3.0]},{z:24.48,c:["Gly54","Gly84","Gly24"],r:3.01,hb:[3.0,3.0]},{z:27.39,c:["Gly84","Gly24","Gly57"],r:3.01,hb:[2.8,3.0]},{z:30.13,c:["Gly24","Gly57","Gly87"],r:2.91,hb:[2.7,2.8]},{z:32.8,c:["Gly57","Gly87","Gly27"],r:2.93,hb:[2.7,2.9]}];
+	   z: altura del Cα central (Å); c: residuos Gly/Ala del corte; v: volumen del hueco interior en el corte (Å³); hb: distancias N···O de los puentes del corte (Å) */
+	var NIVELES = [{z:-29.09,c:["Gly3","Gly36","Gly66"],v:0.0,hb:[2.9,3.0]},{z:-26.32,c:["Gly36","Gly66","Gly6"],v:0.0,hb:[2.9,3.0]},{z:-23.29,c:["Gly66","Gly6","Gly39"],v:0.0,hb:[2.9,3.0]},{z:-20.44,c:["Gly6","Gly39","Gly69"],v:0.0,hb:[3.0,3.0]},{z:-18.02,c:["Gly39","Gly69","Gly9"],v:0.0,hb:[2.9,3.0]},{z:-15.04,c:["Gly69","Gly9","Gly42"],v:0.0,hb:[2.9,2.9]},{z:-12.07,c:["Gly9","Gly42","Gly72"],v:0.0,hb:[2.8,2.9]},{z:-9.31,c:["Gly42","Gly72","Gly12"],v:7.8,hb:[2.8,2.9]},{z:-6.54,c:["Gly72","Gly12","Ala45"],v:29.6,hb:[2.9]},{z:-3.3,c:["Gly12","Ala45","Ala75"],v:59.7,hb:[]},{z:-0.81,c:["Ala45","Ala75","Ala15"],v:74.8,hb:[]},{z:1.65,c:["Ala75","Ala15","Gly48"],v:67.2,hb:[]},{z:4.77,c:["Ala15","Gly48","Gly78"],v:41.3,hb:[2.8]},{z:7.56,c:["Gly48","Gly78","Gly18"],v:12.9,hb:[2.8,2.8]},{z:10.43,c:["Gly78","Gly18","Gly51"],v:0.0,hb:[2.8,2.9]},{z:13.12,c:["Gly18","Gly51","Gly81"],v:0.0,hb:[2.9,2.9]},{z:16.1,c:["Gly51","Gly81","Gly21"],v:0.0,hb:[2.9,3.0]},{z:18.81,c:["Gly81","Gly21","Gly54"],v:0.0,hb:[2.8,3.0]},{z:21.52,c:["Gly21","Gly54","Gly84"],v:0.0,hb:[2.8,3.0]},{z:24.48,c:["Gly54","Gly84","Gly24"],v:0.0,hb:[3.0,3.0]},{z:27.39,c:["Gly84","Gly24","Gly57"],v:0.0,hb:[2.8,3.0]},{z:30.13,c:["Gly24","Gly57","Gly87"],v:0.0,hb:[2.7,2.8]},{z:32.8,c:["Gly57","Gly87","Gly27"],v:0.0,hb:[2.7,2.9]}];
 	/* Puentes N–H(Gly)···O=C(Xaa) entre cadenas en el modelo (H···O < 2,7 Å, ángulo > 120°) */
 	var PUENTES_MODELO = [["3:A","34:B"],["6:A","37:B"],["9:A","40:B"],["12:A","43:B"],["18:A","49:B"],["21:A","52:B"],["24:A","55:B"],["27:A","58:B"],["36:B","64:C"],["39:B","67:C"],["42:B","70:C"],["51:B","79:C"],["54:B","82:C"],["57:B","85:C"],["60:B","88:C"],["63:C","1:A"],["66:C","4:A"],["69:C","7:A"],["72:C","10:A"],["78:C","16:A"],["81:C","19:A"],["84:C","22:A"],["87:C","25:A"]];
-	var NIVEL_ALA = 10, nivel = 4, bolas = true, recorrido = null;
+	/* Hueco: espacio libre a menos de 3,5 Å del eje en el que cabe una esfera de 0,8 Å de radio (calculado con radios de van der Waals) */
+	var HUECO = "../pdb/colageno_hueco.cube.gz";
+	var NIVEL_ALA = 10, nivel = 4, bolas = true, lateral = false, recorrido = null;
 	var COLOR_CADENA = "select carbon and :A; color [80,130,225]; select carbon and :B; color [60,165,85]; select carbon and :C; color [215,95,140]; ";
 	function estiloCorte() {
-		return "select *; color cpk; " + COLOR_CADENA + (bolas
-			? "select *; spacefill 22%; wireframe 0.16; select hydrogen; spacefill 15%; select " + METILO + "; spacefill 30%; wireframe 0.2; dots on; color dots [224,138,44]; select *; hbonds 0.16; "
-			: "select *; spacefill on; wireframe off; dots off; hbonds off; ") + "select *; ";
+		return "select *; color cpk; " + COLOR_CADENA + (bolas || lateral
+			? "select *; spacefill 22%; wireframe 0.16; select hydrogen; spacefill 15%; select " + METILO + "; spacefill 30%; wireframe 0.2; select *; hbonds 0.16; "
+			: "select *; spacefill on; wireframe off; hbonds off; ") + "select *; ";
 	}
 	function guionNivel(k) {
-		var n = NIVELES[k];
-		return "display within(group, *.CA and atomZ >= " + (n.z - 4.3).toFixed(2) + " and atomZ < " + (n.z + 4.3).toFixed(2) + "); center {0 0 " + n.z + "}; ";
+		var n = NIVELES[k], lo = (n.z - 4.3).toFixed(2), hi = (n.z + 4.3).toFixed(2);
+		var corte = "within(group, *.CA and atomZ >= " + lo + " and atomZ < " + hi + ")";
+		if (lateral) return "draw eje off; center {0 0 " + n.z + "}; display *; select *; color translucent 0; select not " + corte + "; color translucent 0.8; select *; isosurface hueco slab none; ";
+		return "draw eje on; select *; color opaque; display " + corte + "; center {0 0 " + n.z + "}; isosurface hueco slab none; isosurface hueco slab z=" + hi + "; isosurface hueco slab -z=" + lo + "; ";
+	}
+	function vistaCorte() {
+		return lateral ? "moveTo 0.5 {1 0 0} -90; zoom 260; " : "moveTo 0.5 {0 0 1} 0; zoom 580; ";
 	}
 	function fijarNivel(k) {
 		nivel = k;
@@ -188,26 +195,28 @@
 		if (window.jmolApplet1) Jmol.script(jmolApplet1, guionNivel(k));
 		var n = NIVELES[k];
 		document.getElementById("coResiduos").textContent = n.c.join(" · ");
-		document.getElementById("coRadio").textContent = n.r.toFixed(1).replace(".", ",") + " Å";
+		var hu = document.getElementById("coHueco");
+		hu.textContent = n.v < 1 ? "no hay" : n.v.toFixed(0) + " Å³";
+		hu.classList.toggle("roto", n.v >= 20);
 		var pu = document.getElementById("coPuentes");
 		pu.textContent = n.hb.length ? n.hb.length + " (N···O " + n.hb.map(function (x) { return x.toFixed(1).replace(".", ","); }).join(" y ") + " Å)" : "ninguno";
 		pu.classList.toggle("roto", !n.hb.length);
 		dibujarPerfil();
 	}
 	function dibujarPerfil() {
-		var s = document.getElementById("coPerfil"), N = NIVELES.length, x0 = 34, x1 = 310, y0 = 96, y1 = 12, rmin = 2.8, rmax = 4.2;
+		var s = document.getElementById("coPerfil"), N = NIVELES.length, x0 = 40, x1 = 310, y0 = 96, y1 = 12, vmax = 80;
 		function X(k) { return x0 + (x1 - x0) * k / (N - 1); }
-		function Y(r) { return y0 - (y0 - y1) * (r - rmin) / (rmax - rmin); }
+		function Y(v) { return y0 - (y0 - y1) * v / vmax; }
 		var h = '<rect x="' + X(NIVEL_ALA - 1.5) + '" y="' + y1 + '" width="' + (X(NIVEL_ALA + 1.5) - X(NIVEL_ALA - 1.5)) + '" height="' + (y0 - y1) + '" fill="#fdf0e1"/>';
-		[3, 4].forEach(function (r) { h += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(r) + '" y2="' + Y(r) + '" stroke="#d5dde1"/><text x="' + (x0 - 4) + '" y="' + (Y(r) + 4) + '" text-anchor="end">' + r + ' Å</text>'; });
-		h += '<polyline fill="none" stroke="#22313a" stroke-width="1.6" points="' + NIVELES.map(function (n, k) { return X(k) + "," + Y(n.r); }).join(" ") + '"/>';
-		NIVELES.forEach(function (n, k) { h += '<circle cx="' + X(k) + '" cy="' + Y(n.r) + '" r="' + (k == nivel ? 5.5 : 2.6) + '" fill="' + (k == nivel ? "#e08a2c" : (n.hb.length ? "#22313a" : "#b8560c")) + '"/>'; });
+		[0, 40, 80].forEach(function (v) { h += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#d5dde1"/><text x="' + (x0 - 4) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + ' Å³</text>'; });
+		h += '<polyline fill="none" stroke="#22313a" stroke-width="1.6" points="' + NIVELES.map(function (n, k) { return X(k) + "," + Y(n.v); }).join(" ") + '"/>';
+		NIVELES.forEach(function (n, k) { h += '<circle cx="' + X(k) + '" cy="' + Y(n.v) + '" r="' + (k == nivel ? 5.5 : 2.6) + '" fill="' + (k == nivel ? "#e08a2c" : (n.hb.length ? "#22313a" : "#b8560c")) + '"/>'; });
 		h += '<text x="' + x0 + '" y="113">extremo N</text><text x="' + X(NIVEL_ALA) + '" y="113" text-anchor="middle" fill="#b8560c">Ala</text><text x="' + x1 + '" y="113" text-anchor="end">extremo C</text>';
 		s.innerHTML = h;
 	}
 	function clicPerfil(ev) {
 		var b = document.getElementById("coPerfil").getBoundingClientRect();
-		var x = (ev.clientX - b.left) * 320 / b.width, k = Math.round((x - 34) / (310 - 34) * (NIVELES.length - 1));
+		var x = (ev.clientX - b.left) * 320 / b.width, k = Math.round((x - 40) / (310 - 40) * (NIVELES.length - 1));
 		fijarNivel(Math.max(0, Math.min(NIVELES.length - 1, k)));
 	}
 	function recorrer() {
@@ -220,16 +229,24 @@
 			fijarNivel(nivel + 1);
 		}, 900);
 	}
+	function marcarCorte() {
+		document.getElementById("coBolas").classList.toggle("activo", bolas && !lateral);
+		document.getElementById("coEsferas").classList.toggle("activo", !bolas && !lateral);
+		document.getElementById("coEsferas").disabled = lateral;
+		document.getElementById("coVistaCorte").classList.toggle("activo", !lateral);
+		document.getElementById("coVistaLateral").classList.toggle("activo", lateral);
+	}
 	function representacion(esBolas) {
-		bolas = esBolas;
-		document.getElementById("coBolas").classList.toggle("activo", bolas);
-		document.getElementById("coEsferas").classList.toggle("activo", !bolas);
+		bolas = esBolas; marcarCorte();
 		Jmol.script(jmolApplet1, estiloCorte() + guionNivel(nivel));
 	}
-	function vistaEje() { Jmol.script(jmolApplet1, "moveTo 0.5 {0 0 1} 0; zoom 580; " + guionNivel(nivel)); }
+	function vista(esLateral) {
+		lateral = esLateral; marcarCorte();
+		Jmol.script(jmolApplet1, estiloCorte() + guionNivel(nivel) + vistaCorte());
+	}
 	function inicioCorte() {
 		return "load " + EJE + "; background aliceblue; set perspectiveDepth false; " + PUENTES_MODELO.map(function (p) { return "connect (" + p[0] + ".H) (" + p[1] + ".O) hbond; "; }).join("")
-			+ "color hbonds [0,110,230]; draw eje {0 0 -45} {0 0 45} diameter 0.5 color [30,30,30]; select " + METILO + " and *.CB; set labelFront; font label 13 sansserif bold; color labels black; label %n%R; "
+			+ "color hbonds [0,110,230]; isosurface hueco cutoff 0.02 \"" + HUECO + "\"; color isosurface [240,130,20] translucent 0.25; draw eje {0 0 -45} {0 0 45} diameter 0.5 color [30,30,30]; "
 			+ estiloCorte() + "moveTo 0 {0 0 1} 0; zoom 580; " + guionNivel(nivel);
 	}
 	window.addEventListener("load", function () { fijarNivel(nivel); });
@@ -281,8 +298,8 @@
 </div>
 
 <section class="co-seccion" id="seccion">
-<h2>Sección transversal: de la Gly a la Ala</h2>
-<p class="co-esq-intro">Mueve el deslizador para recorrer la triple hélice desde el extremo N hasta el extremo C. El visor muestra, a lo largo del eje (punto negro), un corte de unos 8,6 Å de grosor: un triplete de cada cadena (carbonos de la cadena A<span class="co-cad" style="background:#5082e1"></span>, B<span class="co-cad" style="background:#3ca555"></span> y C<span class="co-cad" style="background:#d75f8c"></span>), con sus átomos de H y los puentes de hidrógeno entre cadenas (líneas azules). Al llegar a la <b>Ala</b>, las tres cadenas se separan y los puentes desaparecen.</p>
+<h2>Sección transversal: el hueco que deja la Ala</h2>
+<p class="co-esq-intro">Mueve el deslizador para recorrer la triple hélice desde el extremo N hasta el extremo C. En <b>Corte</b>, el visor muestra, a lo largo del eje (punto negro), un corte de unos 8,6 Å de grosor: un triplete de cada cadena (carbonos de la cadena A<span class="co-cad" style="background:#5082e1"></span>, B<span class="co-cad" style="background:#3ca555"></span> y C<span class="co-cad" style="background:#d75f8c"></span>), con sus átomos de H y los puentes de hidrógeno entre cadenas (líneas azules). La superficie <b>naranja</b> marca el <b>hueco</b> en el interior de la triple hélice. Con Gly, las tres cadenas se empaquetan sin dejar hueco; al llegar a la <b>Ala</b>, las cadenas se separan, se abre un hueco alrededor del eje y desaparecen los puentes. <b>Vista lateral</b> muestra la triple hélice de lado, con el corte elegido resaltado y el hueco a lo largo del eje.</p>
 <div class="co-sec-cuerpo">
 	<div>
 		<div class="co-visor2">
@@ -290,9 +307,10 @@
 		</div>
 		<div class="co-controles">
 			<input type="button" value="Recorrer" id="coRecorrer" onclick="recorrer()">
+			<input type="button" value="Corte" id="coVistaCorte" class="activo" onclick="vista(false)">
+			<input type="button" value="Vista lateral" id="coVistaLateral" onclick="vista(true)">
 			<input type="button" value="Bolas y varillas" id="coBolas" class="activo" onclick="representacion(true)">
 			<input type="button" value="Esferas" id="coEsferas" onclick="representacion(false)">
-			<input type="button" value="Vista a lo largo del eje" onclick="vistaEje()">
 		</div>
 	</div>
 	<div>
@@ -301,11 +319,11 @@
 		<div class="co-marcas"><span>extremo N</span><span class="ala" style="left:45.5%">Ala</span><span class="fin">extremo C</span></div>
 		<dl class="co-lectura">
 			<dt>Gly o Ala del corte</dt><dd id="coResiduos"></dd>
-			<dt>Radio medio (Cα–eje)</dt><dd id="coRadio"></dd>
+			<dt>Hueco en el interior</dt><dd id="coHueco"></dd>
 			<dt>Puentes de hidrógeno</dt><dd id="coPuentes"></dd>
 		</dl>
-		<svg class="co-perfil" id="coPerfil" viewBox="0 0 320 118" role="img" aria-label="Radio medio de la triple hélice a lo largo del eje" onclick="clicPerfil(event)"></svg>
-		<p class="nota">Radio medio de los Cα del corte respecto al eje de la triple hélice. Con Gly es de unos 3,0 Å; en la zona de la Ala (sombreada) sube hasta 4,0 Å y no queda ningún puente de hidrógeno entre cadenas (puntos naranjas). Pulsa sobre la gráfica para ir a ese corte.</p>
+		<svg class="co-perfil" id="coPerfil" viewBox="0 0 320 118" role="img" aria-label="Volumen del hueco interior a lo largo del eje" onclick="clicPerfil(event)"></svg>
+		<p class="nota">Volumen del hueco interior en cada corte. El hueco es el espacio libre a menos de 3,5 Å del eje en el que cabe una esfera de 0,8 Å de radio, calculado con los radios de van der Waals de todos los átomos, incluidos los H (se omiten huecos aislados de menos de 8 Å³). Con Gly es nulo; en la zona de la Ala (sombreada) llega a unos 75 Å³ y no queda ningún puente de hidrógeno entre cadenas (puntos naranjas). Pulsa sobre la gráfica para ir a ese corte.</p>
 	</div>
 </div>
 </section>

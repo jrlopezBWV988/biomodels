@@ -117,8 +117,9 @@
       ]
     },
     peptidos: {
-      paginas: ["EnlacePeptidico.htm"],
+      paginas: [],
       enlaces: [
+        { t: "Enlace Peptídico", href: "EnlacePeptidico.htm" },
         { t: "Ramachandran", href: "Ramachandran.htm" },
         { t: "Oligopéptidos", href: "oligopeptidos.htm" }
       ]

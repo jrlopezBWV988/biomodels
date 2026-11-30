@@ -354,7 +354,9 @@ table.rm-tabla th { background:#e8eef3; }
 		function cercano(p) {
 			if (proteina === "ninguna") return null;
 			var mejor = null, dmin = 6;
+			// con la glicina, la prolina o el triptófano en el visor, solo cuentan los puntos de ese residuo (los demás están atenuados)
 			RM_PROTEINAS[proteina].forEach(function (d) {
+				if (res !== "ala" && clase(d[2]) !== res) return;
 				var dd = Math.hypot(x(d[0]) - p[0], y(d[1]) - p[1]);
 				if (dd < dmin) { dmin = dd; mejor = d; }
 			});
@@ -446,7 +448,7 @@ table.rm-tabla th { background:#e8eef3; }
       <span><i class="rm-punto" style="background:#1f9d45"></i>glicina</span>
       <span><i class="rm-punto" style="background:#8e44ad"></i>prolina</span>
       <span><i class="rm-punto" style="background:#d4321c"></i>triptófano</span>
-      <span class="rm-nota">Pulsa o arrastra en el diagrama; pulsa un punto para ver ese residuo (la glicina, la prolina y el triptófano con su propio modelo; los demás, como alanina).</span>
+      <span class="rm-nota">Pulsa o arrastra en el diagrama; pulsa un punto para ver ese residuo (la glicina, la prolina y el triptófano con su propio modelo; los demás, como alanina). Con la glicina, la prolina o el triptófano elegidos, solo responden sus puntos.</span>
     </div>
   </div>
   <div class="rm-estado" id="rmEstado">Cargando el modelo…</div>
@@ -509,7 +511,7 @@ table.rm-tabla th { background:#e8eef3; }
   <p><b>Triptófano.</b> Tiene la cadena lateral más voluminosa, pero el anillo indol empieza en el Cγ, más allá del Cβ, y casi no choca con la cadena principal: su diagrama es parecido al de la alanina (en este cálculo, el 4,5 % totalmente permitido y el 20 % dentro del límite extremo, frente al 22 % de la alanina). Lo que pierde es una franja con φ cerca de −180°, donde el Cγ y el Cδ1 del anillo chocan con el O de la Ala 1. Ese choque depende de la orientación del anillo: el modelo usa χ1 = −70° y χ2 = 95°, la orientación de 8 de los 12 triptófanos de las dos proteínas. De los 12, 11 caen dentro de las regiones permitidas del triptófano.</p>
 
   <h2>5. Los residuos de proteínas reales</h2>
-  <p>Los botones «Mioglobina» y «Fab» añaden al diagrama los φ y ψ de todos los residuos de dos estructuras de alta resolución. Al pulsar un punto, el visor pone el residuo 2 en sus valores de φ y ψ: una glicina, una prolina o un triptófano, con su propio modelo, si el residuo lo es, y una alanina en los demás casos. Con la glicina, la prolina o el triptófano en el visor, los puntos de los demás residuos se atenúan.</p>
+  <p>Los botones «Mioglobina» y «Fab» añaden al diagrama los φ y ψ de todos los residuos de dos estructuras de alta resolución. Al pulsar un punto, el visor pone el residuo 2 en sus valores de φ y ψ: una glicina, una prolina o un triptófano, con su propio modelo, si el residuo lo es, y una alanina en los demás casos. Con la glicina, la prolina o el triptófano en el visor, los puntos de los demás residuos se atenúan y al pulsar sobre ellos el residuo no cambia: se mueve a ese punto del diagrama.</p>
   <ul>
     <li><b>Mioglobina</b> de cachalote (<a target="_blank" rel="noopener" href="https://doi.org/10.2210/pdb1A6M/pdb">PDB 1A6M</a>, 1,0 Å; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0006-3495(99)77056-6">Vojtěchovský y col., 1999</a>): una proteína casi toda en hélice α. De sus 149 residuos con φ y ψ, la gran mayoría forma una nube compacta en la región de la hélice α.</li>
     <li><b>Fab</b> del anticuerpo MS6-12 (<a target="_blank" rel="noopener" href="https://doi.org/10.2210/pdb1MJU/pdb">PDB 1MJU</a>, 1,22 Å; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(03)00902-1">Ruzheinikov y col., 2003</a>): sus cuatro dominios de inmunoglobulina son sándwiches de hojas β, y la mayoría de sus 424 residuos con φ y ψ caen en la región β.</li>

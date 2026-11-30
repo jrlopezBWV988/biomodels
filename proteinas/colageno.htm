@@ -173,18 +173,20 @@
 	var PUENTES_MODELO = [["3:A","34:B"],["6:A","37:B"],["9:A","40:B"],["12:A","43:B"],["18:A","49:B"],["21:A","52:B"],["24:A","55:B"],["27:A","58:B"],["36:B","64:C"],["39:B","67:C"],["42:B","70:C"],["51:B","79:C"],["54:B","82:C"],["57:B","85:C"],["60:B","88:C"],["63:C","1:A"],["66:C","4:A"],["69:C","7:A"],["72:C","10:A"],["78:C","16:A"],["81:C","19:A"],["84:C","22:A"],["87:C","25:A"]];
 	/* Hueco: espacio libre a menos de 3,5 Å del eje en el que cabe una esfera de 0,8 Å de radio (calculado con radios de van der Waals) */
 	var HUECO = "../pdb/colageno_hueco.cube.gz";
-	var NIVEL_ALA = 10, nivel = 4, bolas = true, lateral = false, recorrido = null;
+	var NIVEL_ALA = 10, nivel = 4, bolas = true, lateral = false, centro = false, recorrido = null;
+	var COLOR_HGLY = "[245,200,20]", COLOR_METILO = "[140,70,200]";
 	var COLOR_CADENA = "select carbon and :A; color [80,130,225]; select carbon and :B; color [60,165,85]; select carbon and :C; color [215,95,140]; ";
 	function estiloCorte() {
 		return "select *; color cpk; " + COLOR_CADENA + (bolas || lateral
 			? "select *; spacefill 22%; wireframe 0.16; select hydrogen; spacefill 15%; select " + METILO + "; spacefill 30%; wireframe 0.2; select *; hbonds 0.16; "
-			: "select *; spacefill on; wireframe off; hbonds off; ") + "select *; ";
+			: "select *; spacefill on; wireframe off; hbonds off; ")
+			+ (centro ? "select gly and (*.HA2 or *.HA3); spacefill on; color " + COLOR_HGLY + "; select " + METILO + "; spacefill on; color " + COLOR_METILO + "; " : "") + "select *; ";
 	}
 	function guionNivel(k) {
 		var n = NIVELES[k], lo = (n.z - 4.3).toFixed(2), hi = (n.z + 4.3).toFixed(2);
 		var corte = "within(group, *.CA and atomZ >= " + lo + " and atomZ < " + hi + ")";
-		if (lateral) return "draw eje off; center {0 0 " + n.z + "}; display *; select *; color translucent 0; select not " + corte + "; color translucent 0.8; select *; isosurface hueco slab none; ";
-		return "draw eje on; select *; color opaque; display " + corte + "; center {0 0 " + n.z + "}; isosurface hueco slab none; isosurface hueco slab z=" + hi + "; isosurface hueco slab -z=" + lo + "; ";
+		if (lateral) return "center {0 0 " + n.z + "}; display *; select *; color translucent 0; select not " + corte + "; color translucent 0.8; select *; isosurface hueco slab none; ";
+		return "select *; color opaque; display " + corte + "; center {0 0 " + n.z + "}; isosurface hueco slab none; isosurface hueco slab z=" + hi + "; isosurface hueco slab -z=" + lo + "; ";
 	}
 	function vistaCorte() {
 		return lateral ? "moveTo 0.5 {1 0 0} -90; zoom 260; " : "moveTo 0.5 {0 0 1} 0; zoom 580; ";
@@ -240,13 +242,18 @@
 		bolas = esBolas; marcarCorte();
 		Jmol.script(jmolApplet1, estiloCorte() + guionNivel(nivel));
 	}
+	function centroHelice() {
+		centro = !centro;
+		document.getElementById("coCentro").classList.toggle("activo", centro);
+		Jmol.script(jmolApplet1, estiloCorte() + guionNivel(nivel));
+	}
 	function vista(esLateral) {
 		lateral = esLateral; marcarCorte();
 		Jmol.script(jmolApplet1, estiloCorte() + guionNivel(nivel) + vistaCorte());
 	}
 	function inicioCorte() {
 		return "load " + EJE + "; background aliceblue; set perspectiveDepth false; " + PUENTES_MODELO.map(function (p) { return "connect (" + p[0] + ".H) (" + p[1] + ".O) hbond; "; }).join("")
-			+ "color hbonds [0,110,230]; isosurface hueco cutoff 0.02 \"" + HUECO + "\"; color isosurface [240,130,20] translucent 0.25; draw eje {0 0 -45} {0 0 45} diameter 0.5 color [30,30,30]; "
+			+ "color hbonds [0,110,230]; isosurface hueco cutoff 0.02 \"" + HUECO + "\"; color isosurface [240,130,20] translucent 0.25;"
 			+ estiloCorte() + "moveTo 0 {0 0 1} 0; zoom 580; " + guionNivel(nivel);
 	}
 	window.addEventListener("load", function () { fijarNivel(nivel); });
@@ -299,7 +306,7 @@
 
 <section class="co-seccion" id="seccion">
 <h2>Sección transversal: el hueco que deja la Ala</h2>
-<p class="co-esq-intro">Mueve el deslizador para recorrer la triple hélice desde el extremo N hasta el extremo C. En <b>Corte</b>, el visor muestra, a lo largo del eje (punto negro), un corte de unos 8,6 Å de grosor: un triplete de cada cadena (carbonos de la cadena A<span class="co-cad" style="background:#5082e1"></span>, B<span class="co-cad" style="background:#3ca555"></span> y C<span class="co-cad" style="background:#d75f8c"></span>), con sus átomos de H y los puentes de hidrógeno entre cadenas (líneas azules). La superficie <b>naranja</b> marca el <b>hueco</b> en el interior de la triple hélice. Con Gly, las tres cadenas se empaquetan sin dejar hueco; al llegar a la <b>Ala</b>, las cadenas se separan, se abre un hueco alrededor del eje y desaparecen los puentes. <b>Vista lateral</b> muestra la triple hélice de lado, con el corte elegido resaltado y el hueco a lo largo del eje.</p>
+<p class="co-esq-intro">Mueve el deslizador para recorrer la triple hélice desde el extremo N hasta el extremo C. En <b>Corte</b>, el visor muestra, a lo largo del eje, un corte de unos 8,6 Å de grosor: un triplete de cada cadena (carbonos de la cadena A<span class="co-cad" style="background:#5082e1"></span>, B<span class="co-cad" style="background:#3ca555"></span> y C<span class="co-cad" style="background:#d75f8c"></span>), con sus átomos de H y los puentes de hidrógeno entre cadenas (líneas azules). La superficie <b>naranja</b> marca el <b>hueco</b> en el interior de la triple hélice. Con Gly, las tres cadenas se empaquetan sin dejar hueco; al llegar a la <b>Ala</b>, las cadenas se separan, se abre un hueco alrededor del eje y desaparecen los puentes. El botón <b>H de Gly y CH₃ de Ala</b> representa como esferas los H del Cα de las Gly (amarillo<span class="co-cad" style="background:#f5c814"></span>) y los metilos de las Ala (violeta<span class="co-cad" style="background:#8c46c8"></span>), que ocupan el centro y marcan el eje de la triple hélice. <b>Vista lateral</b> muestra la triple hélice de lado, con el corte elegido resaltado y el hueco a lo largo del eje.</p>
 <div class="co-sec-cuerpo">
 	<div>
 		<div class="co-visor2">
@@ -311,6 +318,7 @@
 			<input type="button" value="Vista lateral" id="coVistaLateral" onclick="vista(true)">
 			<input type="button" value="Bolas y varillas" id="coBolas" class="activo" onclick="representacion(true)">
 			<input type="button" value="Esferas" id="coEsferas" onclick="representacion(false)">
+			<input type="button" value="H de Gly y CH₃ de Ala" id="coCentro" onclick="centroHelice()">
 		</div>
 	</div>
 	<div>

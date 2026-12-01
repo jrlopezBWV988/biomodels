@@ -7,10 +7,10 @@
 <script src="../js/marco.js?v=20261130"></script>
 
 <title>Hoja plegada beta en 3D: estructura secundaria | Atlas de estructuras</title>
-<meta name="description" content="Modelo 3D interactivo de la hoja plegada beta: horquilla antiparalela de la lisozima y apilamiento de hojas en la fibroína de la seda.">
+<meta name="description" content="Modelo 3D interactivo de la hoja plegada beta: horquilla antiparalela de la lisozima, hoja paralela de la proteína CheY y apilamiento de hojas en la fibroína de la seda.">
 <link rel="canonical" href="https://biomodels.es/proteinas/hojabeta.htm">
 <meta property="og:title" content="Hoja plegada beta en 3D: estructura secundaria">
-<meta property="og:description" content="Modelo 3D interactivo de la hoja plegada beta: horquilla antiparalela de la lisozima y apilamiento de hojas en la fibroína de la seda.">
+<meta property="og:description" content="Modelo 3D interactivo de la hoja plegada beta: horquilla antiparalela de la lisozima, hoja paralela de la proteína CheY y apilamiento de hojas en la fibroína de la seda.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/proteinas/hojabeta.htm">
 <meta property="og:locale" content="es_ES">
@@ -69,6 +69,8 @@
 			arriba: "(resno=43 or resno=45 or resno=51 or resno=53)",
 			// En la vista de canto se ocultan los H para que se distingan las cadenas laterales
 			ocultarH: true,
+			// Residuos resaltados en «Pares enfrentados»
+			pares: { naranja: "(resno=44 or resno=52)", magenta: "(resno=43 or resno=45 or resno=51 or resno=53)" },
 			abajo:  "(resno=42 or resno=44 or resno=46 or resno=50 or resno=52)",
 			// El fragmento lleva los extremos bloqueados (ACE, NME), que no se muestran; en su lugar, una línea de puntos
 			// sigue el recorrido real de la cadena de la lisozima (residuos 39–41 y 55–57 de 1HEL) para indicar que continúa
@@ -80,6 +82,30 @@
 				horquilla: { inicio: [1, 1], fin: [3, 1], finTexto: "&middot;&middot;&middot;&ndash;",
 					42: [1, 2], 43: [1, 3], 44: [1, 4], 45: [1, 5], 46: [1, 6], 47: [1, 7], 48: [2, 8],
 					49: [3, 7], 50: [3, 6], 51: [3, 5], 52: [3, 4], 53: [3, 3], 54: [3, 2] } }
+		},
+		paralela: {
+			fichero: "../pdb/hoja_paralela.pdb.gz?v=20261201",
+			centro: "{34.74 6.67 11.73}",
+			frontal: "{-0.0829 0.1681 -0.9823 138.51}", canto: "{0.2560 -0.7962 0.5482 142.43}", superior: "{-0.3113 -0.5490 -0.7757 157.43}",
+			zoom: 85,
+			// Cadenas laterales que salen por cada cara de la hoja (calculadas con los Cβ respecto al plano medio); Gly52 no tiene
+			arriba: "(resno=8 or resno=10 or resno=12 or resno=53 or resno=55 or resno=57)",
+			ocultarH: true,
+			abajo:  "(resno=7 or resno=9 or resno=11 or resno=54 or resno=56)",
+			// Residuos resaltados en «Puentes de Leu9»: Leu9 y los dos residuos de la otra cadena a los que se une
+			pares: { naranja: "(resno=9)", magenta: "(resno=53 or resno=55)" },
+			// Se quitan los puentes en los que interviene una cadena lateral (como el de Asp57 con el NH del extremo bloqueado)
+			extras: { puentes: "set bondmode OR; select not " + BB + "; hbonds off; set bondmode AND; select *", pares: "set bondmode OR; select not " + BB + "; hbonds off; set bondmode AND; select *" },
+			// Extremos bloqueados (ACE, NME) ocultos; las líneas de puntos siguen el recorrido real de CheY
+			// (residuos 4–6 y 13–15 de la cadena β1, 49–51 y 58–60 de la cadena β3 de 1JBE) para indicar que continúa
+			extraInicial: "hide group=ACE or group=NME; draw iniA0 width 0.25 {42.07 12.94 11.64} color [110,110,110]; draw iniA1 width 0.25 {42.06 13.19 11.21} color [110,110,110]; draw iniA2 width 0.25 {42.07 13.60 11.08} color [110,110,110]; draw iniA3 width 0.25 {42.09 14.10 11.09} color [110,110,110]; draw iniA4 width 0.25 {42.11 14.60 11.11} color [110,110,110]; draw iniA5 width 0.25 {42.33 14.89 10.91} color [110,110,110]; draw iniA6 width 0.25 {42.68 15.06 10.60} color [110,110,110]; draw iniA7 width 0.25 {43.02 15.23 10.28} color [110,110,110]; draw iniA8 width 0.25 {43.45 15.14 10.17} color [110,110,110]; draw iniA9 width 0.25 {43.91 14.94 10.14} color [110,110,110]; draw iniA10 width 0.25 {44.36 14.76 10.09} color [110,110,110]; draw iniA11 width 0.25 {44.65 14.87 9.70} color [110,110,110]; draw iniA12 width 0.25 {44.94 14.99 9.31} color [110,110,110]; draw iniA13 width 0.25 {45.23 15.10 8.92} color [110,110,110]; draw iniA14 width 0.25 {45.05 15.49 8.66} color [110,110,110]; draw iniA15 width 0.25 {44.87 15.87 8.39} color [110,110,110]; draw iniA16 width 0.25 {44.68 16.21 8.12} color [110,110,110]; draw iniA17 width 0.25 {44.41 16.15 7.70} color [110,110,110]; draw iniA18 width 0.25 {44.14 16.10 7.28} color [110,110,110]; draw iniA19 width 0.25 {43.91 16.25 6.95} color [110,110,110]; draw finA0 width 0.25 {31.30 -2.99 9.62} color [110,110,110]; draw finA1 width 0.25 {30.94 -3.34 9.57} color [110,110,110]; draw finA2 width 0.25 {30.89 -3.78 9.57} color [110,110,110]; draw finA3 width 0.25 {31.00 -4.27 9.60} color [110,110,110]; draw finA4 width 0.25 {31.10 -4.76 9.62} color [110,110,110]; draw finA5 width 0.25 {31.18 -5.03 9.28} color [110,110,110]; draw finA6 width 0.25 {31.26 -5.24 8.84} color [110,110,110]; draw finA7 width 0.25 {31.34 -5.45 8.39} color [110,110,110]; draw finA8 width 0.25 {31.40 -5.30 7.97} color [110,110,110]; draw finA9 width 0.25 {31.46 -5.00 7.57} color [110,110,110]; draw finA10 width 0.25 {31.52 -4.74 7.17} color [110,110,110]; draw finA11 width 0.25 {31.64 -4.89 6.71} color [110,110,110]; draw finA12 width 0.25 {31.77 -5.04 6.25} color [110,110,110]; draw finA13 width 0.25 {31.95 -5.14 5.85} color [110,110,110]; draw finA14 width 0.25 {32.38 -4.93 5.71} color [110,110,110]; draw finA15 width 0.25 {32.81 -4.71 5.58} color [110,110,110]; draw finA16 width 0.25 {33.24 -4.56 5.45} color [110,110,110]; draw finA17 width 0.25 {33.62 -4.87 5.36} color [110,110,110]; draw finA18 width 0.25 {34.00 -5.18 5.26} color [110,110,110]; draw finA19 width 0.25 {34.40 -5.27 5.14} color [110,110,110]; draw iniB0 width 0.25 {39.81 12.09 16.19} color [110,110,110]; draw iniB1 width 0.25 {39.96 11.96 16.65} color [110,110,110]; draw iniB2 width 0.25 {40.17 11.63 16.82} color [110,110,110]; draw iniB3 width 0.25 {40.39 11.18 16.85} color [110,110,110]; draw iniB4 width 0.25 {40.62 10.74 16.88} color [110,110,110]; draw iniB5 width 0.25 {40.91 10.56 17.13} color [110,110,110]; draw iniB6 width 0.25 {41.25 10.54 17.50} color [110,110,110]; draw iniB7 width 0.25 {41.58 10.52 17.87} color [110,110,110]; draw iniB8 width 0.25 {41.99 10.69 17.94} color [110,110,110]; draw iniB9 width 0.25 {42.43 10.93 17.89} color [110,110,110]; draw iniB10 width 0.25 {42.86 11.15 17.87} color [110,110,110]; draw iniB11 width 0.25 {43.18 11.14 18.25} color [110,110,110]; draw iniB12 width 0.25 {43.50 11.12 18.63} color [110,110,110]; draw iniB13 width 0.25 {43.81 11.10 19.02} color [110,110,110]; draw iniB14 width 0.25 {43.65 10.86 19.43} color [110,110,110]; draw iniB15 width 0.25 {43.49 10.63 19.84} color [110,110,110]; draw iniB16 width 0.25 {43.36 10.35 20.19} color [110,110,110]; draw iniB17 width 0.25 {43.41 9.86 20.27} color [110,110,110]; draw iniB18 width 0.25 {43.45 9.37 20.35} color [110,110,110]; draw iniB19 width 0.25 {43.41 9.05 20.63} color [110,110,110]; draw finB0 width 0.25 {25.56 2.37 11.09} color [110,110,110]; draw finB1 width 0.25 {25.09 2.44 10.96} color [110,110,110]; draw finB2 width 0.25 {24.67 2.43 11.12} color [110,110,110]; draw finB3 width 0.25 {24.29 2.37 11.43} color [110,110,110]; draw finB4 width 0.25 {23.90 2.31 11.74} color [110,110,110]; draw finB5 width 0.25 {23.77 1.94 11.93} color [110,110,110]; draw finB6 width 0.25 {23.72 1.47 12.09} color [110,110,110]; draw finB7 width 0.25 {23.67 0.99 12.24} color [110,110,110]; draw finB8 width 0.25 {23.71 0.60 12.04} color [110,110,110]; draw finB9 width 0.25 {23.80 0.25 11.70} color [110,110,110]; draw finB10 width 0.25 {23.87 -0.11 11.37} color [110,110,110]; draw finB11 width 0.25 {23.77 -0.60 11.45} color [110,110,110]; draw finB12 width 0.25 {23.67 -1.08 11.54} color [110,110,110]; draw finB13 width 0.25 {23.65 -1.53 11.61} color [110,110,110]; draw finB14 width 0.25 {24.07 -1.79 11.65} color [110,110,110]; draw finB15 width 0.25 {24.50 -2.06 11.68} color [110,110,110]; draw finB16 width 0.25 {24.90 -2.31 11.75} color [110,110,110]; draw finB17 width 0.25 {25.03 -2.46 12.21} color [110,110,110]; draw finB18 width 0.25 {25.17 -2.61 12.67} color [110,110,110]; draw finB19 width 0.25 {25.42 -2.81 12.97} color [110,110,110]; ",
+			secuencia: { residuos: [
+				["Lys", 7], ["Phe", 8], ["Leu", 9], ["Val", 10], ["Val", 11], ["Asp", 12],
+				["Gly", 52], ["Phe", 53], ["Val", 54], ["Ile", 55], ["Ser", 56], ["Asp", 57]],
+				// Dos filas, una por cadena; las dos van de izquierda a derecha (del extremo N al C)
+				horquilla: { extremos: [[1, 1, "&middot;&middot;&middot;&ndash;"], [1, 8, "&ndash;&middot;&middot;&middot;"], [2, 1, "&middot;&middot;&middot;&ndash;"], [2, 8, "&ndash;&middot;&middot;&middot;"]],
+					7: [1, 2], 8: [1, 3], 9: [1, 4], 10: [1, 5], 11: [1, 6], 12: [1, 7],
+					52: [2, 2], 53: [2, 3], 54: [2, 4], 55: [2, 5], 56: [2, 6], 57: [2, 7] } }
 		},
 		seda: {
 			fichero: "../pdb/2SLK.pdb.gz?v=20261118",
@@ -110,7 +136,7 @@
 		varillas:    { s: "select *; hbonds off; cartoons off; spacefill 23%; wireframe 0.15; color cpk", o: null, giro: true },
 		canto:       { s: function (m) { return "select *; hbonds off; cartoons off; spacefill off; wireframe 0.15; color cpk; select " + BB + "; color [160,160,160]; select " + m.arriba + " and not " + BB + " and not atomName='HA'; color [0,190,0]; wireframe 0.25; spacefill 25%; select " + m.abajo + " and not " + BB + "; color [210,0,210]; wireframe 0.25; spacefill 25%; select atomName='CA'; color [255,140,0]; spacefill 45%; select *; set showHydrogens " + !m.ocultarH; }, o: "canto", giro: false },
 		puentes:     { s: "select *; cartoons off; spacefill off; wireframe off; color cpk; select " + BB + "; wireframe 0.15; select *; calculate hbonds; hbonds 0.06; color hbonds [0,170,0]; select not " + BB + "; hbonds off; select *", o: "frontal", giro: false },
-		pares:       { s: "select *; cartoons off; spacefill off; wireframe off; color cpk; select " + BB + "; wireframe 0.15; select *; calculate hbonds; hbonds 0.06; color hbonds [0,170,0]; select not " + BB + "; hbonds off; select *; select (resno=44 or resno=52) and " + BB + "; wireframe 0.3; color [255,140,0]; select (resno=43 or resno=45 or resno=51 or resno=53) and " + BB + "; wireframe 0.3; color [200,0,200]; select *", o: "frontal", giro: false },
+		pares:       { s: function (m) { return "select *; cartoons off; spacefill off; wireframe off; color cpk; select " + BB + "; wireframe 0.15; select *; calculate hbonds; hbonds 0.06; color hbonds [0,170,0]; select not " + BB + "; hbonds off; select *; select " + m.pares.naranja + " and " + BB + "; wireframe 0.3; color [255,140,0]; select " + m.pares.magenta + " and " + BB + "; wireframe 0.3; color [200,0,200]; select *"; }, o: "frontal", giro: false },
 		caras:       { s: "select *; hbonds off; cartoons off; wireframe off; spacefill on; color [205,205,205]; select group=GLY and not " + BB + "; color [60,150,255]; select group=ALA and not " + BB + " and not atomName='HA'; color [255,140,0]; select group=ACE or group=NME; spacefill off; select *", o: "superior", giro: false },
 		hojas:       { s: "select *; hbonds off; cartoons off; wireframe off; spacefill on; select :A or :B or :C or :D or :E; color [70,110,230]; select :F or :G or :H or :I or :J; color [220,60,60]; select :K or :L or :M or :N or :O; color [230,180,0]; select group=ACE or group=NME; spacefill off; select *", o: "superior", giro: false },
 		convencional:{ s: "select *; wireframe off; hbonds off; spacefill off; cartoons on; color structure", o: "frontal", giro: true }
@@ -147,7 +173,9 @@
 	function pintarSecuencia() {
 		var s = modelos[actual].secuencia, c = document.getElementById("secuencia"), g = s.horquilla, h;
 		var pos = function (p) { return g ? ' style="grid-row:' + p[0] + ';grid-column:' + p[1] + '"' : ""; };
-		h = '<span class="extremo"' + (g ? pos(g.inicio) : "") + '>' + s.inicio + '</span>';
+		// Los extremos «···–» y «–···» van en las posiciones indicadas (una pareja por cadena) o al principio y al final
+		var ext = g && g.extremos ? g.extremos : null;
+		h = ext ? ext.map(function (e) { return '<span class="extremo"' + pos(e) + '>' + e[2] + '</span>'; }).join("") : '<span class="extremo"' + (g ? pos(g.inicio) : "") + '>' + s.inicio + '</span>';
 		if (s.residuos) s.residuos.forEach(function (r) {
 			h += '<button type="button"' + (g ? pos(g[r[1]]) : "") + ' onclick="residuo(\'resno=' + r[1] + '\', this)">' + r[0] + '<span class="num">' + r[1] + '</span></button>';
 		});
@@ -155,7 +183,7 @@
 			h += '<button type="button" onclick="residuo(\'group=' + r[1] + '\', this)">' + r[0] + '</button>';
 		});
 		c.className = g ? "secuencia horquilla" : "secuencia";
-		c.innerHTML = h + '<span class="extremo"' + (g ? pos(g.fin) : "") + '>' + (g ? g.finTexto : s.fin) + '</span>';
+		c.innerHTML = h + (ext ? "" : '<span class="extremo"' + (g ? pos(g.fin) : "") + '>' + (g ? g.finTexto : s.fin) + '</span>');
 	}
 	function imagenOriginal() {
 		girando = true;
@@ -198,7 +226,7 @@
 			<label for="modelo">Modelo:</label>
 			<select id="modelo" onchange="cambiarModelo(this.value)">
 				<option value="antiparalela" selected>Hoja beta antiparalela</option>
-				<option value="paralela" disabled>Hoja beta paralela (en preparaci&oacute;n)</option>
+				<option value="paralela">Hoja beta paralela</option>
 				<option value="seda">Fibro&iacute;na de la seda</option>
 			</select>
 		</div>
@@ -224,6 +252,30 @@
 				</tbody>
 			</table>
 			<p class="nota-medidas">Valores t&iacute;picos: <a href="https://doi.org/10.1073/pnas.39.4.253" target="_blank" rel="noopener">Pauling y Corey (1953)</a> para avance y distancias. Valores del modelo calculados sobre los C&alpha; de las cadenas 43&ndash;46 y 50&ndash;53. En las proteínas las cadenas β son cortas y están algo retorcidas, por lo que se apartan de los valores ideales.</p>
+		</div>
+
+		<div class="modelo" data-modelo="paralela" hidden>
+			<p>El modelo es un fragmento de la proteína CheY de <i>Escherichia coli</i>, que interviene en la quimiotaxis bacteriana (<a href="https://www.rcsb.org/structure/1JBE" target="_blank" rel="noopener">PDB 1JBE</a>), en el que dos cadenas β, la β1 (Lys7&ndash;Asp12) y la β3 (Gly52&ndash;Asp57), forman una <b>hoja paralela</b>. Para que dos cadenas vecinas avancen en el mismo sentido, la cadena polipeptídica tiene que volver desde el final de una al principio de la otra: en CheY lo hace por un tramo de unos 40 aminoácidos con la hélice α1, la cadena β2 (que se coloca al otro lado de la β1) y la hélice α2. Esta <b>conexión cruzada</b>, a menudo a través de una hélice α, es típica de las hojas paralelas. Las <b>líneas de puntos</b> de los extremos indican que la cadena de la proteína continúa por ambos lados.</p>
+			<p class="descripcion">La hoja plegada beta es una estructura secundaria de las proteínas en la que varios tramos de cadena polipeptídica casi totalmente extendidos (<b>cadenas β</b>) se disponen uno junto a otro. A diferencia de la hélice alfa, los puentes de hidrógeno se establecen entre el CO y el NH de cadenas <b>vecinas</b>, no dentro de la misma cadena. Las cadenas pueden avanzar en sentidos opuestos (hoja <b>antiparalela</b>) o en el mismo sentido (hoja <b>paralela</b>).</p>
+			<div class="vista"><button type="button" onclick="ver('puentes')">Puentes de hidr&oacute;geno</button>
+				<span>Esqueleto pept&iacute;dico en colores CPK; los puentes de hidr&oacute;geno entre el CO y el NH de cadenas vecinas aparecen como trazos verdes.</span></div>
+			<div class="vista"><button type="button" onclick="ver('pares')">Puentes de Leu9</button>
+				<span>Leu9 en <span class="muestra" style="background:#ff8c00"></span>naranja; Phe53 e Ile55, a los que se une, en <span class="muestra" style="background:#c800c8"></span>magenta.</span></div>
+			<p class="nota">En la hoja paralela los puentes de hidr&oacute;geno no se agrupan por pares: se reparten de forma regular a lo largo de las cadenas y est&aacute;n algo inclinados respecto a la perpendicular a ellas. Un residuo que forma puentes con la cadena vecina no se une al que tiene enfrentado, sino a los dos que lo flanquean: el NH de Leu9 se une al CO de Phe53, y el CO de Leu9 al NH de Ile55, a ambos lados de Val54, el residuo enfrentado. Lo mismo hace Val11 con Ile55 y Asp57, a ambos lados de Ser56. Los residuos intermedios de la β1 (Phe8, Val10) dirigen su NH y su CO hacia el otro lado, donde se unen a la cadena β2 de CheY, que no se muestra.</p>
+			<p><b>¿Por qué «plegada»?</b> La hoja no es plana: vista de canto tiene forma de <b>acordeón</b> o de papel plegado. Cada enlace peptídico es un plano rígido, y dos planos consecutivos se unen en un C&alpha; formando un ángulo. Así, los C&alpha; ocupan alternativamente las crestas y los valles de los <b>dobleces</b>. La cadena lateral de cada aminoácido sale de su C&alpha; casi perpendicular a la hoja y, como los dobleces alternan, las cadenas laterales también alternan: una <b>por encima</b> del plano, la siguiente <b>por debajo</b>, y así sucesivamente. En la hoja paralela la cadena está algo menos extendida que en la antiparalela: dos aminoácidos consecutivos quedan a unos 3,25&nbsp;&Aring; a lo largo de la cadena, en caras opuestas, y los que están en la misma cara se repiten cada 6,5&nbsp;&Aring;.</p>
+			<div class="vista"><button type="button" onclick="ver('canto')">Hoja plegada</button>
+				<span>Hoja vista de canto: esqueleto en gris, C&alpha; en <span class="muestra" style="background:#ff8c00"></span>naranja y cadenas laterales de una cara en <span class="muestra" style="background:#00be00"></span>verde y de la otra en <span class="muestra" style="background:#d200d2"></span>magenta.</span></div>
+			<p class="nota">El esqueleto dibuja un zigzag con un C&alpha; en cada doblez. En cada cadena β las cadenas laterales alternan arriba (Phe8, Val10, Asp12; Phe53, Ile55, Asp57) y abajo (Lys7, Leu9, Val11; Val54, Ser56); Gly52 no tiene cadena lateral. Tambi&eacute;n en la hoja paralela los residuos enfrentados de cadenas vecinas salen por la misma cara: Phe8 y Phe53 hacia arriba, Leu9 y Val54 hacia abajo. En CheY la hoja queda en el centro de la prote&iacute;na, cubierta por h&eacute;lices α en las dos caras, y por eso abundan en ambas los residuos hidr&oacute;fobos. Asp57 es el residuo que se fosforila cuando CheY se activa.</p>
+			<table class="medidas">
+				<thead><tr><th>Medida</th><th>Hoja &beta; paralela t&iacute;pica</th><th>Este modelo</th></tr></thead>
+				<tbody>
+					<tr><td>Sentido de las cadenas</td><td>el mismo</td><td>el mismo</td></tr>
+					<tr><td>Avance por amino&aacute;cido</td><td>3,25 &Aring;</td><td>3,2 &Aring;</td></tr>
+					<tr><td>Repetici&oacute;n (dos amino&aacute;cidos)</td><td>6,5 &Aring;</td><td>6,5 &Aring;</td></tr>
+					<tr><td>Distancia entre cadenas vecinas</td><td>4,8 &Aring;</td><td>4,8 &Aring;</td></tr>
+				</tbody>
+			</table>
+			<p class="nota-medidas">Valores t&iacute;picos: <a href="https://doi.org/10.1073/pnas.39.4.253" target="_blank" rel="noopener">Pauling y Corey (1953)</a> para avance y distancias. Valores del modelo calculados sobre los C&alpha; de las cadenas 8&ndash;11 y 53&ndash;56. Estructura de CheY: <a href="https://doi.org/10.1074/jbc.C100295200" target="_blank" rel="noopener">Simonovic y Volz (2001)</a>. En las proteínas las cadenas β son cortas y están algo retorcidas, por lo que se apartan de los valores ideales.</p>
 		</div>
 
 		<div class="modelo" data-modelo="seda" hidden>

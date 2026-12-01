@@ -130,6 +130,7 @@
         { t: "Mioglobina y Hemoglobina", href: "proteinas/MioHb.htm" },
         { t: "Estructura del grupo hemo", href: "proteinas/Hem.htm" },
         { t: "Unión del oxígeno al hemo", href: "proteinas/O2Hem.htm" },
+        { t: "Unión cooperativa del O₂", href: "proteinas/cooperatividad.htm" },
         { t: "Formas Tensa y Relajada: Puentes salinos", href: "proteinas/TyR.htm" },
         { t: "2,3 Bisfosfoglicerato", href: "proteinas/2.3.BPG.htm" }
       ]

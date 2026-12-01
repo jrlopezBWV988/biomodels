@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
+<script src="../js/marco.js?v=20261201"></script>
+
+<title>Unión cooperativa del O2 a la hemoglobina: curva interactiva | Atlas de estructuras</title>
+<meta name="description" content="Curvas interactivas de saturación por O2 de una proteína en forma R (alta afinidad), en forma T (baja afinidad) y de la hemoglobina, que pasa de T a R al unir O2: la curva sigmoidea de la unión cooperativa.">
+<link rel="canonical" href="https://biomodels.es/proteinas/cooperatividad.htm">
+<meta property="og:title" content="Unión cooperativa del O2 a la hemoglobina: curva interactiva">
+<meta property="og:description" content="Curvas interactivas de saturación por O2 de las formas R y T y de la hemoglobina: la curva sigmoidea de la unión cooperativa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/proteinas/cooperatividad.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.co-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.co-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+.co-fila { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:24px; max-width:1180px; margin:0 0 24px; align-items:start; }
+.co-grafica { background:#fff; border:1px solid #d5dde5; border-radius:8px; padding:8px; }
+.co-grafica svg { display:block; width:100%; height:auto; font-family:inherit; }
+.co-control { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:12px 4px 4px; }
+.co-control input[type="range"] { flex:1 1 260px; accent-color:#1f5f7a; }
+.co-control output { font-weight:700; min-width:118px; }
+.co-botones { display:flex; flex-wrap:wrap; gap:6px; margin:8px 4px 4px; }
+.co-botones input[type="button"] { margin:0 !important; }
+.co-botones input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.co-tarjetas { display:grid; gap:10px; margin:0 0 12px; }
+.co-tarjeta { border:1px solid #d5dde5; border-left:6px solid var(--c); background:#fff; border-radius:6px; padding:8px 12px; }
+.co-tarjeta[hidden] { display:none; }
+.co-tarjeta h2 { font-size:1rem; margin:0 0 4px; color:var(--c); }
+.co-tarjeta p { margin:2px 0; line-height:1.45; font-size:.95em; }
+.co-barra { height:12px; background:#edf1f4; border-radius:6px; overflow:hidden; margin:4px 0 2px; }
+.co-barra span { display:block; height:100%; background:var(--c); width:0; }
+.co-tr { display:flex; height:22px; border-radius:6px; overflow:hidden; margin:6px 0 2px; font-size:.8em; font-weight:700; color:#fff; }
+.co-tr span { display:flex; align-items:center; justify-content:center; white-space:nowrap; overflow:hidden; }
+.co-tr .t { background:#33389b; }
+.co-tr .r { background:#0b7a12; }
+.co-texto p { margin:0 0 10px; line-height:1.55; }
+.co-texto h2 { font-size:1.2rem; margin:16px 0 6px; color:var(--title); }
+.co-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.co-fijate ul { margin:6px 0 0; padding-left:20px; }
+.co-fijate li { margin:4px 0; line-height:1.5; }
+.co-nota { font-size:.88em; color:var(--muted); margin:0 0 12px; }
+@media (max-width:900px) { .co-fila { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<h1 class="co-titulo">La curva sigmoidea refleja la unión cooperativa del O<sub>2</sub></h1>
+<p class="co-lead">Cada curva muestra la fracción de sitios ocupados por O<sub>2</sub> (θ) frente a la presión parcial de O<sub>2</sub>. La <b style="color:#0b7a12">forma R</b> tiene alta afinidad, como la mioglobina; la <b style="color:#33389b">forma T</b>, baja afinidad. La <b style="color:#d81b1b">hemoglobina</b> está en equilibrio entre las dos: sin O<sub>2</sub> casi toda está en T, y cada O<sub>2</sub> que se une desplaza el equilibrio hacia R. Mueve el control y sigue las tres curvas a la vez.</p>
+
+<div class="co-fila">
+  <div>
+    <div class="co-grafica">
+      <svg id="coSvg" viewBox="0 0 640 450" role="img" aria-labelledby="coSvgT">
+        <title id="coSvgT">Curvas de saturación por O2 de las formas R y T y de la hemoglobina</title>
+      </svg>
+      <div class="co-control">
+        <label for="coP"><b>P<sub>O2</sub>:</b></label>
+        <input type="range" id="coP" min="0" max="100" step="0.5" value="0" oninput="coDibujar()">
+        <output id="coPval" for="coP">0 mmHg</output>
+      </div>
+      <div class="co-botones">
+        <input type="button" id="coPlay" value="▶ Recorrer" onclick="coRecorrer()">
+        <input type="button" value="Tejidos (25 mmHg)" onclick="coIr(25)">
+        <input type="button" value="Pulmones (100 mmHg)" onclick="coIr(100)">
+      </div>
+      <div class="co-botones" role="group" aria-label="Curvas visibles">
+        <input type="button" id="coVerR" class="activo" value="Forma R" onclick="coVer('R')">
+        <input type="button" id="coVerT" class="activo" value="Forma T" onclick="coVer('T')">
+        <input type="button" id="coVerH" class="activo" value="Hemoglobina" onclick="coVer('H')">
+      </div>
+    </div>
+  </div>
+
+  <div class="co-texto">
+    <div class="co-tarjetas">
+      <div class="co-tarjeta" id="coCR" style="--c:#0b7a12">
+        <h2>Forma R (alta afinidad)</h2>
+        <div class="co-barra"><span id="coBR"></span></div>
+        <p>θ = <b id="coThR">0,00</b>. Se satura con muy poco O<sub>2</sub>.</p>
+      </div>
+      <div class="co-tarjeta" id="coCT" style="--c:#33389b">
+        <h2>Forma T (baja afinidad)</h2>
+        <div class="co-barra"><span id="coBT"></span></div>
+        <p>θ = <b id="coThT">0,00</b>. Ni en los pulmones llega a la mitad.</p>
+      </div>
+      <div class="co-tarjeta" id="coCH" style="--c:#d81b1b">
+        <h2>Hemoglobina: transición T → R</h2>
+        <div class="co-barra"><span id="coBH"></span></div>
+        <p>θ = <b id="coThH">0,00</b></p>
+        <div class="co-tr" aria-hidden="true"><span class="t" id="coFT">T</span><span class="r" id="coFR">R</span></div>
+        <p>Moléculas en forma T: <b id="coPT">100 %</b>; en forma R: <b id="coPR">0 %</b>.</p>
+      </div>
+    </div>
+    <div class="co-fijate"><strong>Fíjate en…</strong>
+      <ul>
+        <li>que a P<sub>O2</sub> bajas la curva roja sigue a la azul: casi toda la hemoglobina está en forma T;</li>
+        <li>que al subir la P<sub>O2</sub> la curva roja se separa de la azul y se acerca a la verde: el equilibrio pasa de T a R, y la curva toma forma de S;</li>
+        <li>con «Tejidos» y «Pulmones», cuánto O<sub>2</sub> cede cada curva entre los dos: la forma R casi nada (lo retiene), la forma T poco (no se carga), y la hemoglobina alrededor de la mitad de su carga.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="co-texto" style="max-width:1180px">
+  <h2>Por qué la curva es sigmoidea</h2>
+  <p>La hemoglobina es una proteína <b>alostérica</b>: sus cuatro cadenas cambian de forma a la vez. Sin O<sub>2</sub>, la forma T es mucho más estable, y la hemoglobina une el primer O<sub>2</sub> con la baja afinidad de la forma T. Pero la forma R une mejor el O<sub>2</sub>, de modo que cada O<sub>2</sub> unido estabiliza R frente a T. Cuando la molécula pasa a R, los sitios que quedan libres tienen alta afinidad. Por eso la afinidad <b>aumenta</b> a medida que se une el O<sub>2</sub>: es la <b>unión cooperativa</b>.</p>
+  <p>El resultado es una curva que pasa de la azul a la verde justo en el intervalo de presiones que hay entre los tejidos y los pulmones. Una proteína que se quedara siempre en R, como la mioglobina, se cargaría en los pulmones pero no soltaría el O<sub>2</sub> en los tejidos; una que se quedara siempre en T apenas se cargaría.</p>
+  <p class="co-nota">Curvas ilustrativas calculadas con el modelo concertado de <a href="https://doi.org/10.1016/S0022-2836(65)80285-6">Monod, Wyman y Changeux (J. Mol. Biol. 12:88-118, 1965)</a> para cuatro sitios: P<sub>50</sub> de 0,5 mmHg en la forma R y de 120 mmHg en la forma T, y una constante de equilibrio T/R sin O<sub>2</sub> ajustada para que la hemoglobina tenga una P<sub>50</sub> de 26 mmHg (coeficiente de Hill ≈ 2,9). Las bandas de tejidos y pulmones son orientativas.</p>
+</div>
+
+<script>
+(function () {
+  var PR = 0.5, PT = 120, C = PR / PT, P50H = 26, L;
+  function thR(p) { return p / (p + PR); }
+  function thT(p) { return p / (p + PT); }
+  function mwc(p, l) {
+    var a = p / PR, r = Math.pow(1 + a, 3), t = Math.pow(1 + C * a, 3);
+    return { th: (a * r + l * C * a * t) / ((1 + a) * r + l * (1 + C * a) * t),
+             fR: (1 + a) * r / ((1 + a) * r + l * (1 + C * a) * t) };
+  }
+  // Ajusta L para que la P50 de la hemoglobina sea P50H (bisección en escala logarítmica)
+  var lo = 0, hi = 12;
+  for (var i = 0; i < 80; i++) { var m = (lo + hi) / 2; if (mwc(P50H, Math.pow(10, m)).th > 0.5) lo = m; else hi = m; }
+  L = Math.pow(10, (lo + hi) / 2);
+  function thH(p) { return mwc(p, L).th; }
+
+  var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('coSvg');
+  var X0 = 70, X1 = 600, Y0 = 380, Y1 = 50;
+  function x(p) { return X0 + (X1 - X0) * p / 100; }
+  function y(t) { return Y0 - (Y0 - Y1) * t; }
+  function el(n, at, txt) {
+    var e = document.createElementNS(NS, n);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt != null) e.textContent = txt;
+    svg.appendChild(e); return e;
+  }
+  // Bandas de tejidos y pulmones
+  el('rect', { x: x(17), y: Y1, width: x(30) - x(17), height: Y0 - Y1, fill: '#fdd27a', opacity: .75 });
+  el('rect', { x: x(86), y: Y1, width: x(100) - x(86), height: Y0 - Y1, fill: '#fdd27a', opacity: .75 });
+  el('text', { x: (x(17) + x(30)) / 2, y: Y1 - 8, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#333' }, 'Tejidos');
+  el('text', { x: (x(86) + x(100)) / 2, y: Y1 - 8, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#333' }, 'Pulmones');
+  // Ejes
+  el('line', { x1: X0, y1: Y0, x2: X1, y2: Y0, stroke: '#222', 'stroke-width': 1.5 });
+  el('line', { x1: X0, y1: Y0, x2: X0, y2: Y1, stroke: '#222', 'stroke-width': 1.5 });
+  [0, 20, 40, 60, 80, 100].forEach(function (p) {
+    el('line', { x1: x(p), y1: Y0, x2: x(p), y2: Y0 + 6, stroke: '#222' });
+    el('text', { x: x(p), y: Y0 + 22, 'text-anchor': 'middle', 'font-size': 14, fill: '#222' }, p);
+  });
+  [0, 0.25, 0.5, 0.75, 1].forEach(function (t) {
+    el('line', { x1: X0 - 6, y1: y(t), x2: X0, y2: y(t), stroke: '#222' });
+    if (t > 0 && t < 1) el('line', { x1: X0, y1: y(t), x2: X1, y2: y(t), stroke: '#000', 'stroke-opacity': .07 });
+    if (t * 4 % 2 === 0) el('text', { x: X0 - 10, y: y(t) + 5, 'text-anchor': 'end', 'font-size': 14, fill: '#222' }, t.toFixed(1).replace('.', ','));
+  });
+  el('text', { x: (X0 + X1) / 2, y: Y0 + 50, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#222' }, 'PO₂ (mmHg)');
+  el('text', { x: 22, y: y(0.5) + 6, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#222' }, 'θ');
+
+  var cur = { R: { f: thR, c: '#0b7a12' }, T: { f: thT, c: '#33389b' }, H: { f: thH, c: '#d81b1b' } };
+  // Cursor vertical
+  var cursor = el('line', { x1: X0, y1: Y0, x2: X0, y2: Y1, stroke: '#555', 'stroke-dasharray': '4 4', 'stroke-width': 1.2 });
+  Object.keys(cur).forEach(function (k) {
+    var o = cur[k], d = '', p;
+    for (var i = 0; i <= 400; i++) { p = 100 * Math.pow(i / 400, 1.6); d += (i ? 'L' : 'M') + x(p).toFixed(2) + ',' + y(o.f(p)).toFixed(2); }
+    o.g = document.createElementNS(NS, 'g'); svg.appendChild(o.g);
+    o.trazo = document.createElementNS(NS, 'path');
+    o.trazo.setAttribute('d', d); o.trazo.setAttribute('fill', 'none'); o.trazo.setAttribute('stroke', o.c);
+    o.trazo.setAttribute('stroke-width', 3.5); o.trazo.setAttribute('stroke-opacity', .28); o.g.appendChild(o.trazo);
+    o.recorrido = document.createElementNS(NS, 'path');
+    o.recorrido.setAttribute('fill', 'none'); o.recorrido.setAttribute('stroke', o.c); o.recorrido.setAttribute('stroke-width', 4);
+    o.recorrido.setAttribute('stroke-linecap', 'round'); o.g.appendChild(o.recorrido);
+    o.guia = document.createElementNS(NS, 'line');
+    o.guia.setAttribute('stroke', o.c); o.guia.setAttribute('stroke-dasharray', '3 3'); o.guia.setAttribute('stroke-width', 1.2); o.g.appendChild(o.guia);
+    o.punto = document.createElementNS(NS, 'circle');
+    o.punto.setAttribute('r', 7.5); o.punto.setAttribute('fill', o.c); o.punto.setAttribute('stroke', '#fff'); o.punto.setAttribute('stroke-width', 2); o.g.appendChild(o.punto);
+  });
+  el('text', { x: x(3), y: Y1 - 30, 'font-size': 16, 'font-weight': 700, fill: '#0b7a12' }, 'Forma R (alta afinidad)');
+  el('text', { x: x(52), y: y(0.22), 'font-size': 16, 'font-weight': 700, fill: '#33389b' }, 'Forma T (baja afinidad)');
+  el('text', { x: x(44), y: y(0.86), 'font-size': 16, 'font-weight': 700, fill: '#d81b1b' }, 'Hemoglobina');
+
+  function fmt(v, n) { return v.toFixed(n).replace('.', ','); }
+  window.coDibujar = function () {
+    var p = parseFloat(document.getElementById('coP').value);
+    document.getElementById('coPval').textContent = fmt(p, p % 1 ? 1 : 0) + ' mmHg';
+    cursor.setAttribute('x1', x(p)); cursor.setAttribute('x2', x(p));
+    Object.keys(cur).forEach(function (k) {
+      var o = cur[k], d = '', n = 200, q, t = o.f(p);
+      for (var i = 0; i <= n; i++) { q = p * Math.pow(i / n, 1.6); d += (i ? 'L' : 'M') + x(q).toFixed(2) + ',' + y(o.f(q)).toFixed(2); }
+      o.recorrido.setAttribute('d', d);
+      o.punto.setAttribute('cx', x(p)); o.punto.setAttribute('cy', y(t));
+      o.guia.setAttribute('x1', X0); o.guia.setAttribute('x2', x(p)); o.guia.setAttribute('y1', y(t)); o.guia.setAttribute('y2', y(t));
+      document.getElementById('coTh' + k).textContent = fmt(t, 2);
+      document.getElementById('coB' + k).style.width = (100 * t) + '%';
+    });
+    var fR = mwc(p, L).fR, pr = Math.round(100 * fR);
+    document.getElementById('coFT').style.width = (100 - 100 * fR) + '%';
+    document.getElementById('coFR').style.width = (100 * fR) + '%';
+    document.getElementById('coPT').textContent = (100 - pr) + ' %';
+    document.getElementById('coPR').textContent = pr + ' %';
+  };
+  window.coVer = function (k) {
+    var o = cur[k], b = document.getElementById('coVer' + k), on = !b.classList.contains('activo');
+    b.classList.toggle('activo', on);
+    o.g.style.display = on ? '' : 'none';
+    document.getElementById('coC' + k).hidden = !on;
+  };
+  var anim = null;
+  function parar() { if (anim) { cancelAnimationFrame(anim); anim = null; } document.getElementById('coPlay').value = '▶ Recorrer'; }
+  function mover(dest) {
+    var s = document.getElementById('coP'), p0 = parseFloat(s.value), t0 = null, dur = 400 + 40 * Math.abs(dest - p0);
+    parar();
+    function paso(ts) {
+      if (t0 === null) t0 = ts;
+      var f = Math.min(1, (ts - t0) / dur);
+      s.value = p0 + (dest - p0) * f; coDibujar();
+      if (f < 1) anim = requestAnimationFrame(paso); else parar();
+    }
+    document.getElementById('coPlay').value = '❚❚ Pausa';
+    anim = requestAnimationFrame(paso);
+  }
+  window.coIr = function (p) { mover(p); };
+  window.coRecorrer = function () {
+    if (anim) { parar(); return; }
+    var s = document.getElementById('coP');
+    if (parseFloat(s.value) >= 100) { s.value = 0; coDibujar(); }
+    mover(100);
+  };
+  coDibujar();
+})();
+</script>
+
+<p class="descripcion-pagina">Curvas interactivas de saturación por O2 de una proteína en forma R (alta afinidad), en forma T (baja afinidad) y de la hemoglobina, con un control de la presión parcial de O2 que recorre las tres a la vez y muestra la proporción de moléculas en forma T y R: la curva sigmoidea de la unión cooperativa.</p>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
+<script src="../js/marco.js?v=20261130"></script>
+
+<title>Visita guiada · Capítulo 3: arquitectura de las proteínas | Atlas de estructuras</title>
+<meta name="description" content="Cuarto capítulo de la visita guiada: el enlace peptídico, los ángulos φ y ψ y el diagrama de Ramachandran, la hélice α, la hoja β, los giros β, los puentes disulfuro y las estructuras terciaria y cuaternaria, con modelos JSmol y un test de comprobación.">
+<link rel="canonical" href="https://biomodels.es/visita/capitulo3.htm">
+<meta property="og:title" content="Visita guiada · Capítulo 3: arquitectura de las proteínas">
+<meta property="og:description" content="El enlace peptídico, los ángulos φ y ψ y el diagrama de Ramachandran, la hélice α, la hoja β, los giros β, los puentes disulfuro y las estructuras terciaria y cuaternaria, con modelos JSmol y un test de comprobación.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/visita/capitulo3.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="../jsmol/JSmol.min.js?v=20261113"></script>
+<link rel="stylesheet" href="capitulo.css?v=20261128.1">
+<script src="capitulo.js?v=20261125.3"></script>
+<script>
+// ---------------------------------------------------------------
+// Modelos del test: los mismos ficheros de las páginas del índice.
+// Cadena principal: N, Cα, C, O y el H del enlace peptídico.
+// ---------------------------------------------------------------
+var BB = "(atomName='N' or atomName='CA' or atomName='C' or atomName='O' or atomName='H')";
+var TEST_ESTILO = 'set antialiasDisplay true; select *; colour cpk; '
+  + 'font labels 15 sans bold; colour labels [x134e69]; set labelOffset 8 8; set labelFront true; ';
+// Puentes de hidrógeno solo entre átomos de la cadena principal, en verde como en las páginas
+var PUENTES = 'select *; calculate hbonds; hbonds 0.06; colour hbonds [0,170,0]; '
+  + 'set bondmode OR; select not ' + BB + '; hbonds off; set bondmode AND; ';
+var TEST_MODELOS = {
+  // Hélice de la página «Hélice alfa», solo la cadena principal, con el eje en vertical
+  T5: 'load ../pdb/alfa.pdb.gz?v=20261118v; ' + TEST_ESTILO
+      + 'spacefill off; wireframe off; select ' + BB + '; wireframe 0.15; spacefill 18%; ' + PUENTES
+      + 'select none; reset; center {0 0 0}; zoom 115;',
+  // Hoja paralela de CheY (1JBE), vista de frente como en la página «Hoja beta»;
+  // se marcan los extremos N y C de las dos cadenas
+  T6: 'load ../pdb/hoja_paralela.pdb.gz?v=20261201; ' + TEST_ESTILO
+      + 'spacefill off; wireframe off; select ' + BB + ' and not (group=ACE or group=NME); wireframe 0.15; spacefill 18%; ' + PUENTES
+      + 'hide group=ACE or group=NME; '
+      + 'select (resno=7 or resno=52) and atomName="CA"; label "N"; select (resno=12 or resno=57) and atomName="CA"; label "C"; '
+      + 'select none; reset; center {34.74 6.67 11.73}; moveto 0 {-0.0829 0.1681 -0.9823 138.51} 100;',
+  // Giro β de tipo II de la lisozima (Thr69–Ser72, modelo 2 de giros_beta), con el residuo i+2 resaltado
+  T7: 'load ../pdb/giros_beta.pdb.gz?v=20261201; ' + TEST_ESTILO
+      + 'frame 2; display modelindex=1 and not (group=ACE or group=NME); '
+      + 'spacefill 20%; wireframe 0.15; ' + PUENTES
+      + 'select modelindex=1 and resno=71; halos on; colour halos [255,140,0]; '
+      + 'select modelindex=1 and resno=69 and atomName="CA"; set labelOffset -22 4; label "i"; set labelOffset 8 8; '
+      + 'select modelindex=1 and resno=70 and atomName="CA"; label "i+1"; '
+      + 'select modelindex=1 and resno=71 and atomName="CA"; label "i+2"; '
+      + 'select modelindex=1 and resno=72 and atomName="CA"; label "i+3"; '
+      + 'select none; reset; center {0 0 0}; zoom 125;',
+  // Oxitocina de la página «Oligopéptidos», en bolas y varillas
+  T8: 'load ../pdb/oligopeptidos/Oxitocina.mol; ' + TEST_ESTILO
+      + 'spacefill 22%; wireframe 0.15; select none; reset; center {*}; zoom 85;'
+};
+// Jmol.getAppletHtml(id) deja el visor en window[id]
+function testVista(id) { Jmol.script(window[id], TEST_MODELOS[id]); }
+
+$(document).ready(function () {
+  for (var id in TEST_MODELOS) $('#JmolDiv_' + id).html(Jmol.getAppletHtml(id, JmolInfo));
+  setTimeout(function () { for (var id in TEST_MODELOS) testVista(id); }, 300);
+});
+</script>
+</head>
+<body>
+<main class="vc">
+  <p class="vc-migas"><a href="./">Visita guiada</a> › Capítulo 3</p>
+  <h1>Capítulo 3. Arquitectura de las proteínas</h1>
+  <p class="vc-entradilla">Una proteína es una cadena de aminoácidos unidos por enlaces peptídicos que se pliega en una forma tridimensional precisa. Este capítulo sigue ese plegamiento paso a paso: un enlace rígido, dos ángulos que pueden girar en cada residuo, las estructuras regulares que esos giros permiten (la hélice α y la hoja β), los giros que las conectan y, por último, la forma completa de una cadena y la asociación de varias. Es la idea del capítulo 1 aplicada a una molécula grande: la cadena cambia de forma girando enlaces sencillos, y las interacciones no covalentes eligen una de esas formas.</p>
+
+  <section class="vc-objetivos" aria-labelledby="obj-titulo">
+    <h2 id="obj-titulo">Al terminar este capítulo deberías saber</h2>
+    <ul>
+      <li>Explicar por qué el enlace peptídico es plano y casi siempre trans, y qué ángulos de la cadena principal pueden girar.</li>
+      <li>Leer un diagrama de Ramachandran: situar en él la hélice α y la hoja β, y explicar por qué la glicina y la prolina son excepciones.</li>
+      <li>Describir los puentes de hidrógeno de la hélice α y de las hojas β paralela y antiparalela.</li>
+      <li>Reconocer un giro β y un puente disulfuro, y explicar qué papel tienen en el plegamiento.</li>
+      <li>Distinguir las estructuras primaria, secundaria, terciaria y cuaternaria en una proteína real.</li>
+    </ul>
+  </section>
+
+  <p class="vc-texto">Todas las paradas de este capítulo están en páginas del índice. Al abrirlas verás arriba una barra para volver aquí. Lee primero lo que hay que observar en cada una; después, en la página, usa los botones que se citan.</p>
+
+  <!-- Parada 1 -->
+  <section class="vc-parada" id="p1" aria-labelledby="p1-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">1</span><h2 id="p1-titulo">El enlace peptídico: un plano rígido entre dos giros</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>El enlace peptídico une el carboxilo de un aminoácido con el amino del siguiente, con pérdida de una molécula de agua. Es un híbrido de dos formas de resonancia, así que el enlace C–N tiene <b>carácter parcial de doble enlace</b>: es más corto que un C–N sencillo y, como el doble enlace del 2-buteno del capítulo 1, no gira. Los seis átomos Cα, C, O, N, H y Cα quedan en un mismo plano, el <b>plano peptídico</b>.</p>
+        <p>Por eso la cadena principal es una sucesión de planos rígidos unidos por los carbonos α. Cada residuo solo puede girar alrededor de los dos enlaces sencillos de su Cα: el ángulo <b>φ</b> (N–Cα) y el ángulo <b>ψ</b> (Cα–C). Dos ángulos por residuo bastan para describir toda la conformación de la cadena principal.</p>
+        <a class="vc-ir" href="../EnlacePeptidico.htm?visita=3.1">Abrir «Enlace peptídico» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en «2. Plano peptídico», la longitud del enlace C–N peptídico (1,33 Å) frente a la del N–Cα (1,46 Å), y cómo cambia al pasar de «Forma 1: C=O» a «Forma 2: C=N⁺»;</li>
+          <li>que el enlace es <b>trans</b>: los dos Cα quedan a lados opuestos del enlace C–N; la excepción son los enlaces que preceden a una prolina, que pueden ser cis;</li>
+          <li>en «3. Ángulos φ y ψ», que al mover los deslizadores cada plano gira entero, como un bloque;</li>
+          <li>con «Mirar por N→Cα (φ)» y «Mirar por Cα→C (ψ)», cómo se mide cada ángulo en una proyección de Newman, y su signo;</li>
+          <li>con «Extendida», «Hélice α» y «Hoja β», que cambiar solo φ y ψ basta para pasar de una estructura a otra.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 2 -->
+  <section class="vc-parada" id="p2" aria-labelledby="p2-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">2</span><h2 id="p2-titulo">El diagrama de Ramachandran: qué ángulos son posibles</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>No todas las combinaciones de φ y ψ son posibles: muchas acercan demasiado los átomos de dos planos vecinos o de la cadena lateral. El <b>diagrama de Ramachandran</b> representa cada residuo como un punto (φ, ψ) y marca las regiones permitidas, calculadas tratando los átomos como esferas rígidas.</p>
+        <p>Las dos grandes regiones permitidas están en la mitad izquierda (φ negativo): arriba, la de las cadenas extendidas (hojas β y poliprolina II); abajo, la de la hélice α. La mitad derecha está casi vacía, porque el Cβ choca con el plano peptídico anterior. Dos aminoácidos se salen de la regla: la <b>glicina</b>, sin Cβ, puede ocupar también la mitad derecha, y la <b>prolina</b>, con su anillo cerrado sobre el N, tiene φ casi fijo.</p>
+        <a class="vc-ir" href="../Ramachandran.htm?visita=3.2">Abrir «Ramachandran» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>al arrastrar el punto hacia la mitad derecha del diagrama, la línea discontinua del choque entre el Cβ de la Ala 2 y el C o el O de la Ala 1;</li>
+          <li>con «Hélice α», «Hoja β antiparalela» y «Hoja β paralela», dónde cae cada estructura en el diagrama;</li>
+          <li>con «Glicina» en el desplegable, que gran parte de la mitad derecha pasa a estar permitida; con «Prolina», que φ no sale de la franja entre −94° y −26°;</li>
+          <li>con «Mioglobina» y luego «Fab», cómo la nube de puntos de una proteína real se desplaza de la región α a la región β;</li>
+          <li>que las glicinas del Fab caen a menudo en la mitad derecha: las volverás a ver en los giros β de la parada 5.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 3 -->
+  <section class="vc-parada" id="p3" aria-labelledby="p3-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">3</span><h2 id="p3-titulo">La hélice α: puentes de hidrógeno dentro de la misma cadena</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Si todos los residuos de un tramo toman φ ≈ −57° y ψ ≈ −47°, la cadena se enrolla en una <b>hélice dextrorsa</b> de 3,6 residuos por vuelta y 5,4 Å de paso. Cada C=O de la cadena principal recibe un puente de hidrógeno del N–H del residuo situado <b>cuatro posiciones más adelante</b> (n → n+4). Así, todos los grupos polares de la cadena principal quedan unidos entre sí, y los puentes son casi paralelos al eje.</p>
+        <p>Las cadenas laterales apuntan hacia fuera, lejos del eje. Una hélice puede tener una cara apolar y otra polar: la primera queda contra el interior de la proteína, como en las ocho hélices de la mioglobina, y la segunda, hacia el agua.</p>
+        <a class="vc-ir" href="../proteinas/helicealfa.htm?visita=3.3">Abrir «Hélice alfa» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Puentes de hidrógeno», que cada puente une el CO de un residuo con el NH del que está cuatro posiciones más adelante; el esquema de debajo lo muestra paso a paso, de n a n+4;</li>
+          <li>con «Vista superior», que las cadenas laterales salen hacia fuera y dejan el centro de la hélice ocupado por la cadena principal;</li>
+          <li>con «Avance de tornillo», qué significa que una hélice sea dextrorsa;</li>
+          <li>la tabla: los valores del modelo (3,59 residuos por vuelta, 1,53 Å por residuo) coinciden con los de una hélice α típica.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 4 -->
+  <section class="vc-parada" id="p4" aria-labelledby="p4-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">4</span><h2 id="p4-titulo">La hoja β: puentes de hidrógeno entre cadenas vecinas</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Con φ y ψ en la región de arriba a la izquierda del diagrama, la cadena queda casi totalmente extendida: es una <b>cadena β</b>. Varias cadenas β se colocan una junto a otra y forman una <b>hoja β</b>, en la que los puentes de hidrógeno unen el C=O y el N–H de cadenas vecinas, no de la misma cadena. Las cadenas pueden avanzar en sentidos opuestos (hoja <b>antiparalela</b>) o en el mismo sentido (hoja <b>paralela</b>).</p>
+        <p>La hoja no es plana, sino <b>plegada</b>: cada plano peptídico forma un ángulo con el siguiente en el Cα, y las cadenas laterales salen alternativamente por una cara y por la otra. Los dos modelos del desplegable son fragmentos de proteínas reales: una horquilla de la lisozima (antiparalela) y dos cadenas de CheY (paralela).</p>
+        <a class="vc-ir" href="../proteinas/hojabeta.htm?visita=3.4">Abrir «Hoja beta» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en la hoja antiparalela, con «Pares enfrentados», que los puentes de hidrógeno son casi lineales y se agrupan por pares;</li>
+          <li>con «Hoja beta paralela» en el desplegable y «Puentes de Leu9», que en la hoja paralela los puentes están inclinados y cada residuo se une a los dos que flanquean al que tiene enfrente;</li>
+          <li>con «Hoja plegada», el zigzag de la cadena vista de canto y las cadenas laterales alternando arriba y abajo;</li>
+          <li>en la hoja paralela, que la cadena tiene que volver desde el final de una cadena β al principio de la otra: en CheY lo hace por un tramo de unos 40 residuos con dos hélices α.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 5 -->
+  <section class="vc-parada" id="p5" aria-labelledby="p5-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">5</span><h2 id="p5-titulo">Los giros β: la cadena da la vuelta</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Para que una proteína globular sea compacta, la cadena tiene que cambiar de dirección muchas veces. El cambio más brusco es el <b>giro β</b>: cuatro residuos, de i a i+3, en los que la cadena da una vuelta de casi 180°, con un puente de hidrógeno entre el C=O de i y el N–H de i+3. Los giros β son frecuentes en la superficie de las proteínas y unen las dos cadenas de las horquillas β.</p>
+        <p>Los tipos de giro se distinguen por los ángulos φ y ψ de los dos residuos centrales. Aquí reaparece el diagrama de Ramachandran: los giros que necesitan φ positivo en un residuo suelen llevar ahí una glicina. Está en la misma página de la parada anterior: elige «Giros beta» en el desplegable de modelos.</p>
+        <a class="vc-ir" href="../proteinas/hojabeta.htm?visita=3.5">Abrir «Hoja beta» y elegir «Giros beta» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Tipo I», que es el mismo giro que cierra la horquilla de la hoja antiparalela;</li>
+          <li>con «Tipo II», la glicina en i+2 (Gly71): ese residuo tiene φ positivo; en i+1 está la prolina (Pro70);</li>
+          <li>con «Tipos I y II», que el plano peptídico central está girado unos 180° y su O apunta en sentidos opuestos;</li>
+          <li>con «Tipos I y I′», que son imágenes especulares: los ángulos φ y ψ de los residuos centrales cambian de signo;</li>
+          <li>la tabla de frecuencias: el tipo I es casi tres veces más frecuente que el II.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 6 -->
+  <section class="vc-parada" id="p6" aria-labelledby="p6-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">6</span><h2 id="p6-titulo">Oligopéptidos: estructura secundaria en pequeño y puentes disulfuro</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Los péptidos cortos suelen ser flexibles, pero algunos tienen una forma fija gracias a los <b>puentes disulfuro</b>: enlaces covalentes S–S que se forman por oxidación entre los grupos –SH de dos cisteínas. Un puente disulfuro puede unir dos residuos alejados en la secuencia y cerrar un anillo, como en la oxitocina y la vasopresina, o fijar un plegamiento entero, como en la hepcidina.</p>
+        <p>Algunos de estos péptidos muestran en pequeño lo que has visto en las paradas anteriores: un tramo de hélice α en la endotelina 1, una horquilla β en la hepcidina y una vuelta de hélice 3<sub>10</sub> en el ANP unido a su receptor.</p>
+        <a class="vc-ir" href="../oligopeptidos.htm?visita=3.6">Abrir «Oligopéptidos» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en la oxitocina, con «Puente disulfuro», que la Cys 1 y la Cys 6 cierran un anillo de seis residuos;</li>
+          <li>en la endotelina 1, con «Puente disulfuro» y «Estructura secundaria», cómo dos puentes disulfuro sujetan un tramo de hélice α;</li>
+          <li>en la hepcidina, que cuatro puentes disulfuro, con ocho de sus 25 residuos, pliegan el péptido en una horquilla β muy compacta;</li>
+          <li>con «Enlaces peptídicos», que la estructura secundaria se ve en la cadena principal, la misma en todos los péptidos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 7 -->
+  <section class="vc-parada" id="p7" aria-labelledby="p7-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">7</span><h2 id="p7-titulo">Estructuras terciaria y cuaternaria: la mioglobina y la hemoglobina</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>La arquitectura de una proteína se describe en cuatro niveles. La estructura <b>primaria</b> es la secuencia de aminoácidos (con sus puentes disulfuro); la <b>secundaria</b>, las hélices, las hojas y los giros de la cadena principal; la <b>terciaria</b>, la disposición en el espacio de toda la cadena, con su núcleo hidrofóbico; y la <b>cuaternaria</b>, la asociación de varias cadenas.</p>
+        <p>La mioglobina y la hemoglobina los muestran todos. Cada cadena tiene el mismo <b>plegamiento de las globinas</b>: ocho hélices α, de la A a la H, que forman una caja hidrofóbica para el hemo. La mioglobina es una sola cadena; la hemoglobina, un tetrámero α<sub>2</sub>β<sub>2</sub>. Para comparar, el plegamiento de inmunoglobulina es casi todo β: dos hojas β en sándwich con un puente disulfuro en el núcleo.</p>
+        <a class="vc-ir" href="../proteinas/MioHb.htm?visita=3.7">Abrir «Mioglobina y hemoglobina» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../proteinas/Igdomain.htm?visita=3.7">Abrir «Plegamiento de inmunoglobulina» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Hélices A–H», que la mioglobina y la cadena β1 de la hemoglobina tienen cada hélice en el mismo lugar, aunque solo el 25 % de sus aminoácidos son idénticos: el plegamiento se conserva más que la secuencia;</li>
+          <li>con «Mioglobina sobre la cadena β1» y «Bolsillo del hemo», que los dos hemos y sus histidinas casi coinciden;</li>
+          <li>en la hemoglobina, con «Cadenas», cómo encajan las cuatro cadenas: esa es la estructura cuaternaria, y en el capítulo 4 verás que es la que hace cooperativa a la hemoglobina;</li>
+          <li>en el plegamiento de inmunoglobulina, el puente disulfuro Cys134–Cys194 enterrado entre las dos hojas β.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excursiones opcionales -->
+  <section class="vc-excursiones" id="excursiones" aria-labelledby="exc-titulo">
+    <h2 id="exc-titulo">Excursiones opcionales</h2>
+    <p>Para quien quiera profundizar antes de seguir. No son necesarias para el test.</p>
+    <ul>
+      <li><a href="../proteinas/colageno.htm?visita=3.e">Colágeno</a>: una proteína fibrosa. Tres hélices sinistrorsas se enrollan en una superhélice dextrorsa, y una glicina cada tres residuos permite que las cadenas se junten en el centro.</li>
+      <li><a href="../proteinas/hojabeta.htm?visita=3.e">Fibroína de la seda</a> (en el desplegable de «Hoja beta»): hojas β antiparalelas apiladas, con todas las glicinas en una cara y todas las alaninas en la otra.</li>
+      <li><a href="../proteinas/igg.htm?visita=3.e">Inmunoglobulinas G</a>: cuatro cadenas unidas por puentes disulfuro, con doce dominios de inmunoglobulina.</li>
+      <li><a href="../proteinas/hidrofobicidad.htm?visita=3.e">Hidrofobicidad</a>: vuelve a la mioglobina del capítulo 1 con el plano de corte y busca, ahora, las hélices que forman el núcleo hidrofóbico.</li>
+    </ul>
+  </section>
+
+  <!-- Comprueba -->
+  <section class="vc-test" aria-labelledby="test">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">✓</span><h2 id="test">Comprueba lo que has aprendido</h2></div>
+    <p class="vc-texto" style="margin-top:8px">Elige una respuesta en cada pregunta. Si fallas, la explicación te dice dónde está el error. En las preguntas con un modelo, gíralo antes de responder. Los puentes de hidrógeno se dibujan como trazos verdes.</p>
+
+    <div class="vc-pregunta">
+      <p>1. ¿Por qué no gira el enlace C–N del enlace peptídico?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Porque tiene carácter parcial de doble enlace" data-ok="1" onclick="responder(this, true, 'El par de electrones del N se deslocaliza hacia el C=O: el enlace C–N es un híbrido entre un enlace sencillo y uno doble, más corto (1,33 Å) y sin giro libre. Por eso los seis átomos del plano peptídico no salen de él.')">
+        <input type="button" value="Porque las cadenas laterales chocarían" onclick="responder(this, false, 'Los choques de las cadenas laterales limitan los ángulos φ y ψ, que sí giran. El enlace C–N no gira por una razón electrónica: la resonancia le da carácter parcial de doble enlace.')">
+        <input type="button" value="Porque el C=O y el N–H forman un puente de hidrógeno" onclick="responder(this, false, 'El C=O y el N–H de un mismo enlace peptídico apuntan en sentidos opuestos y no se unen entre sí. El enlace C–N no gira porque, por resonancia, tiene carácter parcial de doble enlace.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>2. Casi todos los enlaces peptídicos de las proteínas son trans. ¿Cuáles pueden estar en cis con cierta frecuencia?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Los que siguen a una glicina" onclick="responder(this, false, 'La glicina es especial en los ángulos φ y ψ, no en el enlace peptídico. Los enlaces que pueden ser cis son los que preceden a una prolina: su N no tiene H, y en trans el anillo choca casi tanto como en cis.')">
+        <input type="button" value="Los que preceden a una prolina" data-ok="1" onclick="responder(this, true, 'En el enlace X–Pro el N pertenece al anillo de la prolina, y la forma trans no es mucho más estable que la cis. En los demás enlaces, en cis chocarían las cadenas laterales de los dos residuos.')">
+        <input type="button" value="Ninguno: el enlace peptídico no puede ser cis" onclick="responder(this, false, 'El enlace peptídico no gira libremente, pero cis y trans son dos configuraciones posibles. Casi todos son trans; la excepción son los que preceden a una prolina, que pueden estar en cis.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>3. Un residuo de alanina tiene φ = −60° y ψ = −45°. ¿En qué región del diagrama de Ramachandran está?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Hélice α" data-ok="1" onclick="responder(this, true, 'Es la región de abajo a la izquierda (φ y ψ negativos), muy cerca de los valores típicos de la hélice α dextrógira: φ = −57°, ψ = −47°.')">
+        <input type="button" value="Hoja β" onclick="responder(this, false, 'Las hojas β tienen φ negativo pero ψ positivo y grande (de +113° a +135°): la región de arriba a la izquierda. Con ψ = −45° el residuo está en la región de la hélice α.')">
+        <input type="button" value="Región prohibida" onclick="responder(this, false, 'La mitad izquierda del diagrama, con φ negativo, tiene las dos grandes regiones permitidas. Con φ = −60° y ψ = −45° la alanina está en la región de la hélice α.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>4. ¿Por qué casi ningún residuo, salvo la glicina, tiene φ positivo?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Porque el Cβ choca con el plano peptídico anterior" data-ok="1" onclick="responder(this, true, 'Con φ positivo, el Cβ queda demasiado cerca del C y del O del residuo anterior. La glicina, cuya cadena lateral es un H, no tiene Cβ, y para ella esa mitad del diagrama está permitida.')">
+        <input type="button" value="Porque φ positivo rompe el enlace peptídico" onclick="responder(this, false, 'Girar φ no rompe ningún enlace: es un cambio de conformación. El problema es estérico: con φ positivo, el Cβ choca con el C y el O del residuo anterior. La glicina no tiene Cβ.')">
+        <input type="button" value="Porque la glicina es más pequeña y forma más puentes de hidrógeno" onclick="responder(this, false, 'La glicina no forma más puentes de hidrógeno que los demás. Lo que importa es que no tiene Cβ, el átomo que choca con el plano peptídico anterior cuando φ es positivo.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T5" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T5')"></div></div>
+      <div>
+        <p>5. Solo se ve la cadena principal de este tramo de proteína. ¿Qué estructura es y qué grupos unen sus puentes de hidrógeno?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Hélice α: el C=O del residuo n con el N–H del n+4" data-ok="1" onclick="responder(this, true, 'Es la hélice de la página «Hélice alfa». Los puentes unen grupos de la misma cadena, separados cuatro residuos, y quedan casi paralelos al eje de la hélice.')">
+          <input type="button" value="Hélice α: el C=O del residuo n con el N–H del n+1" onclick="responder(this, false, 'Es una hélice α, pero el C=O y el N–H de dos residuos consecutivos están en el mismo plano peptídico y no pueden unirse. Cada C=O se une al N–H del residuo n+4, una vuelta más adelante.')">
+          <input type="button" value="Hoja β: entre cadenas vecinas" onclick="responder(this, false, 'Hay una sola cadena, enrollada sobre sí misma, y los puentes van a lo largo del eje. Es una hélice α: el C=O del residuo n se une al N–H del n+4.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T6" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T6')"></div></div>
+      <div>
+        <p>6. Dos cadenas β de una proteína, con sus extremos N y C marcados. ¿Qué tipo de hoja forman?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Antiparalela" onclick="responder(this, false, 'En una hoja antiparalela el extremo N de una cadena quedaría junto al extremo C de la otra. Aquí las dos van de N a C en el mismo sentido: es la hoja paralela de CheY. Fíjate también en los puentes, inclinados y no agrupados por pares.')">
+          <input type="button" value="Paralela" data-ok="1" onclick="responder(this, true, 'Las dos cadenas avanzan de N a C en el mismo sentido. Es la hoja paralela de CheY: los puentes de hidrógeno están algo inclinados y repartidos de forma regular, no agrupados por pares como en la antiparalela.')">
+          <input type="button" value="No es una hoja: no hay puentes de hidrógeno entre las cadenas" onclick="responder(this, false, 'Los trazos verdes son puentes de hidrógeno entre el C=O de una cadena y el N–H de la otra. Las dos cadenas van de N a C en el mismo sentido: forman una hoja β paralela.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T7" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T7')"></div></div>
+      <div>
+        <p>7. En este giro β, el residuo i+2 (con halo naranja) tiene φ = +94°. ¿Por qué puede tener ese ángulo?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Porque es una prolina" onclick="responder(this, false, 'La prolina tiene φ casi fijo, cerca de −63°: nunca positivo. Aquí la prolina es el residuo i+1. El residuo i+2 no tiene cadena lateral: es una glicina, sin Cβ que choque.')">
+          <input type="button" value="Porque es una glicina" data-ok="1" onclick="responder(this, true, 'Es la Gly71 de un giro de tipo II de la lisozima. Sin Cβ, la glicina puede ocupar la mitad derecha del diagrama de Ramachandran; por eso es tan frecuente en los giros.')">
+          <input type="button" value="Porque en los giros no se aplica el diagrama de Ramachandran" onclick="responder(this, false, 'Las restricciones estéricas valen para todos los residuos, también en los giros. Este residuo puede tener φ positivo porque es una glicina: no tiene Cβ.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T8" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T8')"></div></div>
+      <div>
+        <p>8. En esta hormona de nueve residuos (la oxitocina), ¿qué cierra el anillo? Busca los átomos de azufre, en amarillo.</p>
+        <div class="vc-opciones">
+          <input type="button" value="Un puente de hidrógeno entre dos residuos" onclick="responder(this, false, 'Los dos azufres amarillos están unidos directamente: es un enlace covalente S–S entre dos cisteínas, un puente disulfuro. Un puente de hidrógeno no fijaría el anillo de forma permanente.')">
+          <input type="button" value="Un puente disulfuro entre dos cisteínas" data-ok="1" onclick="responder(this, true, 'La Cys 1 y la Cys 6 se unen por un enlace covalente S–S. Cierra un anillo de seis residuos; para abrirlo hay que romper un enlace covalente, por reducción.')">
+          <input type="button" value="Un enlace peptídico entre los dos extremos" onclick="responder(this, false, 'La oxitocina no es un péptido cíclico: tiene un extremo N y un extremo C libres (este último, una glicinamida). El anillo lo cierra un puente disulfuro entre la Cys 1 y la Cys 6.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>9. Solo el 25 % de los aminoácidos de la mioglobina son idénticos a los de la cadena β de la hemoglobina. ¿Qué cabe esperar de su estructura terciaria?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Que sea distinta: con tan poca identidad, el plegamiento cambia" onclick="responder(this, false, 'Al superponerlas, 131 Cα coinciden con una desviación media de 1,4 Å. El plegamiento se conserva mucho más que la secuencia, porque basta con mantener los residuos clave (apolares dentro, histidinas del hemo).')">
+        <input type="button" value="Que sea casi igual: el plegamiento se conserva más que la secuencia" data-ok="1" onclick="responder(this, true, 'Las dos tienen el plegamiento de las globinas, con las ocho hélices A–H en el mismo lugar. Lo que se conserva es el carácter apolar del interior y unos pocos residuos clave, como las dos histidinas del hemo.')">
+        <input type="button" value="No se puede saber: la estructura terciaria no depende de la secuencia" onclick="responder(this, false, 'La secuencia determina el plegamiento. Pero muchas secuencias distintas dan el mismo: la mioglobina y la cadena β de la hemoglobina tienen el plegamiento de las globinas con solo un 25 % de identidad.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>10. La hemoglobina está formada por dos cadenas α y dos cadenas β. ¿Qué nivel de estructura describe cómo se asocian?</p>
+      <div class="vc-opciones">
+        <input type="button" value="La estructura terciaria" onclick="responder(this, false, 'La estructura terciaria es el plegamiento de cada cadena por separado: las ocho hélices de las globinas. La asociación de las cuatro cadenas en el tetrámero α₂β₂ es la estructura cuaternaria.')">
+        <input type="button" value="La estructura cuaternaria" data-ok="1" onclick="responder(this, true, 'La estructura cuaternaria describe cuántas cadenas hay y cómo encajan. En la hemoglobina se mantienen unidas por interacciones no covalentes, sin puentes disulfuro entre ellas.')">
+        <input type="button" value="La estructura secundaria" onclick="responder(this, false, 'La estructura secundaria son las hélices y las hojas de la cadena principal. La asociación de varias cadenas, como el tetrámero α₂β₂ de la hemoglobina, es la estructura cuaternaria.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <p class="vc-marcador" id="marcador" aria-live="polite"></p>
+    <div class="vc-controles"><input type="button" value="Repetir el test" onclick="repetirTest()"></div>
+  </section>
+
+  <nav class="vc-nav" aria-label="Capítulos">
+    <a href="capitulo2.htm">← Capítulo 2 · Las piezas de las biomoléculas</a>
+    <a href="./">Mapa de la visita</a>
+    <span>Capítulo 4 · Estructura y función (en construcción)</span>
+  </nav>
+</main>
+</body>
+</html>

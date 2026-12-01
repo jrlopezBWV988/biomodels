@@ -36,6 +36,8 @@
 .am-leyenda i { display:inline-block; width:14px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.25); }
 .am-texto { min-width:0; }
 .am-texto p { margin:0 0 10px; line-height:1.55; }
+.am-figura { margin:10px 0 12px; } .am-figura img { display:block; width:100%; height:auto; max-width:620px; margin:0 auto; }
+.am-pasos input[type="button"] { padding-left:9px; padding-right:9px; }
 .am-texto h2 { font-size:1.2rem; margin:18px 0 6px; color:var(--title); }
 .am-texto h2:first-child { margin-top:0; }
 .am-texto ol { margin:0 0 10px; padding-left:22px; }
@@ -146,28 +148,58 @@
 			+ "select none; reset; zoomTo 0 " + CABEZAS + " 0; zoom *1.05; ";
 		return c;
 	}
-	// ----- Contracción -----
-	// Desplazamiento (Å, en y) de la punta del brazo de palanca en cada fotograma respecto al primero
-	var PUNTA = [0.0, -3.7, -14.1, -29.8, -47.7, -64.7, -78.0, -86.2, -88.9];
-	var NF = 9, fotograma = 0, referencia = "actina", aplicado = {}, animando = null;
-	var COLOR_CONTR = "select */1.1; color [205,205,205]; select */1.1 and (:F or :H); color [150,150,150]; "
+	// ----- Contracción: ciclo de los puentes cruzados -----
+	// contraccion.pdb.gz, en un marco con el eje de la actina = x (extremo −, hacia la línea M, a la derecha) y la cabeza hacia +y.
+	// Fotogramas: [paso, conformación 0-8 (modelo 2-10), giro alrededor del eje de la actina (°), traslación de la cabeza,
+	//   desplazamiento de la actina en x, modelo del nucleótido (0 = ninguno; n = modelo 10+n), punta del brazo de palanca].
+	// El filamento grueso está fijo: la cabeza se ancla a él por la S2, y la actina se desliza.
+	var KF = [[0,8,0,[0.0,0.0,0.0],0.0,0,[-119.6,123.9,37.6]],[1,8,0,[0.0,0.0,0.0],0.0,1,[-119.6,123.9,37.6]],[1,8,0,[0.0,0.0,0.0],0.0,2,[-119.6,123.9,37.6]],[1,8,0,[0.0,0.0,0.0],0.0,3,[-119.6,123.9,37.6]],[1,8,0,[0.0,0.0,0.0],0.0,4,[-119.6,123.9,37.6]],[1,8,0,[0.0,0.0,0.0],0.0,5,[-119.6,123.9,37.6]],[1,8,0,[0.0,0.0,0.0],0.0,6,[-119.6,123.9,37.6]],[1,8,0,[0.0,3.5,0.0],0.0,7,[-119.6,127.4,37.6]],[1,8,0,[0.0,7.0,0.0],0.0,8,[-119.6,130.9,37.6]],[1,8,0,[0.0,10.5,0.0],0.0,9,[-119.6,134.4,37.6]],[1,8,0,[0.0,14.0,0.0],0.0,10,[-119.6,137.9,37.6]],[2,8,0,[0.0,14.0,0.0],0.0,11,[-119.6,137.9,37.6]],[2,8,0,[0.0,14.0,0.0],0.0,12,[-119.6,137.9,37.6]],[2,8,0,[0.0,14.0,0.0],0.0,13,[-119.6,137.9,37.6]],[2,8,0,[0.0,14.0,0.0],0.0,14,[-119.6,137.9,37.6]],[2,8,0,[0.0,14.0,0.0],0.0,15,[-119.6,137.9,37.6]],[2,7,0,[-2.71,14.0,0.0],0.0,16,[-119.6,140.9,37.7]],[2,6,0,[-10.87,14.0,0.0],0.0,17,[-119.6,149.1,37.8]],[2,5,0,[-24.16,14.0,0.0],0.0,18,[-119.6,160.4,37.1]],[2,4,0,[-41.15,14.0,0.0],0.0,19,[-119.6,171.7,34.8]],[2,3,0,[-59.13,14.0,0.0],0.0,20,[-119.6,180.7,31.2]],[2,2,0,[-74.76,14.0,0.0],0.0,21,[-119.6,186.3,27.1]],[2,1,0,[-85.23,14.0,0.0],0.0,22,[-119.6,189.0,23.8]],[2,0,0,[-88.89,14.0,0.0],0.0,23,[-119.6,189.7,22.6]],[3,0,-5.33,[-82.15,11.2,0.0],0.0,24,[-112.9,188.2,6.2]],[3,0,-10.659,[-75.4,8.4,0.0],0.0,25,[-106.1,185.3,-10.2]],[3,0,-15.989,[-68.66,5.6,0.0],0.0,26,[-99.4,180.7,-26.6]],[3,0,-21.319,[-61.91,2.8,0.0],0.0,27,[-92.6,174.7,-42.8]],[3,0,-26.649,[-55.17,0.0,0.0],0.0,28,[-85.9,167.2,-58.6]],[4,0,-26.649,[-55.17,0.0,0.0],0.0,29,[-85.9,167.2,-58.6]],[4,0,-26.649,[-55.17,0.0,0.0],0.0,30,[-85.9,167.2,-58.6]],[4,0,-26.649,[-55.17,0.0,0.0],0.0,31,[-85.9,167.2,-58.6]],[4,0,-26.649,[-55.17,0.0,0.0],0.0,32,[-85.9,167.2,-58.6]],[4,0,-26.649,[-55.17,0.0,0.0],0.0,33,[-85.9,167.2,-58.6]],[4,1,-26.649,[-51.51,0.0,0.0],3.66,34,[-85.9,167.1,-57.2]],[4,2,-26.649,[-41.04,0.0,0.0],14.13,35,[-85.9,166.1,-53.1]],[4,3,-26.649,[-25.41,0.0,0.0],29.77,36,[-85.9,163.0,-46.9]],[4,4,-26.649,[-7.43,0.0,0.0],47.74,37,[-85.9,156.6,-39.6]],[4,5,-26.649,[9.57,0.0,0.0],64.74,38,[-85.9,147.5,-32.5]],[4,6,-26.649,[22.85,0.0,0.0],78.02,39,[-85.9,137.7,-26.8]],[5,6,-26.649,[22.85,0.0,0.0],78.02,40,[-85.9,137.7,-26.8]],[5,6,-26.649,[22.85,0.0,0.0],78.02,41,[-85.9,137.7,-26.8]],[5,6,-26.649,[22.85,0.0,0.0],78.02,42,[-85.9,137.7,-26.8]],[5,6,-26.649,[22.85,0.0,0.0],78.02,43,[-85.9,137.7,-26.8]],[5,6,-26.649,[22.85,0.0,0.0],78.02,44,[-85.9,137.7,-26.8]],[5,6,-26.649,[22.85,0.0,0.0],78.02,0,[-85.9,137.7,-26.8]],[6,7,-26.649,[31.01,0.0,0.0],86.18,0,[-85.9,130.4,-23.2]],[6,8,-26.649,[33.72,0.0,0.0],88.89,0,[-85.9,127.6,-22.0]]];
+	var ETIQ = [["F", 125, 1], ["H", 125, 2], ["J", 114, 3], ["L", 114, 4], ["D", 100, 0]];
+	var ANCLA = "{-100 214 0}", animando = null, kfActual = 0, pasoActual = 0, cabeza = {}, actinaX = 0;
+	var COLOR_CONTR = "select */1.1; color [205,205,205]; select */1.1 and (:F or :H or :J or :L or :D); color [160,160,160]; "
 		+ "select :X and resno<=704; color [125,80,195]; select :X and resno>=705 and resno<=769; color [225,50,170]; "
 		+ "select :X and resno>=770; color [210,30,30]; select :Y; color [240,140,30]; select :Z; color [60,165,75]; ";
-	function desplazar(m, d) {
-		var ya = aplicado[m] || 0, dif = d - ya;
-		aplicado[m] = d;
-		return Math.abs(dif) > 0.01 ? "select */1." + m + "; translateSelected {0 " + dif.toFixed(2) + " 0}; " : "";
-	}
-	function guionFotograma(f) {
-		var d = referencia === "grueso" ? -PUNTA[f] : 0;
-		return desplazar(1, d) + desplazar(f + 2, d) + "display */1.1 or */1." + (f + 2) + "; select none; ";
+	var PASOS = [
+		"<b>Rigor.</b> Sin nucleótido, la cabeza de miosina (S1) está unida con fuerza al monómero de actina 1, con el <b class=\"k-pal\">brazo de palanca</b> inclinado unos 45°.",
+		"<b>1. Unión del ATP a S1.</b> El ATP entra en el sitio activo del <b class=\"k-mot\">dominio motor</b> y la miosina se separa de la actina.",
+		"<b>2. Hidrólisis del ATP: «amartillado» de S1.</b> Una molécula de agua hidroliza el ATP; el ADP y el P<sub>i</sub> quedan unidos, y el <b class=\"k-pal\">brazo de palanca</b> se levanta hasta unos 90° (golpe de recuperación). Es el estado del músculo en reposo.",
+		"<b>3. Unión débil de S1 a un monómero de actina diferente</b>, el 2, más cerca del disco Z.",
+		"<b>4. Liberación del P<sub>i</sub>.</b> La unión a la actina se hace fuerte y el cambio conformacional (golpe de fuerza) hace girar el <b class=\"k-con\">convertidor</b> y el <b class=\"k-pal\">brazo de palanca</b>: la actina se mueve hacia la línea M.",
+		"<b>5. Liberación del ADP.</b>",
+		"<b>6. Se recupera la conformación inicial</b> (rigor), con S1 unida a otro monómero de actina, el 2: la actina ha avanzado unos 9 nm hacia la línea M."
+	];
+	function v3(v) { return "{" + v[0].toFixed(2) + " " + v[1].toFixed(2) + " " + v[2].toFixed(2) + "}"; }
+	function guionKf(i) {
+		var k = KF[i], m = k[1] + 2, e = cabeza[m] || { th: 0, v: [0, 0, 0] }, c = "";
+		if (Math.abs(k[2] - e.th) > 0.001 || k[3].some(function (x, j) { return Math.abs(x - e.v[j]) > 0.001; })) {
+			c += "select */1." + m + "; translateSelected " + v3(e.v.map(function (x) { return -x; })) + "; ";
+			if (Math.abs(k[2] - e.th) > 0.001) c += "rotateSelected {0 0 0} {1 0 0} " + (k[2] - e.th).toFixed(3) + "; ";
+			c += "translateSelected " + v3(k[3]) + "; ";
+			cabeza[m] = { th: k[2], v: k[3].slice() };
+		}
+		if (Math.abs(k[4] - actinaX) > 0.001) { c += "select */1.1; translateSelected {" + (k[4] - actinaX).toFixed(2) + " 0 0}; "; actinaX = k[4]; }
+		c += "display */1.1 or */1." + m + (k[5] ? " or */1." + (k[5] + 10) : "") + "; "
+			+ "draw s2 width 9 " + v3(k[6]) + " " + ANCLA + " color [115,70,35]; select none; ";
+		kfActual = i; pasoActual = k[0];
+		return c;
 	}
 	function guionContraccion() {
-		aplicado = {};
-		return "spin off; frame all; select *; label off; spacefill off; wireframe off; cartoon on; " + COLOR_CONTR
-			+ "set echo arriba 62% 95%; set echo arriba center; echo extremo − (puntiagudo) · hacia la línea M; "
-			+ "set echo abajo 60% 9%; set echo abajo center; echo extremo + (barbado) · hacia el disco Z; "
-			+ guionFotograma(fotograma) + "reset; center {68 -35 -15}; zoom 150; ";
+		cabeza = {}; actinaX = 0;
+		var c = "spin off; frame all; select *; label off; spacefill off; wireframe off; cartoon off; select protein; cartoon on; " + COLOR_CONTR
+			+ "select hetero; spacefill 0.45; wireframe 0.2; color cpk; select [MG]; spacefill 0.9; color [0,200,0]; select [HOH]; spacefill 0.8; "
+			+ "font labels 15 bold; "
+			+ "select [ATP].PB or [ADP].PB; label \"%n\"; color label [20,20,20]; background labels [255,255,255]; set labelOffset 6 6; "
+			+ "select [PI].P; label \"Pi\"; color label [20,20,20]; background labels [255,255,255]; set labelOffset -20 -6; "
+			+ "select [HOH].O; label \"H2O\"; color label [20,20,20]; background labels [255,255,255]; set labelOffset -40 -26; ";
+		ETIQ.forEach(function (e) {
+			c += "select */1.1 and :" + e[0] + " and resno=" + e[1] + " and atomName=\"CA\"; label \"" + (e[2] || "") + "\"; color label [30,30,30]; background labels [255,255,255]; ";
+		});
+		c += "draw grueso width 50 {-480 240 0} {380 240 0} color [190,160,130]; "
+			+ "set echo grueso 50% 95%; set echo grueso center; echo filamento grueso (fijo); "
+			+ "set echo izq 3% 6%; set echo izq left; echo ← disco Z · extremo +; "
+			+ "set echo der 97% 6%; set echo der right; echo extremo − · línea M →; "
+			+ guionKf(kfActual) + "reset; rotate x 13; center {-45 112 0}; zoom 135; ";
+		return c;
 	}
 	function guion() {
 		return modelo === "actina" ? guionActina() : modelo === "miosina" ? guionMiosina() : guionContraccion();
@@ -184,11 +216,7 @@
 		contraccion: ""
 	};
 	function estadoContraccion() {
-		var t = fotograma === 0 ? "<b>Antes del golpe de fuerza</b> (PDB 1QVI, con ADP y un análogo del P<sub>i</sub>): el <b class=\"k-pal\">brazo de palanca</b> está levantado."
-			: fotograma === NF - 1 ? "<b>Después del golpe de fuerza</b> (PDB 1SR6, sin nucleótido, próximo al rigor): el <b class=\"k-pal\">brazo de palanca</b> ha girado unos 60° y su extremo se ha desplazado unos 9 nm a lo largo del filamento."
-			: "<b>Golpe de fuerza</b>: paso intermedio " + fotograma + " de " + (NF - 2) + " (interpolado).";
-		t += referencia === "grueso" ? " Con el extremo del brazo fijo, como si estuviera anclado al filamento grueso, es la actina la que se desliza hacia arriba." : " Con la actina fija, el extremo del brazo se mueve hacia el extremo + del filamento.";
-		return t + "<div class=\"am-leyenda\"><span><i style=\"background:rgb(70,120,215)\"></i>motor</span><span><i style=\"background:rgb(250,150,30)\"></i>convertidor</span><span><i style=\"background:rgb(215,40,40)\"></i>brazo de palanca</span><span><i style=\"background:rgb(245,215,90)\"></i>cadena esencial</span><span><i style=\"background:rgb(120,195,120)\"></i>reguladora</span><span><i style=\"background:rgb(150,150,150)\"></i>actina</span></div>";
+		return PASOS[pasoActual] + "<div class=\"am-leyenda\"><span><i style=\"background:rgb(125,80,195)\"></i>motor</span><span><i style=\"background:rgb(225,50,170)\"></i>convertidor</span><span><i style=\"background:rgb(210,30,30)\"></i>brazo de palanca</span><span><i style=\"background:rgb(115,70,35)\"></i>S2 y filamento grueso</span><span><i style=\"background:rgb(240,140,30)\"></i>cadena esencial</span><span><i style=\"background:rgb(60,165,75)\"></i>reguladora</span><span><i style=\"background:rgb(160,160,160)\"></i>actina</span></div>";
 	}
 	function estado() {
 		var e = document.getElementById("amEstado");
@@ -199,10 +227,7 @@
 		["monomero", "filamento", "esferas", "cadenas", "regiones", "activo", "inhibida"].forEach(function (v) {
 			["amV_" + v, "amV_" + v + "M"].forEach(function (id) { var b = document.getElementById(id); if (b) b.className = (vista === v) ? "activo" : ""; });
 		});
-		document.getElementById("amF_antes").className = (modelo === "contraccion" && fotograma === 0) ? "activo" : "";
-		document.getElementById("amF_despues").className = (modelo === "contraccion" && fotograma === NF - 1) ? "activo" : "";
-		document.getElementById("amR_actina").className = referencia === "actina" ? "activo" : "";
-		document.getElementById("amR_grueso").className = referencia === "grueso" ? "activo" : "";
+		for (var p = 0; p <= 6; p++) { var b = document.getElementById("amP_" + p); if (b) b.className = (modelo === "contraccion" && pasoActual === p && !animando) ? "activo" : ""; }
 	}
 	// En pantallas estrechas el recuadro de estado pasa al texto, para que el visor fijo arriba no ocupe demasiado
 	function colocar() {
@@ -217,9 +242,29 @@
 	}
 	window.addEventListener("load", colocar);
 	window.addEventListener("resize", colocar);
-	function parar() { if (animando) { clearTimeout(animando); animando = null; } document.getElementById("amPlay").value = "▶ Golpe de fuerza"; }
+	function parar() { if (animando) { clearTimeout(animando); animando = null; } document.getElementById("amPlay").value = "▶ Ciclo completo"; }
+	function finPaso(p) { var u = 0; KF.forEach(function (k, i) { if (k[0] <= p) u = i; }); return u; }
+	function animar(desde, hasta) {
+		if (desde !== kfActual) Jmol.script(jmolApplet0, guionKf(desde));
+		var i = desde;
+		(function siguiente() {
+			i++; Jmol.script(jmolApplet0, guionKf(i)); estado();
+			if (i < hasta) animando = setTimeout(siguiente, 230); else { animando = null; parar(); estado(); }
+		})();
+	}
+	function irPaso(p) {
+		parar();
+		if (p === 0) { Jmol.script(jmolApplet0, guionKf(0)); estado(); return; }
+		document.getElementById("amPlay").value = "❚❚ Pausa";
+		animar(finPaso(p - 1), finPaso(p));
+	}
+	function ciclo() {
+		if (animando) { parar(); estado(); return; }
+		document.getElementById("amPlay").value = "❚❚ Pausa";
+		animar(kfActual >= KF.length - 1 ? 0 : kfActual, KF.length - 1);
+	}
 	function cambiarModelo(m) {
-		parar(); modelo = m; vista = VISTAS[m][0] || ""; fotograma = 0;
+		parar(); modelo = m; vista = VISTAS[m][0] || ""; kfActual = 0; pasoActual = 0;
 		var r = document.getElementById("amRotacion"); if (r) r.checked = false;
 		Jmol.script(jmolApplet0, "zap; load " + FICHERO[m] + "; " + ajustes + guion());
 		estado();
@@ -227,18 +272,6 @@
 	function cambiarVista(v) {
 		vista = v; var r = document.getElementById("amRotacion"); if (r) r.checked = false;
 		Jmol.script(jmolApplet0, guion()); estado();
-	}
-	function irFotograma(f) { parar(); fotograma = f; Jmol.script(jmolApplet0, guionFotograma(f)); estado(); }
-	function cambiarReferencia(r) { referencia = r; Jmol.script(jmolApplet0, guionFotograma(fotograma)); estado(); }
-	function golpe() {
-		if (animando) { parar(); return; }
-		if (fotograma >= NF - 1) { fotograma = 0; Jmol.script(jmolApplet0, guionFotograma(0)); }
-		document.getElementById("amPlay").value = "❚❚ Pausa";
-		(function paso() {
-			fotograma++; Jmol.script(jmolApplet0, guionFotograma(fotograma)); estado();
-			if (fotograma < NF - 1) animando = setTimeout(paso, 260); else parar();
-		})();
-		estado();
 	}
 </script>
 </head>
@@ -273,14 +306,15 @@
       <input type="button" id="amV_esferasM" value="Esferas" onclick="cambiarVista('esferas')">
       <input type="button" id="amV_inhibida" value="Forma autoinhibida" onclick="cambiarVista('inhibida')">
     </div>
-    <div class="am-controles" id="amC_contraccion" hidden>
-      <input type="button" id="amF_antes" value="Antes del golpe" onclick="irFotograma(0)">
-      <input type="button" id="amPlay" value="▶ Golpe de fuerza" onclick="golpe()">
-      <input type="button" id="amF_despues" value="Después del golpe" onclick="irFotograma(NF - 1)">
-      <span style="flex-basis:100%;height:0"></span>
-      <b>Fijo:</b>
-      <input type="button" id="amR_actina" value="Filamento de actina" onclick="cambiarReferencia('actina')">
-      <input type="button" id="amR_grueso" value="Filamento grueso" onclick="cambiarReferencia('grueso')">
+    <div class="am-controles am-pasos" id="amC_contraccion" hidden>
+      <input type="button" id="amP_0" value="Rigor" onclick="irPaso(0)">
+      <input type="button" id="amP_1" value="1 · ATP" onclick="irPaso(1)">
+      <input type="button" id="amP_2" value="2 · Hidrólisis" onclick="irPaso(2)">
+      <input type="button" id="amP_3" value="3 · Unión débil" onclick="irPaso(3)">
+      <input type="button" id="amP_4" value="4 · Pi y golpe" onclick="irPaso(4)">
+      <input type="button" id="amP_5" value="5 · ADP" onclick="irPaso(5)">
+      <input type="button" id="amP_6" value="6 · Rigor" onclick="irPaso(6)">
+      <input type="button" id="amPlay" value="▶ Ciclo completo" onclick="ciclo()">
     </div>
     <div class="am-controles">
       <label><input type="checkbox" id="amRotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
@@ -323,20 +357,25 @@
 
     <section data-modelo="contraccion" hidden>
     <h2>El ciclo de los puentes cruzados</h2>
-    <p>Cada cabeza de miosina repite un ciclo acoplado a la hidrólisis de un ATP (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00801a004">Lymn y Taylor, 1971</a>):</p>
+    <p>Cada cabeza de miosina (S1) repite un ciclo acoplado a la hidrólisis de un ATP (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00801a004">Lymn y Taylor, 1971</a>). Se parte del estado de <b>rigor</b> («rigor mortis»): sin nucleótido, S1 está unida con fuerza a la actina y el <b class="k-pal">brazo de palanca</b> está inclinado unos 45°.</p>
+    <figure class="am-figura">
+      <img src="../images/ciclo_puentes_cruzados.png" alt="Esquema del ciclo de los puentes cruzados en seis pasos numerados: del rigor, unión del ATP, hidrólisis, unión débil a otro monómero de actina, liberación del Pi con el golpe de fuerza, liberación del ADP y vuelta al rigor." width="1240" height="1000" loading="lazy">
+    </figure>
     <ol>
-      <li>En el estado de <b>rigor</b>, sin nucleótido, la cabeza está unida con fuerza a la actina y el brazo de palanca, bajado.</li>
-      <li>El ATP se une al dominio motor y la cabeza se suelta de la actina.</li>
-      <li>La miosina hidroliza el ATP, pero retiene el ADP y el P<sub>i</sub>; al hacerlo, el brazo de palanca vuelve a levantarse (<b>golpe de recuperación</b>).</li>
-      <li>La cabeza se une de nuevo a la actina, un poco más allá, y libera el P<sub>i</sub>: el brazo de palanca gira y arrastra el filamento de actina (<b>golpe de fuerza</b>). Al soltar el ADP, la cabeza vuelve al estado de rigor.</li>
+      <li><b>Unión del ATP a S1.</b> La miosina se separa de la actina.</li>
+      <li><b>Hidrólisis del ATP: «amartillado» de S1.</b> El ADP y el P<sub>i</sub> quedan unidos y el brazo de palanca se levanta hasta unos 90° (golpe de recuperación). Es el estado del músculo en reposo.</li>
+      <li><b>Unión débil de S1 a un monómero de actina diferente</b>, más cerca del disco Z.</li>
+      <li><b>Liberación del P<sub>i</sub>.</b> La unión de S1 a la actina se hace fuerte y el cambio conformacional, el <b>golpe de fuerza</b>, genera el movimiento: la actina se desplaza hacia la línea M.</li>
+      <li><b>Liberación del ADP.</b></li>
+      <li><b>Se recupera la conformación inicial</b>, con S1 unida a otro monómero de actina.</li>
     </ol>
-    <p>En «Contracción», el subfragmento S1 de la miosina de vieira pasa del estado anterior al golpe de fuerza, con ADP y vanadato como análogo del P<sub>i</sub> (PDB 1QVI; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2003.10.013">Gourinath et al., 2003</a>), al estado sin nucleótido, próximo al rigor (PDB 1SR6; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0403002101">Risal et al., 2004</a>). Las dos estructuras se han colocado sobre la actina como en el complejo de rigor de la actomiosina del músculo esquelético (PDB 5H53; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/ncomms13969">Fujii y Namba, 2017</a>), superponiendo el dominio inferior de 50 kDa, que se une a la actina. Los siete pasos intermedios son una interpolación: muestran el sentido del movimiento, no el camino real.</p>
+    <p>En «Contracción», el <b>filamento grueso está fijo</b>: la cabeza se ancla a él por la S2 y es el filamento de actina el que se desliza hacia la línea M. Cada botón muestra un paso del ciclo, y «Ciclo completo» los encadena. Las conformaciones de S1 son las de la miosina de vieira antes del golpe de fuerza, con ADP y vanadato como análogo del P<sub>i</sub> (PDB 1QVI; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2003.10.013">Gourinath et al., 2003</a>), y sin nucleótido, próxima al rigor (PDB 1SR6; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0403002101">Risal et al., 2004</a>), colocadas sobre la actina como en el complejo de rigor de la actomiosina del músculo esquelético (PDB 5H53; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/ncomms13969">Fujii y Namba, 2017</a>). Los pasos intermedios son una interpolación; el ATP y el P<sub>i</sub> se han construido a partir del ADP y el vanadato de 1QVI. La animación es <b>ilustrativa</b>: muestra el orden de los acontecimientos y el sentido del movimiento, no el camino real.</p>
     <p>Como la miosina-2 avanza hacia el extremo + de la actina y el filamento grueso está fijo, es el filamento fino el que se desliza hacia el centro del sarcómero, la línea M: así se acorta el sarcómero.</p>
 
     <div class="am-fijate"><strong>Fíjate en…</strong>
       <ul>
         <li>que durante el golpe de fuerza el <b class="k-mot">dominio motor</b> apenas se mueve sobre la <b class="k-act">actina</b>: lo que gira son el <b class="k-con">convertidor</b> y el <b class="k-pal">brazo de palanca</b>;</li>
-        <li>con «Filamento grueso» fijo, cómo ese giro desplaza la actina unos 9 nm hacia el extremo −.</li>
+        <li>que la cabeza se une al monómero 1 al principio y al 2 al final, y que en un ciclo la actina avanza unos 9 nm hacia la línea M.</li>
       </ul>
     </div>
     </section>

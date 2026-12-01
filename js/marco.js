@@ -66,7 +66,8 @@
       { grupo: "Estructura Cuaternaria", items: [
         { t: "Hemoglobina", href: "proteinas/MioHb.htm", sub: "globinas" },
         { t: "Inmunoglobulinas", href: "proteinas/igg.htm", sub: "inmuno" },
-        { t: "Colágeno", href: "proteinas/colageno.htm" }
+        { t: "Colágeno", href: "proteinas/colageno.htm" },
+        { t: "Actina y Miosina", href: "proteinas/ProteinasContractiles.htm" }
       ]}
     ]},
     { cat: "Enzimas: Motivos, Módulos y Dominios", items: [

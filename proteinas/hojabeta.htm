@@ -7,10 +7,10 @@
 <script src="../js/marco.js?v=20261130"></script>
 
 <title>Hoja plegada beta en 3D: estructura secundaria | Atlas de estructuras</title>
-<meta name="description" content="Modelo 3D interactivo de la hoja plegada beta: horquilla antiparalela de la lisozima, hoja paralela de la proteína CheY y apilamiento de hojas en la fibroína de la seda.">
+<meta name="description" content="Modelo 3D interactivo de la hoja plegada beta: horquilla antiparalela de la lisozima, hoja paralela de la proteína CheY, tipos de giros beta y apilamiento de hojas en la fibroína de la seda.">
 <link rel="canonical" href="https://biomodels.es/proteinas/hojabeta.htm">
 <meta property="og:title" content="Hoja plegada beta en 3D: estructura secundaria">
-<meta property="og:description" content="Modelo 3D interactivo de la hoja plegada beta: horquilla antiparalela de la lisozima, hoja paralela de la proteína CheY y apilamiento de hojas en la fibroína de la seda.">
+<meta property="og:description" content="Modelo 3D interactivo de la hoja plegada beta: horquilla antiparalela de la lisozima, hoja paralela de la proteína CheY, tipos de giros beta y apilamiento de hojas en la fibroína de la seda.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/proteinas/hojabeta.htm">
 <meta property="og:locale" content="es_ES">
@@ -36,6 +36,7 @@
 .col-texto .vista { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 12px; }
 .col-texto .vista button { margin: 0; }
 .col-texto .vista span { flex: 1 1 180px; }
+.col-texto .vista[hidden] { display: none; }
 .col-texto .modelo[hidden] { display: none; }
 .secuencia { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; max-width: 520px; margin: 10px auto 0; }
 .secuencia button { margin: 0; padding: 3px 6px; min-width: 2.9em; font-size: 0.85em; line-height: 1.15; }
@@ -107,6 +108,25 @@
 					7: [1, 2], 8: [1, 3], 9: [1, 4], 10: [1, 5], 11: [1, 6], 12: [1, 7],
 					52: [2, 2], 53: [2, 3], 54: [2, 4], 55: [2, 5], 56: [2, 6], 57: [2, 7] } }
 		},
+		giros: {
+			fichero: "../pdb/giros_beta.pdb.gz?v=20261201",
+			// Los cuatro giros (un modelo cada uno) están superpuestos: origen en el centro de sus cuatro Cα,
+			// eje x de Cα(i) a Cα(i+3) y eje y hacia el giro, por lo que la vista frontal no necesita giro
+			centro: "{0 0 0}",
+			// canto: vista desde arriba del giro, para comparar dos giros superpuestos
+			frontal: "{0 0 1 0}", canto: "{1 0 0 90}", superior: "{1 0 0 90}",
+			zoom: 130, zoomInicial: 0.7,
+			// Al empezar se ve solo el tipo I, sin los extremos bloqueados; las líneas de puntos de cada giro
+			// (g1… a g4…) siguen tres residuos de la cadena real de la lisozima a cada lado
+			extraInicial: "frame all; display modelindex=0 and not (group=ACE or group=NME); draw g1ini0 width 0.25 {-2.84 -3.37 -0.69} color [110,110,110]; draw g1ini1 width 0.25 {-3.15 -3.62 -1.00} color [110,110,110]; draw g1ini2 width 0.25 {-3.16 -4.02 -1.16} color [110,110,110]; draw g1ini3 width 0.25 {-3.02 -4.50 -1.24} color [110,110,110]; draw g1ini4 width 0.25 {-2.89 -4.97 -1.33} color [110,110,110]; draw g1ini5 width 0.25 {-3.10 -5.33 -1.40} color [110,110,110]; draw g1ini6 width 0.25 {-3.50 -5.62 -1.47} color [110,110,110]; draw g1ini7 width 0.25 {-3.90 -5.90 -1.54} color [110,110,110]; draw g1ini8 width 0.25 {-4.17 -6.14 -1.26} color [110,110,110]; draw g1ini9 width 0.25 {-4.38 -6.36 -0.87} color [110,110,110]; draw g1ini10 width 0.25 {-4.63 -6.59 -0.55} color [110,110,110]; draw g1ini11 width 0.25 {-5.02 -6.88 -0.65} color [110,110,110]; draw g1ini12 width 0.25 {-5.41 -7.18 -0.76} color [110,110,110]; draw g1ini13 width 0.25 {-5.72 -7.50 -0.81} color [110,110,110]; draw g1ini14 width 0.25 {-5.62 -7.94 -0.60} color [110,110,110]; draw g1ini15 width 0.25 {-5.53 -8.38 -0.38} color [110,110,110]; draw g1ini16 width 0.25 {-5.52 -8.82 -0.28} color [110,110,110]; draw g1ini17 width 0.25 {-5.73 -9.24 -0.45} color [110,110,110]; draw g1ini18 width 0.25 {-5.93 -9.66 -0.62} color [110,110,110]; draw g1ini19 width 0.25 {-5.94 -10.09 -0.54} color [110,110,110]; draw g1fin0 width 0.25 {2.01 -2.65 1.48} color [110,110,110]; draw g1fin1 width 0.25 {1.72 -2.55 1.87} color [110,110,110]; draw g1fin2 width 0.25 {1.56 -2.79 2.20} color [110,110,110]; draw g1fin3 width 0.25 {1.47 -3.17 2.51} color [110,110,110]; draw g1fin4 width 0.25 {1.38 -3.55 2.82} color [110,110,110]; draw g1fin5 width 0.25 {1.06 -3.84 2.68} color [110,110,110]; draw g1fin6 width 0.25 {0.70 -4.11 2.47} color [110,110,110]; draw g1fin7 width 0.25 {0.34 -4.38 2.25} color [110,110,110]; draw g1fin8 width 0.25 {0.13 -4.76 2.32} color [110,110,110]; draw g1fin9 width 0.25 {0.00 -5.19 2.54} color [110,110,110]; draw g1fin10 width 0.25 {-0.13 -5.62 2.76} color [110,110,110]; draw g1fin11 width 0.25 {-0.47 -5.93 2.59} color [110,110,110]; draw g1fin12 width 0.25 {-0.82 -6.23 2.40} color [110,110,110]; draw g1fin13 width 0.25 {-1.17 -6.53 2.22} color [110,110,110]; draw g1fin14 width 0.25 {-1.44 -6.70 2.58} color [110,110,110]; draw g1fin15 width 0.25 {-1.70 -6.87 2.98} color [110,110,110]; draw g1fin16 width 0.25 {-1.95 -7.04 3.37} color [110,110,110]; draw g1fin17 width 0.25 {-2.43 -7.12 3.33} color [110,110,110]; draw g1fin18 width 0.25 {-2.92 -7.19 3.25} color [110,110,110]; draw g1fin19 width 0.25 {-3.38 -7.28 3.26} color [110,110,110]; draw g2ini0 width 0.25 {-4.29 -2.15 -1.35} color [110,110,110]; draw g2ini1 width 0.25 {-4.78 -2.12 -1.42} color [110,110,110]; draw g2ini2 width 0.25 {-5.06 -2.20 -1.74} color [110,110,110]; draw g2ini3 width 0.25 {-5.22 -2.33 -2.20} color [110,110,110]; draw g2ini4 width 0.25 {-5.39 -2.47 -2.65} color [110,110,110]; draw g2ini5 width 0.25 {-5.20 -2.71 -2.95} color [110,110,110]; draw g2ini6 width 0.25 {-4.88 -3.00 -3.21} color [110,110,110]; draw g2ini7 width 0.25 {-4.56 -3.29 -3.46} color [110,110,110]; draw g2ini8 width 0.25 {-4.48 -3.25 -3.91} color [110,110,110]; draw g2ini9 width 0.25 {-4.46 -3.16 -4.40} color [110,110,110]; draw g2ini10 width 0.25 {-4.37 -3.14 -4.85} color [110,110,110]; draw g2ini11 width 0.25 {-4.07 -3.42 -5.13} color [110,110,110]; draw g2ini12 width 0.25 {-3.77 -3.69 -5.42} color [110,110,110]; draw g2ini13 width 0.25 {-3.49 -4.00 -5.57} color [110,110,110]; draw g2ini14 width 0.25 {-3.28 -4.38 -5.33} color [110,110,110]; draw g2ini15 width 0.25 {-3.07 -4.76 -5.08} color [110,110,110]; draw g2ini16 width 0.25 {-3.00 -5.15 -4.87} color [110,110,110]; draw g2ini17 width 0.25 {-3.25 -5.57 -4.73} color [110,110,110]; draw g2ini18 width 0.25 {-3.49 -5.98 -4.60} color [110,110,110]; draw g2ini19 width 0.25 {-3.40 -6.36 -4.41} color [110,110,110]; draw g2fin0 width 0.25 {4.48 -2.21 -0.23} color [110,110,110]; draw g2fin1 width 0.25 {4.82 -2.49 -0.00} color [110,110,110]; draw g2fin2 width 0.25 {5.24 -2.62 -0.05} color [110,110,110]; draw g2fin3 width 0.25 {5.70 -2.67 -0.22} color [110,110,110]; draw g2fin4 width 0.25 {6.17 -2.72 -0.40} color [110,110,110]; draw g2fin5 width 0.25 {6.35 -3.02 -0.67} color [110,110,110]; draw g2fin6 width 0.25 {6.44 -3.41 -0.97} color [110,110,110]; draw g2fin7 width 0.25 {6.53 -3.80 -1.28} color [110,110,110]; draw g2fin8 width 0.25 {6.35 -4.19 -1.38} color [110,110,110]; draw g2fin9 width 0.25 {6.03 -4.58 -1.39} color [110,110,110]; draw g2fin10 width 0.25 {5.74 -4.97 -1.41} color [110,110,110]; draw g2fin11 width 0.25 {5.84 -5.35 -1.72} color [110,110,110]; draw g2fin12 width 0.25 {5.94 -5.73 -2.03} color [110,110,110]; draw g2fin13 width 0.25 {6.09 -6.08 -2.30} color [110,110,110]; draw g2fin14 width 0.25 {6.54 -6.30 -2.26} color [110,110,110]; draw g2fin15 width 0.25 {6.99 -6.51 -2.22} color [110,110,110]; draw g2fin16 width 0.25 {7.44 -6.72 -2.19} color [110,110,110]; draw g2fin17 width 0.25 {7.61 -6.79 -1.72} color [110,110,110]; draw g2fin18 width 0.25 {7.78 -6.86 -1.26} color [110,110,110]; draw g2fin19 width 0.25 {8.05 -6.99 -0.94} color [110,110,110]; draw g3ini0 width 0.25 {-4.43 -1.34 -0.60} color [110,110,110]; draw g3ini1 width 0.25 {-4.88 -1.54 -0.56} color [110,110,110]; draw g3ini2 width 0.25 {-5.27 -1.47 -0.73} color [110,110,110]; draw g3ini3 width 0.25 {-5.64 -1.27 -1.00} color [110,110,110]; draw g3ini4 width 0.25 {-6.00 -1.07 -1.28} color [110,110,110]; draw g3ini5 width 0.25 {-6.14 -0.68 -1.37} color [110,110,110]; draw g3ini6 width 0.25 {-6.14 -0.18 -1.35} color [110,110,110]; draw g3ini7 width 0.25 {-6.15 0.32 -1.32} color [110,110,110]; draw g3ini8 width 0.25 {-6.28 0.65 -1.05} color [110,110,110]; draw g3ini9 width 0.25 {-6.48 0.90 -0.66} color [110,110,110]; draw g3ini10 width 0.25 {-6.67 1.15 -0.29} color [110,110,110]; draw g3ini11 width 0.25 {-6.66 1.65 -0.31} color [110,110,110]; draw g3ini12 width 0.25 {-6.65 2.15 -0.33} color [110,110,110]; draw g3ini13 width 0.25 {-6.64 2.65 -0.35} color [110,110,110]; draw g3ini14 width 0.25 {-6.29 2.86 -0.62} color [110,110,110]; draw g3ini15 width 0.25 {-5.93 3.08 -0.90} color [110,110,110]; draw g3ini16 width 0.25 {-5.56 3.27 -1.13} color [110,110,110]; draw g3ini17 width 0.25 {-5.09 3.29 -0.96} color [110,110,110]; draw g3ini18 width 0.25 {-4.62 3.30 -0.80} color [110,110,110]; draw g3ini19 width 0.25 {-4.22 3.41 -0.84} color [110,110,110]; draw g3fin0 width 0.25 {3.13 -2.99 -1.35} color [110,110,110]; draw g3fin1 width 0.25 {3.52 -3.13 -1.63} color [110,110,110]; draw g3fin2 width 0.25 {3.63 -3.42 -1.94} color [110,110,110]; draw g3fin3 width 0.25 {3.59 -3.80 -2.26} color [110,110,110]; draw g3fin4 width 0.25 {3.54 -4.18 -2.59} color [110,110,110]; draw g3fin5 width 0.25 {3.48 -4.60 -2.54} color [110,110,110]; draw g3fin6 width 0.25 {3.40 -5.04 -2.32} color [110,110,110]; draw g3fin7 width 0.25 {3.33 -5.49 -2.10} color [110,110,110]; draw g3fin8 width 0.25 {3.37 -5.69 -1.73} color [110,110,110]; draw g3fin9 width 0.25 {3.49 -5.73 -1.24} color [110,110,110]; draw g3fin10 width 0.25 {3.60 -5.77 -0.76} color [110,110,110]; draw g3fin11 width 0.25 {3.59 -6.15 -0.47} color [110,110,110]; draw g3fin12 width 0.25 {3.56 -6.58 -0.21} color [110,110,110]; draw g3fin13 width 0.25 {3.53 -7.00 0.05} color [110,110,110]; draw g3fin14 width 0.25 {3.09 -7.07 0.28} color [110,110,110]; draw g3fin15 width 0.25 {2.65 -7.15 0.51} color [110,110,110]; draw g3fin16 width 0.25 {2.21 -7.23 0.73} color [110,110,110]; draw g3fin17 width 0.25 {1.86 -6.88 0.68} color [110,110,110]; draw g3fin18 width 0.25 {1.52 -6.53 0.62} color [110,110,110]; draw g3fin19 width 0.25 {1.14 -6.28 0.64} color [110,110,110]; draw g4ini0 width 0.25 {-4.76 -1.17 -0.47} color [110,110,110]; draw g4ini1 width 0.25 {-5.17 -1.03 -0.24} color [110,110,110]; draw g4ini2 width 0.25 {-5.57 -0.87 -0.32} color [110,110,110]; draw g4ini3 width 0.25 {-5.95 -0.70 -0.59} color [110,110,110]; draw g4ini4 width 0.25 {-6.33 -0.52 -0.87} color [110,110,110]; draw g4ini5 width 0.25 {-6.45 -0.22 -1.14} color [110,110,110]; draw g4ini6 width 0.25 {-6.37 0.19 -1.43} color [110,110,110]; draw g4ini7 width 0.25 {-6.28 0.59 -1.71} color [110,110,110]; draw g4ini8 width 0.25 {-6.34 0.70 -2.11} color [110,110,110]; draw g4ini9 width 0.25 {-6.47 0.64 -2.59} color [110,110,110]; draw g4ini10 width 0.25 {-6.60 0.57 -3.06} color [110,110,110]; draw g4ini11 width 0.25 {-6.56 0.94 -3.40} color [110,110,110]; draw g4ini12 width 0.25 {-6.52 1.31 -3.73} color [110,110,110]; draw g4ini13 width 0.25 {-6.47 1.68 -4.06} color [110,110,110]; draw g4ini14 width 0.25 {-6.32 2.13 -3.92} color [110,110,110]; draw g4ini15 width 0.25 {-6.16 2.58 -3.77} color [110,110,110]; draw g4ini16 width 0.25 {-6.04 3.02 -3.60} color [110,110,110]; draw g4ini17 width 0.25 {-6.24 3.36 -3.28} color [110,110,110]; draw g4ini18 width 0.25 {-6.43 3.69 -2.97} color [110,110,110]; draw g4ini19 width 0.25 {-6.43 4.06 -2.78} color [110,110,110]; draw g4fin0 width 0.25 {2.09 -1.83 -1.91} color [110,110,110]; draw g4fin1 width 0.25 {1.84 -1.53 -2.22} color [110,110,110]; draw g4fin2 width 0.25 {1.76 -1.48 -2.65} color [110,110,110]; draw g4fin3 width 0.25 {1.77 -1.57 -3.14} color [110,110,110]; draw g4fin4 width 0.25 {1.78 -1.66 -3.63} color [110,110,110]; draw g4fin5 width 0.25 {2.14 -1.66 -3.87} color [110,110,110]; draw g4fin6 width 0.25 {2.61 -1.64 -4.03} color [110,110,110]; draw g4fin7 width 0.25 {3.08 -1.61 -4.19} color [110,110,110]; draw g4fin8 width 0.25 {3.45 -1.41 -4.05} color [110,110,110]; draw g4fin9 width 0.25 {3.78 -1.14 -3.78} color [110,110,110]; draw g4fin10 width 0.25 {4.12 -0.88 -3.55} color [110,110,110]; draw g4fin11 width 0.25 {4.60 -0.84 -3.69} color [110,110,110]; draw g4fin12 width 0.25 {5.07 -0.81 -3.83} color [110,110,110]; draw g4fin13 width 0.25 {5.53 -0.81 -3.92} color [110,110,110]; draw g4fin14 width 0.25 {5.81 -1.14 -3.66} color [110,110,110]; draw g4fin15 width 0.25 {6.08 -1.47 -3.40} color [110,110,110]; draw g4fin16 width 0.25 {6.35 -1.80 -3.20} color [110,110,110]; draw g4fin17 width 0.25 {6.52 -2.19 -3.47} color [110,110,110]; draw g4fin18 width 0.25 {6.70 -2.57 -3.73} color [110,110,110]; draw g4fin19 width 0.25 {6.91 -2.95 -3.79} color [110,110,110]; draw g2* off; draw g3* off; draw g4* off; ",
+			// Un giro por modelo: tipo, residuos i a i+3 y colores para superponerlos
+			giros: [
+				{ tipo: "I",   residuos: [["Asn", 46], ["Thr", 47], ["Asp", 48], ["Gly", 49]], color: "[60,120,230]" },
+				{ tipo: "II",  residuos: [["Thr", 69], ["Pro", 70], ["Gly", 71], ["Ser", 72]], color: "[235,130,0]" },
+				{ tipo: "I′",  residuos: [["Ser", 36], ["Asn", 37], ["Phe", 38], ["Asn", 39]], color: "[0,170,80]" },
+				{ tipo: "II′", residuos: [["Asn", 103], ["Gly", 104], ["Met", 105], ["Asn", 106]], color: "[200,0,200]" }],
+			secuencia: { inicio: "&middot;&middot;&middot;&ndash;", fin: "&ndash;&middot;&middot;&middot;", residuos: [["Asn", 46], ["Thr", 47], ["Asp", 48], ["Gly", 49]] }
+		},
 		seda: {
 			fichero: "../pdb/2SLK.pdb.gz?v=20261118",
 			centro: "{14.69 -4.45 0.54}",
@@ -126,7 +146,7 @@
 		return "reset; center " + m.centro + "; moveto 0 " + m[o] + " " + Math.round((zoom || 1) * m.zoom) + "; ";
 	}
 	function inicial() {
-		return "background aliceblue; set showHydrogens true; " + (modelos[actual].extraInicial || "") + "select *; hbonds off; cartoons off; wireframe off; spacefill on; color cpk; " + orientar("frontal") + "set spinX 0; set spinY 20; set spinZ 0; spin on";
+		return "background aliceblue; set showHydrogens true; measures delete; " + (modelos[actual].extraInicial || "") + "select *; hbonds off; cartoons off; wireframe off; spacefill on; color cpk; " + orientar("frontal", modelos[actual].zoomInicial) + "set spinX 0; set spinY 20; set spinZ 0; spin on";
 	}
 	var GIRO = "set spinX 0; set spinY 20; set spinZ 0; ";
 	// Representaciones; las orientaciones se piden por nombre y se resuelven para el modelo activo
@@ -187,13 +207,43 @@
 	}
 	function imagenOriginal() {
 		girando = true;
+		if (actual === "giros") { modelos.giros.secuencia.residuos = modelos.giros.giros[0].residuos; pintarSecuencia(); }
 		Jmol.script(jmolApplet0, "spin off; " + inicial());
+		limpiarSecuencia();
+		marcarRotacion();
+	}
+	// Giros β: muestra uno (k) o dos superpuestos (k y k2) en esferas y varillas, sin los H unidos a carbono
+	var SIN_CAP = " and not (group=ACE or group=NME) and not (hydrogen and connected(carbon))";
+	function verGiro(k, k2) {
+		var m = modelos.giros, g = m.giros[k], dos = k2 !== undefined;
+		var mod = "modelindex=" + k + (dos ? " or modelindex=" + k2 : "");
+		var i = g.residuos[0][1];
+		// Al superponer dos giros se ven solo el esqueleto y los Cβ de los dos residuos centrales
+		var cb = [k, k2].map(function (n) { return n === undefined ? "" : "resno=" + m.giros[n].residuos[1][1] + " or resno=" + m.giros[n].residuos[2][1]; }).filter(String).join(" or ");
+		var s = "spin off; frame all; display (" + mod + ")" + SIN_CAP + (dos ? " and (" + BB + " or (atomName='CB' and (" + cb + ")))" : "") + "; draw g* off; " + (dos ? "" : "draw g" + (k + 1) + "* on; ") + orientar(dos ? "canto" : "frontal") +
+			"select *; hbonds off; cartoons off; spacefill 20%; wireframe 0.15; color cpk; measures delete; ";
+		[k].concat(dos ? [k2] : []).forEach(function (n) {
+			var r = m.giros[n].residuos, sel = "modelindex=" + n + " and ";
+			if (dos) s += "select modelindex=" + n + "; color " + m.giros[n].color + "; ";
+			// El O del enlace peptídico central (entre i+1 e i+2) se dibuja más grande
+			s += "select " + sel + "resno=" + r[1][1] + " and atomName='O'; spacefill 42%; select " + sel + "atomName='CA' and resno>=" + r[0][1] + " and resno<=" + r[3][1] + "; spacefill " + (dos ? "20%; " : "35%; color [255,140,0]; ");
+			if (dos) s += "select " + sel + "atomName='CB'; spacefill 35%; select " + sel + "resno=" + r[1][1] + " and atomName='O'; color [230,0,0]; ";
+		});
+		s += "select " + mod + "; calculate hbonds; hbonds 0.06; color hbonds [0,170,0]; set bondmode OR; select not " + BB + "; hbonds off; set bondmode AND; select *; ";
+		if (!dos) s += "measure (modelindex=" + k + " and resno=" + i + " and atomName='CA') (modelindex=" + k + " and resno=" + (i + 3) + " and atomName='CA'); set measurementLabels false; color measures [60,60,60]; ";
+		girando = false;
+		Jmol.script(jmolApplet0, s);
+		m.secuencia.residuos = g.residuos;
+		pintarSecuencia();
 		limpiarSecuencia();
 		marcarRotacion();
 	}
 	function cambiarModelo(m) {
 		actual = m;
 		document.querySelectorAll(".modelo").forEach(function (d) { d.hidden = d.getAttribute("data-modelo") !== m; });
+		// En cuatro residuos la representación convencional no tiene sentido
+		document.getElementById("vistaConvencional").hidden = m === "giros";
+		if (m === "giros") modelos.giros.secuencia.residuos = modelos.giros.giros[0].residuos;
 		pintarSecuencia();
 		girando = true;
 		Jmol.script(jmolApplet0, "spin off; zap; load " + modelos[m].fichero + "; " + inicial());
@@ -227,6 +277,7 @@
 			<select id="modelo" onchange="cambiarModelo(this.value)">
 				<option value="antiparalela" selected>Hoja beta antiparalela</option>
 				<option value="paralela">Hoja beta paralela</option>
+				<option value="giros">Giros beta</option>
 				<option value="seda">Fibro&iacute;na de la seda</option>
 			</select>
 		</div>
@@ -278,6 +329,34 @@
 			<p class="nota-medidas">Valores t&iacute;picos: <a href="https://doi.org/10.1073/pnas.39.4.253" target="_blank" rel="noopener">Pauling y Corey (1953)</a> para avance y distancias. Valores del modelo calculados sobre los C&alpha; de las cadenas 8&ndash;11 y 53&ndash;56. Estructura de CheY: <a href="https://doi.org/10.1074/jbc.C100295200" target="_blank" rel="noopener">Simonovic y Volz (2001)</a>. En las proteínas las cadenas β son cortas y están algo retorcidas, por lo que se apartan de los valores ideales.</p>
 		</div>
 
+		<div class="modelo" data-modelo="giros" hidden>
+			<p>Un <b>giro β</b> es un tramo de cuatro amino&aacute;cidos, numerados de <i>i</i> a <i>i</i>+3, en el que la cadena polipept&iacute;dica cambia de direcci&oacute;n casi 180&deg;. Los C&alpha; de <i>i</i> e <i>i</i>+3 quedan a menos de 7&nbsp;&Aring;, y casi siempre un puente de hidr&oacute;geno une el CO de <i>i</i> con el NH de <i>i</i>+3. Los giros β son frecuentes en la superficie de las prote&iacute;nas globulares y unen las dos cadenas de las horquillas β, como la del modelo de hoja antiparalela.</p>
+			<p>Los cuatro ejemplos son de la lisozima de clara de huevo de gallina (<a href="https://www.rcsb.org/structure/1HEL" target="_blank" rel="noopener">PDB 1HEL</a>) y est&aacute;n colocados en la misma orientaci&oacute;n: el residuo <i>i</i> a la izquierda, el <i>i</i>+3 a la derecha y el giro arriba. Las <b>l&iacute;neas de puntos</b> indican que la cadena contin&uacute;a por ambos lados.</p>
+			<p>Los tipos se distinguen por los &aacute;ngulos φ y ψ de los dos residuos centrales, <i>i</i>+1 e <i>i</i>+2 (v&eacute;ase el <a href="../Ramachandran.htm">diagrama de Ramachandran</a>). En cada giro, los C&alpha; de <i>i</i> a <i>i</i>+3 aparecen en <span class="muestra" style="background:#ff8c00"></span>naranja, y una l&iacute;nea discontinua une los de <i>i</i> e <i>i</i>+3; el O del enlace pept&iacute;dico central, entre <i>i</i>+1 e <i>i</i>+2, se dibuja m&aacute;s grande, y los puentes de hidr&oacute;geno son trazos verdes.</p>
+			<div class="vista"><button type="button" onclick="verGiro(0)">Tipo I</button>
+				<span>Asn46&ndash;Gly49. Es el m&aacute;s frecuente. Los dos residuos centrales tienen φ negativo, en la regi&oacute;n de la h&eacute;lice α del diagrama de Ramachandran o cerca de ella. Es el giro de la horquilla del modelo de hoja antiparalela.</span></div>
+			<div class="vista"><button type="button" onclick="verGiro(1)">Tipo II</button>
+				<span>Thr69&ndash;Ser72. El enlace pept&iacute;dico central est&aacute; girado unos 180&deg; respecto al tipo I, y su CO apunta hacia el lado contrario. El residuo <i>i</i>+2 necesita φ positivo, que casi solo admite la glicina (Gly71); en <i>i</i>+1 es frecuente la prolina (Pro70).</span></div>
+			<div class="vista"><button type="button" onclick="verGiro(2)">Tipo I&prime;</button>
+				<span>Ser36&ndash;Asn39. Imagen especular del tipo I: los dos residuos centrales (Asn37 y Phe38) tienen φ positivo. Es frecuente en las horquillas β con solo dos residuos en el giro.</span></div>
+			<div class="vista"><button type="button" onclick="verGiro(3)">Tipo II&prime;</button>
+				<span>Asn103&ndash;Asn106. Imagen especular del tipo II. El residuo <i>i</i>+1 tiene φ &asymp; 60&deg; y ψ &asymp; &minus;120&deg;, una conformaci&oacute;n que casi solo adopta la glicina (Gly104).</span></div>
+			<div class="vista"><button type="button" onclick="verGiro(0, 1)">Tipos I y II</button>
+				<span>Superpuestos y vistos desde arriba, solo con el esqueleto y el C&beta; de los residuos centrales: tipo I en <span class="muestra" style="background:#3c78e6"></span>azul y tipo II en <span class="muestra" style="background:#eb8200"></span>naranja. El O del enlace pept&iacute;dico central (en <span class="muestra" style="background:#e60000"></span>rojo) apunta en sentidos opuestos.</span></div>
+			<div class="vista"><button type="button" onclick="verGiro(0, 2)">Tipos I y I&prime;</button>
+				<span>Superpuestos y vistos desde arriba, solo con el esqueleto y el C&beta; de los residuos centrales: tipo I en <span class="muestra" style="background:#3c78e6"></span>azul y tipo I&prime; en <span class="muestra" style="background:#00aa50"></span>verde. Al ser im&aacute;genes especulares, los C&beta; de los residuos centrales y el O central (en <span class="muestra" style="background:#e60000"></span>rojo) quedan en lados opuestos.</span></div>
+			<table class="medidas">
+				<thead><tr><th>Tipo</th><th><i>i</i>+1 (φ, ψ)</th><th><i>i</i>+2 (φ, ψ)</th><th>C&alpha;(<i>i</i>)&ndash;C&alpha;(<i>i</i>+3)</th></tr></thead>
+				<tbody>
+					<tr><td>I</td><td>&minus;60&deg;, &minus;30&deg;<br>&minus;63&deg;, &minus;35&deg;</td><td>&minus;90&deg;, 0&deg;<br>&minus;71&deg;, &minus;1&deg;</td><td>&lt; 7 &Aring;<br>5,3 &Aring;</td></tr>
+					<tr><td>II</td><td>&minus;60&deg;, 120&deg;<br>&minus;58&deg;, 116&deg;</td><td>80&deg;, 0&deg;<br>94&deg;, 11&deg;</td><td>&lt; 7 &Aring;<br>5,5 &Aring;</td></tr>
+					<tr><td>I&prime;</td><td>60&deg;, 30&deg;<br>57&deg;, 35&deg;</td><td>90&deg;, 0&deg;<br>67&deg;, 12&deg;</td><td>&lt; 7 &Aring;<br>5,5 &Aring;</td></tr>
+					<tr><td>II&prime;</td><td>60&deg;, &minus;120&deg;<br>60&deg;, &minus;137&deg;</td><td>&minus;80&deg;, 0&deg;<br>&minus;76&deg;, &minus;9&deg;</td><td>&lt; 7 &Aring;<br>5,5 &Aring;</td></tr>
+				</tbody>
+			</table>
+			<p class="nota-medidas">En cada celda, arriba el valor ideal y abajo el del ejemplo de la lisozima. Valores ideales y frecuencias: <a href="https://doi.org/10.1002/pro.5560031206" target="_blank" rel="noopener">Hutchinson y Thornton (1994)</a>, que clasificaron 3899 giros β de 205 cadenas: 1419 de tipo I, 489 de tipo II, 142 de tipo I&prime; y 100 de tipo II&prime;; los dem&aacute;s pertenecen a otros tipos menos frecuentes o menos regulares. Los tipos I, II, I&prime; y II&prime; fueron descritos por <a href="https://doi.org/10.1002/bip.1968.360061006" target="_blank" rel="noopener">Venkatachalam (1968)</a>.</p>
+		</div>
+
 		<div class="modelo" data-modelo="seda" hidden>
 			<p>La fibroína de la seda del gusano <i>Bombyx mori</i> está formada en gran parte por repeticiones <b>(&ndash;Gly&ndash;Ala&ndash;Gly&ndash;Ala&ndash;Gly&ndash;Ser&ndash;)<sub>n</sub></b> plegadas en hojas β antiparalelas. Como las cadenas laterales se alternan a uno y otro lado de cada cadena β, todas las glicinas quedan en una cara de la hoja y todas las alaninas (o serinas) en la otra. Las hojas se apilan cara de Gly contra cara de Gly y cara de Ala contra cara de Ala. El modelo (<a href="https://doi.org/10.1002/bip.360311309" target="_blank" rel="noopener">Fossey et al., 1991</a>; PDB 2SLK, modelo teórico de la seda II) simplifica la secuencia a poli(Ala&ndash;Gly) y contiene tres hojas de cinco cadenas Ac&ndash;(Ala&ndash;Gly)<sub>3</sub>&ndash;NHCH<sub>3</sub>.</p>
 			<table class="medidas">
@@ -309,7 +388,7 @@
 			<p class="nota">Las caras de glicina, con un simple H como cadena lateral, se acercan mucho (&asymp;3,5 &Aring;); las de alanina, con su grupo metilo, quedan m&aacute;s separadas (&asymp;5,7 &Aring;). Las hojas solo se mantienen unidas por interacciones de van der Waals. Las cadenas ya est&aacute;n casi completamente extendidas y unidas por enlaces covalentes a lo largo de la fibra, por lo que la seda apenas se estira, pero es flexible.</p>
 		</div>
 
-		<div class="vista"><button type="button" onclick="ver('convencional')">Representaci&oacute;n convencional</button>
+		<div class="vista" id="vistaConvencional"><button type="button" onclick="ver('convencional')">Representaci&oacute;n convencional</button>
 			<span>Cada cadena β se dibuja como una flecha que apunta hacia el extremo carboxilo.</span></div>
 	</div>
 </div>

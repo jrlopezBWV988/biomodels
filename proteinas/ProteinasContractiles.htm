@@ -45,9 +45,25 @@
 .am-fijate li { margin:4px 0; line-height:1.5; }
 .am-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; }
 .am-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+/* Colores del modelo en el texto */
+.k-sd1 { color:#c8372c; } .k-sd2 { color:#c27a00; } .k-sd3 { color:#2f6fbf; } .k-sd4 { color:#2e8b3a; }
+.k-h1 { color:#375aaa; } .k-h2 { color:#7d9bd0; }
+.k-pes { color:#2d5fcd; } .k-pesB { color:#d4701c; } .k-ese { color:#b8920a; } .k-reg { color:#3d8c45; } .k-cola { color:#808080; }
+.k-mot { color:#4678d7; } .k-con { color:#d97a00; } .k-pal { color:#d72828; }
+.k-lp { color:#a000a0; } .k-s1 { color:#0090aa; } .k-s2 { color:#c86e00; } .k-act { color:#8a8a8a; }
+[data-modelo][hidden] { display:none !important; }
+/* El visor queda siempre a la vista al desplazar la página */
+.am-columna-visor { position:sticky; top:calc(var(--am-arriba, 0px) + 6px); z-index:5; }
+@media (min-width:861px) {
+  .am-visor { width:min(100%, max(300px, calc(100vh - 390px))); }
+}
 @media (max-width:860px) {
-  .am-fila { grid-template-columns:minmax(0, 1fr); gap:18px; }
-  .am-columna-visor { width:100%; max-width:520px; margin:0 auto; }
+  .am-fila { grid-template-columns:minmax(0, 1fr); gap:12px; }
+  .am-columna-visor { top:var(--am-arriba, 0px); width:100%; max-width:520px; margin:0 auto; background:var(--surface, #f5f7f9); padding:6px 0 4px; border-bottom:1px solid var(--line, #dbe2e9); }
+  .am-visor { width:min(86%, 44vh); margin:0 auto; }
+  .am-menu { margin:0 0 6px; padding:5px 8px; }
+  .am-etiqueta { display:none; }
+  .am-controles { justify-content:center; margin:6px 0; }
 }
 @media (max-width:640px) { .am-titulo { font-size:1.3rem; } }
 </style>
@@ -126,10 +142,9 @@
 				+ (vista === "inhibida" ? "" : "select */1.1 and (:A or :B) and resno>=853; cartoon 1.2; ")
 				+ "select hetero; spacefill on; color cpk; ";
 		}
-		if (vista === "regiones") c += "select none; reset; zoomTo 0 " + CABEZAS + " 0; zoom *1.05; ";
-		else if (vista === "inhibida") c += "select none; reset; zoomTo 0 (*/1.2) 0; zoom *1.05; ";
-		else if (vista !== "activo") c += "set echo cola 97% 40%; set echo cola right; echo la cola sigue (160 nm) →; "
-			+ "select none; reset; zoomTo 0 (*/1.1 and (resno<=1030 or :C or :D or :E or :F)) 0; zoom *1.1; ";
+		if (vista === "inhibida") c += "select none; reset; zoomTo 0 (*/1.2) 0; zoom *1.05; ";
+		else if (vista !== "activo") c += "set echo cola 97% 56%; set echo cola right; echo cola (160 nm) →; "
+			+ "select none; reset; zoomTo 0 " + CABEZAS + " 0; zoom *1.05; ";
 		return c;
 	}
 	// ----- Contracción -----
@@ -159,19 +174,19 @@
 		return modelo === "actina" ? guionActina() : modelo === "miosina" ? guionMiosina() : guionContraccion();
 	}
 	var ESTADO = {
-		monomero: "<b>Actina G (monómero).</b> Una cadena de 375 aminoácidos plegada en cuatro subdominios, SD1 a SD4, en dos lóbulos separados por una hendidura. En el fondo de la hendidura se une el nucleótido (aquí ADP, en esferas) con un Mg<sup>2+</sup> (verde). Es el protómero central del filamento.",
+		monomero: "<b>Actina G (monómero).</b> Una cadena de 375 aminoácidos plegada en cuatro subdominios, <b class=\"k-sd1\">SD1</b>, <b class=\"k-sd2\">SD2</b>, <b class=\"k-sd3\">SD3</b> y <b class=\"k-sd4\">SD4</b>, en dos lóbulos separados por una hendidura. En el fondo de la hendidura se une el nucleótido (aquí ADP, en esferas) con un Mg<sup>2+</sup> (verde). Es el protómero central del filamento.",
 		filamento: "<b>Actina F (filamento).</b> 13 protómeros, unos 36 nm: una vuelta completa de las dos hebras, que se enrollan una sobre otra. Las hebras están en dos tonos de azul, y el protómero central conserva los colores de sus subdominios. Todos los protómeros apuntan en la misma dirección: el filamento es polar.",
 		esferas: "<b>Actina F en esferas.</b> Cada protómero contacta con el de encima y el de debajo de su hebra y con dos de la otra hebra. El nucleótido queda dentro de cada protómero.",
 		cadenas: "<b>Miosina-2 extendida.</b> Dos cadenas pesadas, en <b style=\"color:#2d5fcd\">azul</b> y <b style=\"color:#d4701c\">naranja</b>, y en cada cabeza dos cadenas ligeras, la esencial (<b style=\"color:#b8920a\">amarillo</b>) y la reguladora (<b style=\"color:#3d8c45\">verde</b>). En gris, la cola: las hélices α de las dos cadenas pesadas, enrolladas una sobre otra a lo largo de unos 160 nm. Es un modelo ilustrativo: las cabezas son las de PDB 7MF3 y la cola, una hélice superenrollada ideal.",
 		esferasM: "<b>Miosina-2 en esferas.</b> Las dos cabezas son voluminosas; la cola, de solo dos hélices α, es larga y delgada.",
-		inhibida: "<b>Forma autoinhibida (PDB 7MF3).</b> Sin fosforilar, las dos cabezas se pliegan hacia atrás sobre la cola y una bloquea a la otra; la cola (gris) se dobla sobre sí misma. En este estado la miosina apenas hidroliza ATP. Mismos colores que en «Cadenas».",
+		inhibida: "<b>Forma autoinhibida (PDB 7MF3).</b> Sin fosforilar, las dos cabezas se pliegan hacia atrás sobre la cola y una bloquea a la otra; la <b class=\"k-cola\">cola</b> se dobla sobre sí misma. En este estado la miosina apenas hidroliza ATP. Mismos colores que en «Cadenas».",
 		regiones: "<b>Regiones de la cadena pesada.</b> <b style=\"color:#4678d7\">Dominio motor</b>, con el sitio ATPasa y el de unión a la actina; <b style=\"color:#d97a00\">convertidor</b>; <b style=\"color:#d72828\">hélice del cuello o brazo de palanca</b>, rodeada por las cadenas ligeras; y la <b style=\"color:#808080\">cola</b>.",
 		activo: "<b>Sitio ATPasa de una cabeza.</b> ADP y P<sub>i</sub> (bolas y varillas) con el Mg<sup>2+</sup> (verde), entre el <b style=\"color:#a000a0\">lazo P</b> (residuos 177–184), el <b style=\"color:#0090aa\">interruptor I</b> (242–247) y el <b style=\"color:#c86e00\">interruptor II</b> (465–470).",
 		contraccion: ""
 	};
 	function estadoContraccion() {
-		var t = fotograma === 0 ? "<b>Antes del golpe de fuerza</b> (PDB 1QVI, con ADP y un análogo del P<sub>i</sub>): el brazo de palanca está levantado."
-			: fotograma === NF - 1 ? "<b>Después del golpe de fuerza</b> (PDB 1SR6, sin nucleótido, próximo al rigor): el brazo de palanca ha girado unos 60° y su extremo se ha desplazado unos 9 nm a lo largo del filamento."
+		var t = fotograma === 0 ? "<b>Antes del golpe de fuerza</b> (PDB 1QVI, con ADP y un análogo del P<sub>i</sub>): el <b class=\"k-pal\">brazo de palanca</b> está levantado."
+			: fotograma === NF - 1 ? "<b>Después del golpe de fuerza</b> (PDB 1SR6, sin nucleótido, próximo al rigor): el <b class=\"k-pal\">brazo de palanca</b> ha girado unos 60° y su extremo se ha desplazado unos 9 nm a lo largo del filamento."
 			: "<b>Golpe de fuerza</b>: paso intermedio " + fotograma + " de " + (NF - 2) + " (interpolado).";
 		t += referencia === "grueso" ? " Con el extremo del brazo fijo, como si estuviera anclado al filamento grueso, es la actina la que se desliza hacia arriba." : " Con la actina fija, el extremo del brazo se mueve hacia el extremo + del filamento.";
 		return t + "<div class=\"am-leyenda\"><span><i style=\"background:rgb(70,120,215)\"></i>motor</span><span><i style=\"background:rgb(250,150,30)\"></i>convertidor</span><span><i style=\"background:rgb(215,40,40)\"></i>brazo de palanca</span><span><i style=\"background:rgb(245,215,90)\"></i>cadena esencial</span><span><i style=\"background:rgb(120,195,120)\"></i>reguladora</span><span><i style=\"background:rgb(150,150,150)\"></i>actina</span></div>";
@@ -179,6 +194,7 @@
 	function estado() {
 		var e = document.getElementById("amEstado");
 		e.innerHTML = modelo === "contraccion" ? estadoContraccion() : ESTADO[(modelo === "miosina" && vista === "esferas") ? "esferasM" : vista];
+		document.querySelectorAll("[data-modelo]").forEach(function (el) { el.hidden = el.getAttribute("data-modelo") !== modelo; });
 		document.getElementById("amLeyendaSD").style.display = (modelo === "actina") ? "" : "none";
 		["actina", "miosina", "contraccion"].forEach(function (m) { document.getElementById("amC_" + m).hidden = m !== modelo; });
 		["monomero", "filamento", "esferas", "cadenas", "regiones", "activo", "inhibida"].forEach(function (v) {
@@ -189,6 +205,19 @@
 		document.getElementById("amR_actina").className = referencia === "actina" ? "activo" : "";
 		document.getElementById("amR_grueso").className = referencia === "grueso" ? "activo" : "";
 	}
+	// En pantallas estrechas el recuadro de estado pasa al texto, para que el visor fijo arriba no ocupe demasiado
+	function colocar() {
+		var caja = document.getElementById("amEstadoCaja"), texto = document.getElementById("amTexto");
+		if (!caja || !texto) return;
+		var estrecha = window.matchMedia("(max-width:860px)").matches;
+		if (estrecha && caja.parentNode !== texto) texto.insertBefore(caja, texto.firstChild);
+		if (!estrecha && caja.parentNode === texto) document.querySelector(".am-columna-visor").appendChild(caja);
+		var barra = document.querySelector("header, .marco-barra, nav");
+		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
+		document.documentElement.style.setProperty("--am-arriba", Math.max(0, h) + "px");
+	}
+	window.addEventListener("load", colocar);
+	window.addEventListener("resize", colocar);
 	function parar() { if (animando) { clearTimeout(animando); animando = null; } document.getElementById("amPlay").value = "▶ Golpe de fuerza"; }
 	function cambiarModelo(m) {
 		parar(); modelo = m; vista = VISTAS[m][0] || ""; fotograma = 0;
@@ -257,7 +286,7 @@
     <div class="am-controles">
       <label><input type="checkbox" id="amRotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
     </div>
-    <div class="am-estado"><span id="amEstado"></span>
+    <div class="am-estado" id="amEstadoCaja"><span id="amEstado"></span>
       <div class="am-leyenda" id="amLeyendaSD">
         <span><i style="background:rgb(225,85,75)"></i>SD1</span><span><i style="background:rgb(240,165,40)"></i>SD2</span>
         <span><i style="background:rgb(75,140,215)"></i>SD3</span><span><i style="background:rgb(90,175,95)"></i>SD4</span>
@@ -266,16 +295,34 @@
     <script>estado();</script>
   </div>
 
-  <div class="am-texto">
+  <div class="am-texto" id="amTexto">
+    <section data-modelo="actina">
     <h2>Actina: de monómero a filamento</h2>
-    <p>La actina es una de las proteínas más abundantes de las células eucariotas. El monómero, la <b>actina G</b> (globular), tiene 375 aminoácidos y cuatro subdominios, SD1–SD4 (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/347037a0">Kabsch et al., 1990</a>), con un ATP o un ADP y un Mg<sup>2+</sup> en la hendidura que los separa. Los monómeros se unen cabeza con cola para formar la <b>actina F</b> (filamentosa): dos hebras que se enrollan una sobre otra y dan una vuelta completa cada 36 nm, unos 13 protómeros. Cada protómero está girado unos 167° y desplazado 2,76 nm respecto al anterior.</p>
+    <p>La actina es una de las proteínas más abundantes de las células eucariotas. El monómero, la <b>actina G</b> (globular), tiene 375 aminoácidos y cuatro subdominios, <b class="k-sd1">SD1</b>, <b class="k-sd2">SD2</b>, <b class="k-sd3">SD3</b> y <b class="k-sd4">SD4</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/347037a0">Kabsch et al., 1990</a>), con un ATP o un ADP y un Mg<sup>2+</sup> en la hendidura que los separa. Los monómeros se unen cabeza con cola para formar la <b>actina F</b> (filamentosa): dos hebras, <b class="k-h1">una</b> y <b class="k-h2">otra</b> en el modelo, que se enrollan una sobre otra y dan una vuelta completa cada 36 nm, unos 13 protómeros. Cada protómero está girado unos 167° y desplazado 2,76 nm respecto al anterior.</p>
     <p>Como todos los protómeros apuntan igual, el filamento es <b>polar</b>: tiene un extremo <b>+</b> o barbado, donde se añaden antes los monómeros con ATP, y un extremo <b>−</b> o puntiagudo. Dentro del filamento la actina hidroliza el ATP y libera despacio el fosfato: el filamento «envejece» de ATP a ADP (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41586-022-05241-8">Oosterheert et al., 2022</a>). El modelo es el filamento con ADP, PDB 8A2T, prolongado hasta 13 protómeros con su propia simetría.</p>
 
-    <h2>Miosina: un motor con un brazo de palanca</h2>
-    <p>La miosina del músculo, la <b>miosina-2</b>, tiene seis cadenas: dos <b>cadenas pesadas</b> y cuatro <b>cadenas ligeras</b>. Cada cadena pesada forma una cabeza globular y una larga hélice α; las dos hélices se enrollan en una <b>cola</b> superenrollada, y las colas de cientos de moléculas forman el filamento grueso. La cabeza tiene el <b>dominio motor</b>, con el sitio que hidroliza el ATP y el que se une a la actina. Le siguen el <b>convertidor</b> y la hélice del cuello, el <b>brazo de palanca</b>, estabilizada por la cadena ligera <b>esencial</b> y la <b>reguladora</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.8316857">Rayment et al., 1993</a>).</p>
-    <p>El ATP se une en un bolsillo formado por el <b>lazo P</b> y los <b>interruptores I y II</b>, los mismos motivos de las proteínas G. Pequeños cambios en ese bolsillo, según haya ATP, ADP·P<sub>i</sub> o nada, se amplifican en el convertidor y hacen girar el brazo de palanca.</p>
-    <p>No hay una estructura experimental de la miosina-2 completa y extendida: la cola es demasiado larga y flexible. El modelo es, por eso, <b>ilustrativo</b>: las cabezas con sus cadenas ligeras son las de la miosina-2 de músculo liso de pollo (PDB 7MF3; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/sciadv.abk3273">Heissler et al., 2021</a>), separadas y colocadas como cuerpos rígidos sobre una cola superenrollada ideal de unos 160 nm con la secuencia de la cadena pesada. La estructura 7MF3 es la de la forma <b>autoinhibida</b> (botón «Forma autoinhibida»): las dos cabezas se pliegan hacia atrás, interaccionan entre sí y con la cola, y apenas hidrolizan ATP. En el músculo liso, la fosforilación de la cadena ligera reguladora por la quinasa de la cadena ligera de miosina, activada por Ca<sup>2+</sup>-calmodulina, libera las cabezas y las deja listas para unirse a la actina.</p>
+    <div class="am-fijate"><strong>Fíjate en…</strong>
+      <ul>
+        <li>en «Actina F», que el protómero central tiene el <b class="k-sd2">SD2</b> y el <b class="k-sd4">SD4</b> arriba, hacia el extremo −, y que todos los demás están orientados igual.</li>
+      </ul>
+    </div>
+    </section>
 
+    <section data-modelo="miosina" hidden>
+    <h2>Miosina: un motor con un brazo de palanca</h2>
+    <p>La miosina del músculo, la <b>miosina-2</b>, tiene seis cadenas: dos <b class="k-pes">cadenas pesadas</b> y cuatro cadenas ligeras. Cada cadena pesada forma una cabeza globular y una larga hélice α; las dos hélices se enrollan en una <b class="k-cola">cola</b> superenrollada, y las colas de cientos de moléculas forman el filamento grueso. La cabeza tiene el <b class="k-mot">dominio motor</b>, con el sitio que hidroliza el ATP y el que se une a la actina. Le siguen el <b class="k-con">convertidor</b> y la hélice del cuello, el <b class="k-pal">brazo de palanca</b>, estabilizada por la cadena ligera <b class="k-ese">esencial</b> y la <b class="k-reg">reguladora</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.8316857">Rayment et al., 1993</a>).</p>
+    <p>El ATP se une en un bolsillo formado por el <b class="k-lp">lazo P</b> y los interruptores <b class="k-s1">I</b> y <b class="k-s2">II</b>, los mismos motivos de las proteínas G. Pequeños cambios en ese bolsillo, según haya ATP, ADP·P<sub>i</sub> o nada, se amplifican en el <b class="k-con">convertidor</b> y hacen girar el <b class="k-pal">brazo de palanca</b>.</p>
+    <p>No hay una estructura experimental de la miosina-2 completa y extendida: la cola es demasiado larga y flexible. El modelo es, por eso, <b>ilustrativo</b>: las cabezas con sus cadenas ligeras son las de la miosina-2 de músculo liso de pollo (PDB 7MF3; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/sciadv.abk3273">Heissler et al., 2021</a>), separadas y colocadas como cuerpos rígidos sobre una cola superenrollada ideal de unos 160 nm con la secuencia de la cadena pesada. La estructura 7MF3 es la de la forma <b>autoinhibida</b> (botón «Forma autoinhibida»): las dos cabezas se pliegan hacia atrás, interaccionan entre sí y con la cola, y apenas hidrolizan ATP. En el músculo liso, la fosforilación de la cadena ligera <b class="k-reg">reguladora</b> por la quinasa de la cadena ligera de miosina, activada por Ca<sup>2+</sup>-calmodulina, libera las cabezas y las deja listas para unirse a la actina.</p>
+
+    <div class="am-fijate"><strong>Fíjate en…</strong>
+      <ul>
+        <li>con «Regiones», que el <b class="k-pal">brazo de palanca</b> es una sola hélice α larga, y que sin las cadenas ligeras <b class="k-ese">esencial</b> y <b class="k-reg">reguladora</b> no sería lo bastante rígida para actuar como palanca;</li>
+        <li>con «Sitio ATPasa», lo pequeño que es el bolsillo del nucleótido comparado con toda la molécula.</li>
+      </ul>
+    </div>
+    </section>
+
+    <section data-modelo="contraccion" hidden>
     <h2>El ciclo de los puentes cruzados</h2>
     <p>Cada cabeza de miosina repite un ciclo acoplado a la hidrólisis de un ATP (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00801a004">Lymn y Taylor, 1971</a>):</p>
     <ol>
@@ -289,25 +336,23 @@
 
     <div class="am-fijate"><strong>Fíjate en…</strong>
       <ul>
-        <li>en «Actina F», que el protómero central tiene el SD2 y el SD4 arriba, hacia el extremo −, y que todos los demás están orientados igual;</li>
-        <li>en «Miosina», con «Regiones», que el brazo de palanca es una sola hélice α larga, y que sin las cadenas ligeras no sería lo bastante rígida para actuar como palanca;</li>
-        <li>con «Sitio ATPasa», lo pequeño que es el bolsillo del nucleótido comparado con toda la molécula;</li>
-        <li>en «Contracción», que durante el golpe de fuerza el dominio motor apenas se mueve sobre la actina: lo que gira son el convertidor y el brazo de palanca;</li>
+        <li>que durante el golpe de fuerza el <b class="k-mot">dominio motor</b> apenas se mueve sobre la <b class="k-act">actina</b>: lo que gira son el <b class="k-con">convertidor</b> y el <b class="k-pal">brazo de palanca</b>;</li>
         <li>con «Filamento grueso» fijo, cómo ese giro desplaza la actina unos 9 nm hacia el extremo −.</li>
       </ul>
     </div>
+    </section>
 
     <h2>Referencias</h2>
-    <ol class="am-ref">
-      <li>Kabsch W, Mannherz HG, Suck D, Pai EF, Holmes KC. (1990). Atomic structure of the actin:DNase I complex. <i>Nature</i> 347: 37–44. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/347037a0">https://doi.org/10.1038/347037a0</a></li>
-      <li>Oosterheert W, Klink BU, Belyy A, Pospich S, Raunser S. (2022). Structural basis of actin filament assembly and aging. <i>Nature</i> 611: 374–379. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41586-022-05241-8">https://doi.org/10.1038/s41586-022-05241-8</a></li>
-      <li>Rayment I, Rypniewski WR, Schmidt-Bäse K, Smith R, Tomchick DR, Benning MM, Winkelmann DA, Wesenberg G, Holden HM. (1993). Three-dimensional structure of myosin subfragment-1: a molecular motor. <i>Science</i> 261: 50–58. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.8316857">https://doi.org/10.1126/science.8316857</a></li>
-      <li>Heissler SM, Arora AS, Billington N, Sellers JR, Chinthalapudi K. (2021). Cryo-EM structure of the autoinhibited state of myosin-2. <i>Sci Adv</i> 7: eabk3273. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/sciadv.abk3273">https://doi.org/10.1126/sciadv.abk3273</a></li>
-      <li>Lymn RW, Taylor EW. (1971). Mechanism of adenosine triphosphate hydrolysis by actomyosin. <i>Biochemistry</i> 10: 4617–4624. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00801a004">https://doi.org/10.1021/bi00801a004</a></li>
-      <li>Gourinath S, Himmel DM, Brown JH, Reshetnikova L, Szent-Györgyi AG, Cohen C. (2003). Crystal structure of scallop myosin S1 in the pre-power stroke state to 2.6 Å resolution. <i>Structure</i> 11: 1621–1627. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2003.10.013">https://doi.org/10.1016/j.str.2003.10.013</a></li>
-      <li>Risal D, Gourinath S, Himmel DM, Szent-Györgyi AG, Cohen C. (2004). Myosin subfragment 1 structures reveal a partially bound nucleotide and a complex salt bridge that helps couple nucleotide and actin binding. <i>Proc Natl Acad Sci USA</i> 101: 8930–8935. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0403002101">https://doi.org/10.1073/pnas.0403002101</a></li>
-      <li>Fujii T, Namba K. (2017). Structure of actomyosin rigour complex at 5.2 Å resolution and insights into the ATPase cycle mechanism. <i>Nat Commun</i> 8: 13969. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/ncomms13969">https://doi.org/10.1038/ncomms13969</a></li>
-    </ol>
+    <ul class="am-ref">
+      <li data-modelo="actina">Kabsch W, Mannherz HG, Suck D, Pai EF, Holmes KC. (1990). Atomic structure of the actin:DNase I complex. <i>Nature</i> 347: 37–44. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/347037a0">https://doi.org/10.1038/347037a0</a></li>
+      <li data-modelo="actina">Oosterheert W, Klink BU, Belyy A, Pospich S, Raunser S. (2022). Structural basis of actin filament assembly and aging. <i>Nature</i> 611: 374–379. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41586-022-05241-8">https://doi.org/10.1038/s41586-022-05241-8</a></li>
+      <li data-modelo="miosina" hidden>Rayment I, Rypniewski WR, Schmidt-Bäse K, Smith R, Tomchick DR, Benning MM, Winkelmann DA, Wesenberg G, Holden HM. (1993). Three-dimensional structure of myosin subfragment-1: a molecular motor. <i>Science</i> 261: 50–58. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.8316857">https://doi.org/10.1126/science.8316857</a></li>
+      <li data-modelo="miosina" hidden>Heissler SM, Arora AS, Billington N, Sellers JR, Chinthalapudi K. (2021). Cryo-EM structure of the autoinhibited state of myosin-2. <i>Sci Adv</i> 7: eabk3273. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/sciadv.abk3273">https://doi.org/10.1126/sciadv.abk3273</a></li>
+      <li data-modelo="contraccion" hidden>Lymn RW, Taylor EW. (1971). Mechanism of adenosine triphosphate hydrolysis by actomyosin. <i>Biochemistry</i> 10: 4617–4624. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00801a004">https://doi.org/10.1021/bi00801a004</a></li>
+      <li data-modelo="contraccion" hidden>Gourinath S, Himmel DM, Brown JH, Reshetnikova L, Szent-Györgyi AG, Cohen C. (2003). Crystal structure of scallop myosin S1 in the pre-power stroke state to 2.6 Å resolution. <i>Structure</i> 11: 1621–1627. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2003.10.013">https://doi.org/10.1016/j.str.2003.10.013</a></li>
+      <li data-modelo="contraccion" hidden>Risal D, Gourinath S, Himmel DM, Szent-Györgyi AG, Cohen C. (2004). Myosin subfragment 1 structures reveal a partially bound nucleotide and a complex salt bridge that helps couple nucleotide and actin binding. <i>Proc Natl Acad Sci USA</i> 101: 8930–8935. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0403002101">https://doi.org/10.1073/pnas.0403002101</a></li>
+      <li data-modelo="contraccion" hidden>Fujii T, Namba K. (2017). Structure of actomyosin rigour complex at 5.2 Å resolution and insights into the ATPase cycle mechanism. <i>Nat Commun</i> 8: 13969. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/ncomms13969">https://doi.org/10.1038/ncomms13969</a></li>
+    </ul>
   </div>
 </div>
 

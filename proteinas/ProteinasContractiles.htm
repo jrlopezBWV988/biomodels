@@ -48,8 +48,8 @@
 /* Colores del modelo en el texto */
 .k-sd1 { color:#c8372c; } .k-sd2 { color:#c27a00; } .k-sd3 { color:#2f6fbf; } .k-sd4 { color:#2e8b3a; }
 .k-h1 { color:#375aaa; } .k-h2 { color:#7d9bd0; }
-.k-pes { color:#2d5fcd; } .k-pesB { color:#d4701c; } .k-ese { color:#b8920a; } .k-reg { color:#3d8c45; } .k-cola { color:#808080; }
-.k-mot { color:#4678d7; } .k-con { color:#d97a00; } .k-pal { color:#d72828; }
+.k-pes { color:#1e46af; } .k-pesB { color:#4f92d6; } .k-ese { color:#d77a0c; } .k-reg { color:#2e8b3a; } .k-cola { color:#6e4423; }
+.k-mot { color:#7a4cc4; } .k-con { color:#c8329a; } .k-pal { color:#d21e1e; }
 .k-lp { color:#a000a0; } .k-s1 { color:#0090aa; } .k-s2 { color:#c86e00; } .k-act { color:#8a8a8a; }
 [data-modelo][hidden] { display:none !important; }
 /* El visor queda siempre a la vista al desplazar la página */
@@ -113,11 +113,10 @@
 	}
 	// ----- Miosina -----
 	var COLA = "(:G or :H or ((:A or :B) and resno>=855))", CABEZAS = "(visible and (resno<=900 or :C or :D or :E or :F))";
-	var CADENAS = "select :A; color [45,95,205]; select :B; color [235,125,40]; select :C or :F; color [245,205,50]; "
-		+ "select :D or :E; color [90,175,95]; select " + COLA + "; color [165,165,165]; ";
-	var REGIONES = "select (:A or :B) and resno<=718; color [70,120,215]; select (:A or :B) and resno>=719 and resno<=783; color [250,150,30]; "
-		+ "select (:A or :B) and resno>=784 and resno<=854; color [215,40,40]; select " + COLA + "; color [165,165,165]; "
-		+ "select :C or :F; color [245,215,90]; select :D or :E; color [120,195,120]; ";
+	var LIGERAS = "select :C or :F; color [240,140,30]; select :D or :E; color [60,165,75]; ";
+	var CADENAS = "select :A or :G; color [30,70,175]; select :B or :H; color [120,175,235]; " + LIGERAS;
+	var REGIONES = "select (:A or :B) and resno<=718; color [125,80,195]; select (:A or :B) and resno>=719 and resno<=783; color [225,50,170]; "
+		+ "select (:A or :B) and resno>=784 and resno<=854; color [210,30,30]; select " + COLA + "; color [115,70,35]; " + LIGERAS;
 	function guionMiosina() {
 		var c = "spin off; select *; label off; spacefill off; wireframe off; cartoon off; echo; set echo off; display *; "
 			+ "model " + (vista === "inhibida" || vista === "activo" ? "1.2" : "1.1") + "; ";
@@ -152,8 +151,8 @@
 	var PUNTA = [0.0, -3.7, -14.1, -29.8, -47.7, -64.7, -78.0, -86.2, -88.9];
 	var NF = 9, fotograma = 0, referencia = "actina", aplicado = {}, animando = null;
 	var COLOR_CONTR = "select */1.1; color [205,205,205]; select */1.1 and (:F or :H); color [150,150,150]; "
-		+ "select :X and resno<=704; color [70,120,215]; select :X and resno>=705 and resno<=769; color [250,150,30]; "
-		+ "select :X and resno>=770; color [215,40,40]; select :Y; color [245,215,90]; select :Z; color [120,195,120]; ";
+		+ "select :X and resno<=704; color [125,80,195]; select :X and resno>=705 and resno<=769; color [225,50,170]; "
+		+ "select :X and resno>=770; color [210,30,30]; select :Y; color [240,140,30]; select :Z; color [60,165,75]; ";
 	function desplazar(m, d) {
 		var ya = aplicado[m] || 0, dif = d - ya;
 		aplicado[m] = d;
@@ -177,10 +176,10 @@
 		monomero: "<b>Actina G (monómero).</b> Una cadena de 375 aminoácidos plegada en cuatro subdominios, <b class=\"k-sd1\">SD1</b>, <b class=\"k-sd2\">SD2</b>, <b class=\"k-sd3\">SD3</b> y <b class=\"k-sd4\">SD4</b>, en dos lóbulos separados por una hendidura. En el fondo de la hendidura se une el nucleótido (aquí ADP, en esferas) con un Mg<sup>2+</sup> (verde). Es el protómero central del filamento.",
 		filamento: "<b>Actina F (filamento).</b> 13 protómeros, unos 36 nm: una vuelta completa de las dos hebras, que se enrollan una sobre otra. Las hebras están en dos tonos de azul, y el protómero central conserva los colores de sus subdominios. Todos los protómeros apuntan en la misma dirección: el filamento es polar.",
 		esferas: "<b>Actina F en esferas.</b> Cada protómero contacta con el de encima y el de debajo de su hebra y con dos de la otra hebra. El nucleótido queda dentro de cada protómero.",
-		cadenas: "<b>Miosina-2 extendida.</b> Dos cadenas pesadas, en <b style=\"color:#2d5fcd\">azul</b> y <b style=\"color:#d4701c\">naranja</b>, y en cada cabeza dos cadenas ligeras, la esencial (<b style=\"color:#b8920a\">amarillo</b>) y la reguladora (<b style=\"color:#3d8c45\">verde</b>). En gris, la cola: las hélices α de las dos cadenas pesadas, enrolladas una sobre otra a lo largo de unos 160 nm. Es un modelo ilustrativo: las cabezas son las de PDB 7MF3 y la cola, una hélice superenrollada ideal.",
-		esferasM: "<b>Miosina-2 en esferas.</b> Las dos cabezas son voluminosas; la cola, de solo dos hélices α, es larga y delgada.",
-		inhibida: "<b>Forma autoinhibida (PDB 7MF3).</b> Sin fosforilar, las dos cabezas se pliegan hacia atrás sobre la cola y una bloquea a la otra; la <b class=\"k-cola\">cola</b> se dobla sobre sí misma. En este estado la miosina apenas hidroliza ATP. Mismos colores que en «Cadenas».",
-		regiones: "<b>Regiones de la cadena pesada.</b> <b style=\"color:#4678d7\">Dominio motor</b>, con el sitio ATPasa y el de unión a la actina; <b style=\"color:#d97a00\">convertidor</b>; <b style=\"color:#d72828\">hélice del cuello o brazo de palanca</b>, rodeada por las cadenas ligeras; y la <b style=\"color:#808080\">cola</b>.",
+		cadenas: "<b>Miosina-2 extendida.</b> Las dos cadenas pesadas, en <b class=\"k-pes\">azul oscuro</b> y <b class=\"k-pesB\">azul claro</b>, y en cada cabeza dos cadenas ligeras, la <b class=\"k-ese\">esencial</b> (naranja) y la <b class=\"k-reg\">reguladora</b> (verde). Cada cadena pesada sigue, con su mismo color, en una larga hélice α; las dos hélices se enrollan una sobre otra y forman la cola, de unos 160 nm. Es un modelo ilustrativo: las cabezas son las de PDB 7MF3 y la cola, una hélice superenrollada ideal.",
+		esferasM: "<b>Miosina-2 en esferas.</b> Las dos cabezas son voluminosas; la cola, de solo dos hélices α, es larga y delgada. Mismos colores que en «Cadenas»: cadenas pesadas en <b class=\"k-pes\">azul oscuro</b> y <b class=\"k-pesB\">azul claro</b>, cadenas ligeras <b class=\"k-ese\">esencial</b> y <b class=\"k-reg\">reguladora</b>.",
+		inhibida: "<b>Forma autoinhibida (PDB 7MF3).</b> Sin fosforilar, las dos cabezas se pliegan hacia atrás sobre la cola y una bloquea a la otra; la cola se dobla sobre sí misma. En este estado la miosina apenas hidroliza ATP. Mismos colores que en «Cadenas»: cadenas pesadas en <b class=\"k-pes\">azul oscuro</b> y <b class=\"k-pesB\">azul claro</b>, cadenas ligeras <b class=\"k-ese\">esencial</b> y <b class=\"k-reg\">reguladora</b>.",
+		regiones: "<b>Regiones de la cadena pesada.</b> <b class=\"k-mot\">Dominio motor</b> (violeta), con el sitio ATPasa y el de unión a la actina; <b class=\"k-con\">convertidor</b> (magenta); <b class=\"k-pal\">hélice del cuello o brazo de palanca</b> (rojo), rodeada por las cadenas ligeras <b class=\"k-ese\">esencial</b> y <b class=\"k-reg\">reguladora</b>, con los colores de «Cadenas»; y la <b class=\"k-cola\">cola</b> (marrón).",
 		activo: "<b>Sitio ATPasa de una cabeza.</b> ADP y P<sub>i</sub> (bolas y varillas) con el Mg<sup>2+</sup> (verde), entre el <b style=\"color:#a000a0\">lazo P</b> (residuos 177–184), el <b style=\"color:#0090aa\">interruptor I</b> (242–247) y el <b style=\"color:#c86e00\">interruptor II</b> (465–470).",
 		contraccion: ""
 	};
@@ -310,7 +309,7 @@
 
     <section data-modelo="miosina" hidden>
     <h2>Miosina: un motor con un brazo de palanca</h2>
-    <p>La miosina del músculo, la <b>miosina-2</b>, tiene seis cadenas: dos <b class="k-pes">cadenas pesadas</b> y cuatro cadenas ligeras. Cada cadena pesada forma una cabeza globular y una larga hélice α; las dos hélices se enrollan en una <b class="k-cola">cola</b> superenrollada, y las colas de cientos de moléculas forman el filamento grueso. La cabeza tiene el <b class="k-mot">dominio motor</b>, con el sitio que hidroliza el ATP y el que se une a la actina. Le siguen el <b class="k-con">convertidor</b> y la hélice del cuello, el <b class="k-pal">brazo de palanca</b>, estabilizada por la cadena ligera <b class="k-ese">esencial</b> y la <b class="k-reg">reguladora</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.8316857">Rayment et al., 1993</a>).</p>
+    <p>La miosina del músculo, la <b>miosina-2</b>, tiene seis cadenas: dos cadenas pesadas, <b class="k-pes">una</b> y <b class="k-pesB">otra</b> en el modelo, y cuatro cadenas ligeras. Cada cadena pesada forma una cabeza globular y una larga hélice α; las dos hélices se enrollan en una cola superenrollada, y las colas de cientos de moléculas forman el filamento grueso. La cabeza tiene el <b class="k-mot">dominio motor</b>, con el sitio que hidroliza el ATP y el que se une a la actina. Le siguen el <b class="k-con">convertidor</b> y la hélice del cuello, el <b class="k-pal">brazo de palanca</b>, estabilizada por la cadena ligera <b class="k-ese">esencial</b> y la <b class="k-reg">reguladora</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.8316857">Rayment et al., 1993</a>).</p>
     <p>El ATP se une en un bolsillo formado por el <b class="k-lp">lazo P</b> y los interruptores <b class="k-s1">I</b> y <b class="k-s2">II</b>, los mismos motivos de las proteínas G. Pequeños cambios en ese bolsillo, según haya ATP, ADP·P<sub>i</sub> o nada, se amplifican en el <b class="k-con">convertidor</b> y hacen girar el <b class="k-pal">brazo de palanca</b>.</p>
     <p>No hay una estructura experimental de la miosina-2 completa y extendida: la cola es demasiado larga y flexible. El modelo es, por eso, <b>ilustrativo</b>: las cabezas con sus cadenas ligeras son las de la miosina-2 de músculo liso de pollo (PDB 7MF3; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/sciadv.abk3273">Heissler et al., 2021</a>), separadas y colocadas como cuerpos rígidos sobre una cola superenrollada ideal de unos 160 nm con la secuencia de la cadena pesada. La estructura 7MF3 es la de la forma <b>autoinhibida</b> (botón «Forma autoinhibida»): las dos cabezas se pliegan hacia atrás, interaccionan entre sí y con la cola, y apenas hidrolizan ATP. En el músculo liso, la fosforilación de la cadena ligera <b class="k-reg">reguladora</b> por la quinasa de la cadena ligera de miosina, activada por Ca<sup>2+</sup>-calmodulina, libera las cabezas y las deja listas para unirse a la actina.</p>
 

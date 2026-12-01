@@ -70,7 +70,7 @@ $(document).ready(function () {
 <main class="vc">
   <p class="vc-migas"><a href="./">Visita guiada</a> › Capítulo 3</p>
   <h1>Capítulo 3. Arquitectura de las proteínas</h1>
-  <p class="vc-entradilla">Una proteína es una cadena de aminoácidos unidos por enlaces peptídicos que se pliega en una forma tridimensional precisa. Este capítulo sigue ese plegamiento paso a paso: un enlace rígido, dos ángulos que pueden girar en cada residuo, las estructuras regulares que esos giros permiten (la hélice α y la hoja β), los giros que las conectan y, por último, la forma completa de una cadena y la asociación de varias. Es la idea del capítulo 1 aplicada a una molécula grande: la cadena cambia de forma girando enlaces sencillos, y las interacciones no covalentes eligen una de esas formas.</p>
+  <p class="vc-entradilla">Una proteína es una cadena de aminoácidos unidos por enlaces peptídicos que se pliega en una forma tridimensional precisa. Este capítulo sigue ese plegamiento paso a paso: un enlace rígido, dos ángulos que pueden girar en cada residuo, las estructuras regulares que esos giros permiten (la hélice α y la hoja β), los giros que las conectan y, por último, la forma completa de una cadena, plegada alrededor de un núcleo hidrofóbico, y la asociación de varias. Es la idea del capítulo 1 aplicada a una molécula grande: la cadena cambia de forma girando enlaces sencillos, y las interacciones no covalentes eligen una de esas formas.</p>
 
   <section class="vc-objetivos" aria-labelledby="obj-titulo">
     <h2 id="obj-titulo">Al terminar este capítulo deberías saber</h2>
@@ -79,7 +79,7 @@ $(document).ready(function () {
       <li>Leer un diagrama de Ramachandran: situar en él la hélice α y la hoja β, y explicar por qué la glicina y la prolina son excepciones.</li>
       <li>Describir los puentes de hidrógeno de la hélice α y de las hojas β paralela y antiparalela.</li>
       <li>Reconocer un giro β y un puente disulfuro, y explicar qué papel tienen en el plegamiento.</li>
-      <li>Distinguir las estructuras primaria, secundaria, terciaria y cuaternaria en una proteína real.</li>
+      <li>Distinguir las estructuras primaria, secundaria, terciaria y cuaternaria en una proteína real, explicar el papel del núcleo hidrofóbico y reconocer una proteína todo α y una todo β.</li>
     </ul>
   </section>
 
@@ -210,20 +210,41 @@ $(document).ready(function () {
 
   <!-- Parada 7 -->
   <section class="vc-parada" id="p7" aria-labelledby="p7-titulo">
-    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">7</span><h2 id="p7-titulo">Estructuras terciaria y cuaternaria: la mioglobina y la hemoglobina</h2></div>
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">7</span><h2 id="p7-titulo">Estructura terciaria: el núcleo hidrofóbico de las proteínas globulares</h2></div>
     <div class="vc-fila">
       <div class="vc-texto">
-        <p>La arquitectura de una proteína se describe en cuatro niveles. La estructura <b>primaria</b> es la secuencia de aminoácidos (con sus puentes disulfuro); la <b>secundaria</b>, las hélices, las hojas y los giros de la cadena principal; la <b>terciaria</b>, la disposición en el espacio de toda la cadena, con su núcleo hidrofóbico; y la <b>cuaternaria</b>, la asociación de varias cadenas.</p>
-        <p>La mioglobina y la hemoglobina los muestran todos. Cada cadena tiene el mismo <b>plegamiento de las globinas</b>: ocho hélices α, de la A a la H, que forman una caja hidrofóbica para el hemo. La mioglobina es una sola cadena; la hemoglobina, un tetrámero α<sub>2</sub>β<sub>2</sub>. Para comparar, el plegamiento de inmunoglobulina es casi todo β: dos hojas β en sándwich con un puente disulfuro en el núcleo.</p>
-        <a class="vc-ir" href="../proteinas/MioHb.htm?visita=3.7">Abrir «Mioglobina y hemoglobina» <span aria-hidden="true">→</span></a>
-        <a class="vc-ir" href="../proteinas/Igdomain.htm?visita=3.7">Abrir «Plegamiento de inmunoglobulina» <span aria-hidden="true">→</span></a>
+        <p>La arquitectura de una proteína se describe en cuatro niveles. La estructura <b>primaria</b> es la secuencia de aminoácidos (con sus puentes disulfuro); la <b>secundaria</b>, las hélices, las hojas y los giros de la cadena principal; la <b>terciaria</b>, la disposición en el espacio de toda la cadena; y la <b>cuaternaria</b>, la asociación de varias cadenas.</p>
+        <p>Las hélices y las hojas de las paradas anteriores no explican por sí solas por qué una proteína globular se pliega. La principal fuerza es el <b>efecto hidrofóbico</b> que viste en el capítulo 1: al plegarse, la cadena junta las cadenas laterales apolares en un núcleo, lejos del agua, y deja las polares y las cargadas en la superficie. La estructura secundaria es la forma en que la cadena principal, que es polar, entra en ese núcleo: sus C=O y N–H quedan emparejados por puentes de hidrógeno dentro de las hélices y las hojas.</p>
+        <a class="vc-ir" href="../proteinas/hidrofobicidad.htm?visita=3.7">Abrir «Hidrofobicidad» <span aria-hidden="true">→</span></a>
       </div>
       <div class="vc-fijate"><strong>Fíjate en…</strong>
         <ul>
-          <li>con «Hélices A–H», que la mioglobina y la cadena β1 de la hemoglobina tienen cada hélice en el mismo lugar, aunque solo el 25 % de sus aminoácidos son idénticos: el plegamiento se conserva más que la secuencia;</li>
-          <li>con «Mioglobina sobre la cadena β1» y «Bolsillo del hemo», que los dos hemos y sus histidinas casi coinciden;</li>
-          <li>en la hemoglobina, con «Cadenas», cómo encajan las cuatro cadenas: esa es la estructura cuaternaria, y en el capítulo 4 verás que es la que hace cooperativa a la hemoglobina;</li>
-          <li>en el plegamiento de inmunoglobulina, el puente disulfuro Cys134–Cys194 enterrado entre las dos hojas β.</li>
+          <li>con el corte hacia la mitad, que el centro de la mioglobina es casi todo apolar (azul y violeta) y el borde, polar (rosa, rojo y naranja);</li>
+          <li>con «Solo los apolares», que el interior es un bloque compacto, sin huecos: las cadenas laterales de las hélices encajan unas con otras;</li>
+          <li>con «Solo los polares», que forman una cáscara con el interior vacío;</li>
+          <li>que el hemo está metido en un bolsillo apolar entre las hélices, y que solo unas pocas histidinas con carga quedan dentro.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="vc-parada" id="p8" aria-labelledby="p8-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">8</span><h2 id="p8-titulo">Proteínas todo α y todo β, y estructura cuaternaria</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Según la estructura secundaria que predomina, muchas proteínas globulares son <b>todo α</b> o <b>todo β</b>. La mioglobina y las cadenas de la hemoglobina son todo α: tienen el <b>plegamiento de las globinas</b>, ocho hélices α, de la A a la H, que rodean el bolsillo del hemo. Las inmunoglobulinas son todo β: cada cadena se pliega en varios <b>dominios de inmunoglobulina</b> de unos 110 aminoácidos, y cada dominio es un sándwich de dos hojas β con un puente disulfuro entre ellas.</p>
+        <p>Las dos proteínas tienen además estructura cuaternaria, pero de forma distinta. La hemoglobina es un tetrámero α<sub>2</sub>β<sub>2</sub> cuyas cadenas se unen solo por interacciones no covalentes. La IgG también tiene cuatro cadenas, dos pesadas y dos ligeras, pero unidas por puentes disulfuro entre ellas.</p>
+        <a class="vc-ir" href="../proteinas/MioHb.htm?visita=3.8">Abrir «Mioglobina y hemoglobina» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../proteinas/igg.htm?visita=3.8">Abrir «Inmunoglobulinas G» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en la mioglobina, con «Hélices A–H», que casi toda la cadena es hélice α y que no hay hojas β;</li>
+          <li>con «Mioglobina sobre la cadena β1», que la mioglobina y la cadena β1 de la hemoglobina tienen cada hélice en el mismo lugar, aunque solo el 25 % de sus aminoácidos son idénticos: el plegamiento se conserva más que la secuencia;</li>
+          <li>en la hemoglobina, con «Cadenas», cómo encajan las cuatro cadenas: en el capítulo 4 verás que esa estructura cuaternaria es la que hace cooperativa a la hemoglobina;</li>
+          <li>en la IgG, que la cinta gris, bajo la superficie translúcida, es casi toda hebras β (flechas) y que no hay hélices largas: es una proteína todo β, el contraste con las globinas;</li>
+          <li>con los botones H1, H2, L1 y L2, que cada cadena ligera tiene dos dominios y cada pesada, cuatro: doce dominios con el mismo plegamiento;</li>
+          <li>con el botón «x» de los puentes disulfuro intracatenarios, que hay uno en cada dominio, y con el de los intercatenarios, que estos unen las cuatro cadenas.</li>
         </ul>
       </div>
     </div>
@@ -236,8 +257,7 @@ $(document).ready(function () {
     <ul>
       <li><a href="../proteinas/colageno.htm?visita=3.e">Colágeno</a>: una proteína fibrosa. Tres hélices sinistrorsas se enrollan en una superhélice dextrorsa, y una glicina cada tres residuos permite que las cadenas se junten en el centro.</li>
       <li><a href="../proteinas/hojabeta.htm?visita=3.e">Fibroína de la seda</a> (en el desplegable de «Hoja beta»): hojas β antiparalelas apiladas, con todas las glicinas en una cara y todas las alaninas en la otra.</li>
-      <li><a href="../proteinas/igg.htm?visita=3.e">Inmunoglobulinas G</a>: cuatro cadenas unidas por puentes disulfuro, con doce dominios de inmunoglobulina.</li>
-      <li><a href="../proteinas/hidrofobicidad.htm?visita=3.e">Hidrofobicidad</a>: vuelve a la mioglobina del capítulo 1 con el plano de corte y busca, ahora, las hélices que forman el núcleo hidrofóbico.</li>
+      <li><a href="../proteinas/Igdomain.htm?visita=3.e">Plegamiento de inmunoglobulina</a>: un solo dominio de cerca, con sus dos hojas β y el puente disulfuro Cys134–Cys194 enterrado entre ellas.</li>
     </ul>
   </section>
 
@@ -358,6 +378,16 @@ $(document).ready(function () {
         <input type="button" value="La estructura terciaria" onclick="responder(this, false, 'La estructura terciaria es el plegamiento de cada cadena por separado: las ocho hélices de las globinas. La asociación de las cuatro cadenas en el tetrámero α₂β₂ es la estructura cuaternaria.')">
         <input type="button" value="La estructura cuaternaria" data-ok="1" onclick="responder(this, true, 'La estructura cuaternaria describe cuántas cadenas hay y cómo encajan. En la hemoglobina se mantienen unidas por interacciones no covalentes, sin puentes disulfuro entre ellas.')">
         <input type="button" value="La estructura secundaria" onclick="responder(this, false, 'La estructura secundaria son las hélices y las hojas de la cadena principal. La asociación de varias cadenas, como el tetrámero α₂β₂ de la hemoglobina, es la estructura cuaternaria.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>11. Las globinas son proteínas todo α. ¿Qué estructura secundaria forma los dominios de una IgG?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Hélices α, como en las globinas" onclick="responder(this, false, 'En la IgG casi no hay hélices: cada dominio de inmunoglobulina es un sándwich de dos hojas β. La IgG es una proteína todo β, el caso opuesto a las globinas.')">
+        <input type="button" value="Dos hojas β en sándwich" data-ok="1" onclick="responder(this, true, 'Cada uno de los doce dominios de la IgG es un sándwich de dos hojas β antiparalelas, con un puente disulfuro entre ellas y las cadenas laterales apolares en el interior. Es una proteína todo β.')">
+        <input type="button" value="Una triple hélice, como el colágeno" onclick="responder(this, false, 'La triple hélice es propia del colágeno, una proteína fibrosa. Los dominios de la IgG son globulares: un sándwich de dos hojas β cada uno.')">
       </div>
       <div class="vc-respuesta" hidden></div>
     </div>

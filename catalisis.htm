@@ -95,12 +95,12 @@
 		global: "moveto 0.0 { 0.235 0.4922 -0.8382 151.15} 100 0 0 {43.35 81.92 81.38} 27.0; ",
 		activo: "moveto 0.0 { 0.235 0.4922 -0.8382 151.15} 190 0 0 {37.35 75.4 85.74} 27.0; ",
 		s1: "moveto 0.0 { 0.9205 -0.0387 -0.3889 145.23} 170 0 0 {189:G.CA/1 or 246:G.CP4/1 or 216:G.CA/1 or 226:G.CA/1} 27.0; ",
-		zimogeno: "moveto 0.0 { 0.235 0.4922 -0.8382 151.15} 210 0 0 {16:F.N/1 or 194:G.CG/1} 27.0; "
+		zimogeno: "moveto 0.0 { 0.235 0.4922 -0.8382 151.15} 165 0 0 {16:F.N/1 or 57:F.NE2/1 or 102:F.CG/1 or 216:G.CA/1 or 189:G.CA/1} 27.0; "
 	};
 	var VISTA_DE = { inicio: "global", global: "global", triada: "activo", oxianion: "activo", estado: "activo", zimogeno: "zimogeno", s1: "s1", quimo: "s1", tripsina: "s1", elastasa: "s1", todas: "s1" };
 	var paso = "inicio", vista = "esquema";
-	var rasgos = { ss: false, barriles: false, hendidura: false, inhibidor: false };
-	var PASO_DE = { ss: "global", barriles: "global", hendidura: "global", inhibidor: "triada" };
+	var rasgos = { ss: false, barriles: false, hendidura: false, inhibidor: false, ztriada: false, ile16: false, asp194: false, segmentos: false, hueco: false };
+	var PASO_DE = { ss: "global", barriles: "global", hendidura: "global", inhibidor: "triada", ztriada: "zimogeno", ile16: "zimogeno", asp194: "zimogeno", segmentos: "zimogeno", hueco: "zimogeno" };
 	function varillas(sel, colorC) {
 		return "select (" + sel + ") and not backbone; wireframe 0.2; spacefill 0.32; color cpk; " + (colorC ? "select (" + sel + ") and carbon and not backbone; color " + colorC + "; " : "");
 	}
@@ -154,9 +154,15 @@
 			c += base(true) + varillas(TRIADA) + "select 195:G/1 and carbon; color [xd94f00]; select 57:F/1 and carbon; color [x2b5fd9]; select 102:F/1 and carbon; color [xc0182e]; ";
 			med = [["246:G.C2/1", "195:G.OG/1"]];
 		} else if (paso === "zimogeno") {
-			c += base(true) + varillas("(16:F or 194:G) and " + Q) + "select 16:F/1 and carbon; color [x7a4fb5]; select 194:G/1 and carbon; color [xc0182e]; select (16:F.N or 16:F.CA) and " + Q + "; spacefill 0.4; ";
-			c += "select (193:G or 195:G) and backbone and " + Q + "; wireframe 0.2; spacefill 0.3; color cpk; ";
-			med = [["16:F.N/1", "194:G.OD1/1"]];
+			// Activación del zimógeno: la proteína en gris; los botones del texto marcan cada residuo citado
+			c += base(true, true);
+			if (rasgos.segmentos) c += "select (189-194:G or 216-219:G) and " + Q + "; color [xb8860b]; ";
+			if (rasgos.ztriada) c += varillas(TRIADA) + "select 195:G/1 and carbon; color [xd94f00]; select 57:F/1 and carbon; color [x2b5fd9]; select 102:F/1 and carbon; color [xc0182e]; ";
+			if (rasgos.ile16) c += "select 16:F/1; wireframe 0.22; spacefill 0.34; color cpk; select 16:F/1 and carbon; color [x7a4fb5]; select 16:F.N/1; spacefill 0.5; ";
+			if (rasgos.asp194) c += "select 194:G/1 and (sidechain or *.CA); wireframe 0.22; spacefill 0.34; color cpk; select 194:G/1 and carbon; color [xc2185b]; ";
+			if (rasgos.hueco) c += "select (193:G or 195:G) and backbone and " + Q + "; wireframe 0.22; spacefill 0.3; color cpk; select 193:G.CA/1 or 195:G.CA/1; color [x8c6bb1]; select 193:G.N/1 or 195:G.N/1; spacefill 0.5; ";
+			if (rasgos.ile16 && rasgos.asp194) med = [["16:F.N/1", "194:G.OD1/1"]];
+			c += "select " + LIG + "; wireframe off; spacefill off; ";
 		} else {
 			// Comparación de los bolsillos S1
 			var m = { quimo: [Q, "189:G/1", "Ser189"], tripsina: [T, "189:A/2", "Asp189"], elastasa: [E, "216:A/3", "Val216"] };
@@ -290,8 +296,9 @@
       </section>
       <section data-info="zimogeno" hidden>
         <h3>Activación del zimógeno: el par Ile16–Asp194</h3>
-        <p>En el quimotripsinógeno, la tríada catalítica ya está formada, y sin embargo el precursor apenas tiene actividad. Al cortarse el enlace Arg15-Ile16, el nuevo extremo amino de la <b>Ile16</b>, cargado positivamente, se introduce en la proteína y forma un puente salino con el <b>Asp194</b>, vecino de la Ser195.</p>
-        <p>Ese cambio local reordena la cadena principal de los residuos 189–194 y 216–219: se abre el bolsillo S1 y la Gly193 coloca su NH en la posición del hueco oxianiónico. Es decir, el zimógeno es inactivo porque no puede estabilizar el estado de transición, no porque le falten los residuos catalíticos. La activación en el intestino, y no en el páncreas, protege al propio páncreas: la activación prematura de la tripsina dentro de la glándula es un mecanismo central de la pancreatitis aguda.</p>
+        <p>La quimotripsina se sintetiza como <b>quimotripsinógeno</b>, una sola cadena casi inactiva. Lo curioso es que en el precursor la <button type="button" class="ca-tic" data-rasgo="ztriada" aria-pressed="false" onclick="rasgo('ztriada')">tríada catalítica</button> ya está formada. ¿Qué le falta entonces? La activación empieza cuando la tripsina corta el enlace entre la Arg15 y la Ile16. La <button type="button" class="ca-tic" data-rasgo="ile16" aria-pressed="false" onclick="rasgo('ile16')">Ile16</button> queda como primer residuo de la cadena B, con su grupo amino libre (–NH<sub>3</sub><sup>+</sup>, la esfera azul) cargado positivamente. Ese nuevo extremo se esconde en el interior de la proteína y forma un puente salino con el <button type="button" class="ca-tic" data-rasgo="asp194" aria-pressed="false" onclick="rasgo('asp194')">Asp194</button>, el residuo contiguo a la Ser195. Con los dos botones activados, la línea discontinua marca ese puente salino, de 2,7 Å.</p>
+        <p>Para acoger el par iónico, la cadena principal de los <button type="button" class="ca-tic" data-rasgo="segmentos" aria-pressed="false" onclick="rasgo('segmentos')">segmentos 189–194 y 216–219</button> cambia de posición. Eso tiene dos consecuencias. Se abre el bolsillo S1, que en el zimógeno está deformado y no puede alojar el resto P1 del sustrato. Y el NH de la Gly193 se orienta hacia el centro activo y completa, con el NH de la Ser195, el <button type="button" class="ca-tic" data-rasgo="hueco" aria-pressed="false" onclick="rasgo('hueco')">hueco oxianiónico</button> (las dos esferas azules). Por tanto, el zimógeno es inactivo porque no puede unir bien el sustrato ni estabilizar el estado de transición, no porque le falten los residuos catalíticos.</p>
+        <p>La activación en el intestino, y no en el páncreas, protege al propio páncreas: la activación prematura de la tripsina dentro de la glándula es un mecanismo central de la pancreatitis aguda.</p>
       </section>
       <section data-info="quimo" hidden>
         <h3>Quimotripsina: un bolsillo hidrofóbico</h3>

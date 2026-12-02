@@ -54,6 +54,13 @@
 .dn-fijate li { margin:4px 0; line-height:1.5; }
 .ca-ser { color:#d94f00; font-weight:700; } .ca-his { color:#2b5fd9; font-weight:700; } .ca-asp { color:#c0182e; font-weight:700; }
 .ca-lig { color:#1f8a3b; font-weight:700; }
+.ca-tic { display:inline-flex !important; align-items:center; gap:5px; margin:0 1px !important; padding:0 9px 0 6px !important; min-height:0 !important; height:auto !important; border:1px solid #9bb8d3 !important; border-radius:999px !important; background:#fff !important; font:inherit !important; font-weight:600 !important; color:#1d4f80 !important; line-height:1.45 !important; cursor:pointer; vertical-align:baseline; box-shadow:none !important; }
+.ca-tic::before { content:""; display:inline-block; width:12px; height:12px; border:1.6px solid currentColor; border-radius:3px; box-sizing:border-box; flex:none; font-size:10px; line-height:9px; text-align:center; }
+.ca-tic[aria-pressed="true"] { background:#f6c48d !important; border-color:#e08a2c !important; color:#5a3300 !important; }
+.ca-tic[aria-pressed="true"]::before { content:"✓"; }
+.ca-tic:hover { border-color:#e08a2c !important; }
+.ca-formula { background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:8px; padding:6px; margin:4px 0 6px; text-align:center; }
+.ca-formula img { width:min(100%, 260px); height:auto; }
 @media (min-width:861px) {
   .dn-visor { width:min(100%, max(320px, calc((100vh - 330px) * 4 / 3))); }
 }
@@ -77,7 +84,7 @@
 	var Q = "*/1", T = "*/2", E = "*/3";
 	var TRIADA = "((57:F or 102:F or 195:G) and " + Q + ")";
 	var LIG = "(246:G and */1)";
-	var COLORES = { A: "[xf2c14e]", B: "[x9cc3e6]", C: "[xa8d5a2]", gris: "[xd5dadf]" };
+	var COLORES = { A: "[xe58fb6]", B: "[x9cc3e6]", C: "[xa8d5a2]", gris: "[xd5dadf]" };
 	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 15; set spinZ 0; set spinFps 30; set bondmode OR; "
 		+ "set cartoonFancy true; set labelFront; set measurementUnits angstroms; set defaultDistanceLabel \"%0.1VALUE Å\"; "
 		+ "set measurementLabels true; font measures 14 sansserif bold; color measures [x1d2a36]; set dotsSelectedOnly true; ";
@@ -88,8 +95,9 @@
 		s1: "moveto 0.0 { 0.9205 -0.0387 -0.3889 145.23} 170 0 0 {189:G.CA/1 or 246:G.CP4/1 or 216:G.CA/1 or 226:G.CA/1} 27.0; ",
 		zimogeno: "moveto 0.0 { 0.235 0.4922 -0.8382 151.15} 210 0 0 {16:F.N/1 or 194:G.CG/1} 27.0; "
 	};
-	var VISTA_DE = { global: "global", triada: "activo", oxianion: "activo", estado: "activo", zimogeno: "zimogeno", s1: "s1", quimo: "s1", tripsina: "s1", elastasa: "s1", todas: "s1" };
-	var paso = "global", vista = "esquema";
+	var VISTA_DE = { inicio: "global", global: "global", triada: "activo", oxianion: "activo", estado: "activo", zimogeno: "zimogeno", s1: "s1", quimo: "s1", tripsina: "s1", elastasa: "s1", todas: "s1" };
+	var paso = "inicio", vista = "esquema", conEtiquetas = true;
+	var rasgos = { ss: false, barriles: false, hendidura: false };
 	function etiquetas(lista) {
 		var c = "", todos = [];
 		lista.forEach(function (e) { c += "select " + e[0] + "; label \"" + e[1] + "\"; set labelOffset " + (e[2] || 0) + " " + (e[3] || 0) + "; "; todos.push("(" + e[0] + ")"); });
@@ -99,22 +107,40 @@
 		return "select (" + sel + ") and not backbone; wireframe 0.2; spacefill 0.32; color cpk; " + (colorC ? "select (" + sel + ") and carbon and not backbone; color " + colorC + "; " : "");
 	}
 	function guion() {
-		var c = "select *; label off; measure delete; halos off; cartoon off; spacefill off; wireframe off; dots off; isosurface delete; color cartoons none; ";
+		var c = "select *; label off; measure delete; halos off; ssbonds off; cartoon off; spacefill off; wireframe off; dots off; isosurface delete; color cartoons none; ";
 		var frame = "frame 1; ", etq = [], med = [];
 		// Base: la quimotripsina con sus tres cadenas
-		var base = function (palido) {
+		var base = function (palido, sinLig) {
 			var s = "";
 			if (vista === "esferas") s += "select " + Q + " and protein; spacefill 100%; ";
 			else s += "select " + Q + " and protein; cartoon on; ";
 			s += "select 1-13:E/1; color " + (palido ? COLORES.gris : COLORES.A) + "; select 16-146:F/1; color " + (palido ? COLORES.gris : COLORES.B) + "; select 149-245:G/1; color " + (palido ? COLORES.gris : COLORES.C) + "; ";
+			if (sinLig) return s;
 			s += "select " + LIG + "; wireframe 0.2; spacefill 0.32; color cpk; select " + LIG + " and carbon; color [x1f8a3b]; ";
 			if (vista === "esferas") s += "select " + LIG + "; spacefill 100%; ";
 			return s;
 		};
 		if (paso === "global") {
+			// La enzima: solo las tres cadenas; los botones del texto añaden puentes disulfuro, barriles e inhibidor
+			c += base(false, true);
+			if (rasgos.barriles) {
+				c += "select " + Q + " and protein; color [xdfe4e9]; ";
+				c += "select " + Q + " and resno>=27 and resno<=112 and sheet; color [x2f6fc0]; ";
+				c += "select " + Q + " and resno>=133 and resno<=230 and sheet; color [x2e9a55]; ";
+				c += "select " + Q + " and resno>=235 and resno<=245 and helix; color [xd9534f]; ";
+			}
+			if (rasgos.ss) {
+				c += "select (cys and sidechain and " + Q + ") or (cys.CA and " + Q + "); wireframe 0.25; spacefill 0.3; color [xe0a020]; select cys and " + Q + "; ssbonds 0.25; color ssbonds [xe0a020]; ";
+				etq = etq.concat([["122:F.SG/1", "Cys1–Cys122", 10, 6], ["201:G.SG/1", "Cys136–Cys201", 10, -14]]);
+			}
+			if (rasgos.hendidura) {
+				c += "select " + LIG + "; spacefill 100%; color cpk; select " + LIG + " and carbon; color [x1f8a3b]; ";
+				etq.push(["246:G.CP4/1", "Inhibidor", 14, 10]);
+			}
+		} else if (paso === "inicio") {
 			c += base(false) + "select (cys and sidechain and " + Q + ") or (cys.CA and " + Q + "); wireframe 0.2; spacefill off; color [xe0a020]; ssbonds on; ";
 			c += varillas(TRIADA) ;
-			etq = [["7:E.CA/1", "Cadena A", 8, 0], ["90:F.CA/1", "Cadena B", 8, 0], ["170:G.CA/1", "Cadena C", 8, 0], ["246:G.CP4/1", "Inhibidor", 10, -8]];
+			if (conEtiquetas) etq = [["7:E.CA/1", "Cadena A", 8, 0], ["90:F.CA/1", "Cadena B", 8, 0], ["170:G.CA/1", "Cadena C", 8, 0], ["246:G.CP4/1", "Inhibidor", 10, -8]];
 		} else if (paso === "triada") {
 			c += base(true) + varillas(TRIADA);
 			c += "select 195:G/1 and carbon; color [xd94f00]; select 57:F/1 and carbon; color [x2b5fd9]; select 102:F/1 and carbon; color [xc0182e]; ";
@@ -162,17 +188,31 @@
 	}
 	function enfoque() { return VISTAS[VISTA_DE[paso]].replace(" 0.0 ", " 0.8 "); }
 	function marcar() {
-		document.querySelectorAll("[data-vista]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-vista") === vista); });
 		document.querySelectorAll("[data-paso]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-paso") === paso); });
 		document.querySelectorAll("[data-info]").forEach(function (s) { s.hidden = s.getAttribute("data-info") !== paso; });
+		document.querySelectorAll("[data-rasgo]").forEach(function (b) { b.setAttribute("aria-pressed", rasgos[b.getAttribute("data-rasgo")] ? "true" : "false"); });
 	}
-	function cambiarVista(v) { vista = v; Jmol.script(jmolApplet0, guion()); marcar(); }
 	function elegir(p) {
-		var antes = VISTA_DE[paso]; paso = p;
+		var antes = VISTA_DE[paso];
+		if (p === "global" && paso !== "global") rasgos = { ss: false, barriles: false, hendidura: false };
+		paso = p;
 		Jmol.script(jmolApplet0, guion() + (antes !== VISTA_DE[p] ? enfoque() : ""));
 		marcar();
 	}
-	function deFrente() { var r = document.getElementById("caRot"); if (r) r.checked = false; Jmol.script(jmolApplet0, "spin off; " + enfoque()); }
+	// Botones del texto de «La enzima»: muestran u ocultan cada rasgo
+	function rasgo(r) {
+		if (paso !== "global") elegir("global");
+		rasgos[r] = !rasgos[r];
+		Jmol.script(jmolApplet0, guion());
+		marcar();
+	}
+	// Vista inicial: el modelo como se carga, sin etiquetas
+	function deFrente() {
+		var r = document.getElementById("caRot"); if (r) r.checked = false;
+		paso = "inicio"; conEtiquetas = false;
+		Jmol.script(jmolApplet0, "spin off; " + guion() + enfoque());
+		marcar();
+	}
 	// Altura de la barra superior fija, para que el visor no quede debajo al desplazar la página
 	function colocar() {
 		var barra = document.querySelector("header, .marco-barra, nav");
@@ -198,8 +238,6 @@
       </script>
       </div>
       <div class="dn-controles">
-        <input type="button" data-vista="esquema" class="activo" value="Esquema" onclick="cambiarVista('esquema')">
-        <input type="button" data-vista="esferas" value="Esferas de van der Waals" onclick="cambiarVista('esferas')">
         <input type="button" value="Vista inicial" onclick="deFrente()">
         <label><input type="checkbox" id="caRot" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
       </div>
@@ -207,7 +245,7 @@
     <div class="ca-botones">
       <p class="ca-grupo">El centro activo, paso a paso</p>
       <div class="dn-controles">
-        <button class="activo" data-paso="global" onclick="elegir('global')">1. La enzima</button>
+        <button data-paso="global" onclick="elegir('global')">1. La enzima</button>
         <button data-paso="triada" onclick="elegir('triada')">2. Tríada catalítica</button>
         <button data-paso="oxianion" onclick="elegir('oxianion')">3. Hueco oxianiónico</button>
         <button data-paso="s1" onclick="elegir('s1')">4. Bolsillo S1</button>
@@ -226,11 +264,18 @@
 
   <div class="dn-texto">
     <div class="ca-info">
-      <section data-info="global">
+      <section data-info="inicio">
+        <h3>La quimotripsina y su centro activo</h3>
+        <p>El visor muestra la quimotripsina bovina con sus tres cadenas, <b>A</b>, <b>B</b> y <b>C</b>, los puentes disulfuro en amarillo, los tres residuos de la tríada catalítica y, en verde, un <span class="ca-lig">inhibidor</span> unido en el centro activo. Los botones recorren la enzima paso a paso; al final se compara su bolsillo de especificidad con los de la tripsina y la elastasa.</p>
+      </section>
+      <section data-info="global" hidden>
         <h3>Una enzima de tres cadenas</h3>
-        <p>La quimotripsina se sintetiza en el páncreas como un precursor inactivo, el <b>quimotripsinógeno</b>, de una sola cadena de 245 aminoácidos. En el intestino, la tripsina y la propia quimotripsina cortan la cadena y eliminan dos dipéptidos (Ser14-Arg15 y Thr147-Asn148). Quedan tres cadenas, <b>A</b> (1–13), <b>B</b> (16–146) y <b>C</b> (149–245), que siguen unidas por puentes disulfuro: en el visor, en amarillo, el que une la cadena A a la B (Cys1–Cys122) y el que une la B a la C (Cys136–Cys201).</p>
-        <p>La proteína tiene dos dominios de barril β. El centro activo está en la hendidura entre ambos, donde se ve el <span class="ca-lig">inhibidor</span> en verde. Los residuos del centro activo no son contiguos en la secuencia: la His57 y el Asp102 están en la cadena B, y la Ser195 en la C. Es el plegamiento el que los reúne.</p>
-        <ul class="ca-leyenda"><li style="--c:#f2c14e"><i></i>Cadena A</li><li style="--c:#9cc3e6"><i></i>Cadena B</li><li style="--c:#a8d5a2"><i></i>Cadena C</li><li style="--c:#1f8a3b"><i></i>Inhibidor</li></ul>
+        <p>La quimotripsina se sintetiza en el páncreas como un precursor inactivo, el <b>quimotripsinógeno</b>, de una sola cadena de 245 aminoácidos. En el intestino, la tripsina y la propia quimotripsina cortan la cadena y eliminan dos dipéptidos (Ser14-Arg15 y Thr147-Asn148). Quedan tres cadenas, <b>A</b> (1–13), <b>B</b> (16–146) y <b>C</b> (149–245), que siguen unidas por <button type="button" class="ca-tic" data-rasgo="ss" aria-pressed="false" onclick="rasgo('ss')">puentes disulfuro</button>. La proteína tiene cinco: dos unen cadenas distintas, la A con la B (Cys1–Cys122) y la B con la C (Cys136–Cys201), y los otros tres están dentro de una misma cadena (Cys42–Cys58, Cys168–Cys182 y Cys191–Cys220).</p>
+        <p>La cadena se pliega en <button type="button" class="ca-tic" data-rasgo="barriles" aria-pressed="false" onclick="rasgo('barriles')">dos barriles β</button>, dos dominios de seis hebras β antiparalelas cada uno (en azul, el de los residuos 27–112, y en verde, el de los residuos 133–230), con una hélice α en el extremo carboxilo (en rojo) que se apoya en ambos. Los dos barriles tienen el mismo plegamiento y se cree que proceden de la duplicación de un gen ancestral (<a href="https://www.ebi.ac.uk/merops/cgi-bin/clansum?clan=PA" target="_blank" rel="noopener">MEROPS, clan PA</a>).</p>
+        <p>El centro activo está en la <button type="button" class="ca-tic" data-rasgo="hendidura" aria-pressed="false" onclick="rasgo('hendidura')">hendidura entre los dos barriles</button>, donde el modelo lleva unido un <span class="ca-lig">inhibidor</span>, la <b>N-acetil-L-leucil-L-fenilalanil trifluorometil cetona</b>. Se parece a un péptido: la fenilalanina se aloja en el bolsillo de especificidad de la enzima, como el resto que la quimotripsina reconoce en sus sustratos, y la trifluorometil cetona ocupa el lugar del enlace peptídico que se corta. La enzima ataca el carbonilo de la cetona como si fuera el del sustrato, pero el aducto tetraédrico que se forma es estable y no se rompe como el del sustrato: por eso el inhibidor sirve de imagen del estado de transición en los pasos siguientes.</p>
+        <figure class="ca-formula"><img src="images/enzimas/InhibidorQuimotripsina.svg" alt="Fórmula de la N-acetil-L-leucil-L-fenilalanil trifluorometil cetona"></figure>
+        <p class="ca-credito">En naranja, la trifluorometil cetona. Fórmula dibujada con RDKit a partir del componente <a href="https://www.rcsb.org/ligand/LPF" target="_blank" rel="noopener">LPF</a> del PDB.</p>
+        <ul class="ca-leyenda"><li style="--c:#e58fb6"><i></i>Cadena A</li><li style="--c:#9cc3e6"><i></i>Cadena B</li><li style="--c:#a8d5a2"><i></i>Cadena C</li></ul>
       </section>
       <section data-info="triada" hidden>
         <h3>La tríada catalítica: Ser195, His57 y Asp102</h3>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<script src="js/marco.js?v=20261202"></script>
+<title>Ajuste inducido: la glucocinasa se cierra sobre la glucosa | Atlas de estructuras</title>
+<meta name="description" content="Modelo 3D de la glucocinasa humana sin glucosa (PDB 1V4T, forma abierta) y con glucosa (PDB 1V4S, forma cerrada), superpuestas y con una animación del cierre: ajuste inducido de Koshland, dominios, hendidura, sitio de la glucosa y sitio de los activadores.">
+<link rel="canonical" href="https://biomodels.es/AjusteInducido.htm">
+<meta property="og:title" content="Ajuste inducido: la glucocinasa se cierra sobre la glucosa">
+<meta property="og:description" content="La glucocinasa humana abierta y cerrada en 3D: cómo la glucosa induce el cierre de los dos dominios, por qué así se excluye el agua y qué tiene que ver con la diabetes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/AjusteInducido.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.dn-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.dn-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+.dn-fila { display:grid; grid-template-columns:minmax(300px, 520px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.dn-columna-visor { min-width:0; position:sticky; top:calc(var(--dn-arriba, 0px) + 6px); z-index:5; }
+.dn-visor { width:100%; aspect-ratio:4 / 3; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.dn-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.dn-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.dn-controles input[type="button"], .dn-controles button { margin:0 !important; }
+.dn-controles .activo { background:#f6c48d !important; border-color:#e08a2c !important; }
+.dn-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+.ai-estado { font-size:.9em; color:var(--muted); margin:6px 0 0; line-height:1.35; min-height:1.35em; }
+.ai-estado b { color:var(--title); }
+.tr-grupo { font-size:.86em; font-weight:700; color:var(--muted); margin:10px 0 0; text-transform:uppercase; letter-spacing:.03em; }
+.tr-b { display:inline-flex; align-items:center; gap:6px; }
+.tr-b i { display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid var(--c); background:var(--f); flex:none; }
+.ai-leyenda { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.88em; margin:4px 0 0; color:var(--text, #1d2a36); }
+.ai-leyenda span { display:inline-flex; align-items:center; gap:5px; }
+.ai-leyenda i { display:inline-block; width:12px; height:12px; border-radius:3px; background:var(--c); flex:none; }
+.dn-texto { min-width:0; }
+.dn-texto h2 { font-size:1.2rem; margin:0 0 6px; color:var(--title); }
+.dn-texto h3 { font-size:1.05rem; margin:14px 0 6px; color:var(--title); }
+.dn-texto p { margin:0 0 10px; line-height:1.55; }
+.tr-info { background:#eef5fb; border:1px solid #c9dcec; border-radius:8px; padding:10px 14px; margin:0 0 14px; max-width:560px; }
+.tr-info h3 { margin:0 0 6px; }
+.tr-info p:last-child { margin-bottom:0; }
+[data-info][hidden] { display:none !important; }
+.dn-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.dn-fijate ul { margin:6px 0 0; padding-left:20px; }
+.dn-fijate li { margin:4px 0; line-height:1.5; }
+.dn-ref-sec { max-width:1200px; margin:22px 0 0; }
+.dn-ref-sec h2 { font-size:1.2rem; margin:0 0 6px; color:var(--title); }
+.dn-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; max-width:1000px; }
+.dn-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+.tr-tabla { border-collapse:collapse; margin:6px 0 12px; font-size:.95em; }
+.tr-tabla th, .tr-tabla td { padding:4px 10px; border-bottom:1px solid var(--line, #dbe2e9); text-align:left; vertical-align:top; }
+.tr-tabla thead th { border-bottom:2px solid #c4d3df; }
+@media (min-width:861px) {
+  .dn-visor { width:min(100%, max(320px, calc((100vh - 360px) * 4 / 3))); }
+}
+@media (max-width:860px) {
+  .dn-fila { grid-template-columns:minmax(0, 1fr); gap:10px; }
+  .dn-columna-visor { display:contents; }
+  .tr-pegado { position:sticky; top:var(--dn-arriba, 0px); z-index:5; width:100%; background:var(--surface, #f5f7f9); padding:6px 0 4px; border-bottom:1px solid var(--line, #dbe2e9); }
+  .dn-visor { width:min(94%, 40vh); margin:0 auto; }
+  .tr-pegado .dn-controles { justify-content:center; margin:6px 0 2px; gap:5px; }
+  .tr-pegado .ai-estado { text-align:center; margin:2px 6px 0; font-size:.84em; }
+  .tr-botones .dn-controles { gap:5px; }
+  .dn-controles input[type="button"], .dn-controles button { padding-left:10px; padding-right:10px; }
+  .tr-info { margin-left:auto; margin-right:auto; }
+}
+@media (max-width:640px) { .dn-titulo { font-size:1.3rem; } .tr-tabla th, .tr-tabla td { padding:4px 6px; } }
+</style>
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// Glucocinasa humana. Fichero multimodelo: modelo 1 = PDB 1V4T (sin glucosa, abierta);
+	// modelo 11 = PDB 1V4S (cerrada, con glucosa y un activador); 2 a 10 = interpolación.
+	// Superpuestas por el dominio grande; el eje de giro del dominio pequeño apunta al observador.
+	var NM = 11;
+	var GRANDE = "15-64,201-443", PEQUENO = "65-200,444-461";
+	var C_GR = "[x4e79a7]", C_PE = "[xe8743b]", C_GLC = "[x2ca02c]", C_ACT = "[xb01e6a]", PALIDO = "[xd5dadf]";
+	var SITIO_GLC = "168,169,204,205,231,256,290";
+	var SITIO_ACT = "63,210,214,215,235,452,455";
+	var estado = "abierta", sel = "dominios", animando = false;
+	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 15; set spinZ 0; set spinFps 30; "
+		+ "set cartoonFancy true; set labelFront; set hermiteLevel 4; animation mode once 0 0; animation fps 7; frame range 1 " + NM + "; ";
+	var inicio = "moveto 0.0 {0 0 1 0.1} 88 0 0 {0 1 0} 50; ";
+	// lugar que ocupará la glucosa, marcado en la forma abierta
+	var SITIO_VACIO = "isosurface sitioG center {-2.74 -0.65 3.08} sphere 3.6; color isosurface translucent 0.45 [x2ca02c]; ";
+	function etiquetas(lista) {
+		// lista: [residuo, átomo, texto, dx, dy]; se etiquetan en todos los modelos
+		var c = "", todos = [];
+		lista.forEach(function (e) { c += "select " + e[0] + " and *." + e[1] + "; label \"" + e[2] + "\"; set labelOffset " + (e[3] || 0) + " " + (e[4] || 0) + "; "; todos.push("(" + e[0] + " and *." + e[1] + ")"); });
+		return c + "select " + todos.join(" or ") + "; font label 14 sansserif bold; color labels [x1d2a36]; background labels [xffffff]; ";
+	}
+	// desplazamientos de las etiquetas hacia fuera del ligando, en la vista inicial
+	var ET_GLC = [["168", "OG1", "Thr168", -6, -30], ["169", "NZ", "Lys169", 30, 6], ["204", "ND2", "Asn204", -18, 26], ["205", "OD1", "Asp205", 18, 26],
+		["231", "ND2", "Asn231", -30, 12], ["256", "OE1", "Glu256", -30, -8], ["290", "OE1", "Glu290", 10, -30]];
+	var ET_ACT = [["63", "CZ", "Arg63", -30, -6], ["210", "SD", "Met210", 12, -28], ["214", "OH", "Tyr214", -34, 22], ["215", "OH", "Tyr215", 30, 20],
+		["235", "SD", "Met235", -8, -30], ["452", "CB", "Val452", 30, -2], ["455", "CB", "Val455", 0, 34]];
+	var ACERCAR = { glucosa: "{-2.74 -0.65 3.08}", activador: "{-9.8 16.41 -4.51}" };
+	function guion() {
+		var c = "select *; label off; halos off; cartoon off; spacefill off; wireframe off; color cartoons none; ";
+		if (sel === "hendidura") {
+			c += "select protein; spacefill on; select (" + GRANDE + ") and protein; color " + C_GR + "; select (" + PEQUENO + ") and protein; color " + C_PE + "; "
+				+ "select [GLC]; spacefill on; color " + C_GLC + "; ";
+		} else {
+			c += "select protein; cartoon on; select (" + GRANDE + "); color cartoon " + C_GR + "; select (" + PEQUENO + "); color cartoon " + C_PE + "; ";
+			c += "select [GLC]; spacefill 70%; color cpk; select [GLC] and carbon; color " + C_GLC + "; ";
+			if (sel === "glucosa" || sel === "activador") c += "select protein; color cartoon translucent 0.55; ";
+			if (sel === "glucosa") {
+				c += "select (" + SITIO_GLC + ") and sidechain or (" + SITIO_GLC + ") and *.CA; wireframe 0.25; spacefill 0.35; color cpk; "
+					+ "select (" + SITIO_GLC + ") and sidechain and carbon; color [xc8ccd1]; "
+					+ "select [GLC]; spacefill off; wireframe 0.3; spacefill 0.5; ";
+				c += etiquetas(ET_GLC);
+			} else if (sel === "activador") {
+				c += "select [MRK]; spacefill 80%; color cpk; select [MRK] and carbon; color " + C_ACT + "; "
+					+ "select (" + SITIO_ACT + ") and sidechain or (" + SITIO_ACT + ") and *.CA; wireframe 0.25; spacefill 0.35; color cpk; "
+					+ "select (" + SITIO_ACT + ") and sidechain and carbon; color [xc8ccd1]; ";
+				c += etiquetas(ET_ACT);
+			} else if (sel === "lazo") {
+				c += "select 151-180; color cartoon [x7b3fb5]; cartoon 0.6; ";
+				c += etiquetas([["151", "CA", "151", 0, 0], ["180", "CA", "180", 0, 0]]);
+			}
+		}
+		if (estado === "ambas") {
+			// la abierta, en gris claro y como traza; la cerrada, con sus colores
+			c += "select */1; spacefill off; wireframe off; cartoon off; trace 0.35; color trace " + PALIDO + "; label off; ";
+		}
+		return c + "select none; ";
+	}
+	function guionEstado() {
+		if (estado === "abierta") return "animation off; frame 1; display *; " + SITIO_VACIO;
+		if (estado === "cerrada") return "animation off; frame " + NM + "; display *; isosurface sitioG delete; ";
+		return "animation off; frame all; display */1 or */" + NM + "; isosurface sitioG delete; ";
+	}
+	var TXT_ESTADO = {
+		abierta: "<b>Forma abierta</b>, sin glucosa (PDB 1V4T)",
+		cerrada: "<b>Forma cerrada</b>, con glucosa (PDB 1V4S)",
+		ambas: "<b>Las dos superpuestas</b>: la abierta en gris, la cerrada en color",
+		anim: "<b>Cerrándose…</b> (fotogramas interpolados entre 1V4T y 1V4S)"
+	};
+	function marcar() {
+		document.querySelectorAll("[data-estado]").forEach(function (b) { b.classList.toggle("activo", !animando && b.getAttribute("data-estado") === estado); });
+		document.querySelectorAll("[data-sel]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-sel") === sel); });
+		document.querySelectorAll("[data-info]").forEach(function (s) { s.hidden = s.getAttribute("data-info") !== sel; });
+		document.getElementById("aiEstado").innerHTML = TXT_ESTADO[animando ? "anim" : estado];
+	}
+	var reloj = null;
+	function ponerEstado(e) {
+		if (reloj) { clearTimeout(reloj); reloj = null; }
+		animando = false; estado = e;
+		Jmol.script(jmolApplet0, guionEstado() + guion()); marcar();
+	}
+	function cerrar() {
+		// de la abierta a la cerrada, fotograma a fotograma
+		if (reloj) clearTimeout(reloj);
+		var previo = estado; estado = "abierta"; animando = true;
+		Jmol.script(jmolApplet0, "display *; isosurface sitioG delete; " + (previo === "ambas" ? guion() : "") + "animation off; frame 1; delay 0.5; animation direction 1; animation on; ");
+		marcar();
+		reloj = setTimeout(function () { reloj = null; animando = false; estado = "cerrada"; marcar(); }, 2600);
+	}
+	function elegir(v) {
+		sel = v;
+		var mover = ACERCAR[v] ? "spin off; moveto 0.8 {0 0 1 0.1} " + (v === "glucosa" ? 220 : 170) + " 0 0 " + ACERCAR[v] + " 50; " : "";
+		if (ACERCAR[v]) { var r = document.getElementById("aiRot"); if (r) r.checked = false; }
+		// la glucosa y el activador solo están en la forma cerrada
+		if ((v === "activador") && estado === "abierta" && !animando) { ponerEstado("cerrada"); Jmol.script(jmolApplet0, mover); return; }
+		Jmol.script(jmolApplet0, guion() + mover); marcar();
+	}
+	function deFrente() { var r = document.getElementById("aiRot"); if (r) r.checked = false; Jmol.script(jmolApplet0, "spin off; " + inicio.replace("moveto 0.0", "moveto 0.8")); }
+	function colocar() {
+		var barra = document.querySelector("header, .marco-barra, nav");
+		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
+		document.documentElement.style.setProperty("--dn-arriba", Math.max(0, h) + "px");
+	}
+	window.addEventListener("load", function () { colocar(); marcar(); });
+	window.addEventListener("resize", colocar);
+</script>
+</head>
+<body>
+<h1 class="dn-titulo">Ajuste inducido: la glucocinasa se cierra sobre la glucosa</h1>
+<p class="dn-lead">Una enzima no es un molde rígido. Muchas cambian de forma al unir el sustrato, y ese cambio forma parte de la catálisis. La hexoquinasa, que fosforila la glucosa con ATP en el primer paso de la glucólisis, es el ejemplo clásico: tiene dos dominios separados por una hendidura, y la glucosa, al unirse en el fondo, hace que se cierren sobre ella. El visor muestra la <b>glucocinasa humana</b> (hexoquinasa IV, la del hígado y las células β del páncreas) en sus dos estados, superpuestos por el dominio grande: abierta y sin glucosa, y cerrada con la glucosa dentro. El botón <b>Ver el cierre</b> pasa de una a otra.</p>
+
+<div class="dn-fila">
+  <div class="dn-columna-visor">
+    <div class="tr-pegado">
+      <div class="dn-visor">
+      <script>
+        jmolInitialize("./jsmol/js");
+        jmolSetParameter("UseCommandThread", "true");
+        jmolApplet(["100%","100%"], "load ./pdb/enzimas/glucocinasa_ajuste.pdb.gz; " + ajustes + guionEstado() + guion() + inicio);
+      </script>
+      </div>
+      <div class="dn-controles">
+        <input type="button" data-estado="abierta" class="activo" value="Abierta" onclick="ponerEstado('abierta')">
+        <input type="button" data-estado="cerrada" value="Cerrada" onclick="ponerEstado('cerrada')">
+        <input type="button" value="Ver el cierre ▸" onclick="cerrar()">
+        <input type="button" data-estado="ambas" value="Las dos" onclick="ponerEstado('ambas')">
+        <input type="button" value="Vista inicial" onclick="deFrente()">
+        <label><input type="checkbox" id="aiRot" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+      </div>
+      <p class="ai-estado" id="aiEstado" aria-live="polite"><b>Forma abierta</b>, sin glucosa (PDB 1V4T)</p>
+    </div>
+    <div class="tr-botones">
+      <p class="tr-grupo">Resaltar</p>
+      <div class="dn-controles">
+        <button class="tr-b activo" data-sel="dominios" onclick="elegir('dominios')" style="--c:#4e79a7;--f:#e8743b"><i></i>Los dos dominios</button>
+        <button class="tr-b" data-sel="hendidura" onclick="elegir('hendidura')" style="--c:#4e79a7;--f:#dfe7f1"><i></i>La hendidura</button>
+        <button class="tr-b" data-sel="glucosa" onclick="elegir('glucosa')" style="--c:#2ca02c;--f:#ddf2e0"><i></i>Glucosa y su sitio</button>
+        <button class="tr-b" data-sel="lazo" onclick="elegir('lazo')" style="--c:#7b3fb5;--f:#eee2f8"><i></i>Lazo 151–180</button>
+        <button class="tr-b" data-sel="activador" onclick="elegir('activador')" style="--c:#b01e6a;--f:#ffe1f0"><i></i>Sitio del activador</button>
+      </div>
+      <div class="ai-leyenda" aria-hidden="true">
+        <span style="--c:#4e79a7"><i></i>dominio grande</span>
+        <span style="--c:#e8743b"><i></i>dominio pequeño</span>
+        <span style="--c:#2ca02c"><i></i>glucosa (en la forma abierta, una esfera translúcida marca dónde se unirá)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dn-texto">
+    <div class="tr-info">
+      <section data-info="dominios">
+        <h3>Dos dominios y una bisagra</h3>
+        <p>La cadena, de unos 465 aminoácidos, se pliega en un <b>dominio grande</b> (en azul; residuos 15–64 y 201–443) y un <b>dominio pequeño</b> (en naranja; 65–200 y la hélice del extremo C, 444–461), unidos por segmentos que hacen de bisagra. La glucosa se une en el fondo de la hendidura que queda entre los dos. Al superponer las dos estructuras por el dominio grande, este apenas cambia (desviación media de 0,8 Å en sus carbonos α); el dominio pequeño, en cambio, gira unos <b>100°</b> para cerrarse. En la vista inicial miras dentro de la hendidura desde el lado por el que entra la glucosa.</p>
+      </section>
+      <section data-info="hendidura" hidden>
+        <h3>La hendidura se cierra</h3>
+        <p>Con los átomos como esferas de van der Waals se ve el hueco entre los dos dominios. En la forma abierta es una ranura ancha, abierta al disolvente: el Cα de la Phe152 (dominio pequeño) está a 31 Å del de la Glu256 (dominio grande). En la forma cerrada están a 8,5 Å, y la glucosa (en verde) queda casi oculta: solo el 3 % de su superficie sigue accesible al agua (cálculo sobre 1V4S). Gira el modelo para buscarla.</p>
+      </section>
+      <section data-info="glucosa" hidden>
+        <h3>La glucosa y sus ligandos</h3>
+        <p>En la forma cerrada, los hidroxilos de la glucosa forman puentes de hidrógeno con cadenas laterales de los dos dominios: <b>Thr168</b> y <b>Lys169</b> del dominio pequeño, <b>Asn204</b> y <b>Asp205</b>, justo después de la bisagra, y <b>Asn231</b>, <b>Glu256</b> y <b>Glu290</b> del dominio grande. El hidroxilo del C6, el que recibirá el fosfato del ATP, se une al Asp205 y a la Lys169. En la forma abierta faltan la Thr168 y la Lys169: están en un lazo que en el cristal sin glucosa está desordenado (botón <b>Lazo 151–180</b>). La glucosa solo completa su sitio de unión cuando la enzima se cierra.</p>
+      </section>
+      <section data-info="lazo" hidden>
+        <h3>Un lazo que se ordena</h3>
+        <p>En la forma abierta no hay densidad electrónica para los residuos 157 a 179: el lazo es móvil y no aparece en el modelo (por eso la cadena se interrumpe). En la forma cerrada se ordena, se pliega sobre la glucosa y aporta la Thr168 y la Lys169 al sitio. La unión del sustrato no solo mueve dominios enteros: también ordena regiones flexibles. En la animación, el lazo aparece en el último fotograma, porque solo existe en la estructura con glucosa.</p>
+      </section>
+      <section data-info="activador" hidden>
+        <h3>Un sitio para fármacos</h3>
+        <p>El cristal cerrado (1V4S) contiene, además de la glucosa, una molécula sintética (código MRK) que activa la enzima. No se une en el centro activo, sino en un bolsillo a unos 20 Å de la glucosa, entre la bisagra (Arg63), el dominio grande (Met210, Tyr214, Tyr215, Met235) y la hélice C-terminal (Val452, Val455). Es un <b>sitio alostérico</b>: el activador estabiliza la forma cerrada y así aumenta la afinidad por la glucosa (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2004.02.005">Kamata et al., 2004</a>). Por eso este botón muestra la forma cerrada.</p>
+      </section>
+    </div>
+
+    <h2>Llave y cerradura frente a ajuste inducido</h2>
+    <p>En el modelo de <b>llave y cerradura</b> (Fischer, 1894), el centro activo tiene ya la forma complementaria del sustrato, como una cerradura rígida. Explica la especificidad, pero no lo que ocurre en la hexoquinasa. Koshland propuso en 1958 el <b>ajuste inducido</b>: el sustrato, al unirse, cambia la forma de la enzima y coloca los grupos catalíticos en la posición correcta; una molécula que no es sustrato no provoca ese cambio y no reacciona (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.44.2.98">Koshland, 1958</a>). La imagen ya no es la de una llave, sino la de una mano que entra en un guante.</p>
+    <p>La cristalografía lo confirmó en la hexoquinasa de levadura: con glucosa, un lóbulo de la molécula gira unos 12° respecto al otro y cierra la hendidura en la que se une la glucosa (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.75.10.4848">Bennett y Steitz, 1978</a>). En la glucocinasa humana el contraste es mayor, porque la forma sin glucosa está más abierta todavía (se la llama <b>superabierta</b>): el giro del dominio pequeño es de unos 100°.</p>
+
+    <h3>Por qué cerrarse: apartar el agua</h3>
+    <p>La hexoquinasa transfiere el fosfato γ del ATP al hidroxilo del C6 de la glucosa. El agua tiene también un grupo OH, es un nucleófilo comparable y está a 55 M. Si el centro activo estuviera siempre listo, el agua atacaría el ATP y la enzima sería una <b>ATPasa</b> que gastaría ATP sin fosforilar nada. Koshland razonó que solo un sustrato grande, capaz de unir los dos dominios con muchos contactos, como la glucosa, puede pagar el coste de cerrarlos; el agua sola no. Al cerrarse, la enzima envuelve la glucosa, expulsa el agua de la hendidura y deja frente al ATP el hidroxilo del azúcar.</p>
+    <p>La prueba fue un azúcar sin el grupo CH<sub>2</sub>OH: la xilosa, una pentosa, se une donde la glucosa, cierra la enzima, pero no tiene hidroxilo del C6 que fosforilar. Con xilosa, la hexoquinasa hidroliza el ATP mucho más deprisa: el agua puede ocupar el hueco del CH<sub>2</sub>OH que falta y recibir el fosfato. Es la predicción del ajuste inducido.</p>
+
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>Pulsa <b>Ver el cierre</b> y sigue el dominio naranja: gira unos 100° sobre el azul y cierra la hendidura como una tapa.</li>
+        <li>Con <b>La hendidura</b>, compara la forma <b>Abierta</b> y la <b>Cerrada</b>: la ranura desaparece y la glucosa casi no se ve.</li>
+        <li>Con <b>Glucosa y su sitio</b>, en la forma cerrada, los ligandos vienen de los dos dominios: la glucosa los mantiene unidos.</li>
+      </ul>
+    </div>
+
+    <h3>Glucocinasa: un sensor de glucosa</h3>
+    <p>Las hexoquinasas I a III se saturan con concentraciones de glucosa de 0,05 a 0,2 mM. La glucocinasa necesita unos <b>8 mM</b> para llegar a la mitad de su velocidad máxima, y su curva es <b>sigmoidea</b> (coeficiente de Hill de 1,7), con la pendiente máxima en el intervalo de la glucemia normal (<a target="_blank" rel="noopener" href="https://doi.org/10.3389/fphys.2019.00148">Matschinsky y Wilson, 2019</a>). Así, la velocidad a la que la célula β fosforila glucosa, y con ella la secreción de insulina, sigue a la glucemia.</p>
+    <p>Lo sorprendente es que la glucocinasa es un <b>monómero</b> con un solo sitio para la glucosa, de modo que su cooperatividad no puede deberse a la interacción entre subunidades, como en la hemoglobina. Las dos estructuras de este visor sugieren la explicación: el cambio entre la forma superabierta, de baja afinidad, y la cerrada es lento; a glucosa baja, la enzima vuelve a abrirse entre un ciclo catalítico y el siguiente, y a glucosa alta encuentra otra molécula antes de abrirse y trabaja en la forma activa. Es el llamado <b>mecanismo mnemónico</b>: la enzima «recuerda» la forma del ciclo anterior (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2004.02.005">Kamata et al., 2004</a>).</p>
+
+    <h3>Conexión clínica</h3>
+    <p>Las mutaciones heterocigotas que inactivan la glucocinasa causan la <b>diabetes GCK-MODY</b> (MODY2): el sensor se desplaza a la derecha y la glucemia se regula alrededor de un valor más alto, con hiperglucemia en ayunas leve (5,4–8,3 mmol/L) y estable desde el nacimiento, que no suele producir complicaciones ni necesita tratamiento fuera del embarazo (<a target="_blank" rel="noopener" href="https://doi.org/10.2337/dc14-2769">Chakera et al., 2015</a>). Al revés, los <b>activadores de la glucocinasa</b>, que se unen al sitio alostérico que muestra el botón <b>Sitio del activador</b>, desplazan la curva a la izquierda. La dorzagliatina fue el primero aprobado, en China en 2022, para la diabetes tipo 2 (<a target="_blank" rel="noopener" href="https://doi.org/10.1007/s40265-022-01813-0">Syed, 2022</a>).</p>
+
+    <h3>Las estructuras</h3>
+    <table class="tr-tabla">
+      <thead><tr><th>Forma</th><th>PDB</th><th>Ligandos</th></tr></thead>
+      <tbody>
+        <tr><td>Abierta (superabierta)</td><td><a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1V4T">1V4T</a>, 3,4 Å</td><td>ninguno (solo sulfato y sodio del cristal, no mostrados)</td></tr>
+        <tr><td>Cerrada</td><td><a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1V4S">1V4S</a>, 2,3 Å</td><td>α-D-glucosa (GLC) y activador sintético (MRK)</td></tr>
+      </tbody>
+    </table>
+    <p>Las dos estructuras son de la glucocinasa humana y del mismo trabajo (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2004.02.005">Kamata et al., 2004</a>). La cerrada contiene a la vez la glucosa y el activador; otra estructura con glucosa pero sin activador (PDB 3IDH) tiene la misma conformación cerrada: sus carbonos α difieren en 0,7 Å de media (<a target="_blank" rel="noopener" href="https://doi.org/10.1107/S0907444911036729">Petit et al., 2011</a>). Los nueve fotogramas intermedios de la animación no son estructuras experimentales: se han calculado girando el dominio pequeño como un bloque alrededor del eje que lleva de una forma a la otra y ajustando después la cadena para mantener sus distancias. Muestran el camino de forma aproximada.</p>
+  </div>
+</div>
+
+<section class="dn-ref-sec">
+  <h2>Referencias</h2>
+  <ul class="dn-ref">
+    <li>Bennett WS, Steitz TA. (1978). Glucose-induced conformational change in yeast hexokinase. <i>Proc Natl Acad Sci USA</i> 75: 4848–4852. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.75.10.4848">https://doi.org/10.1073/pnas.75.10.4848</a>.</li>
+    <li>Chakera AJ, Steele AM, Gloyn AL, Shepherd MH, et al. (2015). Recognition and management of individuals with hyperglycemia because of a heterozygous glucokinase mutation. <i>Diabetes Care</i> 38: 1383–1392. <a target="_blank" rel="noopener" href="https://doi.org/10.2337/dc14-2769">https://doi.org/10.2337/dc14-2769</a>.</li>
+    <li>Kamata K, Mitsuya M, Nishimura T, Eiki J, Nagata Y. (2004). Structural basis for allosteric regulation of the monomeric allosteric enzyme human glucokinase. <i>Structure</i> 12: 429–438. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2004.02.005">https://doi.org/10.1016/j.str.2004.02.005</a>. Coordenadas: entradas PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1V4T">1V4T</a> y <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1V4S">1V4S</a>.</li>
+    <li>Koshland DE. (1958). Application of a theory of enzyme specificity to protein synthesis. <i>Proc Natl Acad Sci USA</i> 44: 98–104. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.44.2.98">https://doi.org/10.1073/pnas.44.2.98</a>.</li>
+    <li>Matschinsky FM, Wilson DF. (2019). The central role of glucokinase in glucose homeostasis. <i>Front Physiol</i> 10: 148. <a target="_blank" rel="noopener" href="https://doi.org/10.3389/fphys.2019.00148">https://doi.org/10.3389/fphys.2019.00148</a>.</li>
+    <li>Petit P, Antoine M, Ferry G, Boutin JA, et al. (2011). The active conformation of human glucokinase is not altered by allosteric activators. <i>Acta Crystallogr D</i> 67: 929–935. <a target="_blank" rel="noopener" href="https://doi.org/10.1107/S0907444911036729">https://doi.org/10.1107/S0907444911036729</a>.</li>
+    <li>Syed YY. (2022). Dorzagliatin: first approval. <i>Drugs</i> 82: 1745–1750. <a target="_blank" rel="noopener" href="https://doi.org/10.1007/s40265-022-01813-0">https://doi.org/10.1007/s40265-022-01813-0</a>.</li>
+  </ul>
+</section>
+
+<p class="descripcion-pagina">Modelo tridimensional de la glucocinasa humana sin glucosa (PDB 1V4T, forma superabierta) y con glucosa (PDB 1V4S, forma cerrada), superpuestas por el dominio grande y unidas por una animación del cierre. Los botones resaltan los dos dominios, la hendidura, los residuos que unen la glucosa, el lazo que se ordena al unirla y el sitio alostérico de los activadores; el texto explica el ajuste inducido de Koshland, la exclusión del agua y la relación con la diabetes GCK-MODY.</p>
+</body>
+</html>

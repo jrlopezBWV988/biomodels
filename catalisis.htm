@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<script src="js/marco.js?v=20261202"></script>
+<title>Centro activo y catálisis: la quimotripsina en 3D | Atlas de estructuras</title>
+<meta name="description" content="Modelo 3D de la quimotripsina con un análogo del estado de transición (PDB 7GCH): tríada catalítica, hueco oxianiónico, bolsillo S1 de especificidad y activación del zimógeno, comparados con la tripsina y la elastasa.">
+<link rel="canonical" href="https://biomodels.es/catalisis.htm">
+<meta property="og:title" content="Centro activo y catálisis: la quimotripsina en 3D">
+<meta property="og:description" content="Cómo el centro activo de una serín proteasa reduce la energía de activación: tríada catalítica, hueco oxianiónico y bolsillo S1.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/catalisis.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.dn-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.dn-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+.dn-fila { display:grid; grid-template-columns:minmax(300px, 520px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.dn-columna-visor { min-width:0; position:sticky; top:calc(var(--dn-arriba, 0px) + 6px); z-index:5; }
+.dn-visor { width:100%; aspect-ratio:4 / 3; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.dn-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.dn-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.dn-controles input[type="button"], .dn-controles button { margin:0 !important; }
+.dn-controles .activo { background:#f6c48d !important; border-color:#e08a2c !important; }
+.dn-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+.ca-grupo { font-size:.86em; font-weight:700; color:var(--muted); margin:10px 0 0; text-transform:uppercase; letter-spacing:.03em; }
+.ca-b { display:inline-flex; align-items:center; gap:6px; }
+.ca-b i { display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid var(--c); background:var(--f); flex:none; }
+.dn-texto { min-width:0; }
+.dn-texto h2 { font-size:1.2rem; margin:18px 0 6px; color:var(--title); }
+.dn-texto h2:first-child { margin-top:0; }
+.dn-texto h3 { font-size:1.05rem; margin:0 0 6px; color:var(--title); }
+.dn-texto p { margin:0 0 10px; line-height:1.55; }
+.ca-info { background:#eef5fb; border:1px solid #c9dcec; border-radius:8px; padding:10px 14px; margin:0 0 14px; max-width:620px; }
+.ca-info p:last-child { margin-bottom:0; }
+[data-info][hidden] { display:none !important; }
+.ca-leyenda { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.9em; margin:6px 0 0; padding:0; list-style:none; }
+.ca-leyenda li { display:inline-flex; align-items:center; gap:6px; }
+.ca-leyenda i { display:inline-block; width:12px; height:12px; border-radius:3px; background:var(--c); flex:none; }
+.ca-esquema { background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:10px; padding:8px; max-width:620px; margin:0 0 6px; box-sizing:border-box; }
+.ca-esquema svg { width:100%; height:auto; display:block; font-family:var(--font, sans-serif); }
+.ca-credito { font-size:.82em; color:var(--muted); margin:0 0 12px; max-width:620px; line-height:1.4; }
+.ca-pasos { margin:0 0 12px; padding-left:22px; max-width:640px; }
+.ca-pasos li { margin:0 0 8px; line-height:1.55; }
+.ca-tabla { border-collapse:collapse; margin:6px 0 12px; font-size:.95em; }
+.ca-tabla th, .ca-tabla td { padding:4px 10px; border-bottom:1px solid var(--line, #dbe2e9); text-align:left; vertical-align:top; }
+.ca-tabla thead th { border-bottom:2px solid #c4d3df; }
+.dn-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; max-width:640px; }
+.dn-fijate ul { margin:6px 0 0; padding-left:20px; }
+.dn-fijate li { margin:4px 0; line-height:1.5; }
+.ca-ser { color:#d94f00; font-weight:700; } .ca-his { color:#2b5fd9; font-weight:700; } .ca-asp { color:#c0182e; font-weight:700; }
+.ca-lig { color:#1f8a3b; font-weight:700; }
+@media (min-width:861px) {
+  .dn-visor { width:min(100%, max(320px, calc((100vh - 330px) * 4 / 3))); }
+}
+@media (max-width:860px) {
+  .dn-fila { grid-template-columns:minmax(0, 1fr); gap:10px; }
+  .dn-columna-visor { display:contents; }
+  .ca-pegado { position:sticky; top:var(--dn-arriba, 0px); z-index:5; width:100%; background:var(--surface, #f5f7f9); padding:6px 0 4px; border-bottom:1px solid var(--line, #dbe2e9); }
+  .dn-visor { width:min(94%, 44vh); margin:0 auto; }
+  .ca-pegado .dn-controles { justify-content:center; margin:6px 0 2px; gap:5px; }
+  .ca-botones .dn-controles { gap:5px; }
+  .dn-controles input[type="button"], .dn-controles button { padding-left:10px; padding-right:10px; }
+}
+@media (max-width:640px) { .dn-titulo { font-size:1.3rem; } .ca-tabla th, .ca-tabla td { padding:4px 6px; } }
+</style>
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// Modelo 1: quimotripsina (7GCH; cadenas A = E, B = F, C = G; inhibidor LPF 246:G unido a la Ser195)
+	// Modelo 2: tripsina con benzamidina (3PTB, cadena A); modelo 3: elastasa (3EST, cadena A).
+	// Las tres están superpuestas sobre la quimotripsina (Cα) y comparten la numeración del quimotripsinógeno.
+	var Q = "*/1", T = "*/2", E = "*/3";
+	var TRIADA = "((57:F or 102:F or 195:G) and " + Q + ")";
+	var LIG = "(246:G and */1)";
+	var COLORES = { A: "[xf2c14e]", B: "[x9cc3e6]", C: "[xa8d5a2]", gris: "[xd5dadf]" };
+	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 15; set spinZ 0; set spinFps 30; set bondmode OR; "
+		+ "set cartoonFancy true; set labelFront; set measurementUnits angstroms; set defaultDistanceLabel \"%0.1VALUE Å\"; "
+		+ "set measurementLabels true; font measures 14 sansserif bold; color measures [x1d2a36]; set dotsSelectedOnly true; ";
+	// Vista del centro activo de frente, con el bolsillo S1 hacia abajo
+	var VISTAS = {
+		global: "moveto 0.0 { 0.235 0.4922 -0.8382 151.15} 100 0 0 {43.35 81.92 81.38} 27.0; ",
+		activo: "moveto 0.0 { 0.235 0.4922 -0.8382 151.15} 190 0 0 {37.35 75.4 85.74} 27.0; ",
+		s1: "moveto 0.0 { 0.9205 -0.0387 -0.3889 145.23} 170 0 0 {189:G.CA/1 or 246:G.CP4/1 or 216:G.CA/1 or 226:G.CA/1} 27.0; ",
+		zimogeno: "moveto 0.0 { 0.235 0.4922 -0.8382 151.15} 210 0 0 {16:F.N/1 or 194:G.CG/1} 27.0; "
+	};
+	var VISTA_DE = { global: "global", triada: "activo", oxianion: "activo", estado: "activo", zimogeno: "zimogeno", s1: "s1", quimo: "s1", tripsina: "s1", elastasa: "s1", todas: "s1" };
+	var paso = "global", vista = "esquema";
+	function etiquetas(lista) {
+		var c = "", todos = [];
+		lista.forEach(function (e) { c += "select " + e[0] + "; label \"" + e[1] + "\"; set labelOffset " + (e[2] || 0) + " " + (e[3] || 0) + "; "; todos.push("(" + e[0] + ")"); });
+		return c + "select " + todos.join(" or ") + "; font label 15 sansserif bold; color labels [x1d2a36]; background labels [xffffff]; ";
+	}
+	function varillas(sel, colorC) {
+		return "select (" + sel + ") and not backbone; wireframe 0.2; spacefill 0.32; color cpk; " + (colorC ? "select (" + sel + ") and carbon and not backbone; color " + colorC + "; " : "");
+	}
+	function guion() {
+		var c = "select *; label off; measure delete; halos off; cartoon off; spacefill off; wireframe off; dots off; isosurface delete; color cartoons none; ";
+		var frame = "frame 1; ", etq = [], med = [];
+		// Base: la quimotripsina con sus tres cadenas
+		var base = function (palido) {
+			var s = "";
+			if (vista === "esferas") s += "select " + Q + " and protein; spacefill 100%; ";
+			else s += "select " + Q + " and protein; cartoon on; ";
+			s += "select 1-13:E/1; color " + (palido ? COLORES.gris : COLORES.A) + "; select 16-146:F/1; color " + (palido ? COLORES.gris : COLORES.B) + "; select 149-245:G/1; color " + (palido ? COLORES.gris : COLORES.C) + "; ";
+			s += "select " + LIG + "; wireframe 0.2; spacefill 0.32; color cpk; select " + LIG + " and carbon; color [x1f8a3b]; ";
+			if (vista === "esferas") s += "select " + LIG + "; spacefill 100%; ";
+			return s;
+		};
+		if (paso === "global") {
+			c += base(false) + "select (cys and sidechain and " + Q + ") or (cys.CA and " + Q + "); wireframe 0.2; spacefill off; color [xe0a020]; ssbonds on; ";
+			c += varillas(TRIADA) ;
+			etq = [["7:E.CA/1", "Cadena A", 8, 0], ["90:F.CA/1", "Cadena B", 8, 0], ["170:G.CA/1", "Cadena C", 8, 0], ["246:G.CP4/1", "Inhibidor", 10, -8]];
+		} else if (paso === "triada") {
+			c += base(true) + varillas(TRIADA);
+			c += "select 195:G/1 and carbon; color [xd94f00]; select 57:F/1 and carbon; color [x2b5fd9]; select 102:F/1 and carbon; color [xc0182e]; ";
+			etq = [["195:G.OG/1", "Ser195", 16, -24], ["57:F.CE1/1", "His57", 10, 6], ["102:F.CG/1", "Asp102", 10, -6]];
+			med = [["102:F.OD1/1", "57:F.ND1/1"], ["57:F.NE2/1", "195:G.OG/1"]];
+		} else if (paso === "oxianion") {
+			c += base(true) + varillas(TRIADA) + "select (193:G or 195:G) and backbone and " + Q + "; wireframe 0.22; spacefill 0.34; color cpk; select 193:G.CA/1 or 195:G.CA/1; color [x8c6bb1]; ";
+			etq = [["193:G.N/1", "N de Gly193", -14, -28], ["195:G.N/1", "N de Ser195", 18, -30], ["246:G.O2/1", "O⁻ (oxianión)", 14, 24]];
+			med = [["246:G.O2/1", "193:G.N/1"], ["246:G.O2/1", "195:G.N/1"]];
+		} else if (paso === "s1") {
+			c += base(true) + "select (189:G or 190:G or 213-220:G or 225-228:G) and " + Q + "; color [xb8860b]; ";
+			c += varillas("(189:G or 216:G or 226:G) and " + Q, "[xb8860b]") + "select (216:G or 226:G) and " + Q + " and backbone; wireframe 0.2; spacefill 0.3; color cpk; select (216:G.CA or 226:G.CA) and " + Q + "; color [xb8860b]; ";
+			c += "select " + LIG + "; dots on; color dots [x1f8a3b]; select " + Q + " and protein; color cartoons translucent 0.55; ";
+			etq = [["189:G.OG/1", "Ser189", 10, -6], ["216:G.CA/1", "Gly216", -12, 6], ["226:G.CA/1", "Gly226", 10, 6]];
+		} else if (paso === "estado") {
+			c += base(true) + varillas(TRIADA) + "select 195:G/1 and carbon; color [xd94f00]; select 57:F/1 and carbon; color [x2b5fd9]; select 102:F/1 and carbon; color [xc0182e]; ";
+			etq = [["246:G.C2/1", "C tetraédrico", 14, 26], ["195:G.OG/1", "Ser195 Oγ", -12, -12], ["57:F.NE2/1", "His57", 10, 6]];
+			med = [["246:G.C2/1", "195:G.OG/1"]];
+		} else if (paso === "zimogeno") {
+			c += base(true) + varillas("(16:F or 194:G) and " + Q) + "select 16:F/1 and carbon; color [x7a4fb5]; select 194:G/1 and carbon; color [xc0182e]; select (16:F.N or 16:F.CA) and " + Q + "; spacefill 0.4; ";
+			c += "select (193:G or 195:G) and backbone and " + Q + "; wireframe 0.2; spacefill 0.3; color cpk; ";
+			etq = [["16:F.N/1", "Ile16 (NH₃⁺)", 12, -12], ["194:G.CG/1", "Asp194", -12, 8]];
+			med = [["16:F.N/1", "194:G.OD1/1"]];
+		} else {
+			// Comparación de los bolsillos S1
+			var m = { quimo: [Q, "189:G/1", "Ser189"], tripsina: [T, "189:A/2", "Asp189"], elastasa: [E, "216:A/3", "Val216"] };
+			var s1 = { quimo: "(189:G or 216:G or 226:G) and " + Q, tripsina: "(189:A or 216:A or 226:A) and " + T, elastasa: "(189:A or 216:A or 226:A) and " + E };
+			var col = { quimo: COLORES.C, tripsina: "[xf4a6a6]", elastasa: "[xc9b3e6]" };
+			var lista = paso === "todas" ? ["quimo", "tripsina", "elastasa"] : [paso];
+			frame = lista.length > 1 ? "frame all; display " + lista.map(function (k) { return m[k][0]; }).join(" or ") + "; " : "frame " + ({ quimo: 1, tripsina: 2, elastasa: 3 })[paso] + "; display all; ";
+			lista.forEach(function (k) {
+				c += "select " + m[k][0] + " and protein; cartoon on; color " + (lista.length > 1 ? col[k] : COLORES.gris) + "; color cartoons translucent 0.55; ";
+				c += varillas(s1[k], ({ quimo: "[x3a8c3a]", tripsina: "[xd04a4a]", elastasa: "[x8a5cc8]" })[k]);
+			});
+			if (lista.indexOf("quimo") >= 0) c += "select " + LIG + "; wireframe 0.2; spacefill 0.32; color cpk; select " + LIG + " and carbon; color [x1f8a3b]; ";
+			if (lista.indexOf("tripsina") >= 0) c += "select [BEN] and " + T + "; wireframe 0.2; spacefill 0.32; color cpk; select [BEN] and " + T + " and carbon; color [x1f8a3b]; ";
+			if (paso === "quimo") etq = [["189:G.OG/1", "Ser189", 10, -6], ["216:G.CA/1", "Gly216", -12, 6], ["226:G.CA/1", "Gly226", 10, 6]];
+			if (paso === "tripsina") { etq = [["189:A.CG/2", "Asp189", 10, -6], ["216:A.CA/2", "Gly216", -12, 6], ["226:A.CA/2", "Gly226", 10, 6], ["[BEN].C/2", "Benzamidina", 10, 8]]; med = [["[BEN].N1/2", "189:A.OD1/2"]]; }
+			if (paso === "elastasa") etq = [["189:A.OG/3", "Ser189", 10, -6], ["216:A.CG1/3", "Val216", -12, 6], ["226:A.OG1/3", "Thr226", 10, 6]];
+		}
+		c = frame + c;
+		if (etq.length) c += etiquetas(etq);
+		med.forEach(function (p) { c += "measure (" + p[0] + ") (" + p[1] + "); "; });
+		return c + "select none; ";
+	}
+	function enfoque() { return VISTAS[VISTA_DE[paso]].replace(" 0.0 ", " 0.8 "); }
+	function marcar() {
+		document.querySelectorAll("[data-vista]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-vista") === vista); });
+		document.querySelectorAll("[data-paso]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-paso") === paso); });
+		document.querySelectorAll("[data-info]").forEach(function (s) { s.hidden = s.getAttribute("data-info") !== paso; });
+	}
+	function cambiarVista(v) { vista = v; Jmol.script(jmolApplet0, guion()); marcar(); }
+	function elegir(p) {
+		var antes = VISTA_DE[paso]; paso = p;
+		Jmol.script(jmolApplet0, guion() + (antes !== VISTA_DE[p] ? enfoque() : ""));
+		marcar();
+	}
+	function deFrente() { var r = document.getElementById("caRot"); if (r) r.checked = false; Jmol.script(jmolApplet0, "spin off; " + enfoque()); }
+	// Altura de la barra superior fija, para que el visor no quede debajo al desplazar la página
+	function colocar() {
+		var barra = document.querySelector("header, .marco-barra, nav");
+		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
+		document.documentElement.style.setProperty("--dn-arriba", Math.max(0, h) + "px");
+	}
+	window.addEventListener("load", function () { colocar(); marcar(); });
+	window.addEventListener("resize", colocar);
+</script>
+</head>
+<body>
+<h1 class="dn-titulo">El centro activo: cómo la quimotripsina acelera la hidrólisis de un enlace peptídico</h1>
+<p class="dn-lead">Sin enzima, la hidrólisis de un enlace peptídico en agua tarda años: el enlace es estable porque el estado de transición, con el carbono del carbonilo tetraédrico y una carga negativa en el oxígeno, tiene mucha energía. La <b>quimotripsina</b>, una proteasa del jugo pancreático, hace la misma reacción en milisegundos. No cambia el equilibrio ni la variación de energía libre de la reacción: baja la <b>energía de activación</b>, porque su centro activo está construido para unir y estabilizar el estado de transición mejor que el sustrato. El visor muestra la quimotripsina con un inhibidor que imita ese estado de transición; los botones recorren las piezas del centro activo, y al final se compara su bolsillo de especificidad con los de la tripsina y la elastasa.</p>
+
+<div class="dn-fila">
+  <div class="dn-columna-visor">
+    <div class="ca-pegado">
+      <div class="dn-visor">
+      <script>
+        jmolInitialize("./jsmol/js");
+        jmolSetParameter("UseCommandThread", "true");
+        jmolApplet(["100%","100%"], "load ./pdb/enzimas/serinproteasas.pdb.gz; " + ajustes + guion() + VISTAS.global);
+      </script>
+      </div>
+      <div class="dn-controles">
+        <input type="button" data-vista="esquema" class="activo" value="Esquema" onclick="cambiarVista('esquema')">
+        <input type="button" data-vista="esferas" value="Esferas de van der Waals" onclick="cambiarVista('esferas')">
+        <input type="button" value="Vista inicial" onclick="deFrente()">
+        <label><input type="checkbox" id="caRot" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+      </div>
+    </div>
+    <div class="ca-botones">
+      <p class="ca-grupo">El centro activo, paso a paso</p>
+      <div class="dn-controles">
+        <button class="activo" data-paso="global" onclick="elegir('global')">1. La enzima</button>
+        <button data-paso="triada" onclick="elegir('triada')">2. Tríada catalítica</button>
+        <button data-paso="oxianion" onclick="elegir('oxianion')">3. Hueco oxianiónico</button>
+        <button data-paso="s1" onclick="elegir('s1')">4. Bolsillo S1</button>
+        <button data-paso="estado" onclick="elegir('estado')">5. Estado de transición</button>
+        <button data-paso="zimogeno" onclick="elegir('zimogeno')">6. Activación del zimógeno</button>
+      </div>
+      <p class="ca-grupo">Especificidad: el bolsillo S1 de tres serín proteasas</p>
+      <div class="dn-controles">
+        <button class="ca-b" data-paso="quimo" onclick="elegir('quimo')" style="--c:#3a8c3a;--f:#a8d5a2"><i></i>Quimotripsina</button>
+        <button class="ca-b" data-paso="tripsina" onclick="elegir('tripsina')" style="--c:#d04a4a;--f:#f4a6a6"><i></i>Tripsina</button>
+        <button class="ca-b" data-paso="elastasa" onclick="elegir('elastasa')" style="--c:#8a5cc8;--f:#c9b3e6"><i></i>Elastasa</button>
+        <button data-paso="todas" onclick="elegir('todas')">Superponer las tres</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dn-texto">
+    <div class="ca-info">
+      <section data-info="global">
+        <h3>Una enzima de tres cadenas</h3>
+        <p>La quimotripsina se sintetiza en el páncreas como un precursor inactivo, el <b>quimotripsinógeno</b>, de una sola cadena de 245 aminoácidos. En el intestino, la tripsina y la propia quimotripsina cortan la cadena y eliminan dos dipéptidos (Ser14-Arg15 y Thr147-Asn148). Quedan tres cadenas, <b>A</b> (1–13), <b>B</b> (16–146) y <b>C</b> (149–245), que siguen unidas por puentes disulfuro: en el visor, en amarillo, el que une la cadena A a la B (Cys1–Cys122) y el que une la B a la C (Cys136–Cys201).</p>
+        <p>La proteína tiene dos dominios de barril β. El centro activo está en la hendidura entre ambos, donde se ve el <span class="ca-lig">inhibidor</span> en verde. Los residuos del centro activo no son contiguos en la secuencia: la His57 y el Asp102 están en la cadena B, y la Ser195 en la C. Es el plegamiento el que los reúne.</p>
+        <ul class="ca-leyenda"><li style="--c:#f2c14e"><i></i>Cadena A</li><li style="--c:#9cc3e6"><i></i>Cadena B</li><li style="--c:#a8d5a2"><i></i>Cadena C</li><li style="--c:#1f8a3b"><i></i>Inhibidor</li></ul>
+      </section>
+      <section data-info="triada" hidden>
+        <h3>La tríada catalítica: Ser195, His57 y Asp102</h3>
+        <p>El grupo hidroxilo de una serina no suele ser reactivo, pero el de la <span class="ca-ser">Ser195</span> sí, porque está unido por un puente de hidrógeno a la <span class="ca-his">His57</span>. Durante la catálisis, la histidina actúa como <b>base general</b>: toma el protón del hidroxilo y lo convierte en un nucleófilo fuerte que ataca el carbonilo del enlace peptídico. El <span class="ca-asp">Asp102</span>, enterrado detrás, se une por un puente de hidrógeno al otro nitrógeno de la histidina, la orienta y estabiliza la carga positiva que adquiere al protonarse.</p>
+        <p>Las líneas discontinuas indican las distancias entre el Asp102 y la His57, y entre la His57 y la Ser195, propias de puentes de hidrógeno. Esta misma tríada aparece en otras muchas hidrolasas que no se parecen en nada a la quimotripsina, como la subtilisina bacteriana o la acetilcolinesterasa: es un ejemplo de evolución convergente.</p>
+      </section>
+      <section data-info="oxianion" hidden>
+        <h3>El hueco oxianiónico</h3>
+        <p>Cuando la serina ataca, el carbono del carbonilo pasa de plano a tetraédrico y su oxígeno queda con una carga negativa (un <b>oxianión</b>). En el sustrato libre esa carga sería muy inestable. En la enzima, el oxígeno encaja en un hueco formado por los grupos NH de la cadena principal de la <b>Gly193</b> y de la <b>Ser195</b>, que le donan dos puentes de hidrógeno.</p>
+        <p>El carbonilo plano del sustrato no llega bien a esos dos grupos NH; el oxianión tetraédrico, sí. Por eso el hueco favorece el estado de transición y no el sustrato: es la estabilización del estado de transición que propuso Pauling. Las líneas discontinuas muestran las dos distancias en el modelo.</p>
+      </section>
+      <section data-info="s1" hidden>
+        <h3>El bolsillo S1: la especificidad</h3>
+        <p>La quimotripsina corta después de aminoácidos grandes e hidrofóbicos (Phe, Tyr, Trp y, con menos eficacia, Leu y Met). La cadena lateral de ese residuo del sustrato, llamado P1, entra en un bolsillo profundo junto a la serina, el <b>bolsillo S1</b>, formado por los segmentos 189–192, 214–220 y 225–228 (en ocre).</p>
+        <p>En el modelo, el bolsillo está ocupado por el anillo de la fenilalanina del inhibidor (con su superficie de van der Waals en puntos verdes). Las paredes son hidrofóbicas; en el fondo está la <b>Ser189</b>, y en la entrada, la <b>Gly216</b> y la <b>Gly226</b>, que dejan sitio a un anillo aromático. Al unirse el resto P1 y la cadena principal del sustrato (que forma una pequeña hoja β con los residuos 214–216), el enlace que se va a cortar queda colocado justo frente a la Ser195.</p>
+      </section>
+      <section data-info="estado" hidden>
+        <h3>Un análogo del estado de transición</h3>
+        <p>El inhibidor del modelo, el N-acetil-L-leucil-L-fenilalanil trifluorometil cetona, imita un sustrato Ac-Leu-Phe-, pero en lugar del enlace peptídico tiene una cetona activada por un grupo CF<sub>3</sub>. La Ser195 ataca la cetona como atacaría el carbonilo de un sustrato, pero el producto, un <b>hemicetal</b>, ya no puede romperse: el inhibidor queda unido de forma covalente, con un <b>carbono tetraédrico</b> y su oxígeno en el hueco oxianiónico.</p>
+        <p>Es casi una fotografía del intermedio tetraédrico. Los análogos del estado de transición se unen mucho más fuerte que los sustratos, porque la enzima es complementaria del estado de transición. Muchos fármacos se diseñan con esta idea, como varios inhibidores de la proteasa del VIH. En la página de <a href="Inhibicion.htm">inhibición</a> se ve otro tipo de inhibidor, competitivo y no covalente.</p>
+      </section>
+      <section data-info="zimogeno" hidden>
+        <h3>Activación del zimógeno: el par Ile16–Asp194</h3>
+        <p>En el quimotripsinógeno, la tríada catalítica ya está formada, y sin embargo el precursor apenas tiene actividad. Al cortarse el enlace Arg15-Ile16, el nuevo extremo amino de la <b>Ile16</b>, cargado positivamente, se introduce en la proteína y forma un puente salino con el <b>Asp194</b>, vecino de la Ser195.</p>
+        <p>Ese cambio local reordena la cadena principal de los residuos 189–194 y 216–219: se abre el bolsillo S1 y la Gly193 coloca su NH en la posición del hueco oxianiónico. Es decir, el zimógeno es inactivo porque no puede estabilizar el estado de transición, no porque le falten los residuos catalíticos. La activación en el intestino, y no en el páncreas, protege al propio páncreas: la activación prematura de la tripsina dentro de la glándula es un mecanismo central de la pancreatitis aguda.</p>
+      </section>
+      <section data-info="quimo" hidden>
+        <h3>Quimotripsina: un bolsillo hidrofóbico</h3>
+        <p>Ser189 en el fondo y dos glicinas (216 y 226) en las paredes: un bolsillo profundo, ancho e hidrofóbico donde cabe un anillo aromático. Por eso la quimotripsina corta después de Phe, Tyr y Trp.</p>
+      </section>
+      <section data-info="tripsina" hidden>
+        <h3>Tripsina: un aspartato en el fondo</h3>
+        <p>El bolsillo es igual de profundo, pero en el fondo hay un <b>Asp189</b> con carga negativa. Por eso la tripsina corta después de lisina o arginina, cuyas cadenas laterales largas terminan en una carga positiva que forma un puente salino con el Asp189. En el modelo (PDB 3PTB) el bolsillo está ocupado por la benzamidina, un inhibidor competitivo que imita la cadena lateral de la arginina: la línea discontinua indica la distancia entre su grupo amidinio y el Asp189.</p>
+      </section>
+      <section data-info="elastasa" hidden>
+        <h3>Elastasa: un bolsillo casi tapado</h3>
+        <p>En la elastasa (PDB 3EST), las dos glicinas de la entrada del bolsillo de la quimotripsina están sustituidas por <b>Val216</b> y <b>Thr226</b>, que lo tapan casi por completo. Solo caben cadenas laterales pequeñas, como las de Ala, Gly o Ser, abundantes en la elastina. La elastasa de los neutrófilos, otra serín proteasa, puede destruir la elastina del pulmón; normalmente la inhibe la α<sub>1</sub>-antitripsina, y su déficit hereditario produce enfisema precoz.</p>
+      </section>
+      <section data-info="todas" hidden>
+        <h3>Tres enzimas, un mismo plegamiento</h3>
+        <p>Las tres proteínas superpuestas casi coinciden: tienen el mismo plegamiento, la misma tríada catalítica y el mismo hueco oxianiónico. Proceden de un antecesor común (evolución divergente). Lo que las distingue es el bolsillo S1: unos pocos residuos en el fondo o en la entrada deciden qué enlace cortan.</p>
+        <ul class="ca-leyenda"><li style="--c:#a8d5a2"><i></i>Quimotripsina</li><li style="--c:#f4a6a6"><i></i>Tripsina</li><li style="--c:#c9b3e6"><i></i>Elastasa</li></ul>
+      </section>
+    </div>
+
+    <h2>La energía de activación</h2>
+    <div class="ca-esquema">
+<svg viewBox="0 0 620 330" role="img" aria-labelledby="enTit enDesc">
+<title id="enTit">Perfil de energía libre de la hidrólisis de un enlace peptídico, sin enzima y con quimotripsina</title>
+<desc id="enDesc">Sin enzima, la reacción tiene un único estado de transición muy alto. Con la enzima, la reacción pasa por dos estados de transición más bajos, separados por el intermedio acil-enzima. La energía libre de reactivos y productos es la misma en los dos casos.</desc>
+<defs><marker id="enFl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5466"/></marker></defs>
+<line x1="50" y1="20" x2="50" y2="290" stroke="#3d5466" stroke-width="1.6" marker-start="url(#enFl)"/>
+<line x1="50" y1="290" x2="605" y2="290" stroke="#3d5466" stroke-width="1.6" marker-end="url(#enFl)"/>
+<text x="20" y="160" font-size="14" fill="#3d5466" text-anchor="middle" transform="rotate(-90 20 160)">Energía libre (G)</text>
+<text x="330" y="316" font-size="14" fill="#3d5466" text-anchor="middle">Avance de la reacción</text>
+<path d="M70,210 L110,210 C180,210 200,48 270,48 C340,48 380,238 440,238 L580,238" fill="none" stroke="#9aa6b1" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M70,210 L110,210 C140,210 150,236 175,236 C205,236 215,150 240,150 C268,150 278,220 305,220 C332,220 345,166 370,166 C398,166 410,238 440,238 L580,238" fill="none" stroke="#d94f00" stroke-width="3.2"/>
+<line x1="95" y1="210" x2="95" y2="52" stroke="#6b7782" stroke-width="1.3" marker-start="url(#enFl)" marker-end="url(#enFl)"/>
+<line x1="75" y1="48" x2="262" y2="48" stroke="#9aa6b1" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="103" y="120" font-size="13" fill="#6b7782">ΔG<tspan dy="-5" font-size="10">‡</tspan><tspan dy="5"> sin enzima</tspan></text>
+<line x1="205" y1="236" x2="205" y2="154" stroke="#d94f00" stroke-width="1.3" marker-start="url(#enFl)" marker-end="url(#enFl)"/>
+<line x1="180" y1="236" x2="208" y2="236" stroke="#d94f00" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="211" y="272" font-size="13" fill="#d94f00">ΔG<tspan dy="-5" font-size="10">‡</tspan><tspan dy="5"> con enzima</tspan></text>
+<text x="90" y="232" font-size="13" fill="#1d2a36" text-anchor="middle">Sustrato</text>
+<text x="175" y="256" font-size="12" fill="#1d2a36" text-anchor="middle">ES</text>
+<text x="240" y="140" font-size="12" fill="#d94f00" text-anchor="middle">ET‡ 1</text>
+<text x="305" y="240" font-size="12" fill="#1d2a36" text-anchor="middle">Acil-enzima</text>
+<text x="370" y="156" font-size="12" fill="#d94f00" text-anchor="middle">ET‡ 2</text>
+<text x="270" y="38" font-size="12" fill="#6b7782" text-anchor="middle">Estado de transición sin enzima</text>
+<text x="540" y="258" font-size="13" fill="#1d2a36" text-anchor="middle">Productos</text>
+<line x1="470" y1="130" x2="495" y2="130" stroke="#9aa6b1" stroke-width="3" stroke-dasharray="7 5"/><text x="502" y="134" font-size="12" fill="#3d5466">Sin enzima</text>
+<line x1="470" y1="152" x2="495" y2="152" stroke="#d94f00" stroke-width="3.2"/><text x="502" y="156" font-size="12" fill="#3d5466">Con quimotripsina</text>
+</svg>
+    </div>
+    <p class="ca-credito">Perfil esquemático, sin escala. ET‡: estados de transición de la acilación (1) y de la desacilación (2). Reactivos y productos tienen la misma energía libre con y sin enzima: la enzima acelera la reacción en los dos sentidos, pero no desplaza el equilibrio.</p>
+
+    <h2>El mecanismo, en cuatro pasos</h2>
+    <ol class="ca-pasos">
+      <li><b>Unión.</b> El sustrato se une con su resto P1 en el bolsillo S1 y su cadena principal emparejada con los residuos 214–216. El carbonilo del enlace que se va a cortar queda frente a la Ser195 y su oxígeno, junto al hueco oxianiónico.</li>
+      <li><b>Acilación.</b> La His57 toma el protón de la Ser195, cuyo oxígeno ataca el carbonilo: se forma el <b>intermedio tetraédrico</b>, con el oxianión en el hueco (estado de transición 1). La His57, ahora protonada, cede el protón al nitrógeno del enlace, que se rompe. La mitad amino del sustrato sale y la mitad carboxilo queda unida a la serina como <b>acil-enzima</b> (un éster).</li>
+      <li><b>Desacilación.</b> Una molécula de agua ocupa el sitio que ha dejado el grupo saliente. La His57 la activa como antes activó la serina, y el hidroxilo ataca el éster: se forma un segundo intermedio tetraédrico, de nuevo estabilizado por el hueco oxianiónico (estado de transición 2).</li>
+      <li><b>Liberación.</b> El intermedio se rompe, la Ser195 recupera su protón de la His57 y sale el segundo producto, con su grupo carboxilo libre. La enzima queda como al principio.</li>
+    </ol>
+
+    <div class="dn-fijate">
+      <b>Fíjate</b>
+      <ul>
+        <li>Ningún residuo hace la catálisis solo: la quimotripsina combina <b>catálisis covalente</b> (la Ser195 forma un enlace con el sustrato), <b>catálisis ácido-base general</b> (la His57 quita y cede protones) y <b>estabilización del estado de transición</b> (el hueco oxianiónico).</li>
+        <li>La especificidad (bolsillo S1) y la catálisis (tríada y hueco) están en partes distintas del centro activo: cambiando el bolsillo, la evolución obtuvo proteasas que cortan enlaces distintos con el mismo mecanismo.</li>
+        <li>La serina activada es tan reactiva que la modifican de forma irreversible los organofosforados como el diisopropil fluorofosfato, que se usó para identificarla. Del mismo modo, los insecticidas organofosforados y los gases nerviosos como el sarín bloquean la serina del centro activo de la acetilcolinesterasa.</li>
+      </ul>
+    </div>
+
+    <h2>Las tres serín proteasas</h2>
+    <table class="ca-tabla">
+      <thead><tr><th>Enzima</th><th>Corta después de</th><th>Bolsillo S1</th></tr></thead>
+      <tbody>
+        <tr><td>Quimotripsina</td><td>Phe, Tyr, Trp</td><td>Ser189, Gly216, Gly226: profundo e hidrofóbico</td></tr>
+        <tr><td>Tripsina</td><td>Lys, Arg</td><td>Asp189 en el fondo: carga negativa</td></tr>
+        <tr><td>Elastasa</td><td>Ala, Gly, Ser</td><td>Val216 y Thr226: casi cerrado</td></tr>
+      </tbody>
+    </table>
+    <p class="ca-credito">Modelos: quimotripsina bovina con el inhibidor N-acetil-L-leucil-L-fenilalanil trifluorometil cetona (<a href="https://www.rcsb.org/structure/7GCH" target="_blank">PDB 7GCH</a>), tripsina bovina con benzamidina (<a href="https://www.rcsb.org/structure/3PTB" target="_blank">PDB 3PTB</a>) y elastasa pancreática porcina (<a href="https://www.rcsb.org/structure/3EST" target="_blank">PDB 3EST</a>), sin moléculas de agua. La tripsina y la elastasa están superpuestas sobre la quimotripsina por sus carbonos α, y las tres usan la numeración del quimotripsinógeno.</p>
+  </div>
+</div>
+</body>
+</html>

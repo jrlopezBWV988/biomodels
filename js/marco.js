@@ -71,6 +71,7 @@
       ]}
     ]},
     { cat: "Enzimas: Motivos, Módulos y Dominios", items: [
+      { t: "Catálisis", href: "catalisis.htm", sub: "catalisis" },
       { t: "Tirosina quinasa Src", href: "SRC.htm" },
       { t: "PFK-2/FBPasa-2: Motivo vs Dominio", href: "Motivo.vs.Dominio.htm" },
       { t: "aa-tRNA Sintetasas", href: "tRNASintetasas.htm" },
@@ -142,6 +143,15 @@
         { t: "Inmunoglobulinas G", href: "proteinas/igg.htm" },
         { t: "Plegamiento de inmunoglobulina", href: "proteinas/Igdomain.htm" },
         { t: "Unión antígeno-anticuerpo", href: "proteinas/cdrs.htm" }
+      ]
+    },
+    catalisis: {
+      paginas: [],
+      enlaces: [
+        { t: "Centro activo y catálisis", href: "catalisis.htm" },
+        { t: "Ajuste inducido", href: "AjusteInducido.htm" },
+        { t: "Inhibición", href: "Inhibicion.htm" },
+        { t: "Coenzimas", href: "coenzimas.htm" }
       ]
     },
     pdh: {

@@ -1,73 +1,356 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<HTML lang="es">
-<HEAD>
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
-<script src="js/marco.js?v=20261201b"></script>
-
-<title>Coenzimas en 3D: NADH, FAD, CoA, coenzima Q | Atlas de estructuras</title>
-<meta name="description" content="Modelos moleculares 3D interactivos de coenzimas: NADH, NADPH, FAD, coenzima A, acetil-CoA, coenzima Q y pirofosfato de tiamina.">
+<script src="js/marco.js?v=20261202"></script>
+<title>Coenzimas en acción: NADH, PLP, FAD, CoA y TPP en sus enzimas en 3D | Atlas de estructuras</title>
+<meta name="description" content="Modelos 3D de coenzimas unidas a su enzima: NADH en la lactato deshidrogenasa, PLP unido a la Lys258 de la aspartato aminotransferasa, FAD en la acil-CoA deshidrogenasa de cadena media, un análogo del acetil-CoA en la citrato sintasa y TPP en la transcetolasa.">
 <link rel="canonical" href="https://biomodels.es/coenzimas.htm">
-<meta property="og:title" content="Coenzimas en 3D: NADH, FAD, CoA, coenzima Q">
-<meta property="og:description" content="Modelos moleculares 3D interactivos de coenzimas: NADH, NADPH, FAD, coenzima A, acetil-CoA, coenzima Q y pirofosfato de tiamina.">
+<meta property="og:title" content="Coenzimas en acción: coenzimas unidas a su enzima en 3D">
+<meta property="og:description" content="NADH, PLP, FAD, coenzima A y TPP en el centro activo de sus enzimas: la parte reactiva de cada coenzima, el sustrato y los residuos clave.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/coenzimas.htm">
 <meta property="og:locale" content="es_ES">
-<META NAME="Generator" CONTENT="EditPlus 1.2">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</HEAD>
+<style>
+.dn-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.dn-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+.dn-fila { display:grid; grid-template-columns:minmax(300px, 500px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.dn-columna-visor { min-width:0; position:sticky; top:calc(var(--dn-arriba, 0px) + 6px); z-index:5; }
+.dn-etiqueta { display:block; font-size:1.1em; font-weight:600; color:var(--ink); margin:0 0 4px; }
+.dn-menu { width:100%; font-size:1rem; padding:7px 10px; margin:0 0 8px; }
+.dn-visor { width:100%; aspect-ratio:4 / 3; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.dn-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.dn-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.dn-controles input[type="button"] { margin:0 !important; }
+.dn-controles input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.dn-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+.dn-leyenda { display:flex; flex-wrap:wrap; gap:4px 14px; margin:2px 0 0; font-weight:700; font-size:.92em; }
+.dn-leyenda span { display:inline-flex; align-items:center; gap:5px; }
+.dn-leyenda i { display:inline-block; width:14px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.25); }
+.dn-texto { min-width:0; }
+.dn-texto h2 { font-size:1.2rem; margin:0 0 6px; color:var(--title); }
+.dn-texto h3 { font-size:1.05rem; margin:12px 0 6px; color:var(--title); }
+.dn-texto p { margin:0 0 10px; line-height:1.55; }
+[data-cz][hidden] { display:none !important; }
+.dn-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.dn-fijate ul { margin:6px 0 0; padding-left:20px; }
+.dn-fijate li { margin:4px 0; line-height:1.5; }
+.cz-ficha { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; background:#eef5fb; border:1px solid #c9dcec; border-radius:8px; padding:8px 12px; margin:0 0 12px; line-height:1.45; }
+.cz-ficha dt { font-weight:700; color:var(--title); }
+.cz-ficha dd { margin:0; }
+.cz-formula { background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:10px; padding:10px; height:250px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; margin:0 0 6px; max-width:620px; }
+.cz-formula a { display:block; width:100%; height:100%; }
+.cz-formula img { width:100%; height:100%; object-fit:contain; }
+.cz-credito { font-size:.82em; color:var(--muted); margin:0 0 12px; max-width:620px; line-height:1.4; }
+.cz-modelo { font-size:.88em; color:var(--muted); line-height:1.45; overflow-wrap:anywhere; }
+.k-coe { color:#b07800; } .k-sus { color:#c0308c; } .k-res { color:#2a7f3a; } .k-rea { color:#c0392b; }
+@media (min-width:861px) {
+  .dn-visor { width:min(100%, max(320px, calc((100vh - 330px) * 4 / 3))); }
+}
+@media (max-width:860px) {
+  .dn-fila { grid-template-columns:minmax(0, 1fr); gap:12px; }
+  .dn-columna-visor { top:var(--dn-arriba, 0px); width:100%; max-width:520px; margin:0 auto; background:var(--surface, #f5f7f9); padding:6px 0 4px; border-bottom:1px solid var(--line, #dbe2e9); }
+  .dn-visor { width:min(94%, 44vh); margin:0 auto; }
+  .dn-menu { margin:0 0 6px; padding:5px 8px; font-size:.95rem; }
+  .dn-etiqueta { display:none; }
+  .dn-controles { justify-content:center; margin:5px 0; gap:4px; }
+  .dn-controles input[type="button"] { padding-left:8px; padding-right:8px; }
+  .dn-leyenda { justify-content:center; font-size:.85em; gap:2px 10px; }
+  .cz-formula { height:210px; margin:0 auto 6px; }
+}
+@media (max-width:640px) { .dn-titulo { font-size:1.3rem; } .cz-formula { height:180px; } .cz-ficha { grid-template-columns:1fr; } .cz-ficha dd { margin-bottom:4px; } }
+</style>
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// Modelos en pdb/enzimas/ (generados con cat/coenzimas_modelos.py, sin aguas):
+	//  coenz_LDH_1I10: LDH-A humana, cadena A, NADH (NAI) y oxamato (OXM).
+	//  coenz_AAT_1AJS: AAT citosólica de cerdo, dímero. B: aldimina interna PLP-Lys258 (LLP 258);
+	//    A: PLP unido al 2-metilaspartato (PLA 415), Lys258 libre.
+	//  coenz_MCAD_3MDE: MCAD de cerdo, cadenas A y B, FAD y octanoil-CoA (CO8).
+	//  coenz_CS_5CTS: citrato sintasa de pollo, dímero (A y B por simetría), carboximetil-CoA (CMC) y oxalacetato (OAA).
+	//  coenz_TK_4KXV: transcetolasa humana, dímero (A y B por simetría), TPP unido a la xilulosa 5-fosfato (DX5), Ca2+.
+	// r: residuos clave [selección del átomo donde va la etiqueta, texto]; * = de la otra subunidad.
+	function R(sel, t, dx, dy) { return { s: sel, t: t, dx: dx, dy: dy }; }
+	var CZ = {
+		LDH: { f: "./pdb/enzimas/coenz_LDH_1I10.pdb.gz", svg: "images/vitaminas/NADH.svg", alt: "Fórmula del NADH",
+			or: { general: "{0.0110 -0.1728 -0.9849} 141.0", cerca: "{-0.0225 -0.1525 -0.9881} 134.9" },
+			cad: "A", coe: "[NAI]", sus: "[OXM]",
+			rea: "[NAI].C4N", reaEt: [["[NAI].C4N", "C4 (H⁻)"]],
+			susEt: [["[OXM].C1", "oxamato"]],
+			med: [["[NAI].C4N", "[OXM].C1", "H⁻ 3,3 Å"], ["192.NE2", "[OXM].O1", "H⁺ 2,9 Å"]],
+			res: [R("192.NE2", "His192"), R("168.CZ", "Arg168"), R("105.CZ", "Arg105", -70, 6), R("247.OG1", "Thr247"), R("99.CD", "Gln99", 10, -10), R("51.CG", "Asp51")],
+			sitio: "([NAI].C4N or [OXM] or 192 or 168 or 105)" },
+		AAT: { f: "./pdb/enzimas/coenz_AAT_1AJS.pdb.gz", svg: "images/vitaminas/PLP.svg", alt: "Fórmula del piridoxal 5′-fosfato",
+			or: { general: "{0.0234 0.3120 -0.9498} 132.4", cerca: "{-0.4489 -0.0222 -0.8933} 151.2", sitio: "{0.5202 0.5624 -0.6428} 123.1" },
+			cad: "B", coe: "([LLP]:B or [PLA]:A)", sus: "([PLA]:A and (atomName='CA' or atomName='CB1' or atomName='CB2' or atomName='CG' or atomName='OD1' or atomName='OD2' or atomName='C' or atomName='O' or atomName='OXT' or atomName='N'))",
+			coeVer: "([LLP]:B)", susChain: "A",
+			rea: "([LLP]:B and (atomName='C4\\'' or atomName='NZ'))", reaEt: [["[LLP]:B.NZ", "C4′=N–Lys258"]],
+			reaSus: "([PLA]:A and (atomName='C4A' or atomName='N'))", sitioSus: "([PLA]:A or 258:A.NZ)",
+			susEt: [["[PLA]:A.CG", "2-metilaspartato"], ["258:A.NZ", "Lys258 libre"]],
+			med: [["258:A.NZ", "[PLA]:A.CA", "4,5 Å"]],
+			extra: "select 258:A and sidechain; wireframe 0.2; spacefill 0.3; color cpk; select 258:A and sidechain and carbon; color [60,170,80]; "
+				+ "select [LLP]:B and (atomName='CA' or atomName='CB' or atomName='CG' or atomName='CD' or atomName='CE'); color [60,170,80]; ",
+			res: [R("258:A.NZ", "Lys258"), R("222:A.CG", "Asp222"), R("266:A.CZ", "Arg266"), R("225:A.OH", "Tyr225"), R("386:A.CZ", "Arg386"), R("292:B.CZ", "Arg292*"), R("70:B.OH", "Tyr70*")],
+			sitio: "([PLA]:A or 222:A.CG or 386:A.CZ or 292:B.CZ or 266:A.CZ)", sitioCoe: "([LLP]:B)" },
+		MCAD: { f: "./pdb/enzimas/coenz_MCAD_3MDE.pdb.gz", svg: "images/vitaminas/FAD.svg", alt: "Fórmula del FAD",
+			or: { general: "{0.7437 0.1415 0.6534} 150.2", cerca: "{-0.4767 -0.4524 -0.7537} 86.3" },
+			cad: "A", coe: "[FAD]:A", sus: "[CO8]:A",
+			rea: "([FAD]:A and (atomName='N1' or atomName='C2' or atomName='N3' or atomName='C4' or atomName='C4X' or atomName='N5' or atomName='C5X' or atomName='C6' or atomName='C7' or atomName='C8' or atomName='C9' or atomName='C9A' or atomName='N10' or atomName='C10'))",
+			reaEt: [["[FAD]:A.N5", "N5"], ["[FAD]:A.N1", "N1"]],
+			susEt: [["[CO8]:A.C2'", "Cα", 25, 22], ["[CO8]:A.C3'", "Cβ", 12, 26]],
+			med: [["[FAD]:A.N5", "[CO8]:A.C3'", "H⁻ 3,0 Å"], ["376:A.OE2", "[CO8]:A.C2'", "H⁺"]],
+			res: [R("376:A.CD", "Glu376"), R("168:A.OG1", "Thr168"), R("136:A.OG1", "Thr136", 8, -22), R("281:B.CZ", "Arg281*")],
+			sitio: "([FAD]:A.N5 or [CO8]:A and (atomName='C1\\'' or atomName='C2\\'' or atomName='C3\\'' or atomName='C8\\'') or 376:A)", sitioRes: "([FAD]:A.N5 or [FAD]:A.C8 or [CO8]:A.C3' or 376:A or 168:A or 136:A or 281:B.CZ)", sitioSus: "([FAD]:A.N5 or [FAD]:A.C8 or [FAD]:A.N1 or [CO8]:A.C1' or [CO8]:A.C3' or 376:A.OE2)", zf: { sustrato: 0.8 } },
+		CS: { f: "./pdb/enzimas/coenz_CS_5CTS.pdb.gz", svg: "images/vitaminas/AcetilCoA.svg", alt: "Fórmula del acetil-CoA",
+			or: { general: "{0.4631 -0.2700 0.8442} 178.4", cerca: "{-0.0708 -0.2931 0.9534} 129.4" },
+			cad: "A", coe: "[CMC]:A", sus: "[OAA]:A",
+			rea: "([CMC]:A and (atomName='S1P' or atomName='C1' or atomName='C2' or atomName='O21' or atomName='O22'))",
+			reaEt: [["[CMC]:A.S1P", "S"], ["[CMC]:A.C2", "–CH₂–COO⁻"]],
+			susEt: [["[OAA]:A.C3", "oxalacetato"]],
+			med: [["[CMC]:A.C1", "[OAA]:A.C3", "3,4 Å"]],
+			res: [R("375:A.CG", "Asp375"), R("274:A.NE2", "His274"), R("320:A.NE2", "His320"), R("329:A.CZ", "Arg329"), R("401:A.CZ", "Arg401"), R("421:B.CZ", "Arg421*")],
+			sitio: "([CMC]:A and (atomName='S1P' or atomName='C1' or atomName='C2') or [OAA]:A or 375:A or 274:A or 320:A)", zf: { sustrato: 0.45 } },
+		TK: { f: "./pdb/enzimas/coenz_TK_4KXV.pdb.gz", svg: "images/vitaminas/TPP.svg", alt: "Fórmula del pirofosfato de tiamina",
+			or: { general: "{0.1273 0.3490 -0.9284} 112.7", cerca: "{0.1273 0.3490 -0.9284} 112.7" },
+			cad: "A", coe: "[TPP]:A", sus: "[DX5]:A",
+			rea: "([TPP]:A and (atomName='C2' or atomName='S1' or atomName='N3' or atomName='C4\\'' or atomName='N4\\''))",
+			reaEt: [["[TPP]:A.C2", "C2"], ["[TPP]:A.N4'", "N4′"]],
+			susEt: [["[DX5]:A.C4", "xilulosa 5-P"]],
+			med: [["[DX5]:A.C2", "[DX5]:A.C3", "C2–C3 1,61 Å"]],
+			extra: "select [CA]:A; spacefill 0.9; color [60,200,60]; ",
+			res: [R("366:B.CD", "Glu366*"), R("37:A.NE2", "His37"), R("110:A.NE2", "His110"), R("258:A.NE2", "His258"), R("155:A.CG", "Asp155"), R("185:A.CG", "Asn185")],
+			sitio: "([TPP]:A or [DX5]:A)" }
+	};
+	var cz = "LDH", vista = "general";
+	var VISTAS = ["general", "coenzima", "reactiva", "sustrato", "residuos"];
+	var COL_A = "[150,185,230]", COL_B = "[215,205,185]", COL_COE = "[245,190,40]", COL_SUS = "[235,110,200]", COL_RES = "[60,170,80]";
+	var ajustes = "background aliceblue; set antialiasDisplay true; set cartoonFancy true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; "
+		+ "set bondmode OR; set labelFront true; set measurementUnits angstroms; set measurements 0.06; "
+		+ "font labels " + (window.innerWidth < 600 ? 12 : 14) + " sansserif bold; font measures " + (window.innerWidth < 600 ? 12 : 14) + " sansserif bold; ";
+	function marcado(id) { var c = document.getElementById(id); return !!(c && c.checked); }
+	function etiqueta(sel, t, col, dx, dy) {
+		return "select " + sel + "; label \"" + t + "\"; color labels " + col + "; background labels [xffffff]; set labelOffset " + (dx || 8) + " " + (dy || 6) + "; ";
+	}
+	function guion() {
+		var p = CZ[cz], v = vista;
+		var c = "spin off; measure delete; set echo czm0; echo; set echo czm1; echo; select *; label off; halos off; spacefill off; wireframe off; cartoon off; color cpk; "
+			+ "select protein; cartoon on; color cartoons none; select :A and protein; color cartoons " + COL_A + "; select :B and protein; color cartoons " + COL_B + "; ";
+		var coe = p.coeVer && v !== "general" ? p.coeVer : p.coe;
+		if (v === "sustrato" || v === "residuos") coe = p.coe;
+		if (v === "general") {
+			c += "select " + p.coe + "; spacefill on; color cpk; select " + p.coe + " and carbon; color " + COL_COE + "; "
+				+ "select " + p.sus + "; spacefill on; color cpk; select " + p.sus + " and carbon; color " + COL_SUS + "; "
+				+ (p.extra || "") + "select none; reset; moveto 0 " + p.or.general + "; zoomTo 0 (protein) 0; zoom *1.0; ";
+			if (cz === "AAT") c += "select [LLP]:B and sidechain; spacefill on; ";
+			return c;
+		}
+		var zona = v === "residuos" ? (p.sitioRes || p.sitio) : (v === "sustrato" ? (p.sitioSus || "(" + p.rea + " or " + p.sus + ")") : (p.sitioCoe || p.coe));
+		c += "select protein; color cartoons translucent 0.75; select protein and not within(10, " + zona + "); cartoon off; ";
+		c += "select " + coe + "; wireframe 0.2; spacefill 0.32; color cpk; select " + coe + " and carbon; color " + COL_COE + "; ";
+		if (v !== "coenzima" && v !== "reactiva") {
+			c += "select " + p.sus + "; wireframe 0.2; spacefill 0.32; color cpk; select " + p.sus + " and carbon; color " + COL_SUS + "; ";
+		} else if (cz === "AAT") {
+			c += "";
+		} else {
+			c += "select " + p.sus + "; wireframe 0.12; spacefill 0.18; color cpk; select " + p.sus + " and carbon; color " + COL_SUS + "; ";
+		}
+		c += (p.extra || "");
+		if (v === "reactiva") {
+			c += "select " + p.rea + "; halos 0.6; color halos [230,40,40]; ";
+			p.reaEt.forEach(function (e) { c += etiqueta(e[0], e[1], "[190,30,30]"); });
+		}
+		if (v === "sustrato") {
+			c += "select " + (p.reaSus || p.rea) + "; halos 0.5; color halos [230,40,40]; ";
+			p.susEt.forEach(function (e) { c += etiqueta(e[0], e[1], "[170,30,130]", e[2], e[3]); });
+			p.med.forEach(function (m, i) {
+				c += "measure (" + m[0] + ") (" + m[1] + ") \" \"; var m" + i + " = ({" + m[0] + "}.xyz + {" + m[1] + "}.xyz) / 2; "
+					+ "set echo czm" + i + " @m" + i + "; set echo czm" + i + " center; font echo " + (window.innerWidth < 600 ? 12 : 14) + " sansserif bold; "
+					+ "color echo [190,30,30]; background echo [xffffff]; echo " + m[2] + "; ";
+			});
+			c += "color measures [190,30,30]; ";
+		}
+		if (v === "residuos") {
+			var sels = p.res.map(function (r) { return r.s.replace(/\.[^.]+$/, ""); });
+			c += "select (" + sels.join(" or ") + ") and (sidechain or *.CA); wireframe 0.18; spacefill 0.28; color cpk; "
+				+ "select (" + sels.join(" or ") + ") and (sidechain or *.CA) and carbon; color " + COL_RES + "; ";
+			p.res.forEach(function (r) { c += etiqueta(r.s, r.t, "[25,110,40]", r.dx, r.dy); });
+		}
+		var giro = (p.or.sitio && (v === "sustrato" || v === "residuos")) ? p.or.sitio : p.or.cerca;
+		c += "select none; reset; moveto 0 " + giro + "; zoomTo 0 (" + zona + ") 0; zoom *" + ((p.zf && p.zf[v]) || (v === "residuos" ? "0.85" : (v === "sustrato" ? "0.75" : "0.95"))) + "; ";
+		return c;
+	}
+	function marcar() {
+		VISTAS.forEach(function (v) { var b = document.getElementById("czV_" + v); if (b) b.className = (vista === v) ? "activo" : ""; });
+		document.querySelectorAll("[data-cz]").forEach(function (s) { s.hidden = s.getAttribute("data-cz") !== cz; });
+		var p = CZ[cz], img = document.getElementById("czImg");
+		img.src = p.svg; img.alt = p.alt; document.getElementById("czEnlace").href = p.svg;
+		document.getElementById("czMenu").value = cz;
+	}
+	function cambiarCz(v) {
+		cz = v; vista = "general";
+		var r = document.getElementById("czRot"); if (r) r.checked = false;
+		Jmol.script(jmolApplet0, "spin off; zap; load " + CZ[cz].f + "; " + ajustes + guion());
+		marcar();
+	}
+	function cambiarVista(v) {
+		vista = v;
+		Jmol.script(jmolApplet0, guion() + (marcado("czRot") ? "spin on; " : ""));
+		marcar();
+	}
+	function colocar() {
+		var barra = document.querySelector("header, .marco-barra, nav");
+		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
+		document.documentElement.style.setProperty("--dn-arriba", Math.max(0, h) + "px");
+	}
+	window.addEventListener("load", colocar);
+	window.addEventListener("resize", colocar);
+</script>
+</head>
 <body>
-<font face="Tahoma">
-<TABLE border="0" cellspacing="5">
-<TR>
-	<TD>
-	<CENTER>
-	<h1 class="titulo-pagina"><FONT SIZE="+2" COLOR="#6633CC"><B>Coenzimas</B></FONT></h1>
-	<BR>
-	<form>
-	<script>
-		  jmolInitialize("./jsmol/js");
-		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(450, "load ./pdb/NADH.gz; cpk on; background aliceblue");
-		  jmolBr();
-	</script>
-	</form></CENTER>
-	</TD>
-	<TD valign=top>
-		<script>
-	      jmolMenu([
-	        ["load ./pdb/NADH.gz; cpk on", "NADH", "selected"],
-			["load ./pdb/NADPH.pdb.gz; cpk on", "NADPH"],
-			["load ./pdb/fad.pdb.gz; cpk on", "FADH"],
-			["load ./pdb/coa.pdb.gz; cpk on", "CoA"],
-			["load ./pdb/acetilcoa.pdb.gz; cpk on", "Acetil-CoA"],
-			["load ./pdb/tiamina.pdb.gz; cpk on", "Pirofosfato de tiamina"],
-	        ["load ./pdb/CoQ.pdb.gz; cpk on", "Coenzima Q"]
-		 ]);
-		</script>
-		<P>
-		<script>
-			jmolButton("select *; spacefill 100%", "x");
-		</script> Esferas de Van der Walls
-		<p>
-		<script>
-			jmolButton("select *; spacefill 25%", "x");
-		</script> Modelo de esferas y varillas
-		<P>
-		<script>
-			jmolButton("select *; spacefill off", "x");
-		</script> Modelo de varillas
-		<P>
-		<script>
-			jmolCheckbox("set spinX 10; set spinY 10; spin on", "spin off", "Rotaci&oacute;n")
-		</script> 	
-	</TD>
-</TR>
-<p class="descripcion-pagina">Modelos moleculares tridimensionales de las principales coenzimas del metabolismo: NADH, NADPH, FAD, coenzima A, acetil-CoA, coenzima Q y tiamina. Pueden verse como esferas de Van der Waals, esferas y varillas o varillas.</p>
-</BODY>
-</HTML>
+<h1 class="dn-titulo">Coenzimas en acción</h1>
+<p class="dn-lead">Las coenzimas son moléculas pequeñas, casi siempre derivadas de vitaminas, que aportan a la enzima un grupo químico que los aminoácidos no tienen: un hidruro, un grupo amino, un grupo acilo o un fragmento de dos carbonos. Aquí se ven unidas en el centro activo de su enzima, junto al sustrato. Elige un complejo en el desplegable y usa los botones para resaltar la <b class="k-coe">coenzima</b>, su <b class="k-rea">parte reactiva</b>, el <b class="k-sus">sustrato</b> y los <b class="k-res">residuos clave</b>. Las coenzimas sueltas y las vitaminas de las que proceden están en <a href="vitaminas.htm">Vitaminas y coenzimas</a>.</p>
+
+<div class="dn-fila">
+  <div class="dn-columna-visor">
+    <label class="dn-etiqueta" for="czMenu">Enzima y coenzima</label>
+    <select id="czMenu" class="dn-menu" onchange="cambiarCz(this.value)">
+      <option value="LDH" selected>NADH · lactato deshidrogenasa</option>
+      <option value="AAT">PLP · aspartato aminotransferasa</option>
+      <option value="MCAD">FAD · acil-CoA deshidrogenasa (MCAD)</option>
+      <option value="CS">Acetil-CoA · citrato sintasa</option>
+      <option value="TK">TPP · transcetolasa</option>
+    </select>
+    <div class="dn-visor">
+    <script>
+      jmolInitialize("./jsmol/js");
+      jmolSetParameter("UseCommandThread", "true");
+      jmolApplet(["100%","100%"], "load " + CZ.LDH.f + "; " + ajustes + guion());
+    </script>
+    </div>
+    <div class="dn-controles">
+      <input type="button" id="czV_general" class="activo" value="Enzima" onclick="cambiarVista('general')">
+      <input type="button" id="czV_coenzima" value="Coenzima" onclick="cambiarVista('coenzima')">
+      <input type="button" id="czV_reactiva" value="Parte reactiva" onclick="cambiarVista('reactiva')">
+      <input type="button" id="czV_sustrato" value="Sustrato" onclick="cambiarVista('sustrato')">
+      <input type="button" id="czV_residuos" value="Residuos clave" onclick="cambiarVista('residuos')">
+      <label><input type="checkbox" id="czRot" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+    </div>
+    <div class="dn-leyenda">
+      <span><i style="background:rgb(245,190,40)"></i>coenzima</span>
+      <span><i style="background:rgb(235,110,200)"></i>sustrato</span>
+      <span><i style="background:rgb(60,170,80)"></i>residuos</span>
+      <span><i style="background:rgb(150,185,230)"></i>subunidad 1</span>
+      <span><i style="background:rgb(215,205,185)"></i>subunidad 2</span>
+    </div>
+  </div>
+
+  <div class="dn-texto">
+    <div class="cz-formula"><a id="czEnlace" href="images/vitaminas/NADH.svg" target="_blank" title="Ampliar la fórmula"><img id="czImg" src="images/vitaminas/NADH.svg" alt="Fórmula del NADH"></a></div>
+    <p class="cz-credito">Fórmula de la coenzima libre, dibujada con RDKit, como en <a href="vitaminas.htm">Vitaminas y coenzimas</a>. Pulsa sobre ella para ampliarla. En el visor, los carbonos de la coenzima están en amarillo, los del sustrato en rosa y los de los residuos en verde; el asterisco (*) indica un residuo de la otra subunidad.</p>
+
+    <section data-cz="LDH">
+    <h2>NADH en la lactato deshidrogenasa</h2>
+    <dl class="cz-ficha">
+      <dt>Vitamina</dt><dd>Niacina (B<sub>3</sub>): el anillo de nicotinamida.</dd>
+      <dt>Transporta</dt><dd>Un ion hidruro (H<sup>−</sup>: un protón y dos electrones) en el C4 de la nicotinamida.</dd>
+      <dt>Reacción</dt><dd>Piruvato + NADH + H<sup>+</sup> ⇄ lactato + NAD<sup>+</sup></dd>
+    </dl>
+    <p>La lactato deshidrogenasa (LDH) reduce el piruvato a lactato al final de la glucólisis anaerobia y regenera así el NAD<sup>+</sup> que necesita la gliceraldehído 3-fosfato deshidrogenasa. El NADH se une extendido en el dominio de Rossmann de la enzima. El modelo lleva <b class="k-sus">oxamato</b>, un análogo del piruvato con un grupo amino en lugar del metilo, que se une como el sustrato pero no reacciona: es un inhibidor de la LDH.</p>
+    <p>En el centro activo, el <b class="k-rea">C4 de la nicotinamida</b> queda a 3,3 Å del carbono carbonílico del oxamato: es el camino del hidruro. A la vez, la <b class="k-res">His192</b> cede un protón al oxígeno del carbonilo (2,9 Å) y el carbonilo se convierte en el hidroxilo del lactato. La <b class="k-res">Arg168</b> sujeta el carboxilato del sustrato, y la <b class="k-res">Arg105</b>, en un lazo móvil que se cierra sobre el centro activo, estabiliza el estado de transición. En el otro extremo de la coenzima, el <b class="k-res">Asp51</b> se une a los hidroxilos 2′ y 3′ de la ribosa de la adenosina; en el NADP<sup>+</sup>, el fosfato del 2′ no cabría junto a esa carga negativa, y por eso la LDH usa NAD y no NADP.</p>
+    <p>La LDH es un tetrámero de cadenas M (LDH-A, la del músculo y la del modelo) y H (LDH-B, la del corazón). Su aumento en el suero indica daño tisular, y en la hipoxia la acumulación de lactato produce acidosis láctica.</p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>En <b>Sustrato</b>, las dos flechas del mecanismo: el hidruro del C4 al carbono del oxamato y el protón de la His192 al oxígeno.</li>
+        <li>En <b>Parte reactiva</b>, que la nicotinamida queda en el fondo de la hendidura, y la adenina, hacia fuera.</li>
+      </ul>
+    </div>
+    <p class="cz-modelo">Modelo: cadena A de la LDH-A humana con NADH y oxamato, PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1I10">1I10</a> (Read et al., 2001, <i>Proteins</i> 43: 175–185; <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/11276087/">PubMed 11276087</a>).</p>
+    </section>
+
+    <section data-cz="AAT" hidden>
+    <h2>PLP en la aspartato aminotransferasa</h2>
+    <dl class="cz-ficha">
+      <dt>Vitamina</dt><dd>Piridoxina, piridoxal y piridoxamina (B<sub>6</sub>).</dd>
+      <dt>Transporta</dt><dd>Un grupo amino, que pasa de un aminoácido a un α-cetoácido; el anillo de piridina actúa como sumidero de electrones.</dd>
+      <dt>Reacción</dt><dd>Aspartato + α-cetoglutarato ⇄ oxalacetato + glutamato</dd>
+    </dl>
+    <p>El piridoxal 5′-fosfato (PLP) no está libre en la enzima: su aldehído (C4′) forma una base de Schiff con el grupo ε-amino de la <b class="k-res">Lys258</b>, la <b class="k-rea">aldimina interna</b> (C4′=N–Lys258). Cuando llega el aminoácido, su grupo amino desplaza a la lisina y forma con el PLP una nueva base de Schiff, la <b class="k-sus">aldimina externa</b> (transaldiminación). La Lys258, ya libre, actúa entonces como base: toma el hidrógeno del Cα del sustrato, y la carga queda repartida por el anillo de piridina. Tras la hidrólisis sale el oxalacetato y queda piridoxamina fosfato (PMP), que cede el grupo amino al α-cetoglutarato en la segunda mitad de la reacción.</p>
+    <p>La enzima es un dímero con dos centros activos, y el modelo muestra uno de cada tipo. En la <b>subunidad 2</b> está la aldimina interna (botones <b>Coenzima</b> y <b>Parte reactiva</b>). En la <b>subunidad 1</b> el PLP está unido al <b class="k-sus">2-metilaspartato</b>, un análogo del sustrato sin hidrógeno en el Cα: la reacción se detiene en la aldimina externa, y la Lys258 queda libre a 4,5 Å del Cα (botón <b>Sustrato</b>). El <b class="k-res">Asp222</b> mantiene protonado el N1 de la piridina, la <b class="k-res">Arg266</b> sujeta el fosfato, la <b class="k-res">Arg386</b> el carboxilato α del sustrato, y la <b class="k-res">Arg292*</b> de la otra subunidad, el carboxilato de la cadena lateral. Con el sustrato, el dominio pequeño de la subunidad 1 se cierra sobre el centro activo.</p>
+    <p>La aspartato aminotransferasa (AST, antes GOT) del suero es un marcador de daño hepático y muscular. La isoniazida, un antituberculoso, forma un compuesto con el piridoxal y puede producir déficit de vitamina B<sub>6</sub>, con neuropatía periférica.</p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>En <b>Parte reactiva</b>, el doble enlace C4′=N que une el PLP a la cadena de la Lys258: la coenzima forma parte de la proteína.</li>
+        <li>En <b>Sustrato</b>, que la misma Lys258 está suelta y el nitrógeno unido al PLP es ahora el del aminoácido.</li>
+      </ul>
+    </div>
+    <p class="cz-modelo">Modelo: dímero de la AAT citosólica de corazón de cerdo con 2-metilaspartato en una subunidad, PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1AJS">1AJS</a> (Rhee et al., 1997, <a target="_blank" rel="noopener" href="https://doi.org/10.1074/jbc.272.28.17293">J Biol Chem 272: 17293–17302</a>).</p>
+    </section>
+
+    <section data-cz="MCAD" hidden>
+    <h2>FAD en la acil-CoA deshidrogenasa de cadena media</h2>
+    <dl class="cz-ficha">
+      <dt>Vitamina</dt><dd>Riboflavina (B<sub>2</sub>): el anillo de isoaloxazina y el ribitol.</dd>
+      <dt>Transporta</dt><dd>Dos electrones y dos protones en los N1 y N5 de la isoaloxazina (FAD → FADH<sub>2</sub>), y puede cederlos de uno en uno.</dd>
+      <dt>Reacción</dt><dd>Acil-CoA + FAD → trans-Δ<sup>2</sup>-enoil-CoA + FADH<sub>2</sub></dd>
+    </dl>
+    <p>Es el primer paso de cada vuelta de la β-oxidación de los ácidos grasos de 6 a 12 carbonos. El FAD es un grupo prostético: está unido con fuerza a la enzima y no se separa entre reacciones. El sustrato, el octanoil-CoA, se une con su cadena de ocho carbonos enterrada en la proteína y su carbonilo frente a la cara del anillo de flavina; el oxígeno del tioéster se une al 2′-OH del ribitol del FAD y a la cadena principal de la Glu376.</p>
+    <p>La <b class="k-res">Glu376</b> toma un protón del <b class="k-sus">Cα</b> (C2) del acilo, y el hidrógeno del <b class="k-sus">Cβ</b> (C3) pasa como hidruro al <b class="k-rea">N5 de la flavina</b>, a 3,0 Å: se forma el doble enlace entre C2 y C3 y el FAD queda reducido. La flavina cede luego los electrones a la flavoproteína transferidora de electrones (ETF), que los lleva a la coenzima Q de la cadena respiratoria. La adenosina del FAD queda en contacto con la otra subunidad (<b class="k-res">Arg281*</b>).</p>
+    <p>La deficiencia de MCAD es el defecto más frecuente de la β-oxidación y se busca en el cribado neonatal: en el ayuno, el hígado no puede obtener energía ni cuerpos cetónicos de los ácidos grasos y aparece una hipoglucemia hipocetósica que puede ser mortal. La mutación más común cambia la <b class="k-res">Lys304</b> por glutámico (K304E): está a unos 20 Å del centro activo y no altera la catálisis, sino el plegamiento y el ensamblaje del tetrámero.</p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>En <b>Sustrato</b>, el Cα y el Cβ del acilo entre la Glu376 y el N5 de la flavina: cada uno pierde un hidrógeno hacia un lado.</li>
+        <li>En <b>Residuos clave</b>, las treoninas 136 y 168, que forman puentes de hidrógeno: la Thr168 junto al N5, que recibe el hidruro, y la Thr136 junto al N1.</li>
+      </ul>
+    </div>
+    <p class="cz-modelo">Modelo: cadenas A y B de la MCAD de hígado de cerdo con FAD y octanoil-CoA, PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/3MDE">3MDE</a> (Kim et al., 1993, <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.90.16.7523">Proc Natl Acad Sci USA 90: 7523–7527</a>). Según los autores, el ligando puede ser en parte el producto, octenoil-CoA.</p>
+    </section>
+
+    <section data-cz="CS" hidden>
+    <h2>Acetil-CoA en la citrato sintasa</h2>
+    <dl class="cz-ficha">
+      <dt>Vitamina</dt><dd>Ácido pantoténico (B<sub>5</sub>), parte de la 4′-fosfopanteteína.</dd>
+      <dt>Transporta</dt><dd>Grupos acilo (aquí, acetilo) unidos a su tiol como tioéster, un enlace rico en energía.</dd>
+      <dt>Reacción</dt><dd>Acetil-CoA + oxalacetato + H<sub>2</sub>O → citrato + CoA-SH</dd>
+    </dl>
+    <p>La citrato sintasa abre el ciclo de Krebs. Primero se une el <b class="k-sus">oxalacetato</b>, sujeto por la <b class="k-res">Arg329</b>, la <b class="k-res">Arg401</b> y la <b class="k-res">Arg421*</b> de la otra subunidad; su unión cierra la enzima y forma el sitio del acetil-CoA. El <b class="k-res">Asp375</b> toma un protón del metilo del acetilo y forma un enol, estabilizado por la <b class="k-res">His274</b>; el carbono del enol ataca el carbonilo del oxalacetato, polarizado por la <b class="k-res">His320</b>, y se forma citril-CoA. La hidrólisis de su tioéster libera la CoA y hace la reacción prácticamente irreversible.</p>
+    <p>El modelo no lleva acetil-CoA, sino <b class="k-coe">carboximetil-CoA</b>, un análogo del intermedio enólico: su grupo <b class="k-rea">–S–CH<sub>2</sub>–COO<sup>−</sup></b> ocupa el lugar del acetilo activado, entre el Asp375 y la His274, y su CH<sub>2</sub> queda a 3,4 Å del carbono carbonílico del oxalacetato, donde se formará el nuevo enlace C–C. El resto de la molécula, la parte de pantoteína y la de adenosina, sirve de «asa» para que la enzima reconozca el grupo acilo.</p>
+    <p>La enzima no distingue bien el fluoroacetil-CoA, que se forma a partir del fluoroacetato de algunos raticidas: lo condensa con el oxalacetato y produce fluorocitrato, que bloquea la aconitasa y detiene el ciclo de Krebs.</p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>En <b>Coenzima</b>, lo larga que es la coenzima A: el grupo reactivo, el tiol, está en el extremo opuesto a la adenosina.</li>
+        <li>En <b>Residuos clave</b>, los tres grupos catalíticos (Asp375, His274 e His320) alrededor del punto de unión de los dos sustratos.</li>
+      </ul>
+    </div>
+    <p class="cz-modelo">Modelo: dímero de la citrato sintasa de corazón de pollo con oxalacetato y carboximetil-CoA (la segunda subunidad, generada por simetría cristalográfica), PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/5CTS">5CTS</a> (Karpusas et al., 1990, <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00461a002">Biochemistry 29: 2213–2219</a>).</p>
+    </section>
+
+    <section data-cz="TK" hidden>
+    <h2>TPP en la transcetolasa</h2>
+    <dl class="cz-ficha">
+      <dt>Vitamina</dt><dd>Tiamina (B<sub>1</sub>); el TPP es su forma con dos fosfatos.</dd>
+      <dt>Transporta</dt><dd>Fragmentos de dos carbonos (un grupo cetol, –CO–CH<sub>2</sub>OH) unidos al C2 del anillo de tiazolio.</dd>
+      <dt>Reacción</dt><dd>Xilulosa 5-P + ribosa 5-P ⇄ gliceraldehído 3-P + sedoheptulosa 7-P</dd>
+    </dl>
+    <p>La transcetolasa, en la fase no oxidativa de la vía de las pentosas fosfato, pasa dos carbonos de una cetosa a una aldosa. La parte reactiva del TPP es el <b class="k-rea">C2 del tiazolio</b>: pierde un protón y forma un carbanión que ataca el carbonilo de la cetosa. Ese protón lo toma el grupo amino <b class="k-rea">N4′</b> de la aminopirimidina de la propia coenzima, que el <b class="k-res">Glu366*</b> de la otra subunidad activa al unirse al N1′. El TPP se dobla en forma de V para acercar el N4′ al C2, y queda entre las dos subunidades, de modo que la enzima solo es activa como dímero. El difosfato se une a la proteína a través de un ion metálico (Ca<sup>2+</sup> en el cristal, en verde; Mg<sup>2+</sup> en la célula), coordinado por el <b class="k-res">Asp155</b> y la <b class="k-res">Asn185</b>.</p>
+    <p>El modelo es un intermedio real de la reacción, resuelto a 0,97 Å: la <b class="k-sus">xilulosa 5-fosfato</b> unida covalentemente al C2 del TPP. Las <b class="k-res">His37</b>, <b class="k-res">His110</b> y <b class="k-res">His258</b> sujetan sus hidroxilos. El enlace C2–C3 del azúcar, el que se va a romper para liberar el gliceraldehído 3-fosfato, mide 1,61 Å, más que un enlace C–C normal (1,54 Å): la enzima mantiene el intermedio tenso y facilita el paso siguiente.</p>
+    <p>En el déficit de tiamina (beriberi; encefalopatía de Wernicke en el alcoholismo) baja la actividad de la transcetolasa de los eritrocitos, y su aumento al añadir TPP in vitro sirve para diagnosticarlo. El TPP es también la coenzima de la piruvato deshidrogenasa y de la α-cetoglutarato deshidrogenasa; por eso, en un paciente con déficit, administrar glucosa sin tiamina puede desencadenar una encefalopatía de Wernicke.</p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>En <b>Parte reactiva</b>, la forma en V del TPP, con el N4′ de la aminopirimidina junto al C2 del tiazolio.</li>
+        <li>En <b>Sustrato</b>, el enlace covalente entre el C2 del TPP y el azúcar, y el enlace C2–C3 alargado.</li>
+      </ul>
+    </div>
+    <p class="cz-modelo">Modelo: dímero de la transcetolasa humana con el intermedio covalente TPP–xilulosa 5-fosfato (la segunda subunidad, generada por simetría cristalográfica), PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/4KXV">4KXV</a> (Lüdtke et al., 2013, <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nchem.1728">Nat Chem 5: 762–767</a>).</p>
+    </section>
+  </div>
+</div>
+
+<p class="descripcion-pagina">Modelos 3D interactivos de cinco coenzimas en el centro activo de su enzima: el NADH en la lactato deshidrogenasa con oxamato, el piridoxal fosfato unido a la Lys258 de la aspartato aminotransferasa, el FAD en la acil-CoA deshidrogenasa de cadena media con octanoil-CoA, un análogo del acetil-CoA en la citrato sintasa con oxalacetato y el pirofosfato de tiamina en la transcetolasa unido a la xilulosa 5-fosfato. Para cada una, su vitamina de origen, el grupo que transporta y lo que ocurre en el centro activo.</p>
+</body>
+</html>

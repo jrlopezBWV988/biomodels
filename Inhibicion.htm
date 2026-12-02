@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<script src="js/marco.js?v=20261202"></script>
+<title>Inhibición enzimática: el metotrexato en la dihidrofolato reductasa | Atlas de estructuras</title>
+<meta name="description" content="Inhibición competitiva en 3D: la dihidrofolato reductasa de E. coli con folato y NADP+ (PDB 1RX2) frente al complejo con metotrexato y NADPH (PDB 1RX3), superpuestos. Asp27, pteridina girada, tipos de inhibición y fármacos antifolato.">
+<link rel="canonical" href="https://biomodels.es/Inhibicion.htm">
+<meta property="og:title" content="Inhibición enzimática: el metotrexato en la dihidrofolato reductasa">
+<meta property="og:description" content="El sustrato y el inhibidor competitivo en el mismo centro activo: folato frente a metotrexato en la DHFR, en 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Inhibicion.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.dn-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.dn-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+.dn-fila { display:grid; grid-template-columns:minmax(300px, 520px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.dn-columna-visor { min-width:0; position:sticky; top:calc(var(--dn-arriba, 0px) + 6px); z-index:5; }
+.dn-visor { width:100%; aspect-ratio:4 / 3; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.dn-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.dn-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.dn-controles input[type="button"], .dn-controles button { margin:0 !important; }
+.dn-controles .activo { background:#f6c48d !important; border-color:#e08a2c !important; }
+.dn-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+.in-grupo { font-size:.86em; font-weight:700; color:var(--muted); margin:10px 0 0; text-transform:uppercase; letter-spacing:.03em; }
+.in-b { display:inline-flex; align-items:center; gap:6px; }
+.in-b i { display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid var(--c); background:var(--f); flex:none; }
+.in-leyenda { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.9em; margin:6px 0 0; padding:0; list-style:none; }
+.in-leyenda li { display:inline-flex; align-items:center; gap:6px; }
+.in-leyenda i { display:inline-block; width:12px; height:12px; border-radius:3px; background:var(--c); flex:none; }
+.dn-texto { min-width:0; }
+.dn-texto h2 { font-size:1.2rem; margin:18px 0 6px; color:var(--title); }
+.dn-texto h3 { font-size:1.05rem; margin:0 0 6px; color:var(--title); }
+.dn-texto p { margin:0 0 10px; line-height:1.55; }
+.in-info { background:#eef5fb; border:1px solid #c9dcec; border-radius:8px; padding:10px 14px; margin:0 0 14px; max-width:640px; }
+.in-info p:last-child { margin-bottom:0; }
+[data-info][hidden] { display:none !important; }
+.in-fol { color:#1f8a3b; } .in-mtx { color:#c0307a; } .in-asp { color:#c0282a; } .in-arg { color:#2b5fd9; }
+.dn-texto p.in-ecuacion { text-align:center; font-weight:600; margin:4px 0 12px; max-width:640px; }
+.in-formulas { margin:6px 0 14px; max-width:640px; }
+.in-caja { background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:10px; padding:8px 10px 4px; margin:0 0 8px; box-sizing:border-box; }
+.in-caja a { display:block; }
+.in-caja img { display:block; width:100%; max-width:430px; height:auto; margin:0 auto; }
+.dn-texto .in-caja p { margin:2px 0 0; text-align:center; font-size:.88em; font-weight:700; color:var(--title); }
+.in-formulas figcaption { font-size:.85em; color:var(--muted); line-height:1.4; }
+.dn-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; max-width:640px; }
+.dn-fijate ul { margin:6px 0 0; padding-left:20px; }
+.dn-fijate li { margin:4px 0; line-height:1.5; }
+.in-lb { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; max-width:820px; margin:4px 0 12px; align-items:center; }
+.in-lb svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:8px; font-family:var(--font, sans-serif); box-sizing:border-box; }
+.in-lb .lb-t { font-size:15px; font-weight:700; fill:#1d2a36; text-anchor:middle; }
+.in-lb .lb-eje { stroke:#52606d; stroke-width:1.5; }
+.in-lb .lb-ej { font-size:12px; fill:#3b4955; font-style:italic; }
+.in-lb .lb-in { font-size:11px; fill:#6b7782; }
+.in-lb .lb-sin { stroke:#2f6fb0; stroke-width:3; stroke-linecap:round; }
+.in-lb .lb-con { stroke:#e0702c; stroke-width:3; stroke-linecap:round; stroke-dasharray:7 4; }
+.in-lb .lb-pie { font-size:12px; fill:#1d2a36; text-anchor:middle; }
+.in-lb-leyenda p { margin:4px 0 !important; font-size:.9em; display:flex; align-items:center; gap:8px; }
+.in-lb-leyenda span { display:inline-block; width:30px; height:0; border-top:3px solid #2f6fb0; flex:none; }
+.in-lb-leyenda .in-l-con { border-top:3px dashed #e0702c; }
+.in-tipos { margin:0 0 12px; padding-left:20px; max-width:680px; }
+.in-tipos li { margin:0 0 8px; line-height:1.55; }
+@media (min-width:861px) {
+  .dn-visor { width:min(100%, max(320px, calc((100vh - 330px) * 4 / 3))); }
+}
+@media (max-width:1100px) { .in-lb { grid-template-columns:repeat(2, minmax(0, 1fr)); max-width:520px; } }
+@media (max-width:860px) {
+  .dn-fila { grid-template-columns:minmax(0, 1fr); gap:10px; }
+  .dn-columna-visor { display:contents; }
+  .in-pegado { position:sticky; top:var(--dn-arriba, 0px); z-index:5; width:100%; background:var(--surface, #f5f7f9); padding:6px 0 4px; border-bottom:1px solid var(--line, #dbe2e9); }
+  .dn-visor { width:min(94%, 44vh); margin:0 auto; }
+  .in-pegado .dn-controles { justify-content:center; margin:6px 0 2px; gap:5px; }
+  .in-botones .dn-controles { gap:5px; }
+  .dn-controles input[type="button"], .dn-controles button { padding-left:10px; padding-right:10px; }
+  .in-lb { margin-left:auto; margin-right:auto; }
+}
+@media (max-width:640px) { .dn-titulo { font-size:1.3rem; } .in-lb { gap:6px; } }
+</style>
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// Un solo fichero con dos modelos de la DHFR de E. coli (cadena A, numeración del PDB):
+	// modelo 1 = 1RX2 (folato FOL 161 + NADP+ NAP 164); modelo 2 = 1RX3 (metotrexato MTX 161 + NADPH NAP 164),
+	// superpuesto sobre los Cα del modelo 1 (RMSD 0,21 Å). Sin aguas, Mn²⁺ ni β-mercaptoetanol.
+	var S = "*/1", I = "*/2";
+	var LIG = { fol: "([FOL] and */1)", mtx: "([MTX] and */2)", nap1: "([NAP] and */1)", nap2: "([NAP] and */2)" };
+	var CC = { fol: "[x1f8a3b]", mtx: "[xc0307a]", nap: "[xd99a2b]", asp: "[xd0342c]", ile: "[x7d8a96]", arg: "[x2b5fd9]", bucle: "[xf2c14e]", prot: "[xc9d6e3]", palido: "[xe1e6eb]" };
+	// Dobles enlaces (estructuras de Kekulé); el PDB no los indica. El folato, como tautómero 3H-4-oxo;
+	// el nicotinamida del NADP+ (modelo 1) aromático y el del NADPH (modelo 2) reducido en el C4.
+	var DOBLES = [
+		["[FOL]", "1", [["C2", "N1"], ["C4", "O4"], ["C4A", "N5"], ["C6", "C7"], ["N8", "C8A"], ["C11", "C12"], ["C13", "C14"], ["C15", "C16"], ["C", "O"], ["CD", "OE1"], ["CT", "O1"]]],
+		["[MTX]", "2", [["N1", "C2"], ["N3", "C4"], ["C4A", "C8A"], ["N5", "C6"], ["C7", "N8"], ["C11", "C12"], ["C13", "C14"], ["C15", "C16"], ["C", "O"], ["CD", "OE1"], ["CT", "O1"]]],
+		["[NAP]", "1", [["C8A", "N7A"], ["C5A", "C4A"], ["C6A", "N1A"], ["C2A", "N3A"], ["N1N", "C6N"], ["C2N", "C3N"], ["C4N", "C5N"], ["C7N", "O7N"]]],
+		["[NAP]", "2", [["C8A", "N7A"], ["C5A", "C4A"], ["C6A", "N1A"], ["C2A", "N3A"], ["C2N", "C3N"], ["C5N", "C6N"], ["C7N", "O7N"]]]
+	];
+	function guionDobles() {
+		var c = "set showMultipleBonds true; ";
+		DOBLES.forEach(function (g) {
+			g[2].forEach(function (e) { c += "connect (" + g[0] + "." + e[0] + "/" + g[1] + ") (" + g[0] + "." + e[1] + "/" + g[1] + ") double modify; "; });
+		});
+		return c;
+	}
+	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 15; set spinZ 0; set spinFps 30; set bondmode OR; "
+		+ "set cartoonFancy true; set labelFront; set measurementUnits angstroms; set defaultDistanceLabel \"%0.1VALUE Å\"; "
+		+ "set measurementLabels true; font measures 14 sansserif bold; color measures [x1d2a36]; set zShade false; set perspectiveDepth false; ";
+	var VISTAS = {
+		// global: mirando a la hendidura (casi todo el folato visible); cara: de frente a la pteridina,
+		// con la nicotinamida detrás; lado: el NADPH a lo largo, con la nicotinamida apilada sobre la pteridina.
+		global: "moveto 0.0 {0.083 -0.987 -0.138 121.3} 88 0 0 {26.1 43.2 15.7} 27; ",
+		cara: "moveto 0.0 {-0.978 -0.162 0.128 170.1} 235 0 0 {31.0 41.4 11.4} 27; ",
+		lado: "moveto 0.0 {-0.415 -0.733 -0.539 146.1} 185 0 0 {28.7 49.7 10.1} 27; ",
+		cola: "moveto 0.0 {0.083 -0.987 -0.138 121.3} 215 0 0 {31.3 41.8 6.6} 27; "
+	};
+	var complejo = "sustrato", paso = "global", vista = "esquema";
+	function etiquetas(lista) {
+		// [átomo, texto, dx, dy, color]
+		var c = "";
+		lista.forEach(function (e) { c += "select " + e[0] + "; label \"" + e[1] + "\"; set labelOffset " + (e[2] || 0) + " " + (e[3] || 0) + "; font label 15 sansserif bold; color labels " + (e[4] || "[x1d2a36]") + "; background labels [xffffff]; "; });
+		return c;
+	}
+	function varillas(sel, colorC) {
+		return "select (" + sel + ") and not (backbone and not *.O and not *.C); wireframe 0.2; spacefill 0.3; color cpk; " + (colorC ? "select (" + sel + ") and carbon; color " + colorC + "; " : "");
+	}
+	function ligando(sel, colorC) {
+		return "select " + sel + "; " + (vista === "esferas" ? "spacefill 100%; " : "wireframe 0.2; spacefill 0.3; ") + "color cpk; select " + sel + " and carbon; color " + colorC + "; ";
+	}
+	function guion() {
+		var sus = complejo !== "inhibidor", inh = complejo !== "sustrato";
+		var P = complejo === "inhibidor" ? I : S, m = complejo === "inhibidor" ? "/2" : "/1";
+		var disp = complejo === "sustrato" ? S : complejo === "inhibidor" ? I : "(" + S + " or " + LIG.mtx + ")";
+		var c = "frame all; display " + disp + "; select *; label off; measure delete; halos off; cartoon off; spacefill off; wireframe off; color cartoons none; ";
+		var palido = paso !== "global";
+		if (vista === "esferas") c += "select protein and " + P + "; spacefill 100%; color " + (palido ? CC.palido : CC.prot) + "; ";
+		else c += "select protein and " + P + "; cartoon on; color " + (palido ? CC.palido : CC.prot) + "; ";
+		var etq = [], med = [];
+		var nap = complejo === "inhibidor" ? LIG.nap2 : LIG.nap1;
+		if (paso === "global") {
+			c += "select 9-24 and protein and " + P + "; color " + CC.bucle + "; ";
+			etq.push(["20.CA" + m, "bucle Met20", 10, 8]);
+			etq.push([(complejo === "inhibidor" ? "[NAP].C2A/2" : "[NAP].C2A/1"), complejo === "inhibidor" ? "NADPH" : "NADP⁺", 10, 0, "[x8a5a10]"]);
+			if (sus) etq.push(["[FOL].C14/1", "Folato", -10, -14, CC.fol]);
+			if (inh) etq.push(["[MTX].CM/2", "Metotrexato", 10, complejo === "ambos" ? 12 : -12, CC.mtx]);
+		} else if (paso === "asp27") {
+			c += varillas("27 and " + P, CC.asp) + varillas("(5.O or 5.C or 94.O or 94.C) and " + P, CC.ile);
+			etq.push(["27.CB" + m, "Asp27", 12, 0, CC.asp]);
+			etq.push(["5.O" + m, "C=O de Ile5", -12, 4]);
+			etq.push(["94.O" + m, "C=O de Ile94", 10, -8]);
+			if (complejo === "sustrato") {
+				med = [["[FOL].N3/1", "27.OD2/1"], ["[FOL].NA2/1", "27.OD1/1"]];
+				etq.push(["[FOL].O4/1", "O4", 10, 8, CC.fol]);
+			} else if (complejo === "inhibidor") {
+				med = [["[MTX].N1/2", "27.OD2/2"], ["[MTX].NA2/2", "27.OD1/2"], ["[MTX].NA4/2", "5.O/2"], ["[MTX].NA4/2", "94.O/2"]];
+				etq.push(["[MTX].NA4/2", "4-NH₂", 8, 6, CC.mtx]);
+			}
+		} else if (paso === "giro") {
+			c += varillas("27 and " + P, CC.asp);
+			etq.push(["27.CB" + m, "Asp27", 12, 0, CC.asp]);
+			// Las mismas posiciones de etiqueta en los tres casos: folato a un lado, metotrexato al otro
+			if (sus) etq = etq.concat([["[FOL].N3/1", "N3", -12, 6, CC.fol], ["[FOL].N8/1", "N8", 10, -2, CC.fol], ["[FOL].O4/1", "O4", 10, 8, CC.fol]]);
+			if (inh) etq = etq.concat([["[MTX].N1/2", "N1", 10, 2, CC.mtx], ["[MTX].NA4/2", "4-NH₂", -12, -6, CC.mtx], ["[MTX].N8/2", "N8", 10, -12, CC.mtx]]);
+			if (complejo === "sustrato") etq.push(["[FOL].C6/1", "C6", 8, -12, CC.fol]);
+			if (complejo === "inhibidor") etq.push(["[MTX].C6/2", "C6", 10, -8, CC.mtx]);
+		} else if (paso === "coenzima") {
+			etq.push([(complejo === "inhibidor" ? "[NAP].C4N/2" : "[NAP].C4N/1"), "C4 de la nicotinamida", -12, 8, "[x8a5a10]"]);
+			etq.push([(complejo === "inhibidor" ? "[NAP].P2B/2" : "[NAP].P2B/1"), "2′-fosfato", -10, 8, "[x8a5a10]"]);
+			etq.push([(complejo === "inhibidor" ? "[NAP].C2A/2" : "[NAP].C2A/1"), "adenina", -10, -12, "[x8a5a10]"]);
+			if (complejo === "inhibidor") med = [["[NAP].C4N/2", "[MTX].C6/2"]];
+			else med = [["[NAP].C4N/1", "[FOL].C6/1"]];
+		} else if (paso === "glutamato") {
+			c += varillas("57 and " + P, CC.arg);
+			etq.push(["57.CD" + m, "Arg57", 10, 6, CC.arg]);
+			if (complejo === "sustrato") med = [["[FOL].O1/1", "57.NH1/1"], ["[FOL].O2/1", "57.NH2/1", " "]];
+			else if (complejo === "inhibidor") med = [["[MTX].O1/2", "57.NH1/2"], ["[MTX].O2/2", "57.NH2/2", " "]];
+			etq.push([complejo === "inhibidor" ? "[MTX].CT/2" : "[FOL].CT/1", "glutamato (α-COO⁻)", 10, -16]);
+		}
+		c += ligando(nap, CC.nap);
+		if (sus) c += ligando(LIG.fol, CC.fol);
+		if (inh) c += ligando(LIG.mtx, CC.mtx);
+		if (etq.length) c += etiquetas(etq);
+		med.forEach(function (p) { c += "measure (" + p[0] + ") (" + p[1] + ")" + (p[2] ? " \"" + p[2] + "\"" : "") + "; "; });
+		if (palido && vista !== "esferas") c += "select protein and " + P + "; color cartoons translucent " + (paso === "giro" || paso === "asp27" ? "0.55 " : "0.7 ") + CC.palido + "; ";
+		return c + "select none; ";
+	}
+	function enfoque() {
+		var v = (paso === "global" || vista === "esferas") ? VISTAS.global : paso === "coenzima" ? VISTAS.lado : paso === "glutamato" ? VISTAS.cola : VISTAS.cara;
+		return v.replace(" 0.0 ", " 0.8 ");
+	}
+	function marcar() {
+		document.querySelectorAll("[data-vista]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-vista") === vista); });
+		document.querySelectorAll("[data-paso]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-paso") === paso); });
+		document.querySelectorAll("[data-complejo]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-complejo") === complejo); });
+		document.querySelectorAll("[data-info]").forEach(function (s) { s.hidden = s.getAttribute("data-info") !== paso; });
+	}
+	function cambiarVista(v) { var antes = vista; vista = v; Jmol.script(jmolApplet0, guion() + (antes !== v && paso !== "global" ? enfoque() : "")); marcar(); }
+	function elegirComplejo(k) { complejo = k; Jmol.script(jmolApplet0, guion()); marcar(); }
+	function elegir(p) {
+		var antes = paso; paso = p;
+		if (p === "giro" && antes !== "giro") complejo = "ambos";
+		Jmol.script(jmolApplet0, guion() + (antes !== p ? enfoque() : ""));
+		marcar();
+	}
+	function deFrente() { var r = document.getElementById("inRot"); if (r) r.checked = false; Jmol.script(jmolApplet0, "spin off; " + enfoque()); }
+	// Altura de la barra superior fija, para que el visor no quede debajo al desplazar la página
+	function colocar() {
+		var barra = document.querySelector("header, .marco-barra, nav");
+		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
+		document.documentElement.style.setProperty("--dn-arriba", Math.max(0, h) + "px");
+	}
+	window.addEventListener("load", function () { colocar(); marcar(); });
+	window.addEventListener("resize", colocar);
+</script>
+</head>
+<body>
+<h1 class="dn-titulo">Inhibición enzimática: el metotrexato ocupa el sitio del folato en la dihidrofolato reductasa</h1>
+<p class="dn-lead">La <b>dihidrofolato reductasa</b> (DHFR) reduce el dihidrofolato a tetrahidrofolato con los electrones del NADPH. Sin tetrahidrofolato la célula no puede fabricar timidilato ni purinas y deja de sintetizar DNA; por eso la DHFR es la diana de fármacos contra el cáncer, las bacterias y los parásitos. El visor superpone dos cristales de la enzima de <i>Escherichia coli</i>: uno con el <b class="in-fol">folato</b> y el NADP<sup>+</sup>, y otro con el <b class="in-mtx">metotrexato</b>, un <b>inhibidor competitivo</b>, y el NADPH. El inhibidor se aloja en el mismo bolsillo que el sustrato, pero con el anillo de pteridina dado la vuelta.</p>
+
+<div class="dn-fila">
+  <div class="dn-columna-visor">
+    <div class="in-pegado">
+      <div class="dn-visor">
+      <script>
+        jmolInitialize("./jsmol/js");
+        jmolSetParameter("UseCommandThread", "true");
+        jmolApplet(["100%","100%"], "load ./pdb/enzimas/DHFR_folato_metotrexato.pdb.gz; " + ajustes + guionDobles() + guion() + VISTAS.global);
+      </script>
+      </div>
+      <div class="dn-controles">
+        <button class="in-b activo" data-complejo="sustrato" onclick="elegirComplejo('sustrato')" style="--c:#1f8a3b;--f:#d6eedb"><i></i>Sustrato (folato)</button>
+        <button class="in-b" data-complejo="inhibidor" onclick="elegirComplejo('inhibidor')" style="--c:#c0307a;--f:#f6d9e8"><i></i>Inhibidor (metotrexato)</button>
+        <button class="in-b" data-complejo="ambos" onclick="elegirComplejo('ambos')" style="--c:#7a4fb5;--f:#e9e0f5"><i></i>Superpuestos</button>
+      </div>
+    </div>
+    <div class="in-botones">
+      <p class="in-grupo">Qué mirar</p>
+      <div class="dn-controles">
+        <button data-paso="global" class="activo" onclick="elegir('global')">La enzima</button>
+        <button data-paso="asp27" onclick="elegir('asp27')">Asp27 y la pteridina</button>
+        <button data-paso="giro" onclick="elegir('giro')">Pteridina girada</button>
+        <button data-paso="coenzima" onclick="elegir('coenzima')">NADPH</button>
+        <button data-paso="glutamato" onclick="elegir('glutamato')">Glutamato y Arg57</button>
+      </div>
+      <p class="in-grupo">Representación</p>
+      <div class="dn-controles">
+        <input type="button" data-vista="esquema" class="activo" value="Esquema" onclick="cambiarVista('esquema')">
+        <input type="button" data-vista="esferas" value="Esferas de van der Waals" onclick="cambiarVista('esferas')">
+        <input type="button" value="Vista inicial" onclick="deFrente()">
+        <label><input type="checkbox" id="inRot" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+      </div>
+      <ul class="in-leyenda">
+        <li style="--c:#1f8a3b"><i></i>folato</li>
+        <li style="--c:#c0307a"><i></i>metotrexato</li>
+        <li style="--c:#d99a2b"><i></i><span>NADP<sup>+</sup> / NADPH</span></li>
+        <li style="--c:#f2c14e"><i></i>bucle Met20</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dn-texto">
+    <div class="in-info">
+      <section data-info="global">
+        <h3>Una enzima pequeña con dos ligandos</h3>
+        <p>La DHFR de <i>E. coli</i> tiene 159 aminoácidos. El NADPH (naranja) y el folato se unen uno junto al otro en una hendidura, con el anillo de nicotinamida del coenzima apoyado sobre la pteridina del sustrato. El <b>bucle Met20</b> (residuos 9 a 24, amarillo) se cierra sobre los dos, como una tapa; en los dos cristales está cerrado. Pulsa <b>Inhibidor</b> y luego <b>Superpuestos</b>: la proteína apenas cambia (las cadenas se superponen con 0,2 Å de desviación media) y el metotrexato ocupa el sitio del folato.</p>
+      </section>
+      <section data-info="asp27" hidden>
+        <h3>Asp27: el único grupo con carga del bolsillo</h3>
+        <p>El carboxilato del <b class="in-asp">Asp27</b>, enterrado en el fondo del bolsillo, sujeta el lado de la pteridina con el grupo 2-amino. Con el <b class="in-fol">folato</b> forma dos puentes de hidrógeno, con el N3–H y con el 2-NH<sub>2</sub>. El <b class="in-mtx">metotrexato</b> se une protonado en el N1 (es una base más fuerte que el folato) y hace con el Asp27 un par iónico doble, N1–H<sup>+</sup> y 2-NH<sub>2</sub>; además, su 4-amino cede hidrógenos a los oxígenos de los carbonilos de la cadena principal de la Ile5 y la Ile94, que el folato no aprovecha. En la DHFR humana, el residuo equivalente es el Glu30.</p>
+      </section>
+      <section data-info="giro" hidden>
+        <h3>La pteridina, dada la vuelta</h3>
+        <p>Vista de frente al anillo. El metotrexato y el folato colocan la pteridina en el mismo plano y casi en el mismo sitio, pero <b>girada 180°</b> sobre el eje del enlace C2–NH<sub>2</sub>: el N1 del metotrexato ocupa el lugar del N3 del folato, su 4-amino el del N8, y su N8 el del 4-oxo. Así, los dos grupos 2-amino y el Asp27 se mantienen en contacto, pero la cara del anillo que mira a la nicotinamida es la contraria. Con el folato, el C6, que recibe el hidruro, queda bajo el C4 del NADPH; con el metotrexato, no.</p>
+      </section>
+      <section data-info="coenzima" hidden>
+        <h3>El NADPH, al lado del sustrato</h3>
+        <p>El coenzima se extiende por la enzima con la adenina y su 2′-fosfato (lo que distingue el NADPH del NADH) en un extremo y la nicotinamida en el otro, apilada sobre la pteridina. En el complejo con el folato, el C4 de la nicotinamida está a unos 3,3 Å del C6 del sustrato, la distancia adecuada para transferir el hidruro. En el complejo con el metotrexato, el C6 queda más lejos (3,9 Å) y el anillo invertido no puede reducirse. Cuando el NADPH está unido, el metotrexato se une aún más fuerte.</p>
+      </section>
+      <section data-info="glutamato" hidden>
+        <h3>La cola de glutamato</h3>
+        <p>La otra mitad de la molécula, el p-aminobenzoil-glutamato, es igual en el folato y en el metotrexato y se une igual: el anillo de benceno en una hendidura hidrofóbica, y el α-carboxilato del glutamato formando un par iónico con la <b class="in-arg">Arg57</b>, en la entrada del bolsillo. Esa parte común guía al inhibidor al sitio del sustrato.</p>
+      </section>
+    </div>
+
+    <h2>La reacción y por qué importa</h2>
+    <p>La DHFR transfiere un ion hidruro desde el C4 de la nicotinamida del NADPH al C6 del dihidrofolato, y el N5 recibe un protón:</p>
+    <p class="in-ecuacion">7,8-dihidrofolato + NADPH + H<sup>+</sup> → 5,6,7,8-tetrahidrofolato + NADP<sup>+</sup></p>
+    <p>El tetrahidrofolato transporta unidades de un carbono (véase el ácido fólico en <a href="vitaminas.htm">Vitaminas y coenzimas</a>). La timidilato sintasa usa el N<sup>5</sup>,N<sup>10</sup>-metilentetrahidrofolato para convertir el dUMP en dTMP y lo deja oxidado a dihidrofolato; la DHFR lo regenera. Si la DHFR se bloquea, el folato queda atrapado como dihidrofolato, falta timidilato y las células que se dividen deprisa se detienen. El folato del primer cristal es la forma oxidada, que la DHFR también reduce, aunque mucho más despacio; los autores usaron el complejo con NADP<sup>+</sup> como modelo del complejo de Michaelis, y el del metotrexato con NADPH, como análogo del estado de transición (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi962337c">Sawaya y Kraut, 1997</a>).</p>
+
+    <figure class="in-formulas">
+      <div class="in-caja"><a href="images/enzimas/Dihidrofolato.svg" target="_blank" title="Ampliar la fórmula"><img src="images/enzimas/Dihidrofolato.svg" alt="Fórmula del dihidrofolato; en rosa, el grupo 4-oxo y el N10 con hidrógeno" width="363" height="99"></a><p>Dihidrofolato (sustrato)</p></div>
+      <div class="in-caja"><a href="images/enzimas/Metotrexato.svg" target="_blank" title="Ampliar la fórmula"><img src="images/enzimas/Metotrexato.svg" alt="Fórmula del metotrexato; en rosa, el grupo 4-amino y el metilo del N10" width="363" height="99"></a><p>Metotrexato (inhibidor)</p></div>
+      <figcaption>En rosa, las dos diferencias del metotrexato: un <b>4-amino</b> en lugar del 4-oxo y un <b>metilo en el N10</b>. Además, su pteridina está totalmente oxidada, como la del ácido fólico, mientras que la del dihidrofolato tiene dos hidrógenos en el C7 y el N8. Las fórmulas se dibujan con los carboxilos sin disociar.</figcaption>
+    </figure>
+
+    <h2>Un inhibidor competitivo casi perfecto</h2>
+    <p>El metotrexato es un <b>análogo del sustrato</b>: se une al mismo sitio que el dihidrofolato y los dos no pueden estar a la vez en la enzima. Pero se une unas mil veces más fuerte que el folato o el dihidrofolato (<a target="_blank" rel="noopener" href="https://pdb101.rcsb.org/motm/34">PDB-101</a>), gracias al par iónico con el Asp27 y a los puentes de hidrógeno del 4-amino. En la práctica, a las concentraciones que alcanza en la célula, la inhibición es casi irreversible, aunque no hay enlace covalente.</p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>Con <b>Superpuestos</b> y <b>Esferas de van der Waals</b>, el folato y el metotrexato llenan el mismo hueco de la proteína.</li>
+        <li>En <b>Pteridina girada</b>, compara las etiquetas: los átomos que tocan el Asp27 son distintos en cada molécula, pero están en el mismo sitio.</li>
+        <li>En <b>NADPH</b>, cambia entre <b>Sustrato</b> e <b>Inhibidor</b> y compara la distancia entre la nicotinamida y el C6.</li>
+      </ul>
+    </div>
+
+    <h2>Tipos de inhibición reversible</h2>
+    <p>Los inhibidores reversibles se distinguen por cómo cambian la <i>K</i><sub>m</sub> y la <i>V</i><sub>máx</sub> aparentes. En la representación de dobles inversos de Lineweaver y Burk (1/<i>v</i> frente a 1/[S]), la recta corta el eje vertical en 1/<i>V</i><sub>máx</sub> y el horizontal en −1/<i>K</i><sub>m</sub>.</p>
+    <div class="in-lb">
+<svg class="lb-panel" viewBox="0 0 210 190" role="img" aria-label="Dobles inversos, inhibición competitiva: Vmáx igual; Km aumenta">
+<text class="lb-t" x="105" y="17">Competitiva</text>
+<line class="lb-eje" x1="14.0" y1="143.2" x2="200.0" y2="143.2"/>
+<line class="lb-eje" x1="101.3" y1="158.0" x2="101.3" y2="30.0"/>
+<text class="lb-ej" x="200.0" y="158.2" text-anchor="end">1/[S]</text>
+<text class="lb-ej" x="106.3" y="34.0">1/v</text>
+<text class="lb-in" x="106.3" y="130.6">1/Vmáx</text>
+<text class="lb-in" x="63.3" y="158.2" text-anchor="middle">−1/Km</text>
+<line class="lb-sin" x1="63.3" y1="143.2" x2="200.0" y2="54.6"/>
+<line class="lb-con" x1="82.3" y1="143.2" x2="169.6" y2="30.0"/>
+<text class="lb-pie" x="105" y="182">Vmáx igual; Km aumenta</text>
+</svg>
+<svg class="lb-panel" viewBox="0 0 210 190" role="img" aria-label="Dobles inversos, inhibición no competitiva: Km igual; Vmáx disminuye">
+<text class="lb-t" x="105" y="17">No competitiva</text>
+<line class="lb-eje" x1="14.0" y1="143.2" x2="200.0" y2="143.2"/>
+<line class="lb-eje" x1="101.3" y1="158.0" x2="101.3" y2="30.0"/>
+<text class="lb-ej" x="200.0" y="158.2" text-anchor="end">1/[S]</text>
+<text class="lb-ej" x="106.3" y="34.0">1/v</text>
+<text class="lb-in" x="106.3" y="130.6">1/Vmáx</text>
+<text class="lb-in" x="63.3" y="158.2" text-anchor="middle">−1/Km</text>
+<line class="lb-sin" x1="63.3" y1="143.2" x2="200.0" y2="54.6"/>
+<line class="lb-con" x1="63.3" y1="143.2" x2="150.7" y2="30.0"/>
+<text class="lb-pie" x="105" y="182">Km igual; Vmáx disminuye</text>
+</svg>
+<svg class="lb-panel" viewBox="0 0 210 190" role="img" aria-label="Dobles inversos, inhibición acompetitiva: Km y Vmáx disminuyen">
+<text class="lb-t" x="105" y="17">Acompetitiva</text>
+<line class="lb-eje" x1="14.0" y1="143.2" x2="200.0" y2="143.2"/>
+<line class="lb-eje" x1="101.3" y1="158.0" x2="101.3" y2="30.0"/>
+<text class="lb-ej" x="200.0" y="158.2" text-anchor="end">1/[S]</text>
+<text class="lb-ej" x="106.3" y="34.0">1/v</text>
+<text class="lb-in" x="106.3" y="130.6">1/Vmáx</text>
+<text class="lb-in" x="63.3" y="158.2" text-anchor="middle">−1/Km</text>
+<line class="lb-sin" x1="63.3" y1="143.2" x2="200.0" y2="54.6"/>
+<line class="lb-con" x1="25.4" y1="143.2" x2="200.0" y2="30.0"/>
+<text class="lb-pie" x="105" y="182">Km y Vmáx disminuyen</text>
+</svg>
+      <div class="in-lb-leyenda"><p><span class="in-l-sin"></span>sin inhibidor</p><p><span class="in-l-con"></span>con inhibidor</p></div>
+    </div>
+    <ul class="in-tipos">
+      <li><b>Competitiva</b>: el inhibidor se une a la enzima libre, en el sitio del sustrato, como el metotrexato. Aumenta la <i>K</i><sub>m</sub> aparente y no cambia la <i>V</i><sub>máx</sub>: con mucho sustrato, el inhibidor se desplaza.</li>
+      <li><b>No competitiva</b>: se une con la misma afinidad a la enzima libre y al complejo enzima-sustrato, en otro sitio. Disminuye la <i>V</i><sub>máx</sub> sin cambiar la <i>K</i><sub>m</sub>; añadir sustrato no lo desplaza. Si las dos afinidades son distintas, la inhibición es mixta.</li>
+      <li><b>Acompetitiva</b>: solo se une al complejo enzima-sustrato. Disminuye la <i>V</i><sub>máx</sub> y la <i>K</i><sub>m</sub> en la misma proporción, y las rectas quedan paralelas.</li>
+    </ul>
+    <p>Los <b>inhibidores irreversibles</b>, en cambio, forman un enlace covalente con la enzima y la inactivan de forma permanente; por ejemplo, el ácido acetilsalicílico acetila una serina de la ciclooxigenasa.</p>
+
+    <h2>Antifolatos en la clínica</h2>
+    <ul class="in-tipos">
+      <li><b>Metotrexato en el cáncer</b>: a dosis altas frena las células que se dividen deprisa en leucemias, linfomas y otros tumores, y también la médula ósea y las mucosas, de ahí su toxicidad. Para rescatar las células sanas se da ácido folínico (leucovorina), un folato ya reducido que no necesita la DHFR.</li>
+      <li><b>Metotrexato en la artritis reumatoide</b> y otras enfermedades autoinmunes: se usa a dosis bajas, una vez por semana, con suplementos de ácido fólico. A estas dosis, su efecto antiinflamatorio no se explica solo por la inhibición de la DHFR.</li>
+      <li><b>Trimetoprima</b>: un antibiótico que se une a la DHFR bacteriana al menos 3000 veces más fuerte que a la humana (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi200067t">Feeney et al., 2011</a>). Se combina con el sulfametoxazol (cotrimoxazol), que bloquea un paso anterior de la síntesis de folato, que las bacterias fabrican y nosotros tomamos de la dieta.</li>
+    </ul>
+    <p>Las coordenadas son las de las entradas <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1RX2">1RX2</a> (folato y NADP<sup>+</sup>, 1,8 Å) y <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1RX3">1RX3</a> (metotrexato y NADPH, 2,2 Å) del PDB, del mismo laboratorio y con cristales isomorfos; la segunda se ha superpuesto sobre la primera por los carbonos α. La orientación invertida de la pteridina del metotrexato se describió con las primeras estructuras de la DHFR (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0021-9258(18)33497-5">Bolin et al., 1982</a>).</p>
+  </div>
+</div>
+
+<p class="descripcion-pagina">Modelo tridimensional de la dihidrofolato reductasa de Escherichia coli con el folato y el NADP+ (PDB 1RX2) superpuesto al complejo con el metotrexato y el NADPH (PDB 1RX3). El inhibidor competitivo ocupa el sitio del sustrato con la pteridina girada 180°, forma un par iónico con el Asp27 y deja el C6 lejos de la nicotinamida; la página compara sus fórmulas y resume los tipos de inhibición reversible y los antifolatos de uso clínico.</p>
+</body>
+</html>

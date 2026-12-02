@@ -1,66 +1,270 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<HTML lang="es">
-<HEAD>
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
 <script src="js/marco.js?v=20261201b"></script>
-
-<title>Apareamiento de bases A-T y G-C en 3D | Atlas de estructuras</title>
-<meta name="description" content="Modelos 3D de los pares de bases de Watson y Crick A-T y G-C y de sus puentes de hidrógeno.">
+<title>Apareamiento de bases A-T y G-C en 3D y efecto del pH ácido | Atlas de estructuras</title>
+<meta name="description" content="Modelos 3D con hidrógenos de los pares de Watson y Crick A-T y G-C, con sus fórmulas y puentes de hidrógeno, y del par G-C a pH 2: protonación del N3 de la citosina y desnaturalización ácida del DNA.">
 <link rel="canonical" href="https://biomodels.es/ParesBases.htm">
 <meta property="og:title" content="Apareamiento de bases A-T y G-C en 3D">
-<meta property="og:description" content="Modelos 3D de los pares de bases de Watson y Crick A-T y G-C y de sus puentes de hidrógeno.">
+<meta property="og:description" content="Pares de Watson y Crick A-T y G-C en 3D y efecto de la protonación del N3 de la citosina a pH 2.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/ParesBases.htm">
 <meta property="og:locale" content="es_ES">
-<META NAME="Generator" CONTENT="EditPlus 1.2">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</HEAD>
+<style>
+.dn-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.dn-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+.dn-fila { display:grid; grid-template-columns:minmax(300px, 500px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.dn-columna-visor { min-width:0; position:sticky; top:calc(var(--dn-arriba, 0px) + 6px); z-index:5; }
+.dn-etiqueta { display:block; font-size:1.1em; font-weight:600; color:var(--ink); margin:0 0 4px; }
+.dn-menu { width:100%; font-size:1rem; padding:7px 10px; margin:0 0 8px; }
+.dn-visor { width:100%; aspect-ratio:4 / 3; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.dn-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.dn-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.dn-controles input[type="button"] { margin:0 !important; }
+.dn-controles input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.dn-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+.dn-leyenda { display:flex; flex-wrap:wrap; gap:4px 14px; margin:2px 0 0; font-weight:700; }
+.dn-leyenda[hidden] { display:none; }
+.dn-leyenda span { display:inline-flex; align-items:center; gap:5px; }
+.dn-leyenda i { display:inline-block; width:14px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.25); }
+.dn-texto { min-width:0; }
+.dn-texto h2 { font-size:1.2rem; margin:0 0 6px; color:var(--title); }
+.dn-texto p { margin:0 0 10px; line-height:1.55; }
+[data-par][hidden] { display:none !important; }
+.dn-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.dn-fijate ul { margin:6px 0 0; padding-left:20px; }
+.dn-fijate li { margin:4px 0; line-height:1.5; }
+.dn-ref-sec { max-width:1200px; margin:22px 0 0; }
+.dn-ref-sec h2 { font-size:1.2rem; margin:0 0 6px; color:var(--title); }
+.dn-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; max-width:1000px; }
+.dn-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+.pb-formula { background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:10px; padding:10px; height:300px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; margin:0 0 6px; max-width:560px; }
+.pb-formula a { display:block; width:100%; height:100%; }
+.pb-formula img { width:100%; height:100%; object-fit:contain; }
+.pb-credito { font-size:.82em; color:var(--muted); margin:0 0 12px; max-width:560px; line-height:1.4; }
+.pb-hh { background:#eef5fb; border:1px solid #c9dcec; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.pb-hh h3, .dn-texto h3 { font-size:1.05rem; margin:12px 0 6px; color:var(--title); }
+.pb-hh h3 { margin-top:0; }
+.pb-ec { font-size:1.08em; text-align:center; margin:6px 0 10px; font-variant-numeric:tabular-nums; }
+.pb-hh table { border-collapse:collapse; margin:4px auto 6px; font-variant-numeric:tabular-nums; }
+.pb-hh th, .pb-hh td { padding:4px 10px; border-bottom:1px solid #d5e3ef; text-align:center; }
+.pb-hh thead th { border-bottom:2px solid #b9cfe2; }
+.pb-hh td { white-space:nowrap; }
+.pb-boton { margin:4px 0 0 !important; }
+.k-pos { color:#c0392b; font-weight:700; }
+@media (min-width:861px) {
+  .dn-visor { width:min(100%, max(320px, calc((100vh - 300px) * 4 / 3))); }
+}
+@media (max-width:860px) {
+  .dn-fila { grid-template-columns:minmax(0, 1fr); gap:12px; }
+  .dn-columna-visor { top:var(--dn-arriba, 0px); width:100%; max-width:520px; margin:0 auto; background:var(--surface, #f5f7f9); padding:6px 0 4px; border-bottom:1px solid var(--line, #dbe2e9); }
+  .dn-visor { width:min(94%, 50vh); margin:0 auto; }
+  .dn-menu { margin:0 0 6px; padding:5px 8px; }
+  .dn-etiqueta { display:none; }
+  .dn-controles { justify-content:center; margin:6px 0; gap:5px; }
+  .dn-controles input[type="button"] { padding-left:9px; padding-right:9px; }
+}
+@media (max-width:860px) { .pb-formula { height:230px; margin:0 auto 6px; } .pb-credito { margin:0 auto 12px; } }
+@media (max-width:640px) { .dn-titulo { font-size:1.3rem; } .pb-formula { height:200px; } .pb-hh { padding:8px 10px; } .pb-hh th, .pb-hh td { padding:4px 5px; } .pb-hh table { font-size:.9em; } }
+</style>
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// Pares extraídos de 2BNA con hidrógenos; cada base con su desoxirribosa y su fosfato (5'-monofosfato).
+	// Plano del par sobre xy: purina (cadena A) a la izquierda, pirimidina (cadena B) a la derecha, surco menor abajo.
+	// Puentes de hidrógeno: dador (d), hidrógeno que forma el puente (h), aceptor (a) y distancia dador-aceptor (t)
+	function hb(d, h, a, t) { return { d: d, h: h, a: a, t: t }; }
+	var PAR = {
+		AT: { f: "./pdb/par_AT.pdb.gz", svg: "images/pares/par_AT.svg", alt: "Fórmula del par adenina-timina", bases: ["A", "T"],
+			hb: [hb("A.N6", "A.H62", "B.O4", "2,9"), hb("B.N3", "B.H3", "A.N1", "2,7")], hh: [] },
+		GC: { f: "./pdb/par_GC.pdb.gz", svg: "images/pares/par_GC.svg", alt: "Fórmula del par guanina-citosina", bases: ["G", "C"],
+			hb: [hb("B.N4", "B.H41", "A.O6", "2,8"), hb("A.N1", "A.H1", "B.N3", "2,8"), hb("A.N2", "A.H21", "B.O2", "2,8")], hh: [] },
+		GCpH2: { f: "./pdb/par_GC_pH2.pdb.gz", svg: "images/pares/par_GC_pH2.svg", alt: "Fórmula del par guanina-citosina a pH 2, con el N3 de la citosina y el N7 de la guanina protonados", bases: ["G", "C"],
+			hb: [hb("B.N4", "B.H41", "A.O6", "2,8"), hb("A.N2", "A.H21", "B.O2", "2,8")], hh: [["A.H1", "B.H3", "1,0"]] }
+	};
+	// Dobles enlaces de las bases (estructuras de Kekulé, como en las fórmulas); el PDB no los indica
+	var DOBLES = {
+		A: [["C8", "N7"], ["C5", "C4"], ["N3", "C2"], ["N1", "C6"]],
+		G: [["C8", "N7"], ["C5", "C4"], ["N3", "C2"], ["C6", "O6"]],
+		T: [["C2", "O2"], ["C4", "O4"], ["C5", "C6"]],
+		C: [["C2", "O2"], ["N3", "C4"], ["C5", "C6"]]
+	};
+	function guionDobles(p) {
+		var c = "set showMultipleBonds true; ";
+		p.bases.forEach(function (base, i) {
+			var ch = i ? "B" : "A";
+			DOBLES[base].forEach(function (e) { c += "connect (*:" + ch + "." + e[0] + ") (*:" + ch + "." + e[1] + ") double modify; "; });
+		});
+		return c;
+	}
+	var par = "AT", vista = "varillas";
+	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; set bondmode OR; "
+		+ "set measurementUnits angstroms;";
+	function marcado(id) { var c = document.getElementById(id); return !!(c && c.checked); }
+	function guionVista() {
+		var p = PAR[par], h = marcado("pbH") ? "" : " and not hydrogen";
+		var c = "select *; label off; spacefill off; wireframe off; halos off; color cpk; hbonds off; ";
+		if (vista === "esferas") c += "select *" + h + "; spacefill 100%; ";
+		else c += "select *" + h + "; wireframe 0.15; spacefill 0.25; select hydrogen" + h + "; spacefill 0.15; ";
+		// Puentes de hidrógeno: del H que hace de puente al aceptor (del dador al aceptor si se ocultan los H)
+		c += "connect (*) (*) hbond delete; ";
+		p.hb.forEach(function (b) { c += "connect (*:" + (h ? b.d : b.h) + ") (*:" + b.a + ") hbond; "; });
+		c += "select *; hbonds " + (vista === "esferas" ? "off" : "0.1") + "; color hbonds [255,150,0]; ";
+		// Distancias como textos 3D sobre cada puente (con coma decimal), algo por encima del punto medio
+		c += "set echo pb0; echo; set echo pb1; echo; set echo pb2; echo; set echo pb3; echo; ";
+		if (marcado("pbD")) {
+			var lista = p.hb.map(function (b) { return [b.d, b.a, b.t, "0.6"]; });
+			if (!h) lista = lista.concat(p.hh.map(function (b) { return [b[0], b[1], b[2], "-0.75"]; }));
+			lista.forEach(function (b, i) {
+				c += "var m" + i + " = ({*:" + b[0] + "}.xyz + {*:" + b[1] + "}.xyz) / 2 + {0 " + b[3] + " 0}; set echo pb" + i + " @m" + i
+					+ "; set echo pb" + i + " center; font echo 15 sansserif bold; color echo [120,60,0]; echo " + b[2] + " Å; ";
+			});
+		}
+		if (par === "GCpH2" && marcado("pbH")) c += "select (*:B.H3, *:A.H7); halos 0.55; color halos [210,40,40]; ";
+		return c + "select none; ";
+	}
+	function marcar() {
+		["varillas", "esferas"].forEach(function (v) { document.getElementById("pbV_" + v).className = (vista === v) ? "activo" : ""; });
+		document.querySelectorAll("[data-par]").forEach(function (s) { s.hidden = s.getAttribute("data-par") !== par; });
+		var p = PAR[par], img = document.getElementById("pbImg");
+		img.src = p.svg; img.alt = p.alt; document.getElementById("pbEnlace").href = p.svg;
+		document.getElementById("pbPar").value = par;
+	}
+	function cambiarPar(v) {
+		par = v;
+		Jmol.script(jmolApplet0, "spin off; zap; load " + PAR[par].f + "; " + ajustes + guionDobles(PAR[par]) + guionVista()
+			+ "moveto 0 {0 0 1} 0 105; " + (marcado("pbRot") ? "spin on; " : ""));
+		marcar();
+	}
+	function cambiarVista(v) { vista = v; Jmol.script(jmolApplet0, guionVista()); marcar(); }
+	function deFrente() { var r = document.getElementById("pbRot"); if (r) r.checked = false; Jmol.script(jmolApplet0, "spin off; moveto 0.6 {0 0 1} 0 105;"); }
+	function verPar(v) { cambiarPar(v); var t = document.querySelector(".dn-texto"); if (window.innerWidth <= 860 && t) t.scrollIntoView({ behavior: "smooth" }); }
+	// Altura de la barra superior fija, para que el visor no quede debajo al desplazar la página
+	function colocar() {
+		var barra = document.querySelector("header, .marco-barra, nav");
+		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
+		document.documentElement.style.setProperty("--dn-arriba", Math.max(0, h) + "px");
+	}
+	window.addEventListener("load", colocar);
+	window.addEventListener("resize", colocar);
+</script>
+</head>
 <body>
-<font face="Tahoma">
-<TABLE border="0" cellspacing="5">
-<TR>
-	<TD>
-	<CENTER>
-	<h1 class="titulo-pagina"><FONT SIZE="+2" COLOR="#6633CC"><B>Apareamiento de Bases</B></FONT></h1>
-	<BR>
-	<form>
-	<script>
-		  jmolInitialize("./jsmol/js");
-		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(480, "load ./pdb/ATpair.gz; cpk on; background aliceblue");
-		  jmolBr();
-	</script>
-	</form></CENTER>
-	</TD>
-	<TD valign=top>
-		<script>
-	      jmolMenu([
-	        ["load ./pdb/ATpair.gz; cpk on", "AT (pH=7.2)", "selected"],
-			["load ./pdb/CGpair.gz; cpk on", "CG (pH=7.2)"],
-			["load ./pdb/CGpair.pH2.gz; cpk on", "CG (pH=2)"]
-		 ]);
-		</script>
-		<p>
-		<script>
-			jmolButton("select *; zoom 160; hbonds calculate; spacefill 25%; isosurface off", "Modelo de esferas y varillas");
-		</script> 
-		<P>
-		<script>
-			jmolButton("select *; spacefill 100%;isosurface off", "Esferas de Van der Walls");
-		</script> 
-		<P>
-		<script>
-			jmolCheckbox("set spinX 10; set spinY 10; spin on", "spin off", "Rotaci&oacute;n")
-		</script>
-		<P>
-		</TD>
-</TR>
-<p class="descripcion-pagina">Modelos tridimensionales de los pares de bases de Watson y Crick: adenina con timina, unidas por dos puentes de hidrógeno, y guanina con citosina, unidas por tres. También se muestra el par G-C a pH 2.</p>
-</BODY>
-</HTML>
+<h1 class="dn-titulo">Apareamiento de bases: los pares A&#8209;T y G&#8209;C</h1>
+<p class="dn-lead">En la doble hélice, cada base de una cadena se une por puentes de hidrógeno a una base de la otra: la adenina con la timina y la guanina con la citosina. Elige un par en el desplegable; junto al visor aparecen su fórmula y su descripción. Los modelos proceden de la forma B del DNA, incluyen los hidrógenos y se ven de frente, con el surco menor abajo. El tercer modelo muestra qué ocurre con el par G-C a pH 2.</p>
+
+<div class="dn-fila">
+  <div class="dn-columna-visor">
+    <label class="dn-etiqueta" for="pbPar">Par de bases</label>
+    <select id="pbPar" class="dn-menu" onchange="cambiarPar(this.value)">
+      <option value="AT" selected>A-T (adenina-timina)</option>
+      <option value="GC">G-C (guanina-citosina), pH 7</option>
+      <option value="GCpH2">G-C a pH 2: citosina protonada</option>
+    </select>
+    <div class="dn-visor">
+    <script>
+      jmolInitialize("./jsmol/js");
+      jmolSetParameter("UseCommandThread", "true");
+      jmolApplet(["100%","100%"], "load " + PAR.AT.f + "; " + ajustes + guionDobles(PAR.AT) + guionVista() + "moveto 0 {0 0 1} 0 105; ");
+    </script>
+    </div>
+    <div class="dn-controles">
+      <input type="button" id="pbV_varillas" class="activo" value="Esferas y varillas" onclick="cambiarVista('varillas')">
+      <input type="button" id="pbV_esferas" value="Esferas de van der Waals" onclick="cambiarVista('esferas')">
+      <input type="button" value="De frente" onclick="deFrente()">
+    </div>
+    <div class="dn-controles">
+      <label><input type="checkbox" id="pbH" checked onclick="Jmol.script(jmolApplet0, guionVista())"> Hidrógenos</label>
+      <label><input type="checkbox" id="pbD" onclick="Jmol.script(jmolApplet0, guionVista())"> Distancias</label>
+      <label><input type="checkbox" id="pbRot" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+    </div>
+  </div>
+
+  <div class="dn-texto">
+    <div class="pb-formula"><a id="pbEnlace" href="images/pares/par_AT.svg" target="_blank" title="Ampliar la fórmula"><img id="pbImg" src="images/pares/par_AT.svg" alt="Fórmula del par adenina-timina"></a></div>
+    <p class="pb-credito">Fórmula dibujada sobre las coordenadas del modelo. En naranja, los puentes de hidrógeno, que van del hidrógeno al átomo aceptor; el número es la distancia entre el átomo dador y el aceptor, como en el visor al marcar <b>Distancias</b>; la flecha gris es la distancia entre los C1′ de las dos desoxirribosas.</p>
+
+    <section data-par="AT">
+    <h2>Par adenina-timina</h2>
+    <p>La adenina, una purina, se aparea con la timina, una pirimidina, mediante <b>dos puentes de hidrógeno</b>: el grupo amino del C6 de la adenina cede un hidrógeno al O4 de la timina (N6–H···O4), y el N3–H de la timina lo cede al N1 de la adenina (N3–H···N1). Este es el apareamiento propuesto por <a target="_blank" rel="noopener" href="https://doi.org/10.1038/171737a0">Watson y Crick (1953)</a>.</p>
+    <p>Los dos enlaces N-glucosídicos salen del mismo lado del par. Por eso el par tiene dos bordes distintos: el que queda entre los dos azúcares mira al surco menor de la doble hélice (abajo en el visor), y el opuesto, al surco mayor (arriba).</p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>Las dos bases y los dos puentes de hidrógeno están casi en el mismo plano. Marca <b>Distancias</b> para ver la separación entre dador y aceptor: 2,9 Å (N6···O4) y 2,7 Å (N1···N3).</li>
+        <li>El metilo del C5 de la timina queda en el borde del surco mayor; es lo que distingue la timina del uracilo del RNA.</li>
+        <li>Los C1′ de las dos desoxirribosas están a unos 10 Å, la misma distancia que en el par G-C.</li>
+      </ul>
+    </div>
+    </section>
+
+    <section data-par="GC" hidden>
+    <h2>Par guanina-citosina</h2>
+    <p>La guanina, una purina, se aparea con la citosina, una pirimidina, mediante <b>tres puentes de hidrógeno</b>: el grupo amino del C4 de la citosina cede un hidrógeno al O6 de la guanina (N4–H···O6); el N1–H de la guanina lo cede al N3 de la citosina (N1–H···N3), y el grupo amino del C2 de la guanina, al O2 de la citosina (N2–H···O2).</p>
+    <p>La distancia entre los C1′ de las dos desoxirribosas es prácticamente la misma que en el par A-T (unos 10 Å). Como ambos pares están formados por una purina y una pirimidina, encajan igual en la doble hélice y cualquier secuencia de bases cabe en ella sin deformarla.</p>
+    <p>La mayor estabilidad de las regiones ricas en G-C no se debe solo al tercer puente de hidrógeno: el apilamiento entre las bases vecinas es el principal factor que estabiliza la doble hélice y explica buena parte de su dependencia de la secuencia (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkj454">Yakovchuk et al., 2006</a>).</p>
+    <h3>El N3 de la citosina y el pH</h3>
+    <p>El puente central depende de que el N3 de la citosina conserve su par de electrones libre para aceptar el hidrógeno del N1 de la guanina. Ese mismo par de electrones puede aceptar un protón del medio: el N3 es el átomo más básico de la citosina, con un pK<sub>a</sub> ≈ 4,5. Si se protona, el N3 deja de ser aceptor, el par G-C pierde su puente central y la doble hélice se desestabiliza.</p>
+    <p><input type="button" class="pb-boton" value="Ver el par G-C a pH 2" onclick="verPar('GCpH2')"></p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>Los tres puentes, de 2,8 Å cada uno (marca <b>Distancias</b>), y la alternancia dador-aceptor: aceptor, dador, dador en la guanina, frente a dador, aceptor, aceptor en la citosina.</li>
+        <li>El N7 y el O6 de la guanina y el grupo amino de la citosina quedan en el borde del surco mayor, donde muchas proteínas reconocen la secuencia sin separar las cadenas.</li>
+      </ul>
+    </div>
+    </section>
+
+    <section data-par="GCpH2" hidden>
+    <h2>Par G-C a pH 2: la citosina protonada</h2>
+    <p>En el par G-C, el N3 de la citosina es el aceptor del puente central: recibe el hidrógeno del N1 de la guanina. A pH ácido, el N3 capta un protón y la citosina adquiere una carga positiva (N3–H<sup>+</sup>). El N3 se convierte entonces en dador y queda enfrentado a otro dador, el N1–H de la guanina: el puente central desaparece y los dos hidrógenos se repelen.</p>
+    <p>El modelo conserva la geometría de Watson y Crick para hacer visible el problema: en ella, los dos hidrógenos quedarían a 1,0 Å, mucho más cerca que la distancia de contacto de van der Waals (unos 2,4 Å, el doble del radio del hidrógeno; <a target="_blank" rel="noopener" href="https://doi.org/10.1021/j100785a001">Bondi, 1964</a>). Marca <b>Distancias</b> para medirlo o cambia a <b>Esferas de van der Waals</b> para ver cómo se solapan. Un par así no puede mantenerse: las bases se separan.</p>
+    <div class="pb-hh">
+      <h3>¿Está protonada la citosina a pH 2?</h3>
+      <p>La ecuación de Henderson-Hasselbalch relaciona el pH con la proporción entre la forma básica (C, N3 libre) y la ácida (CH<sup>+</sup>, N3 protonado):</p>
+      <p class="pb-ec">pH = pK<sub>a</sub> + log ([C] / [CH<sup>+</sup>])<br>log ([C] / [CH<sup>+</sup>]) = pH − pK<sub>a</sub></p>
+      <table>
+        <thead><tr><th>pH</th><th>pH − pK<sub>a</sub></th><th>[C] / [CH<sup>+</sup>]</th><th>Citosina protonada</th></tr></thead>
+        <tbody>
+          <tr><td>7</td><td>7 − 4,5 = +2,5</td><td>10<sup>2,5</sup> ≈ 316</td><td>≈ 0,3 %</td></tr>
+          <tr><td>2</td><td>2 − 4,5 = −2,5</td><td>10<sup>−2,5</sup> ≈ 1/316</td><td><b>≈ 99,7 %</b></td></tr>
+        </tbody>
+      </table>
+      <p>A pH 7, solo 3 de cada 1000 citosinas están protonadas y el par G-C se forma sin problema. A pH 2 la situación se invierte: más de 99 de cada 100 citosinas llevan el protón en el N3 y no pueden aparearse con la guanina. El pK<sub>a</sub> de 4,5 es aproximado; en la citidina libre es de 4,2 (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/ar2000452">Wilcox et al., 2011</a>), y el resultado es el mismo.</p>
+    </div>
+    <h3>El pH ácido desnaturaliza el DNA</h3>
+    <p>A pH 2 no se pierden solo los pares G-C. El N1 de la adenina (pK<sub>a</sub> ≈ 3,5; <a target="_blank" rel="noopener" href="https://doi.org/10.1021/ar2000452">Wilcox et al., 2011</a>) también está protonado en su mayor parte, y es el aceptor del puente central del par A-T, el que recibe el hidrógeno del N3 de la timina. Sin los puentes de Watson y Crick, y con cargas positivas en las bases, las dos cadenas se separan: el DNA se desnaturaliza. Basta la protonación del N3 de la citosina para desestabilizar el dúplex: en oligonucleótidos, rebaja más de 20 °C la temperatura de fusión (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/acs.jpcb.9b11510">Ashwood et al., 2020</a>).</p>
+    <p>El modelo tiene también protonado el N7 de la guanina (pK<sub>a</sub> ≈ 2,4 en la desoxiguanosina; <a target="_blank" rel="noopener" href="https://doi.org/10.1039/c4ob01063a">Drohat y Maiti, 2014</a>), en el borde del surco mayor. El N7 no participa en el apareamiento, pero su protonación debilita el enlace N-glucosídico: en medio ácido, sobre todo en caliente, las purinas se desprenden del azúcar (despurinación) y dejan sitios sin base. Los fosfatos, que a pH 7 tienen dos cargas negativas en estos monofosfatos, conservan una a pH 2.</p>
+    <p>A pH solo moderadamente ácido, en cambio, una citosina protonada puede aparearse con otra neutra mediante tres puentes de hidrógeno (par C·C<sup>+</sup>). Así se forma el motivo i, una estructura de cuatro cadenas distinta de la doble hélice (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/363561a0">Gehring et al., 1993</a>).</p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>Los hidrógenos añadidos por la protonación, rodeados por un halo rojo: el del N3 de la citosina, en el centro del par, y el del N7 de la guanina, arriba, en el borde del surco mayor.</li>
+        <li>Los dos puentes que quedan (N4–H···O6 y N2–H···O2) no bastan: el choque entre los dos H centrales separa las bases.</li>
+      </ul>
+    </div>
+    <p><input type="button" class="pb-boton" value="Volver al par G-C a pH 7" onclick="verPar('GC')"></p>
+    </section>
+  </div>
+</div>
+
+<section class="dn-ref-sec">
+  <h2>Referencias</h2>
+  <ul class="dn-ref">
+    <li>Ashwood B, Sanstead PJ, Dai Q, He C, Tokmakoff A. (2020). 5-Carboxylcytosine and cytosine protonation distinctly alter the stability and dehybridization dynamics of the DNA duplex. <i>J Phys Chem B</i> 124: 627–640. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/acs.jpcb.9b11510">https://doi.org/10.1021/acs.jpcb.9b11510</a>.</li>
+    <li>Bondi A. (1964). van der Waals volumes and radii. <i>J Phys Chem</i> 68: 441–451. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/j100785a001">https://doi.org/10.1021/j100785a001</a>.</li>
+    <li>Drew HR, Samson S, Dickerson RE. (1982). Structure of a B-DNA dodecamer at 16 K. <i>Proc Natl Acad Sci USA</i> 79: 4040–4044. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.79.13.4040">https://doi.org/10.1073/pnas.79.13.4040</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2BNA">2BNA</a>.</li>
+    <li>Drohat AC, Maiti A. (2014). Mechanisms for enzymatic cleavage of the N-glycosidic bond in DNA. <i>Org Biomol Chem</i> 12: 8367–8378. <a target="_blank" rel="noopener" href="https://doi.org/10.1039/c4ob01063a">https://doi.org/10.1039/c4ob01063a</a>.</li>
+    <li>Gehring K, Leroy JL, Guéron M. (1993). A tetrameric DNA structure with protonated cytosine-cytosine base pairs. <i>Nature</i> 363: 561–565. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/363561a0">https://doi.org/10.1038/363561a0</a>.</li>
+    <li>Watson JD, Crick FHC. (1953). Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. <i>Nature</i> 171: 737–738. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/171737a0">https://doi.org/10.1038/171737a0</a>.</li>
+    <li>Wilcox JL, Ahluwalia AK, Bevilacqua PC. (2011). Charged nucleobases and their potential for RNA catalysis. <i>Acc Chem Res</i> 44: 1270–1279. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/ar2000452">https://doi.org/10.1021/ar2000452</a>.</li>
+    <li>Yakovchuk P, Protozanova E, Frank-Kamenetskii MD. (2006). Base-stacking and base-pairing contributions into thermal stability of the DNA double helix. <i>Nucleic Acids Res</i> 34: 564–574. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkj454">https://doi.org/10.1093/nar/gkj454</a>.</li>
+  </ul>
+</section>
+
+<p class="descripcion-pagina">Modelos tridimensionales con hidrógenos de los pares de bases de Watson y Crick, con sus fórmulas: adenina con timina, unidas por dos puentes de hidrógeno, y guanina con citosina, unidas por tres. El par G-C a pH 2 muestra cómo la protonación del N3 de la citosina rompe el apareamiento y por qué el pH ácido desnaturaliza el DNA.</p>
+</body>
+</html>

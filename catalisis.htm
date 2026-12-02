@@ -61,6 +61,8 @@
 .ca-tic:hover { border-color:#e08a2c !important; }
 .ca-formula { background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:8px; padding:6px; margin:4px 0 6px; text-align:center; }
 .ca-formula img { width:min(100%, 260px); height:auto; }
+.ca-mec { margin-top:8px; }
+.ca-mec img { width:min(100%, 560px); }
 @media (min-width:861px) {
   .dn-visor { width:min(100%, max(320px, calc((100vh - 330px) * 4 / 3))); }
 }
@@ -97,7 +99,8 @@
 	};
 	var VISTA_DE = { inicio: "global", global: "global", triada: "activo", oxianion: "activo", estado: "activo", zimogeno: "zimogeno", s1: "s1", quimo: "s1", tripsina: "s1", elastasa: "s1", todas: "s1" };
 	var paso = "inicio", vista = "esquema";
-	var rasgos = { ss: false, barriles: false, hendidura: false };
+	var rasgos = { ss: false, barriles: false, hendidura: false, inhibidor: false };
+	var PASO_DE = { ss: "global", barriles: "global", hendidura: "global", inhibidor: "triada" };
 	function varillas(sel, colorC) {
 		return "select (" + sel + ") and not backbone; wireframe 0.2; spacefill 0.32; color cpk; " + (colorC ? "select (" + sel + ") and carbon and not backbone; color " + colorC + "; " : "");
 	}
@@ -134,9 +137,11 @@
 			c += base(false) + "select (cys and sidechain and " + Q + ") or (cys.CA and " + Q + "); wireframe 0.2; spacefill off; color [xe0a020]; ssbonds on; ";
 			c += varillas(TRIADA) ;
 		} else if (paso === "triada") {
-			c += base(true) + varillas(TRIADA);
+			// Primero solo la tríada; el botón del texto añade el inhibidor unido a la Ser195
+			c += base(true, !rasgos.inhibidor) + varillas(TRIADA);
 			c += "select 195:G/1 and carbon; color [xd94f00]; select 57:F/1 and carbon; color [x2b5fd9]; select 102:F/1 and carbon; color [xc0182e]; ";
 			med = [["102:F.OD1/1", "57:F.ND1/1"], ["57:F.NE2/1", "195:G.OG/1"]];
+			if (rasgos.inhibidor) med.push(["246:G.C2/1", "195:G.OG/1"]);
 		} else if (paso === "oxianion") {
 			c += base(true) + varillas(TRIADA) + "select (193:G or 195:G) and backbone and " + Q + "; wireframe 0.22; spacefill 0.34; color cpk; select 193:G.CA/1 or 195:G.CA/1; color [x8c6bb1]; ";
 			med = [["246:G.O2/1", "193:G.N/1"], ["246:G.O2/1", "195:G.N/1"]];
@@ -178,14 +183,14 @@
 	}
 	function elegir(p) {
 		var antes = VISTA_DE[paso];
-		if (p === "global" && paso !== "global") rasgos = { ss: false, barriles: false, hendidura: false };
+		if (p !== paso) for (var k in rasgos) if (PASO_DE[k] === p) rasgos[k] = false;
 		paso = p;
 		Jmol.script(jmolApplet0, guion() + (antes !== VISTA_DE[p] ? enfoque() : ""));
 		marcar();
 	}
-	// Botones del texto de «La enzima»: muestran u ocultan cada rasgo
+	// Botones del texto: muestran u ocultan cada rasgo en el paso al que pertenecen
 	function rasgo(r) {
-		if (paso !== "global") elegir("global");
+		if (paso !== PASO_DE[r]) elegir(PASO_DE[r]);
 		rasgos[r] = !rasgos[r];
 		Jmol.script(jmolApplet0, guion());
 		marcar();
@@ -263,8 +268,9 @@
       </section>
       <section data-info="triada" hidden>
         <h3>La tríada catalítica: Ser195, His57 y Asp102</h3>
-        <p>El grupo hidroxilo de una serina no suele ser reactivo, pero el de la <span class="ca-ser">Ser195</span> sí, porque está unido por un puente de hidrógeno a la <span class="ca-his">His57</span>. Durante la catálisis, la histidina actúa como <b>base general</b>: toma el protón del hidroxilo y lo convierte en un nucleófilo fuerte que ataca el carbonilo del enlace peptídico. El <span class="ca-asp">Asp102</span>, enterrado detrás, se une por un puente de hidrógeno al otro nitrógeno de la histidina, la orienta y estabiliza la carga positiva que adquiere al protonarse.</p>
-        <p>Las líneas discontinuas indican las distancias entre el Asp102 y la His57, y entre la His57 y la Ser195, propias de puentes de hidrógeno. Esta misma tríada aparece en otras muchas hidrolasas que no se parecen en nada a la quimotripsina, como la subtilisina bacteriana o la acetilcolinesterasa: es un ejemplo de evolución convergente.</p>
+        <p>La tríada la forman tres aminoácidos: la <span class="ca-his">His57</span> y el <span class="ca-asp">Asp102</span>, de la cadena B, y la <span class="ca-ser">Ser195</span>, de la cadena C. No son contiguos: en la secuencia están separados por decenas de residuos (las posiciones 57, 102 y 195) y uno de ellos ni siquiera está en la misma cadena. Es el plegamiento de la enzima el que junta sus cadenas laterales en el centro activo, en la hendidura entre los dos barriles β. Las líneas discontinuas marcan las distancias entre el Asp102 y la His57 (unos 2,5 Å) y entre la His57 y la Ser195 (unos 3,2 Å), propias de puentes de hidrógeno.</p>
+        <p>El grupo hidroxilo de una serina no suele ser reactivo, pero el de la Ser195 sí, porque está unido por un puente de hidrógeno a la His57. Durante la catálisis, la histidina actúa como <b>base general</b>: toma el protón del hidroxilo y lo convierte en un nucleófilo fuerte que ataca el carbonilo del enlace peptídico. El Asp102, enterrado detrás, se une por un puente de hidrógeno al otro nitrógeno de la histidina, la orienta y estabiliza la carga positiva que adquiere al protonarse. Esta misma tríada aparece en otras muchas hidrolasas que no se parecen en nada a la quimotripsina, como la subtilisina bacteriana o la acetilcolinesterasa: es un ejemplo de evolución convergente.</p>
+        <p>Así actúa la tríada sobre el <button type="button" class="ca-tic" data-rasgo="inhibidor" aria-pressed="false" onclick="rasgo('inhibidor')">inhibidor</button> del modelo (en verde). Su trifluorometil cetona queda frente a la Ser195, y el oxígeno de la serina, activado por la His57, ataca el carbono del carbonilo de la cetona como atacaría el de un enlace peptídico. Se forma un <b>enlace covalente</b> entre los dos (la nueva línea discontinua, de 1,5 Å, la longitud de un enlace C–O): el carbono pasa de plano a tetraédrico y el oxígeno del carbonilo queda como un oxianión. El resultado, un hemicetal, se parece al primer intermedio tetraédrico de la reacción, pero no puede seguir adelante, porque el grupo trifluorometilo no sale como sale el grupo amino de un péptido. Por eso el inhibidor se queda unido a la serina y bloquea la enzima.</p>
       </section>
       <section data-info="oxianion" hidden>
         <h3>El hueco oxianiónico</h3>
@@ -337,12 +343,18 @@
     <p class="ca-credito">Perfil esquemático, sin escala. ET‡: estados de transición de la acilación (1) y de la desacilación (2). Reactivos y productos tienen la misma energía libre con y sin enzima: la enzima acelera la reacción en los dos sentidos, pero no desplaza el equilibrio.</p>
 
     <h2>El mecanismo, en cuatro pasos</h2>
+    <p>Así hidroliza la quimotripsina un enlace peptídico corriente, R<sub>1</sub>–CO–NH–R<sub>2</sub>, en el que R<sub>1</sub> es la parte del sustrato que termina en el resto P1 (el que entra en el bolsillo S1) y R<sub>2</sub>, la que sigue. Las flechas curvas indican el movimiento de pares de electrones y las líneas discontinuas, puentes de hidrógeno.</p>
     <ol class="ca-pasos">
-      <li><b>Unión.</b> El sustrato se une con su resto P1 en el bolsillo S1 y su cadena principal emparejada con los residuos 214–216. El carbonilo del enlace que se va a cortar queda frente a la Ser195 y su oxígeno, junto al hueco oxianiónico.</li>
-      <li><b>Acilación.</b> La His57 toma el protón de la Ser195, cuyo oxígeno ataca el carbonilo: se forma el <b>intermedio tetraédrico</b>, con el oxianión en el hueco (estado de transición 1). La His57, ahora protonada, cede el protón al nitrógeno del enlace, que se rompe. La mitad amino del sustrato sale y la mitad carboxilo queda unida a la serina como <b>acil-enzima</b> (un éster).</li>
-      <li><b>Desacilación.</b> Una molécula de agua ocupa el sitio que ha dejado el grupo saliente. La His57 la activa como antes activó la serina, y el hidroxilo ataca el éster: se forma un segundo intermedio tetraédrico, de nuevo estabilizado por el hueco oxianiónico (estado de transición 2).</li>
-      <li><b>Liberación.</b> El intermedio se rompe, la Ser195 recupera su protón de la His57 y sale el segundo producto, con su grupo carboxilo libre. La enzima queda como al principio.</li>
+      <li><b>Unión y ataque de la serina.</b> El sustrato se une con su resto P1 en el bolsillo S1, y el carbonilo del enlace que se va a cortar queda frente a la Ser195. La His57, orientada por el Asp102, toma el protón del hidroxilo de la serina, cuyo oxígeno ataca el carbono del carbonilo. Es el mismo ataque que ves en el modelo sobre la cetona del inhibidor.
+        <figure class="ca-formula ca-mec"><img src="images/enzimas/Mecanismo1.svg" alt="Paso 1: la His57, unida al Asp102, toma el protón de la Ser195, cuyo oxígeno ataca el carbono del carbonilo del enlace peptídico R1–CO–NH–R2"></figure></li>
+      <li><b>Primer intermedio tetraédrico.</b> El carbono queda unido a cuatro grupos y su oxígeno, con carga negativa, se aloja en el hueco oxianiónico, entre los NH de la Gly193 y de la Ser195 (estado de transición 1). Este es el estado que imita el inhibidor del modelo. Pero en el sustrato el cuarto grupo es un nitrógeno: la His57, ahora protonada, le cede el protón, el oxianión rehace el doble enlace C=O y el enlace C–N se rompe. La mitad amino, R<sub>2</sub>–NH<sub>2</sub>, sale; en el inhibidor, en cambio, el grupo trifluorometilo no puede salir y la reacción se detiene aquí.
+        <figure class="ca-formula ca-mec"><img src="images/enzimas/Mecanismo2.svg" alt="Paso 2: intermedio tetraédrico con el oxianión en el hueco de la Gly193 y la Ser195; la His57 protonada cede su protón al nitrógeno, y se rompe el enlace C–N"></figure></li>
+      <li><b>Acil-enzima y entrada del agua.</b> La mitad carboxilo del sustrato queda unida a la Ser195 por un enlace éster: es la <b>acil-enzima</b>. Una molécula de agua ocupa el sitio que ha dejado el grupo saliente; la His57 toma uno de sus protones, como antes tomó el de la serina, y el oxígeno del agua ataca el carbonilo del éster.
+        <figure class="ca-formula ca-mec"><img src="images/enzimas/Mecanismo3.svg" alt="Paso 3: acil-enzima; la His57 toma un protón de una molécula de agua, cuyo oxígeno ataca el carbono del carbonilo del éster unido a la Ser195"></figure></li>
+      <li><b>Segundo intermedio tetraédrico y liberación.</b> Se forma un segundo intermedio tetraédrico, de nuevo con el oxianión en el hueco (estado de transición 2). Al romperse, el oxianión rehace el C=O, se rompe el enlace con el oxígeno de la Ser195 y la His57 le devuelve el protón. Sale el segundo producto, R<sub>1</sub>–COOH, con su grupo carboxilo libre, y la enzima queda como al principio.
+        <figure class="ca-formula ca-mec"><img src="images/enzimas/Mecanismo4.svg" alt="Paso 4: segundo intermedio tetraédrico; el oxianión rehace el doble enlace, se rompe el enlace con la Ser195 y la His57 devuelve el protón a la serina"></figure></li>
     </ol>
+    <p class="ca-credito">Fórmulas dibujadas con RDKit. Asp102, His57 y Ser195 se representan solo por sus cadenas laterales; en el hueco oxianiónico, H–N son los grupos NH de la cadena principal de la Gly193 y de la Ser195.</p>
 
     <div class="dn-fijate">
       <b>Fíjate</b>

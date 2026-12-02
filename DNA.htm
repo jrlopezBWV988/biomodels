@@ -1,154 +1,261 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<HTML lang="es">
-<HEAD>
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
 <script src="js/marco.js?v=20261201b"></script>
-
 <title>Doble hélice del DNA en 3D: formas A, B y Z | Atlas de estructuras</title>
-<meta name="description" content="Modelos 3D de las formas A, B y Z del DNA y tabla comparativa de su geometría: giro, pares de bases por vuelta y diámetro.">
+<meta name="description" content="Modelos 3D con hidrógenos de las formas A, B y Z del DNA, con un texto para cada forma y una tabla comparativa de su geometría: giro, pares de bases por vuelta, surcos y diámetro.">
 <link rel="canonical" href="https://biomodels.es/DNA.htm">
 <meta property="og:title" content="Doble hélice del DNA en 3D: formas A, B y Z">
-<meta property="og:description" content="Modelos 3D de las formas A, B y Z del DNA y tabla comparativa de su geometría: giro, pares de bases por vuelta y diámetro.">
+<meta property="og:description" content="Modelos 3D con hidrógenos de las formas A, B y Z del DNA y tabla comparativa de su geometría.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/DNA.htm">
 <meta property="og:locale" content="es_ES">
-<META NAME="Generator" CONTENT="EditPlus 1.2">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</HEAD>
+<style>
+.dn-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.dn-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+.dn-fila { display:grid; grid-template-columns:minmax(300px, 500px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.dn-columna-visor { min-width:0; position:sticky; top:calc(var(--dn-arriba, 0px) + 6px); z-index:5; }
+.dn-etiqueta { display:block; font-size:1.1em; font-weight:600; color:var(--ink); margin:0 0 4px; }
+.dn-menu { width:100%; font-size:1rem; padding:7px 10px; margin:0 0 8px; }
+.dn-visor { width:100%; aspect-ratio:1 / 1; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.dn-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.dn-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.dn-controles input[type="button"] { margin:0 !important; }
+.dn-controles input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.dn-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+.dn-leyenda { display:flex; flex-wrap:wrap; gap:4px 14px; margin:2px 0 0; font-weight:700; }
+.dn-leyenda[hidden] { display:none; }
+.dn-leyenda span { display:inline-flex; align-items:center; gap:5px; }
+.dn-leyenda i { display:inline-block; width:14px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.25); }
+.dn-texto { min-width:0; }
+.dn-texto h2 { font-size:1.2rem; margin:0 0 6px; color:var(--title); }
+.dn-texto p { margin:0 0 10px; line-height:1.55; }
+[data-forma][hidden] { display:none !important; }
+.dn-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.dn-fijate ul { margin:6px 0 0; padding-left:20px; }
+.dn-fijate li { margin:4px 0; line-height:1.5; }
+.k-esq { color:#1f9a3c; } .k-bas { color:#d42a2a; }
+/* Tabla comparativa */
+.dn-tabla-sec { max-width:1200px; margin:26px 0 0; }
+.dn-tabla-sec h2, .dn-ref-sec h2 { font-size:1.2rem; margin:0 0 6px; color:var(--title); }
+.dn-tabla-env { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid #dbe2e9; border-radius:8px; background:#fff; max-width:860px; }
+.dn-tabla { border-collapse:collapse; width:100%; font-size:.95em; }
+.dn-tabla th, .dn-tabla td { padding:7px 10px; border-bottom:1px solid #e6ebf0; text-align:center; vertical-align:middle; line-height:1.35; }
+.dn-tabla thead th { background:#f1f4f8; color:var(--title); font-size:1.02em; border-bottom:2px solid #d5dde6; }
+.dn-tabla tbody th { text-align:left; font-weight:600; background:#fafbfc; min-width:9.5em; }
+.dn-tabla tbody tr:last-child th, .dn-tabla tbody tr:last-child td { border-bottom:0; }
+.dn-tabla .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dn-tabla .sel { background:#fdf3df; }
+.dn-tabla thead th.sel { background:#f6c48d; }
+.dn-tabla th:first-child { position:sticky; left:0; z-index:1; }
+.dn-tabla small { font-weight:400; color:var(--muted); }
+.dn-pie { font-size:.9em; color:var(--muted); margin:6px 0 0; max-width:860px; line-height:1.45; }
+.dn-ribosa { display:block; width:100%; max-width:260px; height:auto; margin:6px 0 0; }
+.dn-ref-sec { max-width:1200px; margin:22px 0 0; }
+.dn-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; max-width:1000px; }
+.dn-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+@media (min-width:861px) {
+  .dn-visor { width:min(100%, max(300px, calc(100vh - 300px))); }
+}
+@media (max-width:860px) {
+  .dn-fila { grid-template-columns:minmax(0, 1fr); gap:12px; }
+  .dn-columna-visor { top:var(--dn-arriba, 0px); width:100%; max-width:520px; margin:0 auto; background:var(--surface, #f5f7f9); padding:6px 0 4px; border-bottom:1px solid var(--line, #dbe2e9); }
+  .dn-visor { width:min(78%, 40vh); margin:0 auto; }
+  .dn-menu { margin:0 0 6px; padding:5px 8px; }
+  .dn-etiqueta { display:none; }
+  .dn-controles { justify-content:center; margin:6px 0; gap:5px; }
+  .dn-controles input[type="button"] { padding-left:9px; padding-right:9px; }
+  .dn-leyenda { justify-content:center; }
+}
+@media (max-width:640px) {
+  .dn-titulo { font-size:1.3rem; }
+  .dn-tabla { font-size:.88em; }
+  .dn-tabla th, .dn-tabla td { padding:6px 7px; }
+  .dn-tabla tbody th { min-width:7.5em; }
+  .dn-ribosa { max-width:170px; }
+}
+</style>
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// Modelos con hidrógenos (añadidos con PDBFixer a pH 7, sin mover los átomos pesados) y con el
+	// eje de la hélice sobre y, centrado en el origen: así las tres formas se ven a la misma escala.
+	var FICHERO = { B: "./pdb/dna_B.pdb.gz", A: "./pdb/dna_A.pdb.gz", Z: "./pdb/dna_Z.pdb.gz" };
+	var forma = "B", vista = "esferas", desdeEje = false;
+	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; set bondmode OR; ";
+	function marcado(id) { var c = document.getElementById(id); return !!(c && c.checked); }
+	function guionVista() {
+		var h = marcado("dnH") ? "" : " and not hydrogen";
+		var c = "select *; label off; cartoon off; spacefill off; wireframe off; color cpk; ";
+		if (vista === "esferas") c += "select *" + h + "; spacefill 100%; ";
+		else if (vista === "varillas") c += "select *" + h + "; wireframe 0.18; spacefill 0.22; ";
+		else if (vista === "esqueleto") c += "select *" + h + "; spacefill 100%; color [212,42,42]; "
+			+ "select (atomName like '*\\'*' or atomName='P' or atomName like 'OP?')" + h + "; color [40,165,70]; ";
+		else if (vista === "esquema") c += "select *; cartoon on; color cartoon [212,42,42]; select *:A and backbone; color cartoon [40,90,200]; select *:B and backbone; color cartoon [110,170,235]; ";
+		c += "select *; hbonds off; ";
+		if (marcado("dnHB")) c += "select *; calculate hbonds; hbonds 0.12; color hbonds [255,170,0]; ";
+		return c + "select none; ";
+	}
+	function guionOrientacion() {
+		return desdeEje ? "moveto 0.6 {1 0 0} 90 100 0 0 {0 0 0} 27; " : "moveto 0.6 {1 0 0} 0 100 0 0 {0 0 0} 27; ";
+	}
+	function marcar() {
+		["esferas", "varillas", "esqueleto", "esquema"].forEach(function (v) { document.getElementById("dnV_" + v).className = (vista === v) ? "activo" : ""; });
+		document.getElementById("dnO_lado").className = desdeEje ? "" : "activo";
+		document.getElementById("dnO_eje").className = desdeEje ? "activo" : "";
+		document.getElementById("dnLeyenda").hidden = (vista !== "esqueleto");
+		document.querySelectorAll("[data-forma]").forEach(function (s) { s.hidden = s.getAttribute("data-forma") !== forma; });
+		document.querySelectorAll(".dn-tabla [data-col]").forEach(function (c) { c.classList.toggle("sel", c.getAttribute("data-col") === forma); });
+	}
+	function guionCarga() {
+		return "zap; load " + FICHERO[forma] + "; " + ajustes + guionVista() + guionOrientacion().replace("moveto 0.6", "moveto 0") + (marcado("dnRot") ? "spin on; " : "");
+	}
+	function cambiarForma(f) { forma = f; Jmol.script(jmolApplet0, "spin off; " + guionCarga()); marcar(); }
+	function cambiarVista(v) { vista = v; Jmol.script(jmolApplet0, guionVista()); marcar(); }
+	function orientar(eje) {
+		desdeEje = eje; var r = document.getElementById("dnRot"); if (r) r.checked = false;
+		Jmol.script(jmolApplet0, "spin off; " + guionOrientacion()); marcar();
+	}
+	// Altura de la barra superior fija, para que el visor no quede debajo al desplazar la página
+	function colocar() {
+		var barra = document.querySelector("header, .marco-barra, nav");
+		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
+		document.documentElement.style.setProperty("--dn-arriba", Math.max(0, h) + "px");
+	}
+	window.addEventListener("load", colocar);
+	window.addEventListener("resize", colocar);
+</script>
+</head>
 <body>
-<font face="Tahoma">
-<TABLE border="0" cellspacing="5">
-<TR>
-	<TD>
-	<CENTER>
-	<h1 class="titulo-pagina"><FONT SIZE="+2" COLOR="#6633CC"><B>Estructura del DNA</B></FONT></h1>
-	<BR>
-	<form>
-	<script>
-		  jmolInitialize("./jsmol/js");
-		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(500, "load ./pdb/BDL002.gz; cpk on; moveto 0.0 { -142 749 647 152.85} 100.0 0.07 0.07 {14.450001 20.7785 9.656} 24.755383 {0.0 0.0 0.0} 40.113823 29.19447 0.0; background aliceblue");
-		  jmolBr();
-	</script>
-	</form></CENTER>
-	</TD>
-	<TD valign=top>
-		<script>
-	      jmolMenu([
-	        ["load ./pdb/BDL002.gz; cpk on; moveto 0.0 { -142 749 647 152.85}   100.0 0.07 0.07 {14.450001 20.7785 9.656} 24.755383 {0.0 0.0 0.0} 40.113823 29.19447 0.0", "Forma B (Watson-Crick)", "selected"],
-			["load ./pdb/140D.gz; cpk on", "Forma A"],
-			["load ./pdb/2ZNA.gz; select * and not hydrogen; cpk on; moveto 0.0 { -73 -719 -691 171.64} 100.0 0.07 0.07 {0.0 0.0 18.575} 26.1035 {0.0 0.0 0.0} 0.17162022 37.790977 0.0", "Forma Z"]
-		 ]);
-		</script>
-		<P>
-		<script>
-			jmolButton("cartoon off; select *; spacefill off; wireframe off; select * and not hydrogen; color cpk; wireframe 0.2", "Modelo de Varillas");
-		</script> 
-		<P>
-		<script>
-			jmolButton("select *; cartoon off; select * and not hydrogen; color cpk; spacefill 100%; isosurface off", "Esferas de Van der Walls");
-		</script> 
-		<P>
-		<script>
-			jmolButton("cartoon off; select backbone and not hydrogen; spacefill 100%; color green; select bases and not hydrogen;; spacefill 100%; color red", "Esqueleto en verde \r Bases en rojo");
-		</script> 
-		<p>
-		<script>
-			jmolButton("select *; spacefill off; wireframe off; cartoon on; color cpk", "Esquema");
-		</script> 
-		<p>
-		<script>
-			jmolCheckbox("spin on", "spin off", "Rotaci&oacute;n")
-		</script>
-		<P>
-		</TD>
-</TR>
-</Table>
-<BR>
-<b><i>Comparaci&oacute;n entre las geometrias de las tres formas de DNA:</b></i>
-<P>
-<table border="1" cellspacing="2">
-<tr>
-	<th></th>
-	<th>Forma A</th>
-	<th bgcolor="#FFF8DC">Forma B</th>
-	<th>Forma Z</th>
-</tr>
-<tr>
-	<td><b><i>Sentido de giro</i></b></td>
-	<td align="center">dextrorsa</td>
-	<td align="center" bgcolor="#FFF8DC">dextrorsa</td>
-	<td align="center">sinistrorsa</td>
-</tr>
-<tr>
-	<td><b><i>Unidad de repetici&oacute;n</i></b></td>
-	<td align="right">1 pb</td>
-	<td align="right" bgcolor="#FFF8DC">1 pb</td>
-	<td align="right">2 pb</td>
-</tr>
-<tr>
-	<td><b><i>Rotaci&oacute;n/pb</i></b></td>
-	<td align="right">32.7&deg;</td>
-	<td align="right" bgcolor="#FFF8DC">35.9&deg;</td>
-	<td align="right">60&deg;</td>
-</tr>
-<tr>
-	<td><b><i>pb/vuelta</i></b></td>
-	<td align="right">11</td>
-	<td align="right" bgcolor="#FFF8DC">10.5</td>
-	<td align="right">12</td>
-</tr>
-<tr>
-	<td><b><i>Inclinaci&oacute;n entre los pb y el eje</i></b></td>
-	<td align="right">+19&deg;</td>
-	<td align="right" bgcolor="#FFF8DC">-1.2&deg;</td>
-	<td align="right">-9&deg;</td>
-</tr>
-<tr>
-	<td><b><i>Avance/pb en el eje</i></b></td>
-	<td align="right">2.3 &Aring;</td>
-	<td align="right" bgcolor="#FFF8DC">3.32 &Aring;</td>
-	<td align="right">3.8 &Aring;</td>
-</tr>
-<tr>
-	<td><b><i>Avance/vuelta de la h&eacute;lice</i></b></td>
-	<td align="right">28.2 &Aring;</td>
-	<td align="right" bgcolor="#FFF8DC">33.2 &Aring;</td>
-	<td align="right">45.6 &Aring;</td>
-</tr>
-<tr>
-	<td><b><i>Giro de la h&eacute;lice</i></b></td>
-	<td align="right">+18&deg;</td>
-	<td align="right" bgcolor="#FFF8DC">+16&deg;</td>
-	<td align="right">0&deg;</td>
-</tr>
-<tr>
-	<td><b><i>&Aacute;ngulo del enlace glucos&iacute;dico</i></b></td>
-	<td align="center">anti</td>
-	<td align="center" bgcolor="#FFF8DC">anti</td>
-	<td align="center">C: anti<br/>G: syn</td>
-</tr>
-<tr>
-	<td><b><i>Anillo de la ribosa</i></b><Br>
-	<img src="images/Endo-Ribosa.png" alt="" title="" border="0" height="120">
-	</td>
-	<td align="center">C3'-endo</td>
-	<td align="center" bgcolor="#FFF8DC">C2'-endo</td>
-	<td align="center">C: C2'-endo<br/>G: C3'-endo</td>
-</tr>
-<tr>
-	<td><b><i>Di&aacute;metro</i></b></td>
-	<td align="right">23 &Aring;</td>
-	<td align="right" bgcolor="#FFF8DC">20 &Aring;</td>
-	<td align="right">18 &Aring;</td>
-</tr>
-</table>
-<p class="descripcion-pagina">Esta página permite comparar en 3D las tres formas de la doble hélice del DNA. La forma B es la más frecuente en la célula; la forma A es más ancha y compacta, y la forma Z es una hélice sinistrorsa. La tabla resume sus diferencias geométricas.</p>
-</BODY>
-</HTML>
+<h1 class="dn-titulo">Estructura del DNA: las formas B, A y Z</h1>
+<p class="dn-lead">Las dos cadenas del DNA forman una doble hélice, pero su geometría depende de la secuencia y del entorno. Elige en el desplegable la forma B, la más frecuente en la célula; la forma A, más ancha y compacta; o la forma Z, una hélice sinistrorsa. Los tres modelos tienen 12 pares de bases, incluyen los hidrógenos y se muestran a la misma escala, con el eje de la hélice en vertical.</p>
+
+<div class="dn-fila">
+  <div class="dn-columna-visor">
+    <label class="dn-etiqueta" for="dnForma">Forma</label>
+    <select id="dnForma" class="dn-menu" onchange="cambiarForma(this.value)">
+      <option value="B" selected>Forma B (Watson y Crick)</option>
+      <option value="A">Forma A</option>
+      <option value="Z">Forma Z</option>
+    </select>
+    <div class="dn-visor">
+    <script>
+      jmolInitialize("./jsmol/js");
+      jmolSetParameter("UseCommandThread", "true");
+      jmolApplet(["100%","100%"], "load " + FICHERO.B + "; " + ajustes + "select *; spacefill 100%; color cpk; select none; moveto 0 {1 0 0} 0 100 0 0 {0 0 0} 27; ");
+    </script>
+    </div>
+    <div class="dn-controles">
+      <input type="button" id="dnV_esferas" class="activo" value="Esferas de van der Waals" onclick="cambiarVista('esferas')">
+      <input type="button" id="dnV_varillas" value="Varillas" onclick="cambiarVista('varillas')">
+      <input type="button" id="dnV_esqueleto" value="Esqueleto y bases" onclick="cambiarVista('esqueleto')">
+      <input type="button" id="dnV_esquema" value="Esquema" onclick="cambiarVista('esquema')">
+    </div>
+    <div class="dn-controles">
+      <input type="button" id="dnO_lado" class="activo" value="Vista lateral" onclick="orientar(false)">
+      <input type="button" id="dnO_eje" value="Vista desde el eje" onclick="orientar(true)">
+      <label><input type="checkbox" id="dnH" checked onclick="Jmol.script(jmolApplet0, guionVista())"> Hidrógenos</label>
+      <label><input type="checkbox" id="dnHB" onclick="Jmol.script(jmolApplet0, guionVista())"> Puentes de H</label>
+      <label><input type="checkbox" id="dnRot" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+    </div>
+    <div class="dn-leyenda" id="dnLeyenda" hidden>
+      <span><i style="background:rgb(40,165,70)"></i>esqueleto de azúcar-fosfato</span>
+      <span><i style="background:rgb(212,42,42)"></i>bases</span>
+    </div>
+  </div>
+
+  <div class="dn-texto">
+    <section data-forma="B">
+    <h2>Forma B: la doble hélice de Watson y Crick</h2>
+    <p>Es la forma de la mayor parte del DNA en la célula. Las dos cadenas, antiparalelas, se enrollan en una hélice <b>dextrorsa</b> alrededor de un eje común. El <b class="k-esq">esqueleto de azúcar-fosfato</b> queda por fuera, en contacto con el agua, y los pares de <b class="k-bas">bases</b> se apilan en el interior, casi perpendiculares al eje, que pasa por su centro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/171737a0">Watson y Crick, 1953</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/171740a0">Franklin y Gosling, 1953</a>). Cada par avanza unos 3,4 Å a lo largo del eje y gira unos 36° respecto al anterior, de modo que hay unos 10 pares por vuelta; en disolución, la media es de unos 10,5 (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.76.1.200">Wang, 1979</a>).</p>
+    <p>Los dos enlaces glucosídicos de cada par no están en lados opuestos del eje, por lo que entre las dos cadenas quedan dos surcos desiguales: el <b>surco mayor</b>, ancho y profundo, y el <b>surco menor</b>, estrecho. En el surco mayor quedan expuestos los bordes de las bases, con sus grupos dadores y aceptores de puentes de hidrógeno: las proteínas que regulan la expresión génica leen la secuencia por ahí sin abrir la doble hélice. La desoxirribosa adopta la conformación C2′-endo.</p>
+    <p>El modelo es el dodecámero CGCGAATTCGCG, cuya estructura cristalina a 16 K (PDB 2BNA) resolvieron <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.79.13.4040">Drew, Samson y Dickerson (1982)</a>.</p>
+    <div class="dn-fijate"><strong>Fíjate en…</strong>
+      <ul>
+        <li>los dos surcos, mayor y menor, que se alternan a lo largo de la hélice en la vista lateral;</li>
+        <li>que, en la «Vista desde el eje», los pares de <b class="k-bas">bases</b> ocupan el centro de la hélice y no queda hueco;</li>
+        <li>con «Puentes de H», los tres puentes de hidrógeno de los pares G·C y los dos de los pares A·T.</li>
+      </ul>
+    </div>
+    </section>
+
+    <section data-forma="A" hidden>
+    <h2>Forma A: una hélice más ancha y compacta</h2>
+    <p>La forma A es también <b>dextrorsa</b>, pero más ancha y más corta: tiene unos 11 pares por vuelta y cada par avanza menos a lo largo del eje. Los pares de <b class="k-bas">bases</b> están inclinados unos 20° y desplazados del eje, de modo que, vista a lo largo de él, la hélice tiene un <b>hueco central</b>. El <b>surco mayor</b> es estrecho y profundo, y el <b>surco menor</b>, ancho y poco profundo. La desoxirribosa adopta la conformación C3′-endo, que acerca entre sí los fosfatos consecutivos de cada cadena.</p>
+    <p>El DNA adopta la forma A cuando pierde agua: Franklin y Gosling la observaron en fibras con poca humedad, frente a la forma B de las fibras más hidratadas (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/171740a0">Franklin y Gosling, 1953</a>). Es además la geometría de las dobles hélices de RNA y de los híbridos DNA-RNA, porque el 2′-OH de la ribosa dificulta la conformación C2′-endo de la forma B.</p>
+    <p>El modelo es el dodecámero CCCCCGCGGGGG, que en el cristal forma una vuelta completa de DNA A (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(91)80077-8">Verdaguer et al., 1991</a>; PDB 2D47).</p>
+    <div class="dn-fijate"><strong>Fíjate en…</strong>
+      <ul>
+        <li>el hueco central en la «Vista desde el eje»;</li>
+        <li>que, con los mismos 12 pares de bases, la hélice A es más corta y más ancha que la B (compáralas en la vista lateral);</li>
+        <li>la inclinación de los pares de <b class="k-bas">bases</b> respecto al eje, en «Esqueleto y bases».</li>
+      </ul>
+    </div>
+    </section>
+
+    <section data-forma="Z" hidden>
+    <h2>Forma Z: una hélice sinistrorsa</h2>
+    <p>Al resolver la estructura cristalina del hexámero d(CGCGCG), <a target="_blank" rel="noopener" href="https://doi.org/10.1038/282680a0">Wang et al. (1979)</a> encontraron una doble hélice <b>sinistrorsa</b>. Su <b class="k-esq">esqueleto</b> sigue una línea en zigzag, de ahí el nombre, porque la unidad que se repite es un dinucleótido: en las secuencias que alternan purinas y pirimidinas, como (CG)<sub>n</sub>, la guanina gira hasta la conformación <i>syn</i> y su azúcar pasa a C3′-endo, mientras que la citosina conserva la conformación <i>anti</i> y C2′-endo. La hélice es más delgada y alargada, con 12 pares por vuelta; el <b>surco menor</b> es estrecho y profundo, y el surco mayor apenas existe: en su lugar la superficie es convexa (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7071593">Dickerson et al., 1982</a>).</p>
+    <p>En el laboratorio, la forma Z aparece con concentraciones altas de sales; en la célula, la favorecen el superenrollamiento negativo y la metilación de las citosinas, y la reconocen proteínas con un dominio Zα, como la enzima editora de RNA ADAR1 (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nrg1115">Rich y Zhang, 2003</a>).</p>
+    <p>El modelo (2ZNA) es un dodecámero (CG)<sub>6</sub> con coordenadas idealizadas de la conformación Z-I, construido a partir de la estructura cristalina de d(CGCGCG) a 0,9 Å de resolución (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/282680a0">Wang et al., 1979</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7444458">Wang et al., 1981</a>).</p>
+    <div class="dn-fijate"><strong>Fíjate en…</strong>
+      <ul>
+        <li>que la hélice gira hacia la izquierda y el <b class="k-esq">esqueleto</b> dibuja un zigzag (mejor en «Esqueleto y bases»);</li>
+        <li>que es la más delgada de las tres en la «Vista desde el eje»;</li>
+        <li>en «Varillas», que las guaninas (<i>syn</i>) y las citosinas (<i>anti</i>) se orientan de forma distinta respecto a su azúcar.</li>
+      </ul>
+    </div>
+    </section>
+  </div>
+</div>
+
+<section class="dn-tabla-sec">
+  <h2>Comparación de la geometría de las tres formas</h2>
+  <div class="dn-tabla-env">
+  <table class="dn-tabla">
+    <thead>
+      <tr><th></th><th data-col="A">Forma A</th><th data-col="B" class="sel">Forma B</th><th data-col="Z">Forma Z</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>Sentido de giro</th><td data-col="A">dextrorsa</td><td data-col="B" class="sel">dextrorsa</td><td data-col="Z">sinistrorsa</td></tr>
+      <tr><th>Unidad de repetición</th><td data-col="A" class="num">1 pb</td><td data-col="B" class="sel num">1 pb</td><td data-col="Z" class="num">2 pb</td></tr>
+      <tr><th>Rotación por pb</th><td data-col="A" class="num">33,6°</td><td data-col="B" class="sel num">35,9°</td><td data-col="Z" class="num">−60° / 2 pb</td></tr>
+      <tr><th>Pares de bases por vuelta</th><td data-col="A" class="num">10,7</td><td data-col="B" class="sel num">10,0</td><td data-col="Z" class="num">12</td></tr>
+      <tr><th>Inclinación de los pb respecto al eje<sup>a</sup></th><td data-col="A" class="num">+19°</td><td data-col="B" class="sel num">−1,2°</td><td data-col="Z" class="num">−9°</td></tr>
+      <tr><th>Avance por pb a lo largo del eje</th><td data-col="A" class="num">2,3 Å</td><td data-col="B" class="sel num">3,32 Å</td><td data-col="Z" class="num">3,8 Å</td></tr>
+      <tr><th>Avance por vuelta (paso de la hélice)</th><td data-col="A" class="num">24,6 Å</td><td data-col="B" class="sel num">33,2 Å</td><td data-col="Z" class="num">45,6 Å</td></tr>
+      <tr><th>Giro de hélice de los pares <small>(<i>propeller twist</i>)</small></th><td data-col="A" class="num">+18°</td><td data-col="B" class="sel num">+16°</td><td data-col="Z" class="num">≈0°</td></tr>
+      <tr><th>Enlace glucosídico</th><td data-col="A"><i>anti</i></td><td data-col="B" class="sel"><i>anti</i></td><td data-col="Z">C: <i>anti</i><br>G: <i>syn</i></td></tr>
+      <tr><th>Conformación del anillo de la desoxirribosa<img class="dn-ribosa" src="images/Endo-Ribosa.png" alt="Conformaciones C2′-endo y C3′-endo del anillo de la desoxirribosa: el C2′ o el C3′ sale del plano del anillo hacia el mismo lado que el C5′." width="672" height="288" loading="lazy"></th><td data-col="A">C3′-endo</td><td data-col="B" class="sel">C2′-endo<sup>b</sup></td><td data-col="Z">C: C2′-endo<br>G: C3′-endo<sup>c</sup></td></tr>
+      <tr><th>Diámetro de empaquetamiento de la hélice<sup>d</sup></th><td data-col="A" class="num">25,5 Å</td><td data-col="B" class="sel num">23,7 Å</td><td data-col="Z" class="num">18,4 Å</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dn-pie">pb: pares de bases. Valores medidos en cristales de oligonucleótidos, según la tabla 1 de <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7071593">Dickerson et al. (1982)</a>; en cada molécula varían con la secuencia y el entorno (en la forma B, la rotación por pb es de 35,9 ± 4,2° y el avance, de 3,32 ± 0,19 Å). La columna resaltada es la de la forma que se ve en el visor.<br><sup>a</sup> Inclinación de la normal al plano de las bases. <sup>b</sup> Dickerson et al. (1982) describen en la forma B un intervalo de C2′-endo a O4′-endo (O1′-endo en su nomenclatura). <sup>c</sup> Conformación Z-I, la del modelo del visor (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7444458">Wang et al., 1981</a>); para la G, Dickerson et al. (1982) dan un intervalo de C2′-exo a C1′-exo. <sup>d</sup> <i>Helix-packing diameter</i>, <a target="_blank" rel="noopener" href="https://doi.org/10.1101/sqb.1983.047.01.004">Dickerson et al. (1983)</a>.</p>
+</section>
+
+<section class="dn-ref-sec">
+  <h2>Referencias</h2>
+  <ul class="dn-ref">
+    <li>Dickerson RE, Drew HR, Conner BN, Wing RM, Fratini AV, Kopka ML. (1982). The anatomy of A-, B-, and Z-DNA. <i>Science</i> 216: 475–485. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7071593">https://doi.org/10.1126/science.7071593</a></li>
+    <li>Dickerson RE, Drew HR, Conner BN, Kopka ML, Pjura PE. (1983). Helix geometry and hydration in A-DNA, B-DNA, and Z-DNA. <i>Cold Spring Harb Symp Quant Biol</i> 47: 13–24. <a target="_blank" rel="noopener" href="https://doi.org/10.1101/sqb.1983.047.01.004">https://doi.org/10.1101/sqb.1983.047.01.004</a></li>
+    <li>Drew HR, Samson S, Dickerson RE. (1982). Structure of a B-DNA dodecamer at 16 K. <i>Proc Natl Acad Sci USA</i> 79: 4040–4044. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.79.13.4040">https://doi.org/10.1073/pnas.79.13.4040</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2BNA">2BNA</a>.</li>
+    <li>Franklin RE, Gosling RG. (1953). Molecular configuration in sodium thymonucleate. <i>Nature</i> 171: 740–741. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/171740a0">https://doi.org/10.1038/171740a0</a></li>
+    <li>Rich A, Zhang S. (2003). Z-DNA: the long road to biological function. <i>Nat Rev Genet</i> 4: 566–572. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nrg1115">https://doi.org/10.1038/nrg1115</a></li>
+    <li>Verdaguer N, Aymamí J, Fernández-Forner D, Fita I, Coll M, Huynh-Dinh T, Igolen J, Subirana JA. (1991). Molecular structure of a complete turn of A-DNA. <i>J Mol Biol</i> 221: 623–635. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(91)80077-8">https://doi.org/10.1016/0022-2836(91)80077-8</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2D47">2D47</a>.</li>
+    <li>Wang AHJ, Quigley GJ, Kolpak FJ, Crawford JL, van Boom JH, van der Marel G, Rich A. (1979). Molecular structure of a left-handed double helical DNA fragment at atomic resolution. <i>Nature</i> 282: 680–686. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/282680a0">https://doi.org/10.1038/282680a0</a></li>
+    <li>Wang AHJ, Quigley GJ, Kolpak FJ, van der Marel G, van Boom JH, Rich A. (1981). Left-handed double helical DNA: variations in the backbone conformation. <i>Science</i> 211: 171–176. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7444458">https://doi.org/10.1126/science.7444458</a>. Coordenadas: modelo 2ZNA.</li>
+    <li>Wang JC. (1979). Helical repeat of DNA in solution. <i>Proc Natl Acad Sci USA</i> 76: 200–203. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.76.1.200">https://doi.org/10.1073/pnas.76.1.200</a></li>
+    <li>Watson JD, Crick FHC. (1953). Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. <i>Nature</i> 171: 737–738. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/171737a0">https://doi.org/10.1038/171737a0</a></li>
+  </ul>
+</section>
+
+<p class="descripcion-pagina">Esta página permite comparar en 3D las tres formas de la doble hélice del DNA, con sus hidrógenos. La forma B es la más frecuente en la célula; la forma A es más ancha y compacta, y la forma Z es una hélice sinistrorsa. La tabla resume sus diferencias geométricas.</p>
+</body>
+</html>

@@ -1,74 +1,489 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<HTML lang="es">
-<HEAD>
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
 <script src="js/marco.js?v=20261201b"></script>
-
 <title>Estructura del tRNA de fenilalanina en 3D | Atlas de estructuras</title>
-<meta name="description" content="Modelo 3D del tRNA de fenilalanina de levadura (PDB 4TNA): forma de L, brazos, anticodón GAA y extremo aceptor.">
+<meta name="description" content="Modelo 3D con hidrógenos del tRNA de fenilalanina de levadura (PDB 4TNA) junto a su hoja de trébol: brazos aceptor, D, del anticodón, variable y T, forma de L y nucleótidos modificados.">
 <link rel="canonical" href="https://biomodels.es/tRNA.htm">
 <meta property="og:title" content="Estructura del tRNA de fenilalanina en 3D">
-<meta property="og:description" content="Modelo 3D del tRNA de fenilalanina de levadura (PDB 4TNA): forma de L, brazos, anticodón GAA y extremo aceptor.">
+<meta property="og:description" content="El tRNA de fenilalanina de levadura en 3D y en hoja de trébol: brazos, forma de L, anticodón GAA y bases modificadas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/tRNA.htm">
 <meta property="og:locale" content="es_ES">
-<META NAME="Generator" CONTENT="EditPlus 1.2">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</HEAD>
+<style>
+.dn-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.dn-lead { max-width:1180px; margin:0 0 16px; line-height:1.55; }
+.dn-fila { display:grid; grid-template-columns:minmax(300px, 520px) minmax(0, 1fr); gap:26px; max-width:1200px; align-items:start; }
+.dn-columna-visor { min-width:0; position:sticky; top:calc(var(--dn-arriba, 0px) + 6px); z-index:5; }
+.dn-visor { width:100%; aspect-ratio:4 / 3; border-radius:8px; overflow:hidden; background:aliceblue; box-sizing:border-box; border:1px solid #dbe2e9; }
+.dn-visor [id$="_appletinfotablediv"] { border:0 !important; border-radius:0 !important; }
+.dn-controles { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.dn-controles input[type="button"], .dn-controles button { margin:0 !important; }
+.dn-controles .activo { background:#f6c48d !important; border-color:#e08a2c !important; }
+.dn-controles label { white-space:nowrap; margin:0 6px 0 2px; }
+.tr-grupo { font-size:.86em; font-weight:700; color:var(--muted); margin:10px 0 0; text-transform:uppercase; letter-spacing:.03em; }
+.tr-b { display:inline-flex; align-items:center; gap:6px; }
+.tr-b i { display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid var(--c); background:var(--f); flex:none; }
+.tr-b sup, .tr-b sub { line-height:0; }
+.dn-texto { min-width:0; }
+.dn-texto h2 { font-size:1.2rem; margin:0 0 6px; color:var(--title); }
+.dn-texto h3 { font-size:1.05rem; margin:14px 0 6px; color:var(--title); }
+.dn-texto p { margin:0 0 10px; line-height:1.55; }
+.tr-esquema { background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:10px; padding:8px 8px 4px; max-width:470px; margin:0 0 8px; box-sizing:border-box; }
+.tr-credito { font-size:.82em; color:var(--muted); margin:0 0 12px; max-width:470px; line-height:1.4; }
+.tr-info { background:#eef5fb; border:1px solid #c9dcec; border-radius:8px; padding:10px 14px; margin:0 0 14px; max-width:560px; }
+.tr-info h3 { margin:0 0 6px; }
+.tr-info p:last-child { margin-bottom:0; }
+[data-info][hidden] { display:none !important; }
+.dn-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.dn-fijate ul { margin:6px 0 0; padding-left:20px; }
+.dn-fijate li { margin:4px 0; line-height:1.5; }
+.dn-ref-sec { max-width:1200px; margin:22px 0 0; }
+.dn-ref-sec h2 { font-size:1.2rem; margin:0 0 6px; color:var(--title); }
+.dn-ref { font-size:.88em; color:var(--muted); line-height:1.45; padding-left:1.2em; max-width:1000px; }
+.dn-ref li { margin-bottom:4px; overflow-wrap:anywhere; }
+.tr-tabla { border-collapse:collapse; margin:6px 0 12px; font-size:.95em; }
+.tr-tabla th, .tr-tabla td { padding:4px 10px; border-bottom:1px solid var(--line, #dbe2e9); text-align:left; vertical-align:top; }
+.tr-tabla thead th { border-bottom:2px solid #c4d3df; }
+/* Hoja de trébol */
+#trebol { width:100%; height:auto; display:block; font-family:var(--font, sans-serif); }
+#trebol .tb-esq { fill:none; stroke:#b7c1cb; stroke-width:2; }
+#trebol .tb-par { stroke:#6b7782; stroke-width:2.4; }
+#trebol .tb-gu { stroke-dasharray:3 3; }
+#trebol .tb-nt { cursor:pointer; transition:opacity .2s ease; }
+#trebol .tb-nt circle { stroke-width:2; fill:#fff; }
+#trebol .tb-nt text { font-size:12px; font-weight:700; text-anchor:middle; fill:#1d2a36; pointer-events:none; }
+#trebol .tb-num { font-size:10px; fill:#7a8691; text-anchor:middle; }
+#trebol .tb-ext { font-size:14px; font-weight:700; fill:#1d2a36; text-anchor:middle; }
+#trebol .tb-rot { font-size:12px; font-style:italic; fill:#2a8a3a; text-anchor:middle; }
+#trebol [data-brazo="aceptor"] circle { stroke:#e8492c; fill:#fde3de; }
+#trebol [data-brazo="D"] circle { stroke:#2f7fd0; fill:#dde9f8; }
+#trebol [data-brazo="anticodon"] circle { stroke:#2ca02c; fill:#ddf2e0; }
+#trebol [data-brazo="variable"] circle { stroke:#9467bd; fill:#eee2f8; }
+#trebol [data-brazo="T"] circle { stroke:#f0a020; fill:#fdefd3; }
+#trebol [data-brazo="union"] circle { stroke:#8a97a3; fill:#eef1f4; }
+#trebol [data-mod] text { fill:#b01e6a; }
+#trebol .tb-nt.apagado { opacity:.22; }
+#trebol .tb-nt.marcado circle { stroke:#b01e6a; stroke-width:3.5; fill:#ffe1f0; }
+#trebol.atenuar .tb-par, #trebol.atenuar .tb-esq { opacity:.45; }
+.tr-mod { color:#b01e6a; font-weight:700; }
+@media (min-width:861px) {
+  .dn-visor { width:min(100%, max(320px, calc((100vh - 330px) * 4 / 3))); }
+}
+@media (max-width:860px) {
+  .dn-fila { grid-template-columns:minmax(0, 1fr); gap:10px; }
+  .dn-columna-visor { display:contents; }
+  .tr-pegado { position:sticky; top:var(--dn-arriba, 0px); z-index:5; width:100%; background:var(--surface, #f5f7f9); padding:6px 0 4px; border-bottom:1px solid var(--line, #dbe2e9); }
+  .dn-visor { width:min(94%, 44vh); margin:0 auto; }
+  .tr-pegado .dn-controles { justify-content:center; margin:6px 0 2px; gap:5px; }
+  .tr-botones .dn-controles { gap:5px; }
+  .dn-controles input[type="button"], .dn-controles button { padding-left:10px; padding-right:10px; }
+  .tr-esquema, .tr-credito, .tr-info { margin-left:auto; margin-right:auto; }
+}
+@media (max-width:640px) { .dn-titulo { font-size:1.3rem; } .tr-tabla th, .tr-tabla td { padding:4px 6px; } }
+</style>
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script>
+	// tRNA-Phe de levadura (PDB 4TNA) con hidrógenos añadidos; los mismos colores en el visor y en la hoja de trébol.
+	var BRAZOS = {
+		aceptor:   { r: "1-7,66-76", c: "[xe8492c]", et: [[1, "P", "5′", 0, 14], [75, "C4", "CCA", 0, -16], [76, "O3'", "3′", 14, 6]] },
+		D:         { r: "10-25", c: "[x2f7fd0]", et: [[16, "C4", "D16"], [17, "C4", "D17"]] },
+		anticodon: { r: "27-43", c: "[x2ca02c]", et: [[35, "C4", "anticodón Gm34-A35-A36", 40, -6]] },
+		variable:  { r: "44-48", c: "[x9467bd]", et: [[44, "C4", "A44"], [48, "C4", "C48"]] },
+		T:         { r: "49-65", c: "[xf0a020]", et: [[55, "C4", "T54-Ψ55-C56", 0, -18]] },
+		union:     { r: "8,9,26", c: "[x8a97a3]", et: [[8, "C4", "U8"], [9, "C4", "A9"], [26, "C4", "m²₂G26"]] }
+	};
+	var MODS = {
+		D:   { 16: "D16", 17: "D17" },
+		Psi: { 39: "Ψ39", 55: "Ψ55" },
+		T:   { 54: "T54" },
+		desv: { 54: [26, 6], 55: [-30, 6], 39: [-4, -10], 40: [-32, 4], 32: [-30, 0], 37: [26, 0] },
+		m7G: { 46: "m⁷G46" },
+		m1A: { 58: "m¹A58" },
+		m2G: { 10: "m²G10", 26: "m²₂G26" },
+		m5C: { 40: "m⁵C40", 49: "m⁵C49" },
+		Nm:  { 32: "Cm32", 34: "Gm34" },
+		yW:  { 37: "yW37" }
+	};
+	MODS.todas = {};
+	Object.keys(MODS).forEach(function (k) { if (k !== "todas" && k !== "desv") Object.assign(MODS.todas, MODS[k]); });
+	var PALIDO = "[xd5dadf]";
+	var vista = "esquema", sel = { tipo: "brazo", v: "todos" };
+	// Dobles enlaces de las bases (estructuras de Kekulé); el PDB no los indica. Se aplican solo a enlaces ya existentes.
+	var DOBLES = [
+		["[A]", [["C8", "N7"], ["C5", "C4"], ["N3", "C2"], ["N1", "C6"]]],
+		["[G],[2MG],[M2G],[OMG],[7MG]", [["C8", "N7"], ["C5", "C4"], ["N3", "C2"], ["C6", "O6"]]],
+		["[C],[5MC],[OMC]", [["C2", "O2"], ["N3", "C4"], ["C5", "C6"]]],
+		["[U],[5MU],[PSU]", [["C2", "O2"], ["C4", "O4"], ["C5", "C6"]]],
+		["[H2U]", [["C2", "O2"], ["C4", "O4"]]]
+	];
+	function guionDobles() {
+		var c = "set showMultipleBonds true; ";
+		DOBLES.forEach(function (g) {
+			g[1].forEach(function (e) { c += "connect 1.0 1.6 ((" + g[0] + ") and *." + e[0] + ") ((" + g[0] + ") and *." + e[1] + ") double modify; "; });
+		});
+		return c;
+	}
+	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 15; set spinZ 0; set spinFps 30; set bondmode OR; "
+		+ "set cartoonFancy true; set labelFront; ";
+	// Vista de frente a la L: brazo aceptor a la derecha, brazo del anticodón abajo
+	var inicio = "moveto 0.0 { -0.141 0.849 0.510 138.42} 95 0 0 {29.613 -7.467 27.784} 51.5; ";
+	function etiquetas(lista) {
+		var c = "", todos = [];
+		lista.forEach(function (e) { c += "select " + e[0] + " and *." + e[1] + "; label \"" + e[2] + "\"; set labelOffset " + (e[3] || 0) + " " + (e[4] || 0) + "; "; todos.push("(" + e[0] + " and *." + e[1] + ")"); });
+		return c + "select " + todos.join(" or ") + "; font label 15 sansserif bold; color labels [x1d2a36]; background labels [xffffff]; ";
+	}
+	function guion() {
+		var c = "select *; label off; halos off; cartoon off; spacefill off; wireframe off; color cartoons none; ";
+		if (vista === "esquema") c += "select not [MG]; cartoon on; ";
+		else if (vista === "esferas") c += "select *; spacefill 100%; ";
+		else c += "select *; wireframe 0.15; spacefill 0.28; select hydrogen; spacefill 0.14; ";
+		c += "select [MG]; spacefill " + (vista === "esferas" ? "100%" : "0.7") + "; color [x00b8c8]; ";
+		var etq = [];
+		if (sel.tipo === "brazo") {
+			Object.keys(BRAZOS).forEach(function (k) {
+				var b = BRAZOS[k], on = (sel.v === "todos" || sel.v === k);
+				c += "select (" + b.r + ") and not [MG]; color " + (on ? b.c : PALIDO) + "; ";
+			});
+			if (sel.v === "anticodon") c += "select 34-36; color [x0f5c1a]; ";
+			if (sel.v !== "todos") etq = BRAZOS[sel.v].et;
+		} else {
+			var m = MODS[sel.v], res = Object.keys(m).join(",");
+			c += "select not [MG]; color " + PALIDO + "; select (" + res + "); color cpk; color cartoon [xb01e6a]; ";
+			if (vista === "esquema") c += "wireframe 0.18; spacefill 0.3; select (" + res + ") and hydrogen; spacefill 0.15; ";
+			Object.keys(m).forEach(function (n) { var d = (sel.v === "todas" && MODS.desv[n]) || [0, 0]; etq.push([n, "C4", m[n], d[0], d[1]]); });
+		}
+		if (etq.length) c += etiquetas(etq);
+		return c + "select none; ";
+	}
+	function marcar() {
+		document.querySelectorAll("[data-vista]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-vista") === vista); });
+		document.querySelectorAll("[data-sel]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-sel") === sel.tipo + ":" + sel.v); });
+		document.querySelectorAll("[data-info]").forEach(function (s) { s.hidden = s.getAttribute("data-info") !== sel.tipo + ":" + sel.v; });
+		var svg = document.getElementById("trebol"), mods = sel.tipo === "mod" ? MODS[sel.v] : null;
+		if (!svg) return;
+		svg.classList.toggle("atenuar", !(sel.tipo === "brazo" && sel.v === "todos"));
+		svg.querySelectorAll(".tb-nt").forEach(function (g) {
+			var n = g.getAttribute("data-n"), br = g.getAttribute("data-brazo");
+			var on = mods ? !!mods[n] : (sel.v === "todos" || sel.v === br);
+			g.classList.toggle("apagado", !on);
+			g.classList.toggle("marcado", !!(mods && mods[n]));
+		});
+	}
+	function cambiarVista(v) { vista = v; Jmol.script(jmolApplet0, guion()); marcar(); }
+	function elegir(tipo, v) { sel = { tipo: tipo, v: v }; Jmol.script(jmolApplet0, guion()); marcar(); }
+	function deFrente() { var r = document.getElementById("trRot"); if (r) r.checked = false; Jmol.script(jmolApplet0, "spin off; " + inicio.replace("moveto 0.0", "moveto 0.8")); }
+	function pulsarTrebol(ev) {
+		var g = ev.target.closest ? ev.target.closest(".tb-nt") : null;
+		if (!g) return;
+		var n = g.getAttribute("data-n"), br = g.getAttribute("data-brazo");
+		if (sel.tipo === "mod" && MODS.todas[n]) {
+			var tipo = Object.keys(MODS).filter(function (k) { return k !== "todas" && k !== "desv" && MODS[k][n]; })[0];
+			elegir("mod", tipo);
+		} else elegir("brazo", br === "union" ? "union" : br);
+	}
+	// Altura de la barra superior fija, para que el visor no quede debajo al desplazar la página
+	function colocar() {
+		var barra = document.querySelector("header, .marco-barra, nav");
+		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
+		document.documentElement.style.setProperty("--dn-arriba", Math.max(0, h) + "px");
+	}
+	window.addEventListener("load", function () {
+		colocar(); marcar();
+		var svg = document.getElementById("trebol");
+		if (svg) svg.addEventListener("click", pulsarTrebol);
+	});
+	window.addEventListener("resize", colocar);
+</script>
+</head>
 <body>
-<font face="Tahoma">
-<TABLE border="0" cellspacing="5">
-<TR>
-	<TD>
-	<CENTER>
-	<h1 class="titulo-pagina"><FONT SIZE="+2" COLOR="#6633CC"><B>Phe-tRNA</B></FONT></h1>
-	<BR>
-	<form>
-	<script>
-		  jmolInitialize("./jsmol/js");
-		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(560, "load ./pdb/4TNA.pdb.gz; select *; cartoon off; wireframe off; spacefill off; select * and not MG; color cpk; spacefill 100%; moveto 0.0 { -317 714 625 164.88} 107.84 0.0 0.0 {35.390503 5.095499 27.198502} 51.779823 {0.0 0.0 0.0} 39.6943 18.04541 0.0; cpk on; background aliceblue");
-		  jmolBr();
-	</script>
-	</form></CENTER>
-	</TD>
-	<TD valign=top>
-		<script>
-			jmolButton("cartoon off; label off; select *; spacefill off; wireframe off; select * and not MG; color cpk; wireframe 0.2", "Modelo de Varillas");
-		</script> 
-		<P>
-		<script>
-			jmolButton("select *; cartoon off; label off; select * and not MG; color cpk; spacefill 100%; isosurface off", "Esferas de Van der Walls");
-		</script> 
-		<P>
-		<script>
-			jmolButton("cartoon off; label off; select backbone and not MG; spacefill 100%; color green; select bases and not hydrogen;; spacefill 100%; color red", "Esqueleto en verde \r Bases en rojo");
-		</script> 
-		<p>
-		<script>
-			jmolButton("select *; label off; spacefill off; wireframe off; cartoon on; color cpk", "Esquema");
-		</script> 
-		<p>
-		<p>
-		<script>
-			jmolButton("select *; spacefill off; wireframe off; cartoon on; color cpk; select [OMG]34; wireframe 0.4; select [OMG]34:A.N1; font label 30 serif bold; label G; select [A]35; wireframe 0.4; select [A]35:A.C2; font label 30 serif bold; label A; select [A]36; wireframe 0.4; select [A]36:A.C2; font label 30 serif bold; label A;color cpk; select [G]1; color green; select [G]1:A.P #2;; font label 40 serif bold; label 5'; select [A]76; color blue; select [A]76:A.N9; font label 40 serif bold; label 3'", "Anticocon");
-		</script> 
-		<B>
-		<FONT COLOR="#008000">5'</FONT>-GAA-<FONT COLOR="#1E90FF">3'</FONT>
-		</B>
-		<p>
-		<script>
-			jmolCheckbox("spin on", "spin off", "Rotaci&oacute;n")
-		</script>
-		<P>
-		</TD>
-</TR>
-<p class="descripcion-pagina">Modelo tridimensional del tRNA de fenilalanina de levadura (PDB 4TNA). La molécula adopta una forma de L en la que el anticodón (GAA) queda en un extremo y el extremo aceptor 3', donde se une el aminoácido, en el otro.</p>
-</BODY>
-</HTML>
+<h1 class="dn-titulo">El tRNA de fenilalanina: de la hoja de trébol a la forma de L</h1>
+<p class="dn-lead">Los RNA de transferencia (tRNA) llevan los aminoácidos al ribosoma y leen el código genético mediante su anticodón. Tienen unos 76 nucleótidos y una cadena que se pliega sobre sí misma: en el plano, sus regiones apareadas dibujan una <b>hoja de trébol</b>; en el espacio, los brazos se apilan y forman una <b>L</b>. El tRNA de fenilalanina de levadura fue el primero cuya estructura tridimensional se resolvió. El visor muestra ese modelo con sus hidrógenos, coloreado con los mismos colores que el esquema; los botones de debajo identifican cada brazo y cada base modificada, y también puedes pulsar sobre cualquier nucleótido del trébol.</p>
+
+<div class="dn-fila">
+  <div class="dn-columna-visor">
+    <div class="tr-pegado">
+      <div class="dn-visor">
+      <script>
+        jmolInitialize("./jsmol/js");
+        jmolSetParameter("UseCommandThread", "true");
+        jmolApplet(["100%","100%"], "load ./pdb/tRNA_Phe.pdb.gz; " + ajustes + guionDobles() + guion() + inicio);
+      </script>
+      </div>
+      <div class="dn-controles">
+        <input type="button" data-vista="esquema" class="activo" value="Esquema" onclick="cambiarVista('esquema')">
+        <input type="button" data-vista="esferas" value="Esferas de van der Waals" onclick="cambiarVista('esferas')">
+        <input type="button" data-vista="varillas" value="Esferas y varillas" onclick="cambiarVista('varillas')">
+        <input type="button" value="Vista inicial" onclick="deFrente()">
+        <label><input type="checkbox" id="trRot" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
+      </div>
+    </div>
+    <div class="tr-botones">
+      <p class="tr-grupo">Brazos del trébol</p>
+      <div class="dn-controles">
+        <button class="tr-b activo" data-sel="brazo:todos" onclick="elegir('brazo','todos')">Todos</button>
+        <button class="tr-b" data-sel="brazo:aceptor" onclick="elegir('brazo','aceptor')" style="--c:#e8492c;--f:#fde3de"><i></i>Brazo aceptor</button>
+        <button class="tr-b" data-sel="brazo:D" onclick="elegir('brazo','D')" style="--c:#2f7fd0;--f:#dde9f8"><i></i>Brazo D</button>
+        <button class="tr-b" data-sel="brazo:anticodon" onclick="elegir('brazo','anticodon')" style="--c:#2ca02c;--f:#ddf2e0"><i></i>Brazo del anticodón</button>
+        <button class="tr-b" data-sel="brazo:variable" onclick="elegir('brazo','variable')" style="--c:#9467bd;--f:#eee2f8"><i></i>Lazo variable</button>
+        <button class="tr-b" data-sel="brazo:T" onclick="elegir('brazo','T')" style="--c:#f0a020;--f:#fdefd3"><i></i>Brazo T</button>
+        <button class="tr-b" data-sel="brazo:union" onclick="elegir('brazo','union')" style="--c:#8a97a3;--f:#eef1f4"><i></i>Uniones</button>
+      </div>
+      <p class="tr-grupo">Bases modificadas (no canónicas)</p>
+      <div class="dn-controles">
+        <button data-sel="mod:todas" onclick="elegir('mod','todas')">Todas</button>
+        <button data-sel="mod:D" onclick="elegir('mod','D')">D</button>
+        <button data-sel="mod:Psi" onclick="elegir('mod','Psi')">Ψ</button>
+        <button data-sel="mod:T" onclick="elegir('mod','T')">T</button>
+        <button data-sel="mod:m7G" onclick="elegir('mod','m7G')">m<sup>7</sup>G</button>
+        <button data-sel="mod:m1A" onclick="elegir('mod','m1A')">m<sup>1</sup>A</button>
+        <button data-sel="mod:m2G" onclick="elegir('mod','m2G')">m<sup>2</sup>G y m<sup>2</sup><sub>2</sub>G</button>
+        <button data-sel="mod:m5C" onclick="elegir('mod','m5C')">m<sup>5</sup>C</button>
+        <button data-sel="mod:Nm" onclick="elegir('mod','Nm')">Cm y Gm</button>
+        <button data-sel="mod:yW" onclick="elegir('mod','yW')">yW</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dn-texto">
+    <div class="tr-esquema">
+<svg id="trebol" xmlns="http://www.w3.org/2000/svg" viewBox="37 -60 468 606" role="img" aria-labelledby="trebolTit">
+<title id="trebolTit">Estructura secundaria en hoja de trébol del tRNA de fenilalanina de levadura</title>
+<polyline class="tb-esq" points="250.0,70.0 250.0,94.0 250.0,118.0 250.0,142.0 250.0,166.0 250.0,190.0 250.0,214.0 244.0,236.8 228.4,252.4 211.6,266.8 187.6,266.8 163.6,266.8 139.6,266.8 125.6,247.8 103.2,240.5 80.7,247.9 66.9,267.0 66.9,290.6 80.7,309.7 103.2,317.1 125.6,309.8 139.6,290.8 163.6,290.8 187.6,290.8 211.6,290.8 232.0,316.0 250.0,338.8 250.0,362.8 250.0,386.8 250.0,410.8 250.0,434.8 232.1,450.0 228.1,473.2 239.9,493.5 262.0,501.6 284.1,493.5 295.9,473.2 291.9,450.0 274.0,434.8 274.0,410.8 274.0,386.8 274.0,362.8 274.0,338.8 300.0,354.8 324.0,362.8 344.0,348.8 334.0,326.8 311.0,318.8 312.4,290.8 336.4,290.8 360.4,290.8 384.4,290.8 408.4,290.8 423.6,308.7 446.8,312.7 467.1,300.9 475.2,278.8 467.1,256.7 446.8,244.9 423.6,248.9 408.4,266.8 384.4,266.8 360.4,266.8 336.4,266.8 312.4,266.8 274.0,214.0 274.0,190.0 274.0,166.0 274.0,142.0 274.0,118.0 274.0,94.0 274.0,70.0 274.0,46.0 274.0,22.0 274.0,-2.0 274.0,-26.0"/>
+<line class="tb-par" data-brazo="aceptor" x1="250.0" y1="70.0" x2="274.0" y2="70.0"/>
+<line class="tb-par" data-brazo="aceptor" x1="250.0" y1="94.0" x2="274.0" y2="94.0"/>
+<line class="tb-par" data-brazo="aceptor" x1="250.0" y1="118.0" x2="274.0" y2="118.0"/>
+<line class="tb-par tb-gu" data-brazo="aceptor" x1="250.0" y1="142.0" x2="274.0" y2="142.0"/>
+<line class="tb-par" data-brazo="aceptor" x1="250.0" y1="166.0" x2="274.0" y2="166.0"/>
+<line class="tb-par" data-brazo="aceptor" x1="250.0" y1="190.0" x2="274.0" y2="190.0"/>
+<line class="tb-par" data-brazo="aceptor" x1="250.0" y1="214.0" x2="274.0" y2="214.0"/>
+<line class="tb-par" data-brazo="D" x1="211.6" y1="266.8" x2="211.6" y2="290.8"/>
+<line class="tb-par" data-brazo="D" x1="187.6" y1="266.8" x2="187.6" y2="290.8"/>
+<line class="tb-par" data-brazo="D" x1="163.6" y1="266.8" x2="163.6" y2="290.8"/>
+<line class="tb-par" data-brazo="D" x1="139.6" y1="266.8" x2="139.6" y2="290.8"/>
+<line class="tb-par" data-brazo="anticodon" x1="250.0" y1="338.8" x2="274.0" y2="338.8"/>
+<line class="tb-par" data-brazo="anticodon" x1="250.0" y1="362.8" x2="274.0" y2="362.8"/>
+<line class="tb-par" data-brazo="anticodon" x1="250.0" y1="386.8" x2="274.0" y2="386.8"/>
+<line class="tb-par" data-brazo="anticodon" x1="250.0" y1="410.8" x2="274.0" y2="410.8"/>
+<line class="tb-par" data-brazo="anticodon" x1="250.0" y1="434.8" x2="274.0" y2="434.8"/>
+<line class="tb-par" data-brazo="T" x1="312.4" y1="290.8" x2="312.4" y2="266.8"/>
+<line class="tb-par" data-brazo="T" x1="336.4" y1="290.8" x2="336.4" y2="266.8"/>
+<line class="tb-par" data-brazo="T" x1="360.4" y1="290.8" x2="360.4" y2="266.8"/>
+<line class="tb-par" data-brazo="T" x1="384.4" y1="290.8" x2="384.4" y2="266.8"/>
+<line class="tb-par" data-brazo="T" x1="408.4" y1="290.8" x2="408.4" y2="266.8"/>
+<g class="tb-nt" data-n="1" data-brazo="aceptor"><title>G1</title><circle cx="250.0" cy="70.0" r="10"/><text x="250.0" y="74.6">G</text></g>
+<g class="tb-nt" data-n="2" data-brazo="aceptor"><title>C2</title><circle cx="250.0" cy="94.0" r="10"/><text x="250.0" y="98.6">C</text></g>
+<g class="tb-nt" data-n="3" data-brazo="aceptor"><title>G3</title><circle cx="250.0" cy="118.0" r="10"/><text x="250.0" y="122.6">G</text></g>
+<g class="tb-nt" data-n="4" data-brazo="aceptor"><title>G4</title><circle cx="250.0" cy="142.0" r="10"/><text x="250.0" y="146.6">G</text></g>
+<g class="tb-nt" data-n="5" data-brazo="aceptor"><title>A5</title><circle cx="250.0" cy="166.0" r="10"/><text x="250.0" y="170.6">A</text></g>
+<g class="tb-nt" data-n="6" data-brazo="aceptor"><title>U6</title><circle cx="250.0" cy="190.0" r="10"/><text x="250.0" y="194.6">U</text></g>
+<g class="tb-nt" data-n="7" data-brazo="aceptor"><title>U7</title><circle cx="250.0" cy="214.0" r="10"/><text x="250.0" y="218.6">U</text></g>
+<g class="tb-nt" data-n="8" data-brazo="union"><title>U8</title><circle cx="244.0" cy="236.8" r="10"/><text x="244.0" y="241.4">U</text></g>
+<g class="tb-nt" data-n="9" data-brazo="union"><title>A9</title><circle cx="228.4" cy="252.4" r="10"/><text x="228.4" y="257.0">A</text></g>
+<g class="tb-nt" data-n="10" data-brazo="D" data-mod="2MG"><title>m²G10</title><circle cx="211.6" cy="266.8" r="10"/><text x="211.6" y="271.4">G</text></g>
+<g class="tb-nt" data-n="11" data-brazo="D"><title>C11</title><circle cx="187.6" cy="266.8" r="10"/><text x="187.6" y="271.4">C</text></g>
+<g class="tb-nt" data-n="12" data-brazo="D"><title>U12</title><circle cx="163.6" cy="266.8" r="10"/><text x="163.6" y="271.4">U</text></g>
+<g class="tb-nt" data-n="13" data-brazo="D"><title>C13</title><circle cx="139.6" cy="266.8" r="10"/><text x="139.6" y="271.4">C</text></g>
+<g class="tb-nt" data-n="14" data-brazo="D"><title>A14</title><circle cx="125.6" cy="247.8" r="10"/><text x="125.6" y="252.4">A</text></g>
+<g class="tb-nt" data-n="15" data-brazo="D"><title>G15</title><circle cx="103.2" cy="240.5" r="10"/><text x="103.2" y="245.1">G</text></g>
+<g class="tb-nt" data-n="16" data-brazo="D" data-mod="H2U"><title>D16</title><circle cx="80.7" cy="247.9" r="10"/><text x="80.7" y="252.5">D</text></g>
+<g class="tb-nt" data-n="17" data-brazo="D" data-mod="H2U"><title>D17</title><circle cx="66.9" cy="267.0" r="10"/><text x="66.9" y="271.6">D</text></g>
+<g class="tb-nt" data-n="18" data-brazo="D"><title>G18</title><circle cx="66.9" cy="290.6" r="10"/><text x="66.9" y="295.2">G</text></g>
+<g class="tb-nt" data-n="19" data-brazo="D"><title>G19</title><circle cx="80.7" cy="309.7" r="10"/><text x="80.7" y="314.3">G</text></g>
+<g class="tb-nt" data-n="20" data-brazo="D"><title>G20</title><circle cx="103.2" cy="317.1" r="10"/><text x="103.2" y="321.7">G</text></g>
+<g class="tb-nt" data-n="21" data-brazo="D"><title>A21</title><circle cx="125.6" cy="309.8" r="10"/><text x="125.6" y="314.4">A</text></g>
+<g class="tb-nt" data-n="22" data-brazo="D"><title>G22</title><circle cx="139.6" cy="290.8" r="10"/><text x="139.6" y="295.4">G</text></g>
+<g class="tb-nt" data-n="23" data-brazo="D"><title>A23</title><circle cx="163.6" cy="290.8" r="10"/><text x="163.6" y="295.4">A</text></g>
+<g class="tb-nt" data-n="24" data-brazo="D"><title>G24</title><circle cx="187.6" cy="290.8" r="10"/><text x="187.6" y="295.4">G</text></g>
+<g class="tb-nt" data-n="25" data-brazo="D"><title>C25</title><circle cx="211.6" cy="290.8" r="10"/><text x="211.6" y="295.4">C</text></g>
+<g class="tb-nt" data-n="26" data-brazo="union" data-mod="M2G"><title>m²₂G26</title><circle cx="232.0" cy="316.0" r="10"/><text x="232.0" y="320.6">G</text></g>
+<g class="tb-nt" data-n="27" data-brazo="anticodon"><title>C27</title><circle cx="250.0" cy="338.8" r="10"/><text x="250.0" y="343.4">C</text></g>
+<g class="tb-nt" data-n="28" data-brazo="anticodon"><title>C28</title><circle cx="250.0" cy="362.8" r="10"/><text x="250.0" y="367.4">C</text></g>
+<g class="tb-nt" data-n="29" data-brazo="anticodon"><title>A29</title><circle cx="250.0" cy="386.8" r="10"/><text x="250.0" y="391.4">A</text></g>
+<g class="tb-nt" data-n="30" data-brazo="anticodon"><title>G30</title><circle cx="250.0" cy="410.8" r="10"/><text x="250.0" y="415.4">G</text></g>
+<g class="tb-nt" data-n="31" data-brazo="anticodon"><title>A31</title><circle cx="250.0" cy="434.8" r="10"/><text x="250.0" y="439.4">A</text></g>
+<g class="tb-nt" data-n="32" data-brazo="anticodon" data-mod="OMC"><title>Cm32</title><circle cx="232.1" cy="450.0" r="10"/><text x="232.1" y="454.6">C</text></g>
+<g class="tb-nt" data-n="33" data-brazo="anticodon"><title>U33</title><circle cx="228.1" cy="473.2" r="10"/><text x="228.1" y="477.8">U</text></g>
+<g class="tb-nt" data-n="34" data-brazo="anticodon" data-mod="OMG"><title>Gm34</title><circle cx="239.9" cy="493.5" r="10"/><text x="239.9" y="498.1">G</text></g>
+<g class="tb-nt" data-n="35" data-brazo="anticodon"><title>A35</title><circle cx="262.0" cy="501.6" r="10"/><text x="262.0" y="506.2">A</text></g>
+<g class="tb-nt" data-n="36" data-brazo="anticodon"><title>A36</title><circle cx="284.1" cy="493.5" r="10"/><text x="284.1" y="498.1">A</text></g>
+<g class="tb-nt" data-n="37" data-brazo="anticodon" data-mod="YG"><title>yW37</title><circle cx="295.9" cy="473.2" r="10"/><text x="295.9" y="477.8">Y</text></g>
+<g class="tb-nt" data-n="38" data-brazo="anticodon"><title>A38</title><circle cx="291.9" cy="450.0" r="10"/><text x="291.9" y="454.6">A</text></g>
+<g class="tb-nt" data-n="39" data-brazo="anticodon" data-mod="PSU"><title>Ψ39</title><circle cx="274.0" cy="434.8" r="10"/><text x="274.0" y="439.4">Ψ</text></g>
+<g class="tb-nt" data-n="40" data-brazo="anticodon" data-mod="5MC"><title>m⁵C40</title><circle cx="274.0" cy="410.8" r="10"/><text x="274.0" y="415.4">C</text></g>
+<g class="tb-nt" data-n="41" data-brazo="anticodon"><title>U41</title><circle cx="274.0" cy="386.8" r="10"/><text x="274.0" y="391.4">U</text></g>
+<g class="tb-nt" data-n="42" data-brazo="anticodon"><title>G42</title><circle cx="274.0" cy="362.8" r="10"/><text x="274.0" y="367.4">G</text></g>
+<g class="tb-nt" data-n="43" data-brazo="anticodon"><title>G43</title><circle cx="274.0" cy="338.8" r="10"/><text x="274.0" y="343.4">G</text></g>
+<g class="tb-nt" data-n="44" data-brazo="variable"><title>A44</title><circle cx="300.0" cy="354.8" r="10"/><text x="300.0" y="359.4">A</text></g>
+<g class="tb-nt" data-n="45" data-brazo="variable"><title>G45</title><circle cx="324.0" cy="362.8" r="10"/><text x="324.0" y="367.4">G</text></g>
+<g class="tb-nt" data-n="46" data-brazo="variable" data-mod="7MG"><title>m⁷G46</title><circle cx="344.0" cy="348.8" r="10"/><text x="344.0" y="353.4">G</text></g>
+<g class="tb-nt" data-n="47" data-brazo="variable"><title>U47</title><circle cx="334.0" cy="326.8" r="10"/><text x="334.0" y="331.4">U</text></g>
+<g class="tb-nt" data-n="48" data-brazo="variable"><title>C48</title><circle cx="311.0" cy="318.8" r="10"/><text x="311.0" y="323.4">C</text></g>
+<g class="tb-nt" data-n="49" data-brazo="T" data-mod="5MC"><title>m⁵C49</title><circle cx="312.4" cy="290.8" r="10"/><text x="312.4" y="295.4">C</text></g>
+<g class="tb-nt" data-n="50" data-brazo="T"><title>U50</title><circle cx="336.4" cy="290.8" r="10"/><text x="336.4" y="295.4">U</text></g>
+<g class="tb-nt" data-n="51" data-brazo="T"><title>G51</title><circle cx="360.4" cy="290.8" r="10"/><text x="360.4" y="295.4">G</text></g>
+<g class="tb-nt" data-n="52" data-brazo="T"><title>U52</title><circle cx="384.4" cy="290.8" r="10"/><text x="384.4" y="295.4">U</text></g>
+<g class="tb-nt" data-n="53" data-brazo="T"><title>G53</title><circle cx="408.4" cy="290.8" r="10"/><text x="408.4" y="295.4">G</text></g>
+<g class="tb-nt" data-n="54" data-brazo="T" data-mod="5MU"><title>T54</title><circle cx="423.6" cy="308.7" r="10"/><text x="423.6" y="313.3">T</text></g>
+<g class="tb-nt" data-n="55" data-brazo="T" data-mod="PSU"><title>Ψ55</title><circle cx="446.8" cy="312.7" r="10"/><text x="446.8" y="317.3">Ψ</text></g>
+<g class="tb-nt" data-n="56" data-brazo="T"><title>C56</title><circle cx="467.1" cy="300.9" r="10"/><text x="467.1" y="305.5">C</text></g>
+<g class="tb-nt" data-n="57" data-brazo="T"><title>G57</title><circle cx="475.2" cy="278.8" r="10"/><text x="475.2" y="283.4">G</text></g>
+<g class="tb-nt" data-n="58" data-brazo="T" data-mod="1MA"><title>m¹A58</title><circle cx="467.1" cy="256.7" r="10"/><text x="467.1" y="261.3">A</text></g>
+<g class="tb-nt" data-n="59" data-brazo="T"><title>U59</title><circle cx="446.8" cy="244.9" r="10"/><text x="446.8" y="249.5">U</text></g>
+<g class="tb-nt" data-n="60" data-brazo="T"><title>C60</title><circle cx="423.6" cy="248.9" r="10"/><text x="423.6" y="253.5">C</text></g>
+<g class="tb-nt" data-n="61" data-brazo="T"><title>C61</title><circle cx="408.4" cy="266.8" r="10"/><text x="408.4" y="271.4">C</text></g>
+<g class="tb-nt" data-n="62" data-brazo="T"><title>A62</title><circle cx="384.4" cy="266.8" r="10"/><text x="384.4" y="271.4">A</text></g>
+<g class="tb-nt" data-n="63" data-brazo="T"><title>C63</title><circle cx="360.4" cy="266.8" r="10"/><text x="360.4" y="271.4">C</text></g>
+<g class="tb-nt" data-n="64" data-brazo="T"><title>A64</title><circle cx="336.4" cy="266.8" r="10"/><text x="336.4" y="271.4">A</text></g>
+<g class="tb-nt" data-n="65" data-brazo="T"><title>G65</title><circle cx="312.4" cy="266.8" r="10"/><text x="312.4" y="271.4">G</text></g>
+<g class="tb-nt" data-n="66" data-brazo="aceptor"><title>A66</title><circle cx="274.0" cy="214.0" r="10"/><text x="274.0" y="218.6">A</text></g>
+<g class="tb-nt" data-n="67" data-brazo="aceptor"><title>A67</title><circle cx="274.0" cy="190.0" r="10"/><text x="274.0" y="194.6">A</text></g>
+<g class="tb-nt" data-n="68" data-brazo="aceptor"><title>U68</title><circle cx="274.0" cy="166.0" r="10"/><text x="274.0" y="170.6">U</text></g>
+<g class="tb-nt" data-n="69" data-brazo="aceptor"><title>U69</title><circle cx="274.0" cy="142.0" r="10"/><text x="274.0" y="146.6">U</text></g>
+<g class="tb-nt" data-n="70" data-brazo="aceptor"><title>C70</title><circle cx="274.0" cy="118.0" r="10"/><text x="274.0" y="122.6">C</text></g>
+<g class="tb-nt" data-n="71" data-brazo="aceptor"><title>G71</title><circle cx="274.0" cy="94.0" r="10"/><text x="274.0" y="98.6">G</text></g>
+<g class="tb-nt" data-n="72" data-brazo="aceptor"><title>C72</title><circle cx="274.0" cy="70.0" r="10"/><text x="274.0" y="74.6">C</text></g>
+<g class="tb-nt" data-n="73" data-brazo="aceptor"><title>A73</title><circle cx="274.0" cy="46.0" r="10"/><text x="274.0" y="50.6">A</text></g>
+<g class="tb-nt" data-n="74" data-brazo="aceptor"><title>C74</title><circle cx="274.0" cy="22.0" r="10"/><text x="274.0" y="26.6">C</text></g>
+<g class="tb-nt" data-n="75" data-brazo="aceptor"><title>C75</title><circle cx="274.0" cy="-2.0" r="10"/><text x="274.0" y="2.6">C</text></g>
+<g class="tb-nt" data-n="76" data-brazo="aceptor"><title>A76</title><circle cx="274.0" cy="-26.0" r="10"/><text x="274.0" y="-21.4">A</text></g>
+<text class="tb-num" x="228.0" y="73.5">1</text>
+<text class="tb-num" x="211.6" y="251.3">10</text>
+<text class="tb-num" x="210.0" y="319.5">26</text>
+<text class="tb-num" x="228.0" y="414.3">30</text>
+<text class="tb-num" x="296.0" y="414.3">40</text>
+<text class="tb-num" x="290.4" y="294.3">49</text>
+<text class="tb-num" x="300.0" y="380.3">44</text>
+<text class="tb-num" x="296.0" y="217.5">66</text>
+<text class="tb-num" x="296.0" y="121.5">70</text>
+<text class="tb-num" x="296.0" y="49.5">73</text>
+<text class="tb-num" x="296.0" y="-22.5">76</text>
+<text class="tb-num" x="108.0" y="341.0">20</text>
+<text class="tb-num" x="223.3" y="509.9">34</text>
+<text class="tb-num" x="300.7" y="509.9">36</text>
+<text class="tb-num" x="409.7" y="236.6">60</text>
+<text class="tb-ext" x="226.0" y="58.0">5′</text>
+<text class="tb-ext" x="274.0" y="-42.0">3′</text>
+<text class="tb-rot" x="262.0" y="537.5">anticodón</text>
+</svg>
+    </div>
+    <p class="tr-credito">Estructura secundaria del tRNA<sup>Phe</sup> de levadura, numerada del extremo 5′ al 3′. Las líneas unen las bases apareadas (la discontinua, el par G·U); las letras en rosa son nucleótidos modificados. Pulsa un nucleótido para identificar su brazo en el visor.</p>
+
+    <div class="tr-info">
+      <section data-info="brazo:todos">
+        <h3>Cinco brazos, dos dominios</h3>
+        <p>La hoja de trébol tiene cuatro tallos de doble hélice, cada uno cerrado por un lazo (salvo el aceptor), y un lazo variable. En el visor, los brazos no se disponen como en el trébol: el brazo aceptor se apila sobre el brazo T y forma uno de los palos de la L, y el brazo D se apila sobre el del anticodón y forma el otro. Los lazos D y T se encuentran en el codo.</p>
+      </section>
+      <section data-info="brazo:aceptor" hidden>
+        <h3>Brazo aceptor</h3>
+        <p>Los siete primeros nucleótidos se aparean con los nucleótidos 66 a 72 y forman un tallo de siete pares. Uno de ellos es G4·U69, un par G·U, que no es de Watson y Crick. Después del tallo, el extremo 3′ queda libre: el A73 y la secuencia <b>CCA</b> (74 a 76), común a todos los tRNA. El aminoácido se une al grupo hidroxilo 2′ o 3′ de la ribosa del A76 mediante un enlace éster.</p>
+      </section>
+      <section data-info="brazo:D" hidden>
+        <h3>Brazo D</h3>
+        <p>Un tallo de cuatro pares (10–25 a 13–22) y un lazo de ocho nucleótidos (14 a 21). Debe su nombre a la dihidrouridina (D) del lazo; en este tRNA hay dos, D16 y D17. Los G18 y G19 del lazo se aparean con el Ψ55 y la C56 del lazo T y sujetan el codo de la L.</p>
+      </section>
+      <section data-info="brazo:anticodon" hidden>
+        <h3>Brazo del anticodón</h3>
+        <p>Un tallo de cinco pares (27–43 a 31–39) y un lazo de siete nucleótidos (32 a 38). En el centro del lazo está el <b>anticodón</b>, Gm34-A35-A36, que se aparea de forma antiparalela con los codones de la fenilalanina en el mRNA, UUC y UUU: la G de la primera posición del anticodón, la del balanceo, puede aparearse con C o con U. En el visor, el anticodón queda en un extremo de la L, a unos 75 Å del extremo CCA.</p>
+      </section>
+      <section data-info="brazo:variable" hidden>
+        <h3>Lazo variable</h3>
+        <p>Entre el brazo del anticodón y el brazo T. En este tRNA tiene cinco nucleótidos (44 a 48); en otros tRNA es mucho más largo y forma un tallo propio. La m<sup>7</sup>G46 se une al par C13–G22 del tallo D, y la C48 forma con la G15 del lazo D el par de Levitt, dos contactos terciarios que mantienen unidos los dos dominios de la L.</p>
+      </section>
+      <section data-info="brazo:T" hidden>
+        <h3>Brazo T</h3>
+        <p>Un tallo de cinco pares (49–65 a 53–61) y un lazo de siete nucleótidos (54 a 60). Se llama brazo TΨC por la secuencia T54-Ψ55-C56 de su lazo, presente en casi todos los tRNA. En la L, el tallo T continúa la hélice del tallo aceptor, y el lazo T se apoya en el lazo D en el codo.</p>
+      </section>
+      <section data-info="brazo:union" hidden>
+        <h3>Nucleótidos de unión</h3>
+        <p>El U8 y el A9 unen el tallo aceptor con el tallo D, y la m<sup>2</sup><sub>2</sub>G26 une el tallo D con el del anticodón. No forman parte de ningún tallo, pero participan en el plegamiento: el U8 se aparea con el A14 del lazo D, y la m<sup>2</sup><sub>2</sub>G26, con el A44 del lazo variable, en la bisagra entre los tallos D y del anticodón.</p>
+      </section>
+      <section data-info="mod:todas" hidden>
+        <h3>Nucleótidos modificados</h3>
+        <p>Catorce de los 76 nucleótidos de este tRNA están modificados después de la transcripción. En el visor aparecen en colores de los elementos sobre el resto de la molécula en gris. Los del núcleo de la L (lazos D y T, lazo variable) ayudan al plegamiento y a la estabilidad; los del lazo del anticodón influyen en la lectura de los codones (<a target="_blank" rel="noopener" href="https://doi.org/10.1146/annurev-genet-110711-155641">El Yacoubi et al., 2012</a>).</p>
+      </section>
+      <section data-info="mod:D" hidden>
+        <h3>Dihidrouridina (D16 y D17)</h3>
+        <p>Un uracilo con el doble enlace C5=C6 reducido. La base deja de ser plana y aromática, se apila mal y da flexibilidad al lazo D, al que da nombre.</p>
+      </section>
+      <section data-info="mod:Psi" hidden>
+        <h3>Pseudouridina (Ψ39 y Ψ55)</h3>
+        <p>Un isómero de la uridina: el uracilo está unido a la ribosa por el C5, con un enlace C–C, en lugar de por el N1. El N1 queda libre con su hidrógeno, un dador más para puentes de hidrógeno. El Ψ55 del lazo T se aparea con la G18 del lazo D en el codo; el Ψ39 está en el tallo del anticodón.</p>
+      </section>
+      <section data-info="mod:T" hidden>
+        <h3>Ribotimidina (T54)</h3>
+        <p>5-metiluridina: un uracilo con un metilo en el C5, como la timina del DNA, pero unido a la ribosa. Está en el lazo T, al que da nombre, y se aparea con la m<sup>1</sup>A58.</p>
+      </section>
+      <section data-info="mod:m7G" hidden>
+        <h3>7-Metilguanosina (m<sup>7</sup>G46)</h3>
+        <p>El metilo en el N7 da a la base una carga positiva. En el lazo variable, la m<sup>7</sup>G46 se une a la G22 del par C13–G22 del tallo D y forma un triplete de bases, uno de los contactos que fijan la L.</p>
+      </section>
+      <section data-info="mod:m1A" hidden>
+        <h3>1-Metiladenosina (m<sup>1</sup>A58)</h3>
+        <p>El metilo en el N1 bloquea el borde de Watson y Crick de la adenina y le da una carga positiva. En el lazo T, la m<sup>1</sup>A58 se aparea con la T54 por el otro borde, el de Hoogsteen.</p>
+      </section>
+      <section data-info="mod:m2G" hidden>
+        <h3>N<sup>2</sup>-Metilguanosinas (m<sup>2</sup>G10 y m<sup>2</sup><sub>2</sub>G26)</h3>
+        <p>Metilos en el grupo amino del C2 de la guanina. La m<sup>2</sup>G10 conserva un hidrógeno y se aparea con la C25 en el tallo D. La m<sup>2</sup><sub>2</sub>G26 tiene dos metilos y ningún hidrógeno en el N2, que ya no puede ceder el hidrógeno que forma uno de los tres puentes del par G-C; se aparea con el A44, en la bisagra entre los tallos D y del anticodón.</p>
+      </section>
+      <section data-info="mod:m5C" hidden>
+        <h3>5-Metilcitidina (m<sup>5</sup>C40 y m<sup>5</sup>C49)</h3>
+        <p>Un metilo en el C5 de la citosina, en el borde del surco mayor; no altera el apareamiento con la G. La m<sup>5</sup>C40 está en el tallo del anticodón y la m<sup>5</sup>C49, en el tallo T.</p>
+      </section>
+      <section data-info="mod:Nm" hidden>
+        <h3>Ribosas metiladas (Cm32 y Gm34)</h3>
+        <p>Aquí la modificación no está en la base sino en la ribosa: un metilo en el oxígeno 2′ (2′-O-metilación). Las dos están en el lazo del anticodón; la Gm34 es la primera base del anticodón.</p>
+      </section>
+      <section data-info="mod:yW" hidden>
+        <h3>Wibutosina (yW37)</h3>
+        <p>Una guanosina transformada en un sistema de tres anillos con una cadena lateral grande e hidrofóbica. Está justo a continuación del anticodón, en el lado 3′; se apila sobre el par entre codón y anticodón, lo estabiliza y ayuda a mantener el marco de lectura (<a target="_blank" rel="noopener" href="https://doi.org/10.1146/annurev-genet-110711-155641">El Yacoubi et al., 2012</a>).</p>
+      </section>
+    </div>
+
+    <h2>De la hoja de trébol a la L</h2>
+    <p>La hoja de trébol se propuso en 1965, con la primera secuencia de un tRNA, la del tRNA de alanina de levadura (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.147.3664.1462">Holley et al., 1965</a>): es la forma de dibujar en un plano los cuatro tallos que la secuencia puede formar. La estructura tridimensional, obtenida por difracción de rayos X en 1974 a partir de cristales del tRNA de fenilalanina de levadura (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.185.4149.435">Kim et al., 1974</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/250546a0">Robertus et al., 1974</a>), mostró que los tallos se apilan de dos en dos y forman una L.</p>
+    <p>El tallo aceptor y el tallo T forman una hélice continua, uno de los palos de la L; el tallo D y el del anticodón forman otra, el otro palo. Las dos se encuentran en el codo, donde los lazos D y T se unen entre sí por pares de bases como G18·Ψ55 y G19·C56 (tabla de abajo). Así quedan en extremos opuestos de la molécula, a unos 75 Å, las dos partes que trabajan en lugares distintos del ribosoma: el anticodón, que lee el mRNA, y el extremo CCA, que lleva el aminoácido.</p>
+    <div class="dn-fijate"><b>Fíjate en…</b>
+      <ul>
+        <li>Pulsa <b>Brazo aceptor</b> y luego <b>Brazo T</b>: sus dos tallos están en línea, uno a continuación del otro. Haz lo mismo con el <b>Brazo D</b> y el <b>Brazo del anticodón</b>.</li>
+        <li>Con <b>Bases modificadas</b> y <b>Todas</b>, la mayoría quedan en el codo y en el lazo del anticodón.</li>
+        <li>Las cuatro esferas turquesa son iones Mg<sup>2+</sup> del cristal; neutralizan parte de la carga negativa de los fosfatos y estabilizan el plegamiento.</li>
+      </ul>
+    </div>
+    <h3>Pares de bases del plegamiento terciario</h3>
+    <table class="tr-tabla">
+      <thead><tr><th>Bases</th><th>Regiones que une</th></tr></thead>
+      <tbody>
+        <tr><td>U8·A14</td><td>unión 8-9 y lazo D</td></tr>
+        <tr><td>G15·C48 (par de Levitt)</td><td>lazo D y lazo variable</td></tr>
+        <tr><td>G18·Ψ55 y G19·C56</td><td>lazo D y lazo T, en el codo</td></tr>
+        <tr><td>C13–G22·m<sup>7</sup>G46</td><td>tallo D y lazo variable (triplete)</td></tr>
+        <tr><td>m<sup>2</sup><sub>2</sub>G26·A44</td><td>bisagra entre los tallos D y del anticodón</td></tr>
+        <tr><td>T54·m<sup>1</sup>A58</td><td>dentro del lazo T</td></tr>
+      </tbody>
+    </table>
+    <p>Las coordenadas son las del modelo refinado de <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(78)90185-7">Hingerty et al. (1978)</a> (entrada PDB 4TNA). Los hidrógenos, que la difracción de rayos X no detecta, se han añadido con la geometría ideal de cada nucleótido, sin mover los demás átomos; los fosfatos se muestran sin protonar, como a pH 7.</p>
+  </div>
+</div>
+
+<section class="dn-ref-sec">
+  <h2>Referencias</h2>
+  <ul class="dn-ref">
+    <li>El Yacoubi B, Bailly M, de Crécy-Lagard V. (2012). Biosynthesis and function of posttranscriptional modifications of transfer RNAs. <i>Annu Rev Genet</i> 46: 69–95. <a target="_blank" rel="noopener" href="https://doi.org/10.1146/annurev-genet-110711-155641">https://doi.org/10.1146/annurev-genet-110711-155641</a>.</li>
+    <li>Hingerty B, Brown RS, Jack A. (1978). Further refinement of the structure of yeast tRNA<sup>Phe</sup>. <i>J Mol Biol</i> 124: 523–534. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(78)90185-7">https://doi.org/10.1016/0022-2836(78)90185-7</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/4TNA">4TNA</a>.</li>
+    <li>Holley RW, Apgar J, Everett GA, Madison JT, Marquisee M, Merrill SH, Penswick JR, Zamir A. (1965). Structure of a ribonucleic acid. <i>Science</i> 147: 1462–1465. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.147.3664.1462">https://doi.org/10.1126/science.147.3664.1462</a>.</li>
+    <li>Kim SH, Suddath FL, Quigley GJ, McPherson A, Sussman JL, Wang AHJ, Seeman NC, Rich A. (1974). Three-dimensional tertiary structure of yeast phenylalanine transfer RNA. <i>Science</i> 185: 435–440. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.185.4149.435">https://doi.org/10.1126/science.185.4149.435</a>.</li>
+    <li>Robertus JD, Ladner JE, Finch JT, Rhodes D, Brown RS, Clark BFC, Klug A. (1974). Structure of yeast phenylalanine tRNA at 3 Å resolution. <i>Nature</i> 250: 546–551. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/250546a0">https://doi.org/10.1038/250546a0</a>.</li>
+  </ul>
+</section>
+
+<p class="descripcion-pagina">Modelo tridimensional con hidrógenos del tRNA de fenilalanina de levadura (PDB 4TNA) junto a su estructura secundaria en hoja de trébol, con los mismos colores para cada brazo. La molécula adopta una forma de L, con el anticodón (GAA) en un extremo y el extremo aceptor 3′, donde se une el aminoácido, en el otro; los botones identifican cada brazo y cada nucleótido modificado.</p>
+</body>
+</html>

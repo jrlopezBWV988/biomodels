@@ -96,19 +96,14 @@
 		zimogeno: "moveto 0.0 { 0.235 0.4922 -0.8382 151.15} 210 0 0 {16:F.N/1 or 194:G.CG/1} 27.0; "
 	};
 	var VISTA_DE = { inicio: "global", global: "global", triada: "activo", oxianion: "activo", estado: "activo", zimogeno: "zimogeno", s1: "s1", quimo: "s1", tripsina: "s1", elastasa: "s1", todas: "s1" };
-	var paso = "inicio", vista = "esquema", conEtiquetas = true;
+	var paso = "inicio", vista = "esquema";
 	var rasgos = { ss: false, barriles: false, hendidura: false };
-	function etiquetas(lista) {
-		var c = "", todos = [];
-		lista.forEach(function (e) { c += "select " + e[0] + "; label \"" + e[1] + "\"; set labelOffset " + (e[2] || 0) + " " + (e[3] || 0) + "; "; todos.push("(" + e[0] + ")"); });
-		return c + "select " + todos.join(" or ") + "; font label 15 sansserif bold; color labels [x1d2a36]; background labels [xffffff]; ";
-	}
 	function varillas(sel, colorC) {
 		return "select (" + sel + ") and not backbone; wireframe 0.2; spacefill 0.32; color cpk; " + (colorC ? "select (" + sel + ") and carbon and not backbone; color " + colorC + "; " : "");
 	}
 	function guion() {
 		var c = "select *; label off; measure delete; halos off; ssbonds off; cartoon off; spacefill off; wireframe off; dots off; isosurface delete; color cartoons none; ";
-		var frame = "frame 1; ", etq = [], med = [];
+		var frame = "frame 1; ", med = [];
 		// Base: la quimotripsina con sus tres cadenas
 		var base = function (palido, sinLig) {
 			var s = "";
@@ -131,38 +126,30 @@
 			}
 			if (rasgos.ss) {
 				c += "select (cys and sidechain and " + Q + ") or (cys.CA and " + Q + "); wireframe 0.25; spacefill 0.3; color [xe0a020]; select cys and " + Q + "; ssbonds 0.25; color ssbonds [xe0a020]; ";
-				etq = etq.concat([["122:F.SG/1", "Cys1–Cys122", 10, 6], ["201:G.SG/1", "Cys136–Cys201", 10, -14]]);
 			}
 			if (rasgos.hendidura) {
 				c += "select " + LIG + "; spacefill 100%; color cpk; select " + LIG + " and carbon; color [x1f8a3b]; ";
-				etq.push(["246:G.CP4/1", "Inhibidor", 14, 10]);
 			}
 		} else if (paso === "inicio") {
 			c += base(false) + "select (cys and sidechain and " + Q + ") or (cys.CA and " + Q + "); wireframe 0.2; spacefill off; color [xe0a020]; ssbonds on; ";
 			c += varillas(TRIADA) ;
-			if (conEtiquetas) etq = [["7:E.CA/1", "Cadena A", 8, 0], ["90:F.CA/1", "Cadena B", 8, 0], ["170:G.CA/1", "Cadena C", 8, 0], ["246:G.CP4/1", "Inhibidor", 10, -8]];
 		} else if (paso === "triada") {
 			c += base(true) + varillas(TRIADA);
 			c += "select 195:G/1 and carbon; color [xd94f00]; select 57:F/1 and carbon; color [x2b5fd9]; select 102:F/1 and carbon; color [xc0182e]; ";
-			etq = [["195:G.OG/1", "Ser195", 16, -24], ["57:F.CE1/1", "His57", 10, 6], ["102:F.CG/1", "Asp102", 10, -6]];
 			med = [["102:F.OD1/1", "57:F.ND1/1"], ["57:F.NE2/1", "195:G.OG/1"]];
 		} else if (paso === "oxianion") {
 			c += base(true) + varillas(TRIADA) + "select (193:G or 195:G) and backbone and " + Q + "; wireframe 0.22; spacefill 0.34; color cpk; select 193:G.CA/1 or 195:G.CA/1; color [x8c6bb1]; ";
-			etq = [["193:G.N/1", "N de Gly193", -14, -28], ["195:G.N/1", "N de Ser195", 18, -30], ["246:G.O2/1", "O⁻ (oxianión)", 14, 24]];
 			med = [["246:G.O2/1", "193:G.N/1"], ["246:G.O2/1", "195:G.N/1"]];
 		} else if (paso === "s1") {
 			c += base(true) + "select (189:G or 190:G or 213-220:G or 225-228:G) and " + Q + "; color [xb8860b]; ";
 			c += varillas("(189:G or 216:G or 226:G) and " + Q, "[xb8860b]") + "select (216:G or 226:G) and " + Q + " and backbone; wireframe 0.2; spacefill 0.3; color cpk; select (216:G.CA or 226:G.CA) and " + Q + "; color [xb8860b]; ";
 			c += "select " + LIG + "; dots on; color dots [x1f8a3b]; select " + Q + " and protein; color cartoons translucent 0.55; ";
-			etq = [["189:G.OG/1", "Ser189", 10, -6], ["216:G.CA/1", "Gly216", -12, 6], ["226:G.CA/1", "Gly226", 10, 6]];
 		} else if (paso === "estado") {
 			c += base(true) + varillas(TRIADA) + "select 195:G/1 and carbon; color [xd94f00]; select 57:F/1 and carbon; color [x2b5fd9]; select 102:F/1 and carbon; color [xc0182e]; ";
-			etq = [["246:G.C2/1", "C tetraédrico", 14, 26], ["195:G.OG/1", "Ser195 Oγ", -12, -12], ["57:F.NE2/1", "His57", 10, 6]];
 			med = [["246:G.C2/1", "195:G.OG/1"]];
 		} else if (paso === "zimogeno") {
 			c += base(true) + varillas("(16:F or 194:G) and " + Q) + "select 16:F/1 and carbon; color [x7a4fb5]; select 194:G/1 and carbon; color [xc0182e]; select (16:F.N or 16:F.CA) and " + Q + "; spacefill 0.4; ";
 			c += "select (193:G or 195:G) and backbone and " + Q + "; wireframe 0.2; spacefill 0.3; color cpk; ";
-			etq = [["16:F.N/1", "Ile16 (NH₃⁺)", 12, -12], ["194:G.CG/1", "Asp194", -12, 8]];
 			med = [["16:F.N/1", "194:G.OD1/1"]];
 		} else {
 			// Comparación de los bolsillos S1
@@ -177,12 +164,9 @@
 			});
 			if (lista.indexOf("quimo") >= 0) c += "select " + LIG + "; wireframe 0.2; spacefill 0.32; color cpk; select " + LIG + " and carbon; color [x1f8a3b]; ";
 			if (lista.indexOf("tripsina") >= 0) c += "select [BEN] and " + T + "; wireframe 0.2; spacefill 0.32; color cpk; select [BEN] and " + T + " and carbon; color [x1f8a3b]; ";
-			if (paso === "quimo") etq = [["189:G.OG/1", "Ser189", 10, -6], ["216:G.CA/1", "Gly216", -12, 6], ["226:G.CA/1", "Gly226", 10, 6]];
-			if (paso === "tripsina") { etq = [["189:A.CG/2", "Asp189", 10, -6], ["216:A.CA/2", "Gly216", -12, 6], ["226:A.CA/2", "Gly226", 10, 6], ["[BEN].C/2", "Benzamidina", 10, 8]]; med = [["[BEN].N1/2", "189:A.OD1/2"]]; }
-			if (paso === "elastasa") etq = [["189:A.OG/3", "Ser189", 10, -6], ["216:A.CG1/3", "Val216", -12, 6], ["226:A.OG1/3", "Thr226", 10, 6]];
+			if (paso === "tripsina") { med = [["[BEN].N1/2", "189:A.OD1/2"]]; }
 		}
 		c = frame + c;
-		if (etq.length) c += etiquetas(etq);
 		med.forEach(function (p) { c += "measure (" + p[0] + ") (" + p[1] + "); "; });
 		return c + "select none; ";
 	}
@@ -206,10 +190,10 @@
 		Jmol.script(jmolApplet0, guion());
 		marcar();
 	}
-	// Vista inicial: el modelo como se carga, sin etiquetas
+	// Vista inicial: el modelo como se carga
 	function deFrente() {
 		var r = document.getElementById("caRot"); if (r) r.checked = false;
-		paso = "inicio"; conEtiquetas = false;
+		paso = "inicio";
 		Jmol.script(jmolApplet0, "spin off; " + guion() + enfoque());
 		marcar();
 	}

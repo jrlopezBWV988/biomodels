@@ -55,7 +55,8 @@
 }
 </style>
 <script>
-	// Fórmula (SVG en images/: de Wikimedia Commons en formulas/ o dibujada a partir de PubChem) y descripción de cada molécula
+	// Fórmula (SVG en images/vitaminas/, dibujada con RDKit a partir de PubChem o de ChEBI) y descripción de cada molécula.
+	// "solo": la fórmula procede de PubChem/ChEBI pero el modelo 3D tiene otro origen
 	var fichas = {
 	 "isoprenoides/Caroteno.mol": {
 	  "svg": "vitaminas/Caroteno.svg",
@@ -103,136 +104,117 @@
 	  "texto": "<b>Vitamina K<sub>3</sub></b>, un compuesto sintético: el anillo de naftoquinona sin cadena lateral. Es una provitamina que los tejidos convierten en menaquinona-4 añadiéndole una cadena isoprenoide. Las menaquinonas (vitamina K<sub>2</sub>) son las formas sintetizadas por las bacterias."
 	 },
 	 "CoQ.pdb.gz": {
-	  "svg": "Coenzyme_Q10.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Coenzyme_Q10.svg",
-	  "lic": "dominio público",
-	  "autor": "Roger Burger",
+	  "svg": "vitaminas/CoQ10.svg",
+	  "cid": 5281915,
+	  "solo": true,
 	  "texto": "<b>Ubiquinona</b>: una benzoquinona con una cadena isoprenoide (10 unidades en humanos, CoQ<sub>10</sub>; el modelo 3D tiene una cadena más corta) que la mantiene en la membrana interna mitocondrial. Transporta electrones y protones desde los complejos I y II hasta el complejo III de la cadena respiratoria, reduciéndose a ubiquinol (QH<sub>2</sub>) a través de una semiquinona. No es una vitamina: el organismo la sintetiza."
 	 },
 	 "Tiamina.B1.sdf.gz": {
-	  "svg": "Thiamine_v2.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Thiamine_v2.svg",
-	  "lic": "dominio público",
-	  "autor": "Innerstream",
+	  "svg": "vitaminas/Tiamina.svg",
+	  "cid": 1130,
+	  "solo": true,
 	  "texto": "<b>Vitamina B<sub>1</sub></b>: un anillo de pirimidina y otro de tiazolio unidos por un puente metileno. Su déficit produce el beriberi y, en el alcoholismo, la encefalopatía de Wernicke-Korsakoff."
 	 },
 	 "tiamina.pdb.gz": {
-	  "svg": "Thiamine_diphosphate_neutral.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Thiamine_diphosphate_neutral.svg",
-	  "lic": "CC0",
-	  "autor": "Michael D. Turnbull",
+	  "svg": "vitaminas/TPP.svg",
+	  "cid": 1132,
+	  "solo": true,
 	  "texto": "Forma coenzimática de la tiamina, obtenida por transferencia de un pirofosfato desde el ATP. Es la coenzima de las descarboxilaciones oxidativas de α-cetoácidos (complejos piruvato deshidrogenasa, α-cetoglutarato deshidrogenasa y de los cetoácidos ramificados) y de la transcetolasa. El C2 del anillo de tiazolio pierde un protón y forma un carbanión que ataca grupos carbonilo."
 	 },
 	 "Riboflavina.gz": {
-	  "svg": "Riboflavin_v2.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Riboflavin_v2.svg",
-	  "lic": "dominio público",
-	  "autor": "Innerstream",
+	  "svg": "vitaminas/Riboflavina.svg",
+	  "cid": 493570,
+	  "solo": true,
 	  "texto": "<b>Vitamina B<sub>2</sub></b>: el anillo de isoaloxazina (7,8-dimetil) unido a ribitol. Es un compuesto amarillo y sensible a la luz, precursor de las coenzimas flavínicas FMN y FAD."
 	 },
 	 "fad.pdb.gz": {
-	  "svg": "FAD.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:FAD.svg",
-	  "lic": "dominio público",
-	  "autor": "NEUROtiker",
+	  "svg": "vitaminas/FAD.svg",
+	  "cid": 643975,
+	  "solo": true,
 	  "texto": "<b>Flavín adenín dinucleótido</b> (FMN + AMP; el modelo y la fórmula muestran la forma oxidada, FAD). Es el grupo prostético de las flavoproteínas (succinato deshidrogenasa, acil-CoA deshidrogenasas, dihidrolipoamida deshidrogenasa). El anillo de isoaloxazina acepta dos electrones y dos protones y forma FADH<sub>2</sub>; también puede transferir los electrones de uno en uno a través de una semiquinona."
 	 },
 	 "Niacina.gz": {
-	  "svg": "Niacin_structure.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Niacin_structure.svg",
-	  "lic": "dominio público",
-	  "autor": "Mysid",
+	  "svg": "vitaminas/Niacina.svg",
+	  "cid": 938,
+	  "solo": true,
 	  "texto": "<b>Vitamina B<sub>3</sub></b>: ácido nicotínico (también su amida, la nicotinamida). Es el precursor del NAD<sup>+</sup> y del NADP<sup>+</sup>; una parte puede sintetizarse a partir de triptófano (unos 60 mg de triptófano por cada mg de niacina). Su déficit produce la pelagra (dermatitis, diarrea y demencia)."
 	 },
 	 "NADH.gz": {
-	  "svg": "NADH.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:NADH.svg",
-	  "lic": "dominio público",
-	  "autor": "Innerstream",
+	  "svg": "vitaminas/NADH.svg",
+	  "cid": 439153,
+	  "solo": true,
 	  "texto": "<b>Nicotinamida adenina dinucleótido</b> en su forma reducida. El NAD<sup>+</sup> es la coenzima de muchas deshidrogenasas del catabolismo: acepta un ion hidruro en el C4 del anillo de nicotinamida y forma NADH, que cede luego los electrones al complejo I de la cadena respiratoria. El NAD<sup>+</sup> es también sustrato de las sirtuinas y de las PARP."
 	 },
 	 "NADPH.pdb.gz": {
-	  "svg": "NADPH.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:NADPH.svg",
-	  "lic": "dominio público",
-	  "autor": "Innerstream",
+	  "svg": "vitaminas/NADPH.svg",
+	  "cid": 5884,
+	  "solo": true,
 	  "texto": "Igual que el NADH pero con un fosfato adicional en el 2' de la ribosa de la adenosina, lo que permite a las enzimas distinguirlos. El NADPH es el reductor de las biosíntesis (ácidos grasos, colesterol), de la regeneración del glutatión y de la NADPH oxidasa. Se produce sobre todo en la vía de las pentosas fosfato y por la enzima málica."
 	 },
 	 "Pantotenico.gz": {
-	  "svg": "Pantothenic_acid_skeletal_formula.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Pantothenic_acid_skeletal_formula.svg",
-	  "lic": "CC0",
-	  "autor": "Qohelet12",
+	  "svg": "vitaminas/Pantotenico.svg",
+	  "cid": 6613,
+	  "solo": true,
 	  "texto": "<b>Vitamina B<sub>5</sub></b>: ácido pantoico unido por un enlace amida a β-alanina. Es el precursor de la coenzima A y del grupo 4'-fosfopanteteína de la proteína transportadora de acilos (ACP) de la ácido graso sintasa. Está en casi todos los alimentos, por lo que su déficit es raro."
 	 },
 	 "coa.pdb.gz": {
-	  "svg": "Coenzym_A.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Coenzym_A.svg",
-	  "lic": "dominio público",
-	  "autor": "NEUROtiker",
+	  "svg": "vitaminas/CoA.svg",
+	  "cid": 87642,
+	  "solo": true,
 	  "texto": "<b>Coenzima A</b>: 4'-fosfopanteteína (pantotenato y cisteamina) unida a 3'-fosfo-ADP. Su grupo tiol (–SH) terminal forma tioésteres de alta energía con grupos acilo, que así se activan para su transferencia o su oxidación."
 	 },
 	 "acetilcoa.pdb.gz": {
-	  "svg": "Acetyl-CoA-2D.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Acetyl-CoA-2D.svg",
-	  "lic": "dominio público",
-	  "autor": "Bryan Derksen",
+	  "svg": "vitaminas/AcetilCoA.svg",
+	  "cid": 444493,
+	  "solo": true,
 	  "texto": "Tioéster entre el grupo acetilo y el tiol de la coenzima A. Se forma a partir del piruvato (piruvato deshidrogenasa), de la β-oxidación de los ácidos grasos y del catabolismo de aminoácidos. Su grupo acetilo entra en el ciclo de Krebs al condensarse con oxalacetato; también es el precursor de ácidos grasos, colesterol y cuerpos cetónicos, y el donador de acetilos en la acetilación de proteínas."
 	 },
 	 "Piridoxamina.gz": {
-	  "svg": "Pyridoxamin.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Pyridoxamin.svg",
-	  "lic": "dominio público",
-	  "autor": "NEUROtiker",
+	  "svg": "vitaminas/Piridoxamina.svg",
+	  "cid": 1052,
+	  "solo": true,
 	  "texto": "Una de las tres formas de la <b>vitamina B<sub>6</sub></b> (piridoxina, piridoxal y piridoxamina), que se interconvierten en el organismo. Su forma fosforilada, la piridoxamina 5'-fosfato, es el intermediario que acepta y cede el grupo amino en las transaminaciones."
 	 },
 	 "Piridoxal.fosfato.gz": {
-	  "svg": "Pyridoxal-phosphate.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Pyridoxal-phosphate.svg",
-	  "lic": "dominio público",
-	  "autor": "Fvasconcellos",
+	  "svg": "vitaminas/PLP.svg",
+	  "cid": 1051,
+	  "solo": true,
 	  "texto": "Forma coenzimática de la vitamina B<sub>6</sub>. Su grupo aldehído forma una base de Schiff con una lisina de la enzima, que se intercambia por el grupo amino del aminoácido sustrato. Es la coenzima de las transaminasas y de las descarboxilasas de aminoácidos (síntesis de GABA, serotonina, dopamina e histamina), entre otras; en la glucógeno fosforilasa actúa su grupo fosfato."
 	 },
 	 "Biotina.gz": {
-	  "svg": "Biotin_skeletal.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Biotin_skeletal.svg",
-	  "lic": "dominio público",
-	  "autor": "Innerstream",
+	  "svg": "vitaminas/Biotina.svg",
+	  "cid": 171548,
+	  "solo": true,
 	  "texto": "<b>Vitamina B<sub>7</sub></b>: un anillo de ureido fusionado con un tetrahidrotiofeno y una cadena de ácido valérico. Se une por un enlace amida a una lisina de las carboxilasas (piruvato carboxilasa, acetil-CoA carboxilasa, propionil-CoA carboxilasa), donde transporta CO<sub>2</sub> activado sobre un nitrógeno del anillo. La avidina de la clara de huevo cruda la secuestra."
 	 },
 	 "Tetrahidrofolato.gz": {
-	  "svg": "Tetrahydrofolic_acid.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Tetrahydrofolic_acid.svg",
-	  "lic": "dominio público",
-	  "autor": "Fvasconcellos",
+	  "svg": "vitaminas/THF.svg",
+	  "cid": 135398650,
+	  "solo": true,
 	  "texto": "Forma activa del <b>ácido fólico (vitamina B<sub>9</sub>)</b>: pteridina, ácido <i>p</i>-aminobenzoico y glutamato. La dihidrofolato reductasa lo reduce a tetrahidrofolato (diana del metotrexato). Transporta unidades de un carbono (formilo, metileno, metilo) sobre los nitrógenos N<sup>5</sup> y N<sup>10</sup> para la síntesis de purinas, timidilato y metionina. Su déficit causa anemia megaloblástica y, en el embarazo, defectos del tubo neural."
 	 },
 	 "Metilentetrahidrofolato.gz": {
-	  "svg": "5_10-methylenetetrahydrofolic_acid.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:5,10-methylenetetrahydrofolic_acid.svg",
-	  "lic": "dominio público",
-	  "autor": "Fvasconcellos",
+	  "svg": "vitaminas/MetilenTHF.svg",
+	  "cid": 135398645,
+	  "solo": true,
 	  "texto": "Tetrahidrofolato con un puente metileno entre N<sup>5</sup> y N<sup>10</sup>, formado a partir de serina por la serina hidroximetiltransferasa. La timidilato sintasa lo usa para metilar el dUMP a dTMP, y el folato queda oxidado a dihidrofolato (esta enzima es la diana del 5-fluorouracilo). La metilentetrahidrofolato reductasa (MTHFR) lo reduce a 5-metiltetrahidrofolato."
 	 },
 	 "metilcobalamina.6Co.unido.gz": {
-	  "svg": "Mecobalamin.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Mecobalamin.svg",
-	  "lic": "dominio público",
-	  "autor": "Fvasconcellos",
+	  "svg": "vitaminas/Metilcobalamina.svg",
+	  "chebi": 28115,
+	  "solo": true,
 	  "texto": "<b>Vitamina B<sub>12</sub></b>: un anillo de corrina con un átomo de cobalto central, coordinado abajo por un dimetilbencimidazol y arriba por un metilo (metilcobalamina, la forma del modelo) o un 5'-desoxiadenosilo. Solo la sintetizan microorganismos y su absorción en el íleon requiere el factor intrínseco gástrico. La metilcobalamina es la coenzima de la metionina sintasa, y la adenosilcobalamina de la metilmalonil-CoA mutasa. Su déficit produce anemia megaloblástica (anemia perniciosa) y neuropatía."
 	 },
 	 "ascorbato.gz": {
-	  "svg": "Ascorbic_acid_structure.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Ascorbic_acid_structure.svg",
-	  "lic": "dominio público",
-	  "autor": "Stanislaw Gackowski",
+	  "svg": "vitaminas/Ascorbico.svg",
+	  "cid": 54670067,
+	  "solo": true,
 	  "texto": "<b>Vitamina C</b>. La mayoría de los mamíferos la sintetizan a partir de glucosa, pero los primates no, porque el gen de la gulonolactona oxidasa está inactivo. A pH fisiológico predomina el anión ascorbato (pK<sub>a</sub> ≈ 4,2); la fórmula y el modelo muestran el ácido. Es un reductor: mantiene el hierro de las prolil y lisil hidroxilasas del colágeno en estado ferroso (su déficit causa escorbuto), regenera la vitamina E y favorece la absorción del hierro."
 	 },
 	 "dehidroascorbato.gz": {
-	  "svg": "Dehydroascorbic_acid_2.svg",
-	  "page": "https://commons.wikimedia.org/wiki/File:Dehydroascorbic_acid_2.svg",
-	  "lic": "dominio público",
-	  "autor": "Stanislaw Gackowski",
+	  "svg": "vitaminas/Dehidroascorbico.svg",
+	  "cid": 440667,
+	  "solo": true,
 	  "texto": "Forma oxidada del ascorbato, que ha cedido dos electrones y dos protones (pasando por el radical ascorbilo). Entra en las células por los transportadores de glucosa GLUT y en su interior se reduce de nuevo a ascorbato con glutatión. Si no se reduce, se hidroliza de forma irreversible a ácido 2,3-dicetogulónico y se pierde su actividad vitamínica."
 	 }
 	};
@@ -241,14 +223,16 @@
 		if (!f) return;
 		var op = document.querySelector('#menuMoleculas option[value="' + fichero + '"]');
 		var img = document.getElementById("formula");
-		img.src = f.cid ? "images/" + f.svg : "images/formulas/" + f.svg;
+		img.src = "images/" + f.svg;
 		document.getElementById("enlaceFormula").href = img.src;
 		img.alt = "F\u00f3rmula de " + op.textContent.trim();
 		document.getElementById("nombreFicha").textContent = op.textContent.trim();
 		document.getElementById("textoFicha").innerHTML = f.texto;
-		document.getElementById("creditoFicha").innerHTML = f.cid
-			? 'Modelo 3D (RDKit, MMFF94) y f\u00f3rmula a partir de <a href="https://pubchem.ncbi.nlm.nih.gov/compound/' + f.cid + '" target="_blank">PubChem (CID ' + f.cid + ')</a>. Pulsa sobre la f\u00f3rmula para ampliarla.'
-			: 'F\u00f3rmula: <a href="' + f.page + '" target="_blank">Wikimedia Commons</a>, ' + f.autor + ' (' + f.lic + '). Pulsa sobre la f\u00f3rmula para ampliarla.';
+		var origen = f.cid
+			? '<a href="https://pubchem.ncbi.nlm.nih.gov/compound/' + f.cid + '" target="_blank">PubChem (CID ' + f.cid + ')</a>'
+			: '<a href="https://www.ebi.ac.uk/chebi/CHEBI:' + f.chebi + '" target="_blank">ChEBI (CHEBI:' + f.chebi + ')</a>';
+		document.getElementById("creditoFicha").innerHTML = (f.solo ? 'F\u00f3rmula dibujada con RDKit a partir de ' : 'Modelo 3D (RDKit, MMFF94) y f\u00f3rmula a partir de ')
+			+ origen + '. Pulsa sobre la f\u00f3rmula para ampliarla.';
 	}
 	// Carga la molécula elegida en el desplegable (los ficheros están en ./pdb/) y su ficha
 	var REP = { esferas: "select *; spacefill 100%; isosurface off", varillas: "select *; spacefill 25%; isosurface off",

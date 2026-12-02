@@ -41,6 +41,11 @@
 .tr-info h3 { margin:0 0 6px; }
 .tr-info p:last-child { margin-bottom:0; }
 [data-info][hidden] { display:none !important; }
+.tr-formula { margin:10px 0 0; text-align:center; }
+.tr-formula img { width:100%; max-width:260px; height:auto; background:#fff; border:1px solid #c9dcec; border-radius:8px; }
+.tr-formula img + img { margin-left:8px; }
+.tr-formula:has(img + img) img { max-width:calc(50% - 6px); }
+.tr-formula figcaption { font-size:.85em; color:var(--muted); margin-top:4px; line-height:1.4; }
 .dn-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
 .dn-fijate ul { margin:6px 0 0; padding-left:20px; }
 .dn-fijate li { margin:4px 0; line-height:1.5; }
@@ -142,21 +147,20 @@
 	}
 	function guion() {
 		var c = "select *; label off; halos off; cartoon off; spacefill off; wireframe off; color cartoons none; ";
-		if (vista === "esquema") c += "select not [MG]; cartoon on; ";
+		if (vista === "esquema") c += "select *; cartoon on; ";
 		else if (vista === "esferas") c += "select *; spacefill 100%; ";
 		else c += "select *; wireframe 0.15; spacefill 0.28; select hydrogen; spacefill 0.14; ";
-		c += "select [MG]; spacefill " + (vista === "esferas" ? "100%" : "0.7") + "; color [x00b8c8]; ";
 		var etq = [];
 		if (sel.tipo === "brazo") {
 			Object.keys(BRAZOS).forEach(function (k) {
 				var b = BRAZOS[k], on = (sel.v === "todos" || sel.v === k);
-				c += "select (" + b.r + ") and not [MG]; color " + (on ? b.c : PALIDO) + "; ";
+				c += "select (" + b.r + "); color " + (on ? b.c : PALIDO) + "; ";
 			});
 			if (sel.v === "anticodon") c += "select 34-36; color [x0f5c1a]; ";
 			if (sel.v !== "todos") etq = BRAZOS[sel.v].et;
 		} else {
 			var m = MODS[sel.v], res = Object.keys(m).join(",");
-			c += "select not [MG]; color " + PALIDO + "; select (" + res + "); color cpk; color cartoon [xb01e6a]; ";
+			c += "select *; color " + PALIDO + "; select (" + res + "); color cpk; color cartoon [xb01e6a]; ";
 			if (vista === "esquema") c += "wireframe 0.18; spacefill 0.3; select (" + res + ") and hydrogen; spacefill 0.15; ";
 			Object.keys(m).forEach(function (n) { var d = (sel.v === "todas" && MODS.desv[n]) || [0, 0]; etq.push([n, "C4", m[n], d[0], d[1]]); });
 		}
@@ -412,38 +416,47 @@
       <section data-info="mod:D" hidden>
         <h3>Dihidrouridina (D16 y D17)</h3>
         <p>Un uracilo con el doble enlace C5=C6 reducido. La base deja de ser plana y aromática, se apila mal y da flexibilidad al lazo D, al que da nombre.</p>
+        <figure class="tr-formula"><img src="images/trna/H2U.svg" alt="Fórmula de la dihidrouridina" width="340" height="300"><figcaption>Dihidrouridina. En rosa, el C5 y el C6, unidos por un enlace sencillo.</figcaption></figure>
       </section>
       <section data-info="mod:Psi" hidden>
         <h3>Pseudouridina (Ψ39 y Ψ55)</h3>
         <p>Un isómero de la uridina: el uracilo está unido a la ribosa por el C5, con un enlace C–C, en lugar de por el N1. El N1 queda libre con su hidrógeno, un dador más para puentes de hidrógeno. El Ψ55 del lazo T se aparea con la G18 del lazo D en el codo; el Ψ39 está en el tallo del anticodón.</p>
+        <figure class="tr-formula"><img src="images/trna/PSU.svg" alt="Fórmula de la pseudouridina" width="340" height="300"><figcaption>Pseudouridina. En rosa, el enlace C5–C1′ con la ribosa y el N1–H libre.</figcaption></figure>
       </section>
       <section data-info="mod:T" hidden>
         <h3>Ribotimidina (T54)</h3>
         <p>5-metiluridina: un uracilo con un metilo en el C5, como la timina del DNA, pero unido a la ribosa. Está en el lazo T, al que da nombre, y se aparea con la m<sup>1</sup>A58.</p>
+        <figure class="tr-formula"><img src="images/trna/5MU.svg" alt="Fórmula de la ribotimidina" width="340" height="300"><figcaption>Ribotimidina (5-metiluridina). En rosa, el metilo del C5.</figcaption></figure>
       </section>
       <section data-info="mod:m7G" hidden>
         <h3>7-Metilguanosina (m<sup>7</sup>G46)</h3>
         <p>El metilo en el N7 da a la base una carga positiva. En el lazo variable, la m<sup>7</sup>G46 se une a la G22 del par C13–G22 del tallo D y forma un triplete de bases, uno de los contactos que fijan la L.</p>
+        <figure class="tr-formula"><img src="images/trna/7MG.svg" alt="Fórmula de la 7-metilguanosina" width="340" height="300"><figcaption>7-Metilguanosina. En rosa, el metilo del N7, que lleva la carga positiva.</figcaption></figure>
       </section>
       <section data-info="mod:m1A" hidden>
         <h3>1-Metiladenosina (m<sup>1</sup>A58)</h3>
         <p>El metilo en el N1 bloquea el borde de Watson y Crick de la adenina y le da una carga positiva. En el lazo T, la m<sup>1</sup>A58 se aparea con la T54 por el otro borde, el de Hoogsteen.</p>
+        <figure class="tr-formula"><img src="images/trna/1MA.svg" alt="Fórmula de la 1-metiladenosina" width="340" height="300"><figcaption>1-Metiladenosina. En rosa, el metilo del N1, que lleva la carga positiva.</figcaption></figure>
       </section>
       <section data-info="mod:m2G" hidden>
         <h3>N<sup>2</sup>-Metilguanosinas (m<sup>2</sup>G10 y m<sup>2</sup><sub>2</sub>G26)</h3>
         <p>Metilos en el grupo amino del C2 de la guanina. La m<sup>2</sup>G10 conserva un hidrógeno y se aparea con la C25 en el tallo D. La m<sup>2</sup><sub>2</sub>G26 tiene dos metilos y ningún hidrógeno en el N2, que ya no puede ceder el hidrógeno que forma uno de los tres puentes del par G-C; se aparea con el A44, en la bisagra entre los tallos D y del anticodón.</p>
+        <figure class="tr-formula"><img src="images/trna/2MG.svg" alt="Fórmula de la N2-metilguanosina" width="340" height="300"><img src="images/trna/M2G.svg" alt="Fórmula de la N2,N2-dimetilguanosina" width="340" height="300"><figcaption>m<sup>2</sup>G (izquierda) y m<sup>2</sup><sub>2</sub>G (derecha). En rosa, los metilos del N2.</figcaption></figure>
       </section>
       <section data-info="mod:m5C" hidden>
         <h3>5-Metilcitidina (m<sup>5</sup>C40 y m<sup>5</sup>C49)</h3>
         <p>Un metilo en el C5 de la citosina, en el borde del surco mayor; no altera el apareamiento con la G. La m<sup>5</sup>C40 está en el tallo del anticodón y la m<sup>5</sup>C49, en el tallo T.</p>
+        <figure class="tr-formula"><img src="images/trna/5MC.svg" alt="Fórmula de la 5-metilcitidina" width="340" height="300"><figcaption>5-Metilcitidina. En rosa, el metilo del C5.</figcaption></figure>
       </section>
       <section data-info="mod:Nm" hidden>
         <h3>Ribosas metiladas (Cm32 y Gm34)</h3>
         <p>Aquí la modificación no está en la base sino en la ribosa: un metilo en el oxígeno 2′ (2′-O-metilación). Las dos están en el lazo del anticodón; la Gm34 es la primera base del anticodón.</p>
+        <figure class="tr-formula"><img src="images/trna/OMC.svg" alt="Fórmula de la 2′-O-metilcitidina" width="340" height="300"><img src="images/trna/OMG.svg" alt="Fórmula de la 2′-O-metilguanosina" width="340" height="300"><figcaption>Cm (izquierda) y Gm (derecha). En rosa, el metilo del O2′ de la ribosa.</figcaption></figure>
       </section>
       <section data-info="mod:yW" hidden>
         <h3>Wibutosina (yW37)</h3>
         <p>Una guanosina transformada en un sistema de tres anillos con una cadena lateral grande e hidrofóbica. Está justo a continuación del anticodón, en el lado 3′; se apila sobre el par entre codón y anticodón, lo estabiliza y ayuda a mantener el marco de lectura (<a target="_blank" rel="noopener" href="https://doi.org/10.1146/annurev-genet-110711-155641">El Yacoubi et al., 2012</a>).</p>
+        <figure class="tr-formula"><img src="images/trna/YG.svg" alt="Fórmula de la wibutosina" width="340" height="300"><figcaption>Wibutosina. En rosa, lo que se añade a la guanosina: el tercer anillo, sus metilos y la cadena lateral.</figcaption></figure>
       </section>
     </div>
 
@@ -454,7 +467,6 @@
       <ul>
         <li>Pulsa <b>Brazo aceptor</b> y luego <b>Brazo T</b>: sus dos tallos están en línea, uno a continuación del otro. Haz lo mismo con el <b>Brazo D</b> y el <b>Brazo del anticodón</b>.</li>
         <li>Con <b>Bases modificadas</b> y <b>Todas</b>, la mayoría quedan en el codo y en el lazo del anticodón.</li>
-        <li>Las cuatro esferas turquesa son iones Mg<sup>2+</sup> del cristal; neutralizan parte de la carga negativa de los fosfatos y estabilizan el plegamiento.</li>
       </ul>
     </div>
     <h3>Pares de bases del plegamiento terciario</h3>

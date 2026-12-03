@@ -4,6 +4,7 @@
    - el submenú superior en los apartados que lo tienen (glúcidos, lípidos, hemoglobina e inmunoglobulinas);
    - el resaltado de la página activa;
    - el botón de la visita guiada, junto al escudo de la UVa en todas las páginas;
+   - el pie con la licencia Creative Commons (CC BY-NC-SA 4.0);
    - el contador de visitas (GoatCounter).
    El menú se define una sola vez, aquí abajo, en MENU y SUBMENUS. */
 (function () {
@@ -298,11 +299,41 @@
     // Ayuda del ratón (solo en las páginas con modelos JSmol)
     if (document.querySelector('script[src*="jsmol/"]')) montarAyudaRaton(body, botones, boton);
 
+    // Licencia Creative Commons al pie de todas las páginas
+    montarLicencia(body);
+
     // Mantiene visible en el índice el enlace activo
     var activo = aside.querySelector("a.activo");
     if (activo && activo.scrollIntoView && activo.getBoundingClientRect().bottom > window.innerHeight) {
       activo.scrollIntoView({ block: "center" });
     }
+  }
+
+  // ---------------------------------------------------------------
+  // Licencia: pie con el aviso CC BY-NC-SA 4.0 (texto e iconos de Creative Commons)
+  // ---------------------------------------------------------------
+  var LICENCIA =
+    '<a href="https://biomodels.es/">Bioquímica Estructural: modelos moleculares 3D interactivos</a> © 2026 de ' +
+    '<a href="https://biomodels.es/">José Ramón López López</a> está bajo una licencia ' +
+    '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>' +
+    '<img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">' +
+    '<img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">' +
+    '<img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">' +
+    '<img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">';
+
+  function montarLicencia(body) {
+    if (document.querySelector(".marco-licencia")) return;
+    var estilo = document.createElement("style");
+    estilo.textContent =
+      ".marco-licencia { clear: both; margin: 32px 0 0; padding: 10px 0 4px; border-top: 1px solid var(--line, #dbe2e9); " +
+      "font-size: 12.5px; line-height: 1.5; color: var(--muted, #5b6b7a); text-align: left; }" +
+      ".marco-licencia a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }" +
+      ".marco-licencia img { vertical-align: -0.15em; }";
+    document.head.appendChild(estilo);
+    var pie = document.createElement("footer");
+    pie.className = "marco-licencia";
+    pie.innerHTML = LICENCIA;
+    body.appendChild(pie);
   }
 
   // ---------------------------------------------------------------

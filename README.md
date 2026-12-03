@@ -6,6 +6,8 @@ Dirección pública: https://biomodels.es (dominio propio servido por GitHub Pag
 
 Autor y mantenimiento: José Ramón López López, Bioquímica y Biología Molecular, Universidad de Valladolid.
 
+Licencia: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). `js/marco.js` añade el aviso, con los iconos de Creative Commons, al pie de todas las páginas.
+
 ## Estructura
 
 - `index.html`: portada (https://biomodels.es/). `atlas.htm`, su antigua dirección, redirige a ella.

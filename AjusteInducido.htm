@@ -84,42 +84,34 @@
 	var ajustes = "background aliceblue; set antialiasDisplay true; set spinX 0; set spinY 15; set spinZ 0; set spinFps 30; "
 		+ "set cartoonFancy true; set labelFront; set hermiteLevel 4; animation mode once 0 0; animation fps 7; frame range 1 " + NM + "; ";
 	var inicio = "moveto 0.0 {0 0 1 0.1} 88 0 0 {0 1 0} 50; ";
-	// lugar que ocupará la glucosa, marcado en la forma abierta
-	var SITIO_VACIO = "isosurface sitioG center {-2.74 -0.65 3.08} sphere 3.6; color isosurface translucent 0.45 [x2ca02c]; ";
-	function etiquetas(lista) {
-		// lista: [residuo, átomo, texto, dx, dy]; se etiquetan en todos los modelos
-		var c = "", todos = [];
-		lista.forEach(function (e) { c += "select " + e[0] + " and *." + e[1] + "; label \"" + e[2] + "\"; set labelOffset " + (e[3] || 0) + " " + (e[4] || 0) + "; "; todos.push("(" + e[0] + " and *." + e[1] + ")"); });
-		return c + "select " + todos.join(" or ") + "; font label 14 sansserif bold; color labels [x1d2a36]; background labels [xffffff]; ";
+	// un color por residuo, el mismo en el visor y en el texto
+	var COL_GLC = [["168", "9b59b6"], ["169", "00a0b0"], ["204", "c0392b"], ["205", "b8860b"], ["231", "d6339c"], ["256", "8c564b"], ["290", "808000"]];
+	var COL_ACT = [["63", "9b59b6"], ["210", "00a0b0"], ["214", "c0392b"], ["215", "b8860b"], ["235", "d6339c"], ["452", "8c564b"], ["455", "808000"]];
+	function colores(lista) {
+		var c = "";
+		lista.forEach(function (e) { c += "select " + e[0] + " and sidechain and carbon; color [x" + e[1] + "]; "; });
+		return c;
 	}
-	// desplazamientos de las etiquetas hacia fuera del ligando, en la vista inicial
-	var ET_GLC = [["168", "OG1", "Thr168", -6, -30], ["169", "NZ", "Lys169", 30, 6], ["204", "ND2", "Asn204", -18, 26], ["205", "OD1", "Asp205", 18, 26],
-		["231", "ND2", "Asn231", -30, 12], ["256", "OE1", "Glu256", -30, -8], ["290", "OE1", "Glu290", 10, -30]];
-	var ET_ACT = [["63", "CZ", "Arg63", -30, -6], ["210", "SD", "Met210", 12, -28], ["214", "OH", "Tyr214", -34, 22], ["215", "OH", "Tyr215", 30, 20],
-		["235", "SD", "Met235", -8, -30], ["452", "CB", "Val452", 30, -2], ["455", "CB", "Val455", 0, 34]];
 	var ACERCAR = { glucosa: "{-2.74 -0.65 3.08}", activador: "{-9.8 16.41 -4.51}" };
 	function guion() {
-		var c = "select *; label off; halos off; cartoon off; spacefill off; wireframe off; color cartoons none; ";
+		var c = "select *; label off; halos off; cartoon off; spacefill off; wireframe off; color cartoons none; trace off; ";
 		if (sel === "hendidura") {
 			c += "select protein; spacefill on; select (" + GRANDE + ") and protein; color " + C_GR + "; select (" + PEQUENO + ") and protein; color " + C_PE + "; "
 				+ "select [GLC]; spacefill on; color " + C_GLC + "; ";
 		} else {
 			c += "select protein; cartoon on; select (" + GRANDE + "); color cartoon " + C_GR + "; select (" + PEQUENO + "); color cartoon " + C_PE + "; ";
 			c += "select [GLC]; spacefill 70%; color cpk; select [GLC] and carbon; color " + C_GLC + "; ";
-			if (sel === "glucosa" || sel === "activador") c += "select protein; color cartoon translucent 0.55; ";
+			if (sel === "glucosa" || sel === "activador") c += "select protein; color cartoon translucent 0.75; ";
 			if (sel === "glucosa") {
-				c += "select (" + SITIO_GLC + ") and sidechain or (" + SITIO_GLC + ") and *.CA; wireframe 0.25; spacefill 0.35; color cpk; "
-					+ "select (" + SITIO_GLC + ") and sidechain and carbon; color [xc8ccd1]; "
+				c += "select (" + SITIO_GLC + ") and sidechain or (" + SITIO_GLC + ") and *.CA; wireframe 0.35; spacefill 0.45; color cpk; "
+					+ colores(COL_GLC)
 					+ "select [GLC]; spacefill off; wireframe 0.3; spacefill 0.5; ";
-				c += etiquetas(ET_GLC);
 			} else if (sel === "activador") {
 				c += "select [MRK]; spacefill 80%; color cpk; select [MRK] and carbon; color " + C_ACT + "; "
-					+ "select (" + SITIO_ACT + ") and sidechain or (" + SITIO_ACT + ") and *.CA; wireframe 0.25; spacefill 0.35; color cpk; "
-					+ "select (" + SITIO_ACT + ") and sidechain and carbon; color [xc8ccd1]; ";
-				c += etiquetas(ET_ACT);
+					+ "select (" + SITIO_ACT + ") and sidechain or (" + SITIO_ACT + ") and *.CA; wireframe 0.35; spacefill 0.45; color cpk; "
+					+ colores(COL_ACT);
 			} else if (sel === "lazo") {
 				c += "select 151-180; color cartoon [x7b3fb5]; cartoon 0.6; ";
-				c += etiquetas([["151", "CA", "151", 0, 0], ["180", "CA", "180", 0, 0]]);
 			}
 		}
 		if (estado === "ambas") {
@@ -129,9 +121,9 @@
 		return c + "select none; ";
 	}
 	function guionEstado() {
-		if (estado === "abierta") return "animation off; frame 1; display *; " + SITIO_VACIO;
-		if (estado === "cerrada") return "animation off; frame " + NM + "; display *; isosurface sitioG delete; ";
-		return "animation off; frame all; display */1 or */" + NM + "; isosurface sitioG delete; ";
+		if (estado === "abierta") return "animation off; frame 1; display *; ";
+		if (estado === "cerrada") return "animation off; frame " + NM + "; display *;";
+		return "animation off; frame all; display */1 or */" + NM + ";";
 	}
 	var TXT_ESTADO = {
 		abierta: "<b>Forma abierta</b>, sin glucosa (PDB 1V4T)",
@@ -155,19 +147,28 @@
 		// de la abierta a la cerrada, fotograma a fotograma
 		if (reloj) clearTimeout(reloj);
 		var previo = estado; estado = "abierta"; animando = true;
-		Jmol.script(jmolApplet0, "display *; isosurface sitioG delete; " + (previo === "ambas" ? guion() : "") + "animation off; frame 1; delay 0.5; animation direction 1; animation on; ");
+		Jmol.script(jmolApplet0, "display *;" + (previo === "ambas" ? guion() : "") + "animation off; frame 1; delay 0.5; animation direction 1; animation on; ");
 		marcar();
 		reloj = setTimeout(function () { reloj = null; animando = false; estado = "cerrada"; marcar(); }, 2600);
 	}
 	function elegir(v) {
-		sel = v;
-		var mover = ACERCAR[v] ? "spin off; moveto 0.8 {0 0 1 0.1} " + (v === "glucosa" ? 220 : 170) + " 0 0 " + ACERCAR[v] + " 50; " : "";
+		var previo = sel; sel = v;
+		// al dejar una vista de cerca, se vuelve a la vista inicial
+		var mover = ACERCAR[v] ? "spin off; moveto 0.8 {0 0 1 0.1} " + (v === "glucosa" ? 220 : 170) + " 0 0 " + ACERCAR[v] + " 50; "
+			: (ACERCAR[previo] ? inicio.replace("moveto 0.0", "moveto 0.8") : "");
 		if (ACERCAR[v]) { var r = document.getElementById("aiRot"); if (r) r.checked = false; }
 		// la glucosa y el activador solo están en la forma cerrada
 		if ((v === "activador") && estado === "abierta" && !animando) { ponerEstado("cerrada"); Jmol.script(jmolApplet0, mover); return; }
 		Jmol.script(jmolApplet0, guion() + mover); marcar();
 	}
-	function deFrente() { var r = document.getElementById("aiRot"); if (r) r.checked = false; Jmol.script(jmolApplet0, "spin off; " + inicio.replace("moveto 0.0", "moveto 0.8")); }
+	function deFrente() {
+		// todo como al cargar la página: forma abierta, los dos dominios, sin rotación
+		var r = document.getElementById("aiRot"); if (r) r.checked = false;
+		if (reloj) { clearTimeout(reloj); reloj = null; }
+		animando = false; estado = "abierta"; sel = "dominios";
+		Jmol.script(jmolApplet0, "spin off; " + guionEstado() + guion() + inicio.replace("moveto 0.0", "moveto 0.8"));
+		marcar();
+	}
 	function colocar() {
 		var barra = document.querySelector("header, .marco-barra, nav");
 		var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().bottom : 0;
@@ -213,7 +214,7 @@
       <div class="ai-leyenda" aria-hidden="true">
         <span style="--c:#4e79a7"><i></i>dominio grande</span>
         <span style="--c:#e8743b"><i></i>dominio pequeño</span>
-        <span style="--c:#2ca02c"><i></i>glucosa (en la forma abierta, una esfera translúcida marca dónde se unirá)</span>
+        <span style="--c:#2ca02c"><i></i>glucosa</span>
       </div>
     </div>
   </div>
@@ -230,7 +231,7 @@
       </section>
       <section data-info="glucosa" hidden>
         <h3>La glucosa y sus ligandos</h3>
-        <p>En la forma cerrada, los hidroxilos de la glucosa forman puentes de hidrógeno con cadenas laterales de los dos dominios: <b>Thr168</b> y <b>Lys169</b> del dominio pequeño, <b>Asn204</b> y <b>Asp205</b>, justo después de la bisagra, y <b>Asn231</b>, <b>Glu256</b> y <b>Glu290</b> del dominio grande. El hidroxilo del C6, el que recibirá el fosfato del ATP, se une al Asp205 y a la Lys169. En la forma abierta faltan la Thr168 y la Lys169: están en un lazo que en el cristal sin glucosa está desordenado (botón <b>Lazo 151–180</b>). La glucosa solo completa su sitio de unión cuando la enzima se cierra.</p>
+        <p>En la forma cerrada, los hidroxilos de la glucosa forman puentes de hidrógeno con cadenas laterales de los dos dominios: <b style="color:#9b59b6">Thr168</b> y <b style="color:#00a0b0">Lys169</b> del dominio pequeño, <b style="color:#c0392b">Asn204</b> y <b style="color:#b8860b">Asp205</b>, justo después de la bisagra, y <b style="color:#d6339c">Asn231</b>, <b style="color:#8c564b">Glu256</b> y <b style="color:#808000">Glu290</b> del dominio grande. El hidroxilo del C6, el que recibirá el fosfato del ATP, se une al <b style="color:#b8860b">Asp205</b> y a la <b style="color:#00a0b0">Lys169</b>. En la forma abierta faltan la <b style="color:#9b59b6">Thr168</b> y la <b style="color:#00a0b0">Lys169</b>: están en un lazo que en el cristal sin glucosa está desordenado (botón <b>Lazo 151–180</b>). La glucosa solo completa su sitio de unión cuando la enzima se cierra.</p>
       </section>
       <section data-info="lazo" hidden>
         <h3>Un lazo que se ordena</h3>
@@ -238,7 +239,7 @@
       </section>
       <section data-info="activador" hidden>
         <h3>Un sitio para fármacos</h3>
-        <p>El cristal cerrado (1V4S) contiene, además de la glucosa, una molécula sintética (código MRK) que activa la enzima. No se une en el centro activo, sino en un bolsillo a unos 20 Å de la glucosa, entre la bisagra (Arg63), el dominio grande (Met210, Tyr214, Tyr215, Met235) y la hélice C-terminal (Val452, Val455). Es un <b>sitio alostérico</b>: el activador estabiliza la forma cerrada y así aumenta la afinidad por la glucosa (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2004.02.005">Kamata et al., 2004</a>). Por eso este botón muestra la forma cerrada.</p>
+        <p>El cristal cerrado (1V4S) contiene, además de la glucosa, una molécula sintética (código MRK) que activa la enzima. No se une en el centro activo, sino en un bolsillo a unos 20 Å de la glucosa, entre la bisagra (<b style="color:#9b59b6">Arg63</b>), el dominio grande (<b style="color:#00a0b0">Met210</b>, <b style="color:#c0392b">Tyr214</b>, <b style="color:#b8860b">Tyr215</b>, <b style="color:#d6339c">Met235</b>) y la hélice C-terminal (<b style="color:#8c564b">Val452</b>, <b style="color:#808000">Val455</b>). Es un <b>sitio alostérico</b>: el activador estabiliza la forma cerrada y así aumenta la afinidad por la glucosa (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2004.02.005">Kamata et al., 2004</a>). Por eso este botón muestra la forma cerrada.</p>
       </section>
     </div>
 

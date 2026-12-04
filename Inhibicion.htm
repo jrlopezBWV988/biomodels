@@ -72,6 +72,15 @@
 .in-lb-leyenda p { margin:4px 0 !important; font-size:.9em; display:flex; align-items:center; gap:8px; }
 .in-lb-leyenda span { display:inline-block; width:30px; height:0; border-top:3px solid #2f6fb0; flex:none; }
 .in-lb-leyenda .in-l-con { border-top:3px dashed #e0702c; }
+.in-ref { display:inline !important; margin:0 !important; padding:0 !important; min-height:0 !important; height:auto !important; border:0 !important; border-bottom:1.5px dotted #2b6cb0 !important; border-radius:0 !important; background:none !important; font:inherit !important; color:inherit !important; line-height:inherit !important; cursor:help; box-shadow:none !important; }
+.in-ref::after { content:"i"; display:inline-block; width:1.05em; height:1.05em; margin-left:3px; border-radius:50%; background:#2b6cb0; color:#fff; font:700 .7em/1.05em var(--font, sans-serif); text-align:center; vertical-align:.25em; font-style:normal; }
+.in-ref:hover, .in-ref:focus-visible { background:#e6f0fa !important; }
+.in-nota { width:min(860px, calc(100vw - 32px)); max-height:calc(100vh - 48px); padding:0; border:1px solid #c9dcec; border-radius:12px; box-shadow:0 12px 40px rgba(20,40,60,.25); background:#fff; color:var(--text, #1d2a36); }
+.in-nota::backdrop { background:rgba(20,30,45,.45); }
+.in-nota-cab { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; background:#eef5fb; border-bottom:1px solid #c9dcec; }
+.in-nota-cab h2 { margin:0 !important; font-size:1.2rem; }
+.in-nota-x { margin:0 !important; padding:0 10px !important; min-height:0 !important; font-size:1.5rem !important; line-height:1.3 !important; border:0 !important; background:none !important; cursor:pointer; color:#3b4955 !important; box-shadow:none !important; }
+.in-nota-cuerpo { padding:12px 18px 6px; max-width:none !important; }
 .in-tipos { margin:0 0 12px; padding-left:20px; max-width:680px; }
 .in-tipos li { margin:0 0 8px; line-height:1.55; }
 @media (min-width:861px) {
@@ -238,11 +247,15 @@
 	}
 	window.addEventListener("load", function () { colocar(); marcar(); });
 	window.addEventListener("resize", colocar);
+	// Nota de los tipos de inhibición: se abre desde las menciones del texto
+	function abrirNota() { var d = document.getElementById("inNota"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+	function cerrarNota() { var d = document.getElementById("inNota"); if (d.close) d.close(); else d.removeAttribute("open"); }
+	document.addEventListener("click", function (e) { var d = document.getElementById("inNota"); if (d && e.target === d) cerrarNota(); });
 </script>
 </head>
 <body>
 <h1 class="dn-titulo">Inhibición enzimática: el metotrexato ocupa el sitio del folato en la dihidrofolato reductasa</h1>
-<p class="dn-lead">La <b>dihidrofolato reductasa</b> (DHFR) reduce el dihidrofolato a tetrahidrofolato con los electrones del NADPH. Sin tetrahidrofolato la célula no puede fabricar timidilato ni purinas y deja de sintetizar DNA; por eso la DHFR es la diana de fármacos contra el cáncer, las bacterias y los parásitos. El visor superpone dos cristales de la enzima de <i>Escherichia coli</i>: uno con el <b class="in-fol">folato</b> y el NADP<sup>+</sup>, y otro con el <b class="in-mtx">metotrexato</b>, un <b>inhibidor competitivo</b>, y el NADPH. El inhibidor se aloja en el mismo bolsillo que el sustrato, pero con el anillo de pteridina dado la vuelta.</p>
+<p class="dn-lead">La <b>dihidrofolato reductasa</b> (DHFR) reduce el dihidrofolato a tetrahidrofolato con los electrones del NADPH. Sin tetrahidrofolato la célula no puede fabricar timidilato ni purinas y deja de sintetizar DNA; por eso la DHFR es la diana de fármacos contra el cáncer, las bacterias y los parásitos. El visor superpone dos cristales de la enzima de <i>Escherichia coli</i>: uno con el <b class="in-fol">folato</b> y el NADP<sup>+</sup>, y otro con el <b class="in-mtx">metotrexato</b>, un <button type="button" class="in-ref" onclick="abrirNota()" title="Tipos de inhibición reversible"><b>inhibidor competitivo</b></button>, y el NADPH. El inhibidor se aloja en el mismo bolsillo que el sustrato, pero con el anillo de pteridina dado la vuelta.</p>
 
 <div class="dn-fila">
   <div class="dn-columna-visor">
@@ -320,7 +333,7 @@
     </figure>
 
     <h2>Un inhibidor competitivo casi perfecto</h2>
-    <p>El metotrexato es un <b>análogo del sustrato</b>: se une al mismo sitio que el dihidrofolato y los dos no pueden estar a la vez en la enzima. Pero se une unas mil veces más fuerte que el folato o el dihidrofolato (<a target="_blank" rel="noopener" href="https://pdb101.rcsb.org/motm/34">PDB-101</a>), gracias al par iónico con el Asp27 y a los puentes de hidrógeno del 4-amino. En la práctica, a las concentraciones que alcanza en la célula, la inhibición es casi irreversible, aunque no hay enlace covalente.</p>
+    <p>El metotrexato es un <b>análogo del sustrato</b>: se une al mismo sitio que el dihidrofolato y los dos no pueden estar a la vez en la enzima. Pero se une unas mil veces más fuerte que el folato o el dihidrofolato (<a target="_blank" rel="noopener" href="https://pdb101.rcsb.org/motm/34">PDB-101</a>), gracias al par iónico con el Asp27 y a los puentes de hidrógeno del 4-amino. En la práctica, a las concentraciones que alcanza en la célula, la inhibición es casi <button type="button" class="in-ref" onclick="abrirNota()" title="Tipos de inhibición reversible">irreversible</button>, aunque no hay enlace covalente.</p>
     <div class="dn-fijate"><b>Fíjate en…</b>
       <ul>
         <li>Pulsa <b>Esferas de van der Waals</b> y luego <b>Superpuestos</b>: el folato y el metotrexato llenan el mismo hueco de la proteína.</li>
@@ -329,7 +342,24 @@
       </ul>
     </div>
 
-    <h2>Tipos de inhibición reversible</h2>
+    <h2>Antifolatos en la clínica</h2>
+    <p>La timidilato sintasa usa el N<sup>5</sup>,N<sup>10</sup>-metilentetrahidrofolato para convertir el dUMP en dTMP y lo deja oxidado a dihidrofolato; la DHFR lo regenera. Si la DHFR se bloquea, el folato queda atrapado como dihidrofolato, falta timidilato y las células que se dividen deprisa se detienen.</p>
+    <figure class="in-ciclo">
+      <a href="images/enzimas/TimidilatoSintasa.png" target="_blank" title="Ampliar el esquema"><img src="images/enzimas/TimidilatoSintasa.png" alt="Ciclo del timidilato: la timidilato sintasa convierte el dUMP en dTMP con el N5,N10-metilentetrahidrofolato, que queda como dihidrofolato; la dihidrofolato reductasa lo reduce a tetrahidrofolato con NADPH, y la serina hidroximetiltransferasa regenera el metilentetrahidrofolato a partir de serina" width="1304" height="981" loading="lazy"></a>
+      <figcaption>El ciclo del timidilato. En rosa, el metileno que pasa del N<sup>5</sup>,N<sup>10</sup>-metilentetrahidrofolato al dUMP y el hidrógeno del C6 que lo acompaña para formar el metilo del dTMP.</figcaption>
+    </figure>
+    <ul class="in-tipos">
+      <li><b>Metotrexato en el cáncer</b>: a dosis altas frena las células que se dividen deprisa en leucemias, linfomas y otros tumores, y también la médula ósea y las mucosas, de ahí su toxicidad. Para rescatar las células sanas se da ácido folínico (leucovorina), un folato ya reducido que no necesita la DHFR.</li>
+      <li><b>Metotrexato en la artritis reumatoide</b> y otras enfermedades autoinmunes: se usa a dosis bajas, una vez por semana, con suplementos de ácido fólico. A estas dosis, su efecto antiinflamatorio no se explica solo por la inhibición de la DHFR.</li>
+      <li><b>Trimetoprima</b>: un antibiótico que se une a la DHFR bacteriana al menos 3000 veces más fuerte que a la humana (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi200067t">Feeney et al., 2011</a>). Se combina con el sulfametoxazol (cotrimoxazol), que bloquea un paso anterior de la síntesis de folato, que las bacterias fabrican y nosotros tomamos de la dieta.</li>
+    </ul>
+    <p>Las coordenadas son las de las entradas <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1RX2">1RX2</a> (folato y NADP<sup>+</sup>, 1,8 Å) y <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1RX3">1RX3</a> (metotrexato y NADPH, 2,2 Å) del PDB, del mismo laboratorio y con cristales isomorfos; la segunda se ha superpuesto sobre la primera por los carbonos α. La orientación invertida de la pteridina del metotrexato se describió con las primeras estructuras de la DHFR (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0021-9258(18)33497-5">Bolin et al., 1982</a>).</p>
+  </div>
+</div>
+
+<dialog id="inNota" class="in-nota" aria-labelledby="inNotaT">
+  <div class="in-nota-cab"><h2 id="inNotaT">Tipos de inhibición reversible</h2><button type="button" class="in-nota-x" onclick="cerrarNota()" aria-label="Cerrar la nota">×</button></div>
+  <div class="in-nota-cuerpo dn-texto">
     <p>Los inhibidores reversibles se distinguen por cómo cambian la <i>K</i><sub>m</sub> y la <i>V</i><sub>máx</sub> aparentes. En la representación de dobles inversos de Lineweaver y Burk (1/<i>v</i> frente a 1/[S]), la recta corta el eje vertical en 1/<i>V</i><sub>máx</sub> y el horizontal en −1/<i>K</i><sub>m</sub>.</p>
     <div class="in-lb">
 <svg class="lb-panel" viewBox="0 0 210 190" role="img" aria-label="Dobles inversos, inhibición competitiva: Vmáx igual; Km aumenta">
@@ -376,21 +406,8 @@
       <li><b>Acompetitiva</b>: solo se une al complejo enzima-sustrato. Disminuye la <i>V</i><sub>máx</sub> y la <i>K</i><sub>m</sub> en la misma proporción, y las rectas quedan paralelas.</li>
     </ul>
     <p>Los <b>inhibidores irreversibles</b>, en cambio, forman un enlace covalente con la enzima y la inactivan de forma permanente; por ejemplo, el ácido acetilsalicílico acetila una serina de la ciclooxigenasa.</p>
-
-    <h2>Antifolatos en la clínica</h2>
-    <p>La timidilato sintasa usa el N<sup>5</sup>,N<sup>10</sup>-metilentetrahidrofolato para convertir el dUMP en dTMP y lo deja oxidado a dihidrofolato; la DHFR lo regenera. Si la DHFR se bloquea, el folato queda atrapado como dihidrofolato, falta timidilato y las células que se dividen deprisa se detienen.</p>
-    <figure class="in-ciclo">
-      <a href="images/enzimas/TimidilatoSintasa.png" target="_blank" title="Ampliar el esquema"><img src="images/enzimas/TimidilatoSintasa.png" alt="Ciclo del timidilato: la timidilato sintasa convierte el dUMP en dTMP con el N5,N10-metilentetrahidrofolato, que queda como dihidrofolato; la dihidrofolato reductasa lo reduce a tetrahidrofolato con NADPH, y la serina hidroximetiltransferasa regenera el metilentetrahidrofolato a partir de serina" width="1304" height="981" loading="lazy"></a>
-      <figcaption>El ciclo del timidilato. En rosa, el metileno que pasa del N<sup>5</sup>,N<sup>10</sup>-metilentetrahidrofolato al dUMP y el hidrógeno del C6 que lo acompaña para formar el metilo del dTMP.</figcaption>
-    </figure>
-    <ul class="in-tipos">
-      <li><b>Metotrexato en el cáncer</b>: a dosis altas frena las células que se dividen deprisa en leucemias, linfomas y otros tumores, y también la médula ósea y las mucosas, de ahí su toxicidad. Para rescatar las células sanas se da ácido folínico (leucovorina), un folato ya reducido que no necesita la DHFR.</li>
-      <li><b>Metotrexato en la artritis reumatoide</b> y otras enfermedades autoinmunes: se usa a dosis bajas, una vez por semana, con suplementos de ácido fólico. A estas dosis, su efecto antiinflamatorio no se explica solo por la inhibición de la DHFR.</li>
-      <li><b>Trimetoprima</b>: un antibiótico que se une a la DHFR bacteriana al menos 3000 veces más fuerte que a la humana (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi200067t">Feeney et al., 2011</a>). Se combina con el sulfametoxazol (cotrimoxazol), que bloquea un paso anterior de la síntesis de folato, que las bacterias fabrican y nosotros tomamos de la dieta.</li>
-    </ul>
-    <p>Las coordenadas son las de las entradas <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1RX2">1RX2</a> (folato y NADP<sup>+</sup>, 1,8 Å) y <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1RX3">1RX3</a> (metotrexato y NADPH, 2,2 Å) del PDB, del mismo laboratorio y con cristales isomorfos; la segunda se ha superpuesto sobre la primera por los carbonos α. La orientación invertida de la pteridina del metotrexato se describió con las primeras estructuras de la DHFR (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0021-9258(18)33497-5">Bolin et al., 1982</a>).</p>
   </div>
-</div>
+</dialog>
 
 <p class="descripcion-pagina">Modelo tridimensional de la dihidrofolato reductasa de Escherichia coli con el folato y el NADP+ (PDB 1RX2) superpuesto al complejo con el metotrexato y el NADPH (PDB 1RX3). El inhibidor competitivo ocupa el sitio del sustrato con la pteridina girada 180°, forma un par iónico con el Asp27 y deja el C6 lejos de la nicotinamida; la página compara sus fórmulas y resume los tipos de inhibición reversible y los antifolatos de uso clínico.</p>
 </body>

@@ -16,14 +16,24 @@
 <meta property="og:locale" content="es_ES">
 <META NAME="Generator" CONTENT="EditPlus 1.2">
 <style>
-/* Un solo visor con desplegable (forma inactiva/activa) y los botones debajo */
+/* Un solo visor con las tres posiciones del interruptor encima y los botones debajo */
 /* Como en otras páginas: visor (con el esquema debajo) a la izquierda y texto a la derecha */
 .src-cuerpo { display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); gap: 26px; align-items: start; max-width: 1200px; }
 .columna-visor-src { min-width: 0; }
 .bloque-src { width: 100%; }
 .titulo-src { color: #6633CC; font-size: 1.35em; font-weight: 700; text-align: center; margin: 0 0 10px; }
 .etiqueta-menu { display: block; font-size: 1.1em; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
-.menu-src { width: 100%; font-size: 1rem; padding: 7px 10px; margin: 0 0 8px; }
+/* Tres posiciones del interruptor, con los colores del dominio quinasa en el esquema */
+.posiciones-src { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 6px; margin: 0 0 8px; }
+.posiciones-src button { font: inherit; font-size: 1rem; font-weight: 700; padding: 7px 6px; border-radius: 6px; cursor: pointer; border: 2px solid; background: #fff; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.posiciones-src .tri { width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+.posiciones-src .p-off { color: #8b1a1a; border-color: #8b1a1a; }
+.posiciones-src .p-on  { color: #3c8d2f; border-color: #8fd17f; }
+.posiciones-src .p-max { color: #1f6b1a; border-color: #1f8f1a; }
+.posiciones-src .p-off[aria-pressed="true"] { background: #8b1a1a; color: #fff; }
+.posiciones-src .p-on[aria-pressed="true"]  { background: #8fd17f; color: #10380a; }
+.posiciones-src .p-max[aria-pressed="true"] { background: #1f8f1a; color: #fff; }
+.pie-src { margin: 6px 0 0; font-size: 0.95em; text-align: center; min-height: 2.6em; }
 .visor-src { width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: aliceblue; box-sizing: border-box; border: 1px solid #dbe2e9; }
 /* El borde lo pone el recuadro: así el visor no sobresale por la derecha */
 .visor-src [id$="_appletinfotablediv"] { border: 0 !important; border-radius: 0 !important; }
@@ -64,26 +74,27 @@
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
 <script>
+	// Un solo archivo con 25 modelos (pdb/Src_interruptor.pdb.gz, generado con un script de Python):
+	// modelo 1 = OFF (2SRC); 2-13 = transición OFF -> ON; 13 = ON (modelo a partir de 1Y57 con el
+	// bloque SH3-SH2 separado de la PPII); 14-25 = transición ON -> ON pY416; 25 = ON pY416 (bucle de
+	// activación 404-424 y pY416 de 3DQW). Todos los modelos están superpuestos por el lóbulo C del dominio quinasa.
+	var archivo = "./pdb/Src_interruptor.pdb.gz";
+	var fotogramas = [1, 13, 25];   // modelo de cada posición del interruptor
 	// Elementos que se muestran siempre: hélice PPII del conector (249-253) en cian y
 	// tirosinas reguladoras en esferas (spacefill): Y416 (bucle de activación) y Y527 (cola C-terminal).
-	// En 2SRC la Y527 está fosforilada; su átomo de fósforo se colorea en naranja.
+	// El grupo fosfato de pY527 (OFF) y de pY416 (ON pY416) se colorea en naranja.
 	var tirosinas = "color (249-253) cyan; "
 		+ "select 416; spacefill on; color [255,200,0]; "
-		+ "select 527; spacefill on; color magenta; select 527 and _P; color [255,128,0]; select *; ";
+		+ "select 527; spacefill on; color magenta; select (416,527) and (_P or *.O1P or *.O2P or *.O3P); color [255,128,0]; select *; ";
 	// Representación base: cartoon gris (se borran representaciones y etiquetas previas)
 	var base = "select *; spacefill off; wireframe off; label off; cartoon on; color gray; ";
-	// Vista inicial (sin rotación) equivalente en los dos modelos: 1Y57 se superpuso a 2SRC por los
-	// Calfa del dominio SH1 (267-520) y se eligió una dirección de visión en la que se separan
-	// SH3, SH2 y SH1. El dominio SH1 ocupa la misma posición y orientación en las dos formas;
-	// el mismo rotationRadius garantiza la misma escala al cambiar de forma.
-	var vista = [
-		"set rotationRadius 52; moveto 0 {0.3421 -0.8419 0.4173} 163.07 95 0 0 {2.944 34.288 53.227} 52; ",
-		"set rotationRadius 52; moveto 0 {-0.0306 -0.7176 -0.6958} 99.85 95 0 0 {-3.376 35.155 43.958} 52; "
-	];
-	// Comandos comunes a las dos formas
-	var estiloInicial = base + "background aliceblue; "
-		+ "isosurface superficie select(protein) ignore(not protein) color [245,245,245] vdw translucent 0.9; "
-		+ tirosinas;
+	// Vista inicial (sin rotación), común a los 25 modelos
+	var vista = "set rotationRadius 56; moveto 0 {0.3421 -0.8419 0.4173} 163.07 88 0 0 {1.56 44.64 53.13} 56; ";
+	// Superficie de van der Waals del modelo visible (se quita durante la animación)
+	function superficie(f) {
+		return "isosurface superficie delete; isosurface superficie model " + f
+			+ " select(protein and */" + f + ") ignore(not */" + f + ") color [245,245,245] vdw translucent 0.9; ";
+	}
 	// Sitio de unión de SH2 a la fosfotirosina (pY527): residuos a <= 4 Å de pY527 en 2SRC
 	var sitioSH2 = "155,175,177,178,179,185,201,203";
 	// Sitio de unión de SH3 a la hélice PPII del conector: residuos a <= 4 Å de 249-253 en 2SRC
@@ -95,24 +106,43 @@
 		SH3:  "color (81-143) blue; color (" + sitioSH3 + ") [0,0,110]; "
 			+ "select (" + sitioSH3 + ") and (sidechain or *.CA); wireframe 0.3; select *; "
 	};
-	// Archivos de las dos formas (0: inactiva; 1: activa)
-	var archivos = ["./pdb/2SRC.pdb.gz", "./pdb/1Y57.pdb.gz"];
-	var forma = 0;            // forma cargada
-	var dominioActual = null; // dominio coloreado con los botones (se conserva al cambiar de forma)
+	var estiloInicial = base + "background aliceblue; " + tirosinas;
+	var posicion = 0;          // posición del interruptor (0: OFF; 1: ON; 2: ON pY416)
+	var fotograma = 1;         // modelo visible
+	var temporizador = null;
+	var dominioActual = null;  // dominio coloreado con los botones
 	function girando() { var r = document.getElementById("rotacion"); return !!(r && r.checked); }
-	function scriptCarga(i) {
-		return "load " + archivos[i] + "; " + estiloInicial
-			+ (dominioActual ? "cartoon off; " + base + dominios[dominioActual] + tirosinas : "")
-			+ vista[i] + (girando() ? "spin on; " : "");
+	function scriptCarga() {
+		return "load " + archivo + "; frame 1; " + estiloInicial + superficie(1) + vista + (girando() ? "spin on; " : "");
 	}
-	// Cambia de forma con el desplegable; como las dos vistas iniciales dejan el dominio SH1
-	// en la misma posición, se aprecia el cambio de SH2 y SH3 respecto a SH1
-	function cargarForma(i) {
-		forma = +i;
-		Jmol.script(jmolApplet0, "spin off; " + scriptCarga(forma));
+	// Marca el botón de la posición elegida y actualiza el pie del visor
+	var pies = [
+		"<b>OFF</b>: pY527 unida a SH2 y SH3 unido a la PPII del conector (PDB 2SRC).",
+		"<b>ON</b>: Y527 libre; SH2 y SH3 separados del dominio quinasa y de la PPII (modelo).",
+		"<b>ON con pY416</b>: bucle de activación fosforilado y quinasa a máxima actividad (modelo)."
+	];
+	function marcar(p) {
+		var bs = document.querySelectorAll(".posiciones-src button");
+		for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", i == p ? "true" : "false");
+		document.getElementById("pie-src").innerHTML = pies[p];
+	}
+	// Lleva el interruptor a la posición p recorriendo los modelos intermedios uno a uno
+	function irA(p) {
+		posicion = p; marcar(p);
+		var destino = fotogramas[p];
+		if (temporizador) { clearTimeout(temporizador); temporizador = null; }
+		if (destino == fotograma) { Jmol.script(jmolApplet0, "frame " + destino + "; " + superficie(destino)); return; }
+		Jmol.script(jmolApplet0, "isosurface superficie delete; ");
+		var paso = destino > fotograma ? 1 : -1;
+		(function avanzar() {
+			fotograma += paso;
+			var fin = fotograma == destino;
+			Jmol.script(jmolApplet0, "frame " + fotograma + "; " + (fin ? superficie(destino) : ""));
+			temporizador = fin ? null : setTimeout(avanzar, 110);
+		})();
 	}
 	function vistaInicial() {
-		Jmol.script(jmolApplet0, "spin off; " + vista[forma]);
+		Jmol.script(jmolApplet0, "spin off; " + vista);
 		var r = document.getElementById("rotacion"); if (r) r.checked = false;
 	}
 	function dominio(d) {
@@ -127,18 +157,20 @@
 <div class="columna-visor-src">
 <div class="bloque-src">
 	<div class="titulo-src">Tirosina quinasa Src</div>
-	<label class="etiqueta-menu" for="menu-forma">Forma</label>
-	<select id="menu-forma" class="menu-src" onchange="cargarForma(this.value)">
-		<option value="0" selected>Inactiva (PDB 2SRC, pY527 unida a SH2)</option>
-		<option value="1">Activa (PDB 1Y57, Y527 sin fosforilar)</option>
-	</select>
+	<div class="etiqueta-menu" id="etq-pos">Posición del interruptor</div>
+	<div class="posiciones-src" role="group" aria-labelledby="etq-pos">
+		<button type="button" class="p-off" aria-pressed="true" onclick="irA(0)"><span class="tri" aria-hidden="true"></span>OFF</button>
+		<button type="button" class="p-on" aria-pressed="false" onclick="irA(1)"><span class="tri" aria-hidden="true"></span>ON</button>
+		<button type="button" class="p-max" aria-pressed="false" onclick="irA(2)"><span class="tri" aria-hidden="true"></span>ON con pY416</button>
+	</div>
 	<div class="visor-src">
 	<script>
 		  jmolInitialize("./jsmol/js");
 		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(["100%","100%"], scriptCarga(0));
+		  jmolApplet(["100%","100%"], scriptCarga());
 	</script>
 	</div>
+	<p class="pie-src" id="pie-src"><b>OFF</b>: pY527 unida a SH2 y SH3 unido a la PPII del conector (PDB 2SRC).</p>
 	<div class="controles-src">
 		<input type="button" class="b-sh1" value="SH1" onclick="dominio('SH1')">
 		<input type="button" class="b-sh2" value="SH2" onclick="dominio('SH2')">
@@ -150,6 +182,7 @@
 		<span style="color:#c89a00">Y416</span>
 		<span style="color:#c000c0">Y527</span>
 		<span style="color:#00a0a0">H&eacute;lice PPII</span>
+		<span style="color:#e07000">Fosfato</span>
 	</div>
 </div>
 <div class="mecanismo-src">
@@ -160,19 +193,21 @@
 <h2>Src: un interruptor “con tapa” y “regulador de intensidad”</h2>
 <p>La figura resume cómo se regula la tirosina quinasa Src a través de sus dominios SH3, SH2 y quinasa (SH1) y de dos tirosinas reguladoras (numeración de Src de pollo; Y419 e Y530 en la proteína humana). En la forma inactiva (OFF) la pY527 (fosforilada por la quinasa Csk) se une al dominio SH2 de la propia molécula y el dominio SH3 se une a la hélice de poliprolina II (PPII) del conector SH2–quinasa. Estas dos <em><strong>interacciones <u>intramoleculares</u></strong></em> forman una abrazadera que lo mantiene en una <em><strong>conformación cerrada</strong></em> e <em><strong><u>inactiva</u></strong></em> (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/385595a0">Xu et al., 1997</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.phrs.2015.01.003">Roskoski, 2015</a>).</p>
 <h3>Los modelos 3D</h3>
-<p>El modelo inactivo (PDB 2SRC) contiene la pY527 unida al dominio SH2 (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/385595a0">Xu et al., 1997</a>). En el modelo activo (PDB 1Y57), la Y527 no está fosforilada, el dominio SH2 se ha separado de la cola C-terminal y el dominio quinasa adopta una conformación activa; la Y416 tampoco está fosforilada, de modo que la estructura corresponde a la etapa central del esquema (ON) (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2005.03.012">Cowan-Jacob et al., 2005</a>), aunque el dominio SH3 sigue unido a la PPII del conector. En la célula, el SH3 puede liberarse y unirse a secuencias PPII de receptores activados o de sus proteínas asociadas, mientras el SH2 se une a sus fosfotirosinas. Así se desplazan las interacciones inhibidoras y Src queda reclutada junto a sus sustratos (<a target="_blank" rel="noopener" href="https://doi.org/10.1080/10409238.2018.1495173">Shah et al., 2018</a>).</p>
+<p>Los botones OFF, ON y ON con pY416 llevan el visor por las tres posiciones del esquema. Todos los modelos están superpuestos por el lóbulo C del dominio quinasa, de modo que se aprecia cómo se mueven SH3 y SH2 respecto a él. La posición OFF es la estructura inactiva (PDB 2SRC), con la pY527 unida al dominio SH2 y el SH3 unido a la PPII del conector (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/s1097-2765(00)80356-1">Xu et al., 1999</a>). La posición ON parte de la estructura activa PDB 1Y57, en la que la Y527 no está fosforilada, el SH2 se ha separado de la cola C-terminal y el dominio quinasa adopta una conformación activa, con la Y416 aún sin fosforilar (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2005.03.012">Cowan-Jacob et al., 2005</a>). En 1Y57 el SH3 sigue unido a la PPII; en el modelo, el bloque SH3–SH2 se ha desplazado como un cuerpo rígido y se ha extendido el segmento 237–248 del conector, de modo que la PPII queda libre, como cuando el SH3 se une a secuencias PPII de receptores activados o de sus proteínas asociadas y el SH2 a sus fosfotirosinas. Así se desplazan las interacciones inhibidoras y Src queda reclutada junto a sus sustratos (<a target="_blank" rel="noopener" href="https://doi.org/10.1080/10409238.2018.1495173">Shah et al., 2018</a>). En la posición ON con pY416, el bucle de activación (residuos 404–424) y la pY416 proceden de la estructura del dominio quinasa fosforilado PDB 3DQW (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nsmb.1486">Azam et al., 2008</a>). Las posiciones ON y ON con pY416, y los fotogramas intermedios de la animación, son modelos esquemáticos construidos a partir de estas estructuras, no estructuras experimentales.</p>
 <h3>Interruptor “con tapa”: el «<em>priming</em>» por fosfatasas</h3>
 <p>Src se comporta como un interruptor protegido por una tapa: mientras la pY527 mantiene la molécula cerrada, la quinasa permanece apagada. La desfosforilación de pY527 por una fosfatasa abre la tapa («priming») y deja el interruptor en posición ON, con actividad basal, pero aún no máxima. Entre las fosfatasas que desempeñan este papel figuran las citosólicas <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/PTPN1">PTP1B</a>, <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/PTPN6">SHP-1</a> y <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/PTPN11">SHP-2</a> y las transmembrana <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/PTPRC">CD45</a>, <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/PTPRA">PTPα</a> y <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/PTPRE">PTPε</a> (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.bbrc.2005.03.012">Roskoski, 2005</a>).</p>
 <h3>Regulador de intensidad («<em>dimmer</em>»): la fosforilación de Y416</h3>
 <p>Una vez abierta la tapa, la fosforilación de la tirosina 416 del dominio quinasa actúa como el mando de un regulador de intensidad (dimmer). La Y416 se fosforila por autofosforilación en trans, por otra molécula de Src (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.bbrc.2005.03.012">Roskoski, 2005</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.phrs.2015.01.003">Roskoski, 2015</a>). La pY416 estabiliza el dominio quinasa en una conformación abierta, que ordena el centro catalítico y permite el acceso del sustrato, y lleva la quinasa a su máxima actividad sobre sus dianas (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.phrs.2015.01.003">Roskoski, 2015</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1080/10409238.2018.1495173">Shah et al., 2018</a>). Muchas otras quinasas se regulan del mismo modo: El receptor de insulina se autofosforila en trans en Y1158, Y1162 e Y1163; MEK fosforila a la MAP quinasa ERK2 en T183 e Y185 y la quinasa dependiente de AMPc (PKA) requiere la fosforilación de T197 (<a target="_blank" rel="noopener" href="https://doi.org/10.1146/annurev-biochem-052410-090317">Endicott et al., 2012</a>).</p>
 <h3>Referencias</h3>
 <ul class="referencias">
+<li>Azam M, Seeliger MA, Gray NS, Kuriyan J, Daley GQ. (2008). Activation of tyrosine kinases by mutation of the gatekeeper threonine. <i>Nat Struct Mol Biol</i> 15: 1109–1118. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nsmb.1486">https://doi.org/10.1038/nsmb.1486</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/3DQW">3DQW</a>.</li>
 <li>Cowan-Jacob SW, Fendrich G, Manley PW, Jahnke W, Fabbro D, Liebetanz J, Meyer T. (2005). The crystal structure of a c-Src complex in an active conformation suggests possible steps in c-Src activation. <i>Structure</i> 13: 861–871. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2005.03.012">https://doi.org/10.1016/j.str.2005.03.012</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1Y57">1Y57</a>.</li>
 <li>Endicott JA, Noble ME, Johnson LN. (2012). The structural basis for control of eukaryotic protein kinases. <i>Annu Rev Biochem</i> 81: 587–613. <a target="_blank" rel="noopener" href="https://doi.org/10.1146/annurev-biochem-052410-090317">https://doi.org/10.1146/annurev-biochem-052410-090317</a></li>
 <li>Roskoski R Jr. (2005). Src kinase regulation by phosphorylation and dephosphorylation. <i>Biochem Biophys Res Commun</i> 331: 1–14. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.bbrc.2005.03.012">https://doi.org/10.1016/j.bbrc.2005.03.012</a></li>
 <li>Roskoski R Jr. (2015). Src protein-tyrosine kinase structure, mechanism, and small molecule inhibitors. <i>Pharmacol Res</i> 94: 9–25. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.phrs.2015.01.003">https://doi.org/10.1016/j.phrs.2015.01.003</a></li>
 <li>Shah NH, Amacher JF, Nocka LM, Kuriyan J. (2018). The Src module: an ancient scaffold in the evolution of cytoplasmic tyrosine kinases. <i>Crit Rev Biochem Mol Biol</i> 53: 535–563. <a target="_blank" rel="noopener" href="https://doi.org/10.1080/10409238.2018.1495173">https://doi.org/10.1080/10409238.2018.1495173</a></li>
-<li>Xu W, Harrison SC, Eck MJ. (1997). Three-dimensional structure of the tyrosine kinase c-Src. <i>Nature</i> 385: 595–602. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/385595a0">https://doi.org/10.1038/385595a0</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2SRC">2SRC</a>.</li>
+<li>Xu W, Harrison SC, Eck MJ. (1997). Three-dimensional structure of the tyrosine kinase c-Src. <i>Nature</i> 385: 595–602. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/385595a0">https://doi.org/10.1038/385595a0</a></li>
+<li>Xu W, Doshi A, Lei M, Eck MJ, Harrison SC. (1999). Crystal structures of c-Src reveal features of its autoinhibitory mechanism. <i>Mol Cell</i> 3: 629–638. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/s1097-2765(00)80356-1">https://doi.org/10.1016/s1097-2765(00)80356-1</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2SRC">2SRC</a>.</li>
 </ul>
 </div>
 </div>

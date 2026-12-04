@@ -41,8 +41,17 @@
 .in-info p:last-child { margin-bottom:0; }
 [data-info][hidden] { display:none !important; }
 .in-fol { color:#1f8a3b; } .in-mtx { color:#c0307a; } .in-asp { color:#c0282a; } .in-arg { color:#2b5fd9; }
+.in-nap { color:#c4861c; } .in-ile { color:#6f7c88; } .in-k1, .in-glu { color:#00a0b0; } .in-k2, .in-fosf { color:#7a4fb5; } .in-k4 { color:#1a3a8a; } .in-k8 { color:#8c564b; } .in-kc6 { color:#222; } .in-nic { color:#a0522d; } .in-ade { color:#d49a00; }
+.in-tic { display:inline-flex !important; align-items:center; gap:5px; margin:0 1px !important; padding:0 9px 0 6px !important; min-height:0 !important; height:auto !important; border:1px solid #9bb8d3 !important; border-radius:999px !important; background:#fff !important; font:inherit !important; font-weight:600 !important; color:#1d4f80 !important; line-height:1.45 !important; cursor:pointer; vertical-align:baseline; box-shadow:none !important; }
+.in-tic::before { content:""; display:inline-block; width:12px; height:12px; border:1.6px solid currentColor; border-radius:3px; box-sizing:border-box; flex:none; font-size:10px; line-height:9px; text-align:center; }
+.in-tic[aria-pressed="true"] { background:#f2c14e !important; border-color:#c99512 !important; color:#4a3500 !important; }
+.in-tic[aria-pressed="true"]::before { content:"✓"; }
+.in-tic:hover { border-color:#c99512 !important; }
 .dn-texto p.in-ecuacion { text-align:center; font-weight:600; margin:4px 0 12px; max-width:640px; }
 .in-formulas { margin:6px 0 14px; max-width:640px; }
+.in-ciclo { margin:6px 0 16px; max-width:560px; }
+.in-ciclo img { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:10px; box-sizing:border-box; padding:6px; }
+.in-ciclo figcaption { font-size:.85em; color:var(--muted); line-height:1.4; margin-top:4px; }
 .in-caja { background:#fff; border:1px solid var(--line, #dbe2e9); border-radius:10px; padding:8px 10px 4px; margin:0 0 8px; box-sizing:border-box; }
 .in-caja a { display:block; }
 .in-caja img { display:block; width:100%; max-width:430px; height:auto; margin:0 auto; }
@@ -109,25 +118,23 @@
 		+ "set cartoonFancy true; set labelFront; set measurementUnits angstroms; set defaultDistanceLabel \"%0.1VALUE Å\"; "
 		+ "set measurementLabels true; font measures 14 sansserif bold; color measures [x1d2a36]; set zShade false; set perspectiveDepth false; ";
 	var VISTAS = {
-		// global: mirando a la hendidura (casi todo el folato visible); cara: de frente a la pteridina,
-		// con la nicotinamida detrás; lado: el NADPH a lo largo, con la nicotinamida apilada sobre la pteridina.
+		// global: mirando a la hendidura (casi todo el folato visible); asp27 y cara: casi de frente a la pteridina, desde el lado
+		// contrario a la nicotinamida y algo girados para que esta no quede detrás, con el Asp27 abajo; lado: el NADPH a lo largo, con la nicotinamida apilada sobre la pteridina.
 		global: "moveto 0.0 {0.083 -0.987 -0.138 121.3} 88 0 0 {26.1 43.2 15.7} 27; ",
-		cara: "moveto 0.0 {-0.978 -0.162 0.128 170.1} 235 0 0 {31.0 41.4 11.4} 27; ",
+		asp27: "moveto 0.0 {-0.142 0.980 -0.141 126.8} 260 0 0 {31.0 41.6 12.0} 27; ",
+		cara: "moveto 0.0 {-0.104 0.970 0.218 156.5} 260 0 0 {32.0 41.6 12.0} 27; ",
 		lado: "moveto 0.0 {-0.415 -0.733 -0.539 146.1} 185 0 0 {28.7 49.7 10.1} 27; ",
 		cola: "moveto 0.0 {0.083 -0.987 -0.138 121.3} 215 0 0 {31.3 41.8 6.6} 27; "
 	};
-	var complejo = "sustrato", paso = "global", vista = "esquema";
-	function etiquetas(lista) {
-		// [átomo, texto, dx, dy, color]
-		var c = "";
-		lista.forEach(function (e) { c += "select " + e[0] + "; label \"" + e[1] + "\"; set labelOffset " + (e[2] || 0) + " " + (e[3] || 0) + "; font label 15 sansserif bold; color labels " + (e[4] || "[x1d2a36]") + "; background labels [xffffff]; "; });
-		return c;
-	}
+	// Colores de átomos y grupos; los mismos en el texto (clases .in-k*)
+	var CA = { pos1: "[x00a0b0]", amino2: "[x7a4fb5]", pos4: "[x1a3a8a]", pos8: "[x8c564b]", c6: "[x222222]", nic: "[xa0522d]", ade: "[xe6a700]", fosf: "[x7a4fb5]", glu: "[x00a0b0]" };
+	var complejo = "sustrato", paso = "global", esferas = false, bucle = false;
+	function bola(sel, color) { return "select " + sel + "; spacefill 0.5; color " + color + "; "; }
 	function varillas(sel, colorC) {
 		return "select (" + sel + ") and not (backbone and not *.O and not *.C); wireframe 0.2; spacefill 0.3; color cpk; " + (colorC ? "select (" + sel + ") and carbon; color " + colorC + "; " : "");
 	}
 	function ligando(sel, colorC) {
-		return "select " + sel + "; " + (vista === "esferas" ? "spacefill 100%; " : "wireframe 0.2; spacefill 0.3; ") + "color cpk; select " + sel + " and carbon; color " + colorC + "; ";
+		return "select " + sel + "; " + (esferas ? "spacefill 100%; " : "wireframe 0.2; spacefill 0.3; ") + "color cpk; select " + sel + " and carbon; color " + colorC + "; ";
 	}
 	function guion() {
 		var sus = complejo !== "inhibidor", inh = complejo !== "sustrato";
@@ -135,76 +142,94 @@
 		var disp = complejo === "sustrato" ? S : complejo === "inhibidor" ? I : "(" + S + " or " + LIG.mtx + ")";
 		var c = "frame all; display " + disp + "; select *; label off; measure delete; halos off; cartoon off; spacefill off; wireframe off; color cartoons none; ";
 		var palido = paso !== "global";
-		if (vista === "esferas") c += "select protein and " + P + "; spacefill 100%; color " + (palido ? CC.palido : CC.prot) + "; ";
+		if (esferas) c += "select protein and " + P + "; spacefill 100%; color " + (palido ? CC.palido : CC.prot) + "; ";
 		else c += "select protein and " + P + "; cartoon on; color " + (palido ? CC.palido : CC.prot) + "; ";
-		var etq = [], med = [];
-		var nap = complejo === "inhibidor" ? LIG.nap2 : LIG.nap1;
+		var med = [], extra = "";
+		var nap = complejo === "inhibidor" ? LIG.nap2 : LIG.nap1, nm = complejo === "inhibidor" ? "/2" : "/1";
 		if (paso === "global") {
-			c += "select 9-24 and protein and " + P + "; color " + CC.bucle + "; ";
-			etq.push(["20.CA" + m, "bucle Met20", 10, 8]);
-			etq.push([(complejo === "inhibidor" ? "[NAP].C2A/2" : "[NAP].C2A/1"), complejo === "inhibidor" ? "NADPH" : "NADP⁺", 10, 0, "[x8a5a10]"]);
-			if (sus) etq.push(["[FOL].C14/1", "Folato", -10, -14, CC.fol]);
-			if (inh) etq.push(["[MTX].CM/2", "Metotrexato", 10, complejo === "ambos" ? 12 : -12, CC.mtx]);
+			if (bucle) c += "select 9-24 and protein and " + P + "; color " + CC.bucle + "; ";
 		} else if (paso === "asp27") {
 			c += varillas("27 and " + P, CC.asp) + varillas("(5.O or 5.C or 94.O or 94.C) and " + P, CC.ile);
-			etq.push(["27.CB" + m, "Asp27", 12, 0, CC.asp]);
-			etq.push(["5.O" + m, "C=O de Ile5", -12, 4]);
-			etq.push(["94.O" + m, "C=O de Ile94", 10, -8]);
 			if (complejo === "sustrato") {
 				med = [["[FOL].N3/1", "27.OD2/1"], ["[FOL].NA2/1", "27.OD1/1"]];
-				etq.push(["[FOL].O4/1", "O4", 10, 8, CC.fol]);
+				extra = bola("[FOL].N3/1", CA.pos1) + bola("[FOL].NA2/1", CA.amino2);
 			} else if (complejo === "inhibidor") {
 				med = [["[MTX].N1/2", "27.OD2/2"], ["[MTX].NA2/2", "27.OD1/2"], ["[MTX].NA4/2", "5.O/2"], ["[MTX].NA4/2", "94.O/2"]];
-				etq.push(["[MTX].NA4/2", "4-NH₂", 8, 6, CC.mtx]);
+				extra = bola("[MTX].N1/2", CA.pos1) + bola("[MTX].NA2/2", CA.amino2) + bola("[MTX].NA4/2", CA.pos4);
+			} else {
+				extra = bola("[FOL].N3/1 or [MTX].N1/2", CA.pos1) + bola("[FOL].NA2/1 or [MTX].NA2/2", CA.amino2) + bola("[MTX].NA4/2", CA.pos4);
 			}
 		} else if (paso === "giro") {
 			c += varillas("27 and " + P, CC.asp);
-			etq.push(["27.CB" + m, "Asp27", 12, 0, CC.asp]);
-			// Las mismas posiciones de etiqueta en los tres casos: folato a un lado, metotrexato al otro
-			if (sus) etq = etq.concat([["[FOL].N3/1", "N3", -12, 6, CC.fol], ["[FOL].N8/1", "N8", 10, -2, CC.fol], ["[FOL].O4/1", "O4", 10, 8, CC.fol]]);
-			if (inh) etq = etq.concat([["[MTX].N1/2", "N1", 10, 2, CC.mtx], ["[MTX].NA4/2", "4-NH₂", -12, -6, CC.mtx], ["[MTX].N8/2", "N8", 10, -12, CC.mtx]]);
-			if (complejo === "sustrato") etq.push(["[FOL].C6/1", "C6", 8, -12, CC.fol]);
-			if (complejo === "inhibidor") etq.push(["[MTX].C6/2", "C6", 10, -8, CC.mtx]);
+			// cada color marca una posición del bolsillo: el átomo del folato y el del metotrexato que la ocupan
+			if (sus) extra += bola("[FOL].N3/1", CA.pos1) + bola("[FOL].NA2/1", CA.amino2) + bola("[FOL].N8/1", CA.pos4) + bola("[FOL].O4/1", CA.pos8) + bola("[FOL].C6/1", CA.c6);
+			if (inh) extra += bola("[MTX].N1/2", CA.pos1) + bola("[MTX].NA2/2", CA.amino2) + bola("[MTX].NA4/2", CA.pos4) + bola("[MTX].N8/2", CA.pos8) + bola("[MTX].C6/2", CA.c6);
+			extra += bola("[NAP].C4N" + nm, CA.c6);
 		} else if (paso === "coenzima") {
-			etq.push([(complejo === "inhibidor" ? "[NAP].C4N/2" : "[NAP].C4N/1"), "C4 de la nicotinamida", -12, 8, "[x8a5a10]"]);
-			etq.push([(complejo === "inhibidor" ? "[NAP].P2B/2" : "[NAP].P2B/1"), "2′-fosfato", -10, 8, "[x8a5a10]"]);
-			etq.push([(complejo === "inhibidor" ? "[NAP].C2A/2" : "[NAP].C2A/1"), "adenina", -10, -12, "[x8a5a10]"]);
+			extra = "select " + nap + " and (*.C2N or *.C3N or *.C4N or *.C5N or *.C6N or *.C7N); color " + CA.nic + "; "
+				+ "select " + nap + " and (*.C2A or *.C4A or *.C5A or *.C6A or *.C8A); color " + CA.ade + "; "
+				+ "select " + nap + " and (*.P2B or *.O1X or *.O2X or *.O3X); color " + CA.fosf + "; "
+				+ bola("[NAP].C4N" + nm, CA.c6) + bola(complejo === "inhibidor" ? "[MTX].C6/2" : "[FOL].C6/1", CA.c6);
+			if (complejo === "ambos") extra += bola("[MTX].C6/2", CA.c6);
 			if (complejo === "inhibidor") med = [["[NAP].C4N/2", "[MTX].C6/2"]];
 			else med = [["[NAP].C4N/1", "[FOL].C6/1"]];
 		} else if (paso === "glutamato") {
 			c += varillas("57 and " + P, CC.arg);
-			etq.push(["57.CD" + m, "Arg57", 10, 6, CC.arg]);
 			if (complejo === "sustrato") med = [["[FOL].O1/1", "57.NH1/1"], ["[FOL].O2/1", "57.NH2/1", " "]];
 			else if (complejo === "inhibidor") med = [["[MTX].O1/2", "57.NH1/2"], ["[MTX].O2/2", "57.NH2/2", " "]];
-			etq.push([complejo === "inhibidor" ? "[MTX].CT/2" : "[FOL].CT/1", "glutamato (α-COO⁻)", 10, -16]);
+			if (sus) extra += "select [FOL]/1 and (*.CA or *.CB or *.CG or *.CD or *.CT); color " + CA.glu + "; ";
+			if (inh) extra += "select [MTX]/2 and (*.CA or *.CB or *.CG or *.CD or *.CT); color " + CA.glu + "; ";
 		}
 		c += ligando(nap, CC.nap);
 		if (sus) c += ligando(LIG.fol, CC.fol);
 		if (inh) c += ligando(LIG.mtx, CC.mtx);
-		if (etq.length) c += etiquetas(etq);
+		if (!esferas) c += extra;
+		if (!esferas && (paso === "asp27" || paso === "giro")) {
+			// solo la pteridina: se ocultan el p-aminobenzoil-glutamato y el tramo de hélice que tapa el Asp27
+			c += "select ([FOL] or [MTX]) and (*.C11 or *.C12 or *.C13 or *.C14 or *.C15 or *.C16 or *.C or *.O or *.N or *.CA or *.CB or *.CG or *.CD or *.OE1 or *.OE2 or *.CT or *.O1 or *.O2); wireframe off; spacefill off; "
+				+ "select 24-30 and protein; cartoon off; ";
+		}
 		med.forEach(function (p) { c += "measure (" + p[0] + ") (" + p[1] + ")" + (p[2] ? " \"" + p[2] + "\"" : "") + "; "; });
-		if (palido && vista !== "esferas") c += "select protein and " + P + "; color cartoons translucent " + (paso === "giro" || paso === "asp27" ? "0.55 " : "0.7 ") + CC.palido + "; ";
+		if (palido && !esferas) c += "select protein and " + P + "; color cartoons translucent " + (paso === "giro" || paso === "asp27" ? "0.8 " : "0.7 ") + CC.palido + "; ";
 		return c + "select none; ";
 	}
 	function enfoque() {
-		var v = (paso === "global" || vista === "esferas") ? VISTAS.global : paso === "coenzima" ? VISTAS.lado : paso === "glutamato" ? VISTAS.cola : VISTAS.cara;
+		var v = (paso === "global" || esferas) ? VISTAS.global : paso === "coenzima" ? VISTAS.lado : paso === "glutamato" ? VISTAS.cola : paso === "asp27" ? VISTAS.asp27 : VISTAS.cara;
 		return v.replace(" 0.0 ", " 0.8 ");
 	}
 	function marcar() {
-		document.querySelectorAll("[data-vista]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-vista") === vista); });
+		document.querySelectorAll("[data-esferas]").forEach(function (b) { b.classList.toggle("activo", esferas); b.setAttribute("aria-pressed", esferas ? "true" : "false"); });
 		document.querySelectorAll("[data-paso]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-paso") === paso); });
 		document.querySelectorAll("[data-complejo]").forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-complejo") === complejo); });
 		document.querySelectorAll("[data-info]").forEach(function (s) { s.hidden = s.getAttribute("data-info") !== paso; });
+		document.querySelectorAll("[data-rasgo=bucle]").forEach(function (b) { b.setAttribute("aria-pressed", bucle ? "true" : "false"); });
 	}
-	function cambiarVista(v) { var antes = vista; vista = v; Jmol.script(jmolApplet0, guion() + (antes !== v && paso !== "global" ? enfoque() : "")); marcar(); }
+	function cambiarEsferas() {
+		// los botones de Representación cargan el folato y el NADP⁺, salvo en la pteridina girada
+		esferas = !esferas; if (paso !== "giro") complejo = "sustrato";
+		Jmol.script(jmolApplet0, guion() + (paso !== "global" ? enfoque() : "")); marcar();
+	}
 	function elegirComplejo(k) { complejo = k; Jmol.script(jmolApplet0, guion()); marcar(); }
 	function elegir(p) {
 		var antes = paso; paso = p;
-		if (p === "giro" && antes !== "giro") complejo = "ambos";
+		complejo = p === "giro" ? "ambos" : "sustrato";
+		if (p !== "global") bucle = false;
 		Jmol.script(jmolApplet0, guion() + (antes !== p ? enfoque() : ""));
 		marcar();
 	}
-	function deFrente() { var r = document.getElementById("inRot"); if (r) r.checked = false; Jmol.script(jmolApplet0, "spin off; " + enfoque()); }
+	function verBucle() {
+		bucle = !bucle;
+		if (paso !== "global") { paso = "global"; complejo = "sustrato"; Jmol.script(jmolApplet0, guion() + enfoque()); }
+		else Jmol.script(jmolApplet0, guion());
+		marcar();
+	}
+	function deFrente() {
+		// todo como al cargar la página
+		var r = document.getElementById("inRot"); if (r) r.checked = false;
+		complejo = "sustrato"; paso = "global"; esferas = false; bucle = false;
+		Jmol.script(jmolApplet0, "spin off; " + guion() + VISTAS.global.replace(" 0.0 ", " 0.8 "));
+		marcar();
+	}
 	// Altura de la barra superior fija, para que el visor no quede debajo al desplazar la página
 	function colocar() {
 		var barra = document.querySelector("header, .marco-barra, nav");
@@ -246,8 +271,7 @@
       </div>
       <p class="in-grupo">Representación</p>
       <div class="dn-controles">
-        <input type="button" data-vista="esquema" class="activo" value="Esquema" onclick="cambiarVista('esquema')">
-        <input type="button" data-vista="esferas" value="Esferas de van der Waals" onclick="cambiarVista('esferas')">
+        <input type="button" data-esferas aria-pressed="false" value="Esferas de van der Waals" onclick="cambiarEsferas()">
         <input type="button" value="Vista inicial" onclick="deFrente()">
         <label><input type="checkbox" id="inRot" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotación</label>
       </div>
@@ -264,23 +288,23 @@
     <div class="in-info">
       <section data-info="global">
         <h3>Una enzima pequeña con dos ligandos</h3>
-        <p>La DHFR de <i>E. coli</i> tiene 159 aminoácidos. El NADPH (naranja) y el folato se unen uno junto al otro en una hendidura, con el anillo de nicotinamida del coenzima apoyado sobre la pteridina del sustrato. El <b>bucle Met20</b> (residuos 9 a 24, amarillo) se cierra sobre los dos, como una tapa; en los dos cristales está cerrado. Pulsa <b>Inhibidor</b> y luego <b>Superpuestos</b>: la proteína apenas cambia (las cadenas se superponen con 0,2 Å de desviación media) y el metotrexato ocupa el sitio del folato.</p>
+        <p>La DHFR de <i>E. coli</i> tiene 159 aminoácidos. El <b class="in-nap">NADPH</b> y el <b class="in-fol">folato</b> se unen uno junto al otro en una hendidura, con el anillo de nicotinamida del coenzima apoyado sobre la pteridina del sustrato. El <button type="button" class="in-tic" data-rasgo="bucle" aria-pressed="false" onclick="verBucle()">bucle Met20</button> (residuos 9 a 24, en amarillo) se cierra sobre los dos, como una tapa; en los dos cristales está cerrado. Pulsa <b>Inhibidor</b> y luego <b>Superpuestos</b>: la proteína apenas cambia (las cadenas se superponen con 0,2 Å de desviación media) y el <b class="in-mtx">metotrexato</b> ocupa el sitio del <b class="in-fol">folato</b>.</p>
       </section>
       <section data-info="asp27" hidden>
         <h3>Asp27: el único grupo con carga del bolsillo</h3>
-        <p>El carboxilato del <b class="in-asp">Asp27</b>, enterrado en el fondo del bolsillo, sujeta el lado de la pteridina con el grupo 2-amino. Con el <b class="in-fol">folato</b> forma dos puentes de hidrógeno, con el N3–H y con el 2-NH<sub>2</sub>. El <b class="in-mtx">metotrexato</b> se une protonado en el N1 (es una base más fuerte que el folato) y hace con el Asp27 un par iónico doble, N1–H<sup>+</sup> y 2-NH<sub>2</sub>; además, su 4-amino cede hidrógenos a los oxígenos de los carbonilos de la cadena principal de la Ile5 y la Ile94, que el folato no aprovecha. En la DHFR humana, el residuo equivalente es el Glu30.</p>
+        <p>El carboxilato del <b class="in-asp">Asp27</b>, enterrado en el fondo del bolsillo, sujeta el lado de la pteridina con el grupo 2-amino. Con el <b class="in-fol">folato</b> forma dos puentes de hidrógeno, con el <b class="in-k1">N3–H</b> y con el <b class="in-k2">2-NH<sub>2</sub></b>. El <b class="in-mtx">metotrexato</b> se une protonado en el N1 (es una base más fuerte que el folato) y hace con el Asp27 un par iónico doble, <b class="in-k1">N1–H<sup>+</sup></b> y <b class="in-k2">2-NH<sub>2</sub></b>; además, su <b class="in-k4">4-amino</b> cede hidrógenos a los oxígenos de los <b class="in-ile">carbonilos de la cadena principal de la Ile5 y la Ile94</b>, que el folato no aprovecha. En la DHFR humana, el residuo equivalente es el Glu30.</p>
       </section>
       <section data-info="giro" hidden>
         <h3>La pteridina, dada la vuelta</h3>
-        <p>Vista de frente al anillo. El metotrexato y el folato colocan la pteridina en el mismo plano y casi en el mismo sitio, pero <b>girada 180°</b> sobre el eje del enlace C2–NH<sub>2</sub>: el N1 del metotrexato ocupa el lugar del N3 del folato, su 4-amino el del N8, y su N8 el del 4-oxo. Así, los dos grupos 2-amino y el Asp27 se mantienen en contacto, pero la cara del anillo que mira a la nicotinamida es la contraria. Con el folato, el C6, que recibe el hidruro, queda bajo el C4 del NADPH; con el metotrexato, no.</p>
+        <p>Vista casi de frente al anillo, con el <b class="in-asp">Asp27</b> abajo. El <b class="in-mtx">metotrexato</b> y el <b class="in-fol">folato</b> colocan la pteridina en el mismo plano y casi en el mismo sitio, pero <b>girada 180°</b> sobre el eje del enlace C2–NH<sub>2</sub>: el <b class="in-k1">N1</b> del metotrexato ocupa el lugar del <b class="in-k1">N3</b> del folato, su <b class="in-k4">4-amino</b> el del <b class="in-k4">N8</b>, y su <b class="in-k8">N8</b> el del <b class="in-k8">4-oxo</b>. Así, los dos grupos <b class="in-k2">2-amino</b> y el Asp27 se mantienen en contacto, pero la cara del anillo que mira a la nicotinamida es la contraria. Con el folato, el <b class="in-kc6">C6</b> (en negro), que recibe el hidruro, queda bajo el <b class="in-kc6">C4</b> del NADPH, también en negro; con el metotrexato, no.</p>
       </section>
       <section data-info="coenzima" hidden>
         <h3>El NADPH, al lado del sustrato</h3>
-        <p>El coenzima se extiende por la enzima con la adenina y su 2′-fosfato (lo que distingue el NADPH del NADH) en un extremo y la nicotinamida en el otro, apilada sobre la pteridina. En el complejo con el folato, el C4 de la nicotinamida está a unos 3,3 Å del C6 del sustrato, la distancia adecuada para transferir el hidruro. En el complejo con el metotrexato, el C6 queda más lejos (3,9 Å) y el anillo invertido no puede reducirse. Cuando el NADPH está unido, el metotrexato se une aún más fuerte.</p>
+        <p>El <b class="in-nap">coenzima</b> se extiende por la enzima con la <b class="in-ade">adenina</b> y su <b class="in-fosf">2′-fosfato</b> (lo que distingue el NADPH del NADH) en un extremo y la <b class="in-nic">nicotinamida</b> en el otro, apilada sobre la pteridina. En el complejo con el folato, el <b class="in-kc6">C4</b> de la nicotinamida está a unos 3,3 Å del <b class="in-kc6">C6</b> del sustrato (los dos en negro), la distancia adecuada para transferir el hidruro. En el complejo con el metotrexato, el C6 queda más lejos (3,9 Å) y el anillo invertido no puede reducirse. Cuando el NADPH está unido, el metotrexato se une aún más fuerte.</p>
       </section>
       <section data-info="glutamato" hidden>
         <h3>La cola de glutamato</h3>
-        <p>La otra mitad de la molécula, el p-aminobenzoil-glutamato, es igual en el folato y en el metotrexato y se une igual: el anillo de benceno en una hendidura hidrofóbica, y el α-carboxilato del glutamato formando un par iónico con la <b class="in-arg">Arg57</b>, en la entrada del bolsillo. Esa parte común guía al inhibidor al sitio del sustrato.</p>
+        <p>La otra mitad de la molécula, el p-aminobenzoil-glutamato, es igual en el folato y en el metotrexato y se une igual: el anillo de benceno en una hendidura hidrofóbica, y el <b class="in-glu">α-carboxilato del glutamato</b> formando un par iónico con la <b class="in-arg">Arg57</b>, en la entrada del bolsillo. Esa parte común guía al inhibidor al sitio del sustrato.</p>
       </section>
     </div>
 
@@ -288,6 +312,11 @@
     <p>La DHFR transfiere un ion hidruro desde el C4 de la nicotinamida del NADPH al C6 del dihidrofolato, y el N5 recibe un protón:</p>
     <p class="in-ecuacion">7,8-dihidrofolato + NADPH + H<sup>+</sup> → 5,6,7,8-tetrahidrofolato + NADP<sup>+</sup></p>
     <p>El tetrahidrofolato transporta unidades de un carbono (véase el ácido fólico en <a href="vitaminas.htm">Vitaminas y coenzimas</a>). La timidilato sintasa usa el N<sup>5</sup>,N<sup>10</sup>-metilentetrahidrofolato para convertir el dUMP en dTMP y lo deja oxidado a dihidrofolato; la DHFR lo regenera. Si la DHFR se bloquea, el folato queda atrapado como dihidrofolato, falta timidilato y las células que se dividen deprisa se detienen. El folato del primer cristal es la forma oxidada, que la DHFR también reduce, aunque mucho más despacio; los autores usaron el complejo con NADP<sup>+</sup> como modelo del complejo de Michaelis, y el del metotrexato con NADPH, como análogo del estado de transición (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi962337c">Sawaya y Kraut, 1997</a>).</p>
+
+    <figure class="in-ciclo">
+      <a href="images/enzimas/TimidilatoSintasa.png" target="_blank" title="Ampliar el esquema"><img src="images/enzimas/TimidilatoSintasa.png" alt="Ciclo del timidilato: la timidilato sintasa convierte el dUMP en dTMP con el N5,N10-metilentetrahidrofolato, que queda como dihidrofolato; la dihidrofolato reductasa lo reduce a tetrahidrofolato con NADPH, y la serina hidroximetiltransferasa regenera el metilentetrahidrofolato a partir de serina" width="1304" height="981" loading="lazy"></a>
+      <figcaption>El ciclo del timidilato. En rosa, el metileno que pasa del N<sup>5</sup>,N<sup>10</sup>-metilentetrahidrofolato al dUMP y el hidrógeno del C6 que lo acompaña para formar el metilo del dTMP.</figcaption>
+    </figure>
 
     <figure class="in-formulas">
       <div class="in-caja"><a href="images/enzimas/Dihidrofolato.svg" target="_blank" title="Ampliar la fórmula"><img src="images/enzimas/Dihidrofolato.svg" alt="Fórmula del dihidrofolato; en rosa, el grupo 4-oxo y el N10 con hidrógeno" width="363" height="99"></a><p>Dihidrofolato (sustrato)</p></div>
@@ -299,8 +328,8 @@
     <p>El metotrexato es un <b>análogo del sustrato</b>: se une al mismo sitio que el dihidrofolato y los dos no pueden estar a la vez en la enzima. Pero se une unas mil veces más fuerte que el folato o el dihidrofolato (<a target="_blank" rel="noopener" href="https://pdb101.rcsb.org/motm/34">PDB-101</a>), gracias al par iónico con el Asp27 y a los puentes de hidrógeno del 4-amino. En la práctica, a las concentraciones que alcanza en la célula, la inhibición es casi irreversible, aunque no hay enlace covalente.</p>
     <div class="dn-fijate"><b>Fíjate en…</b>
       <ul>
-        <li>Con <b>Superpuestos</b> y <b>Esferas de van der Waals</b>, el folato y el metotrexato llenan el mismo hueco de la proteína.</li>
-        <li>En <b>Pteridina girada</b>, compara las etiquetas: los átomos que tocan el Asp27 son distintos en cada molécula, pero están en el mismo sitio.</li>
+        <li>Pulsa <b>Esferas de van der Waals</b> y luego <b>Superpuestos</b>: el folato y el metotrexato llenan el mismo hueco de la proteína.</li>
+        <li>En <b>Pteridina girada</b>, compara los átomos del mismo color: son distintos en cada molécula, pero están en el mismo sitio.</li>
         <li>En <b>NADPH</b>, cambia entre <b>Sustrato</b> e <b>Inhibidor</b> y compara la distancia entre la nicotinamida y el C6.</li>
       </ul>
     </div>

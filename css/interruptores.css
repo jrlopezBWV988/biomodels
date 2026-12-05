@@ -99,3 +99,5 @@
 .int-tick::before { content: ""; display: inline-block; width: 11px; height: 11px; border: 1.6px solid currentColor; border-radius: 3px; box-sizing: border-box; flex: none; font-size: 9px; line-height: 8px; text-align: center; }
 .int-tick[aria-pressed="true"] { background: var(--c) !important; color: #fff !important; }
 .int-tick[aria-pressed="true"]::before { content: "✓"; }
+/* Botón de posición con texto largo: ocupa más y puede partirse en dos líneas */
+.int-posiciones button.int-largo { flex: 2.6 1 0; white-space: normal; line-height: 1.2; }

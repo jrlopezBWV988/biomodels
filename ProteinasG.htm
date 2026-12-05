@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
-<link rel="stylesheet" href="css/interruptores.css?v=20261205">
+<link rel="stylesheet" href="css/interruptores.css?v=20261205b">
 <script src="js/marco.js?v=20261205"></script>
 <title>Proteínas G: el ciclo de Ras en 3D | Atlas de estructuras</title>
-<meta name="description" content="Las proteínas G como interruptores con temporizador: el ciclo de H-Ras entre las formas GDP y GTP, el GEF SOS, el GAP p120GAP y los switches I y II.">
+<meta name="description" content="Las proteínas G como interruptores con temporizador: el ciclo de Ras entre las formas GDP y GTP, el GEF SOS, el GAP p120GAP y los switches I y II.">
 <link rel="canonical" href="https://biomodels.es/ProteinasG.htm">
 <meta property="og:title" content="Proteínas G: el ciclo de Ras en 3D">
-<meta property="og:description" content="Las proteínas G como interruptores con temporizador: el ciclo de H-Ras entre las formas GDP y GTP, el GEF SOS, el GAP p120GAP y los switches I y II.">
+<meta property="og:description" content="Las proteínas G como interruptores con temporizador: el ciclo de Ras entre las formas GDP y GTP, el GEF SOS, el GAP p120GAP y los switches I y II.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/ProteinasG.htm">
 <meta property="og:locale" content="es_ES">
@@ -19,29 +19,40 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
-<script src="js/interruptores.js?v=20261205"></script>
+<script src="js/interruptores.js?v=20261205b"></script>
 <script>
-	// pdb/interruptores/ras_ciclo.pdb.gz: 13 modelos de H-Ras (cadena R, residuos 1-166) superpuestos por el núcleo
+	// pdb/interruptores/ras_ciclo.pdb.gz: 13 modelos de Ras (cadena R, residuos 1-166) superpuestos por el núcleo
 	// del dominio G (Cα 1-29, 39-58 y 77-166). 1 = Ras·GDP·Mg (PDB 4Q21); 2 = Ras sin nucleótido unida a SOS
 	// (cadena S, PDB 1BKD); 3-11 = transición (interpolación); 12 = Ras·GppNHp·Mg (PDB 5P21);
-	// 13 = Ras·GDP·AlF3·Mg unida a p120GAP (cadena G, PDB 1WQ1).
+	// 13 = Ras·GDP·Mg unida a p120GAP (cadena G, PDB 1WQ1).
 	var archivo = "./pdb/interruptores/ras_ciclo.pdb.gz";
 	var fotogramas = [1, 2, 12, 13];   // OFF, GEF, ON, GAP
-	var estilo = "select *; spacefill off; wireframe off; label off; cartoon on; background aliceblue; "
-		+ "select :R; color [190,190,190]; select :R and 10-17; color [216,148,0]; "
-		+ "select :R and 30-38; color [0,140,255]; select :R and 59-76; color [220,0,120]; "
-		+ "select :R and (12,35,60,61) and (sidechain or *.CA); wireframe 0.3; color cpk; "
-		+ "select gdp,gnp; cartoon off; wireframe 0.3; color cpk; "
-		+ "select (gnp and (*.PG or *.O1G or *.O2G or *.O3G)) or af3; spacefill 0.7; color [255,128,0]; "
-		+ "select mg; spacefill 0.6; color [122,192,0]; "
-		+ "select :S; color cartoons translucent 0.7 [60,156,90]; select :G; color cartoons translucent 0.7 [154,120,208]; "
-		+ "select :G and 789 and (sidechain or *.CA); spacefill on; color [120,0,180]; select *; ";
+	// Elementos que se muestran u ocultan con los ticks del texto (true = visibles al cargar)
+	var ver = { lazo: true, sw1: true, sw2: true, gamma: true, mg: true, sos: true, gap: true, r789: true,
+		t35: false, g60: false, g12: false, q61: false };
+	var residuos = { t35: ["35", "[0,60,160]"], g60: ["60", "[140,0,80]"], g12: ["12", "[140,90,0]"], q61: ["61", "[0,110,40]"] };
+	function guion() {
+		var s = "select *; spacefill off; wireframe off; label off; cartoon on; background aliceblue; "
+			+ "select :R; color [190,190,190]; ";
+		if (ver.lazo) s += "select :R and 10-17; color [216,148,0]; ";
+		if (ver.sw1) s += "select :R and 30-38; color [0,140,255]; ";
+		if (ver.sw2) s += "select :R and 59-76; color [220,0,120]; ";
+		for (var k in residuos) if (ver[k]) s += "select :R and " + residuos[k][0] + "; spacefill on; color " + residuos[k][1] + "; ";
+		s += "select gdp,gnp; cartoon off; spacefill on; color cpk; ";
+		if (ver.gamma) s += "select gnp and (*.PG or *.O1G or *.O2G or *.O3G); color [0,210,210]; ";
+		if (ver.mg) s += "select mg; spacefill 0.8; color [106,168,0]; ";
+		s += ver.sos ? "select :S; cartoon on; color cartoons translucent 0.7 [60,156,90]; " : "select :S; cartoon off; ";
+		s += ver.gap ? "select :G; cartoon on; color cartoons translucent 0.7 [154,120,208]; " : "select :G; cartoon off; ";
+		if (ver.r789) s += "select :G and 789 and (sidechain or *.CA); spacefill on; color [120,0,180]; ";
+		return s + "select *; ";
+	}
+	var estilo = guion();
 	var vista = "reset; center (:R and */1); zoom 215; ";
 	var pies = [
 		"<b style='color:var(--off)'>OFF</b>: Ras·GDP·Mg<sup>2+</sup> (PDB 4Q21).",
 		"<b>GEF</b>: SOS abre el sitio de unión y Ras queda sin nucleótido (PDB 1BKD).",
 		"<b style='color:var(--on)'>ON</b>: Ras·GTP·Mg<sup>2+</sup>; el fosfato &gamma; sujeta los switches I y II (PDB 5P21, con GppNHp).",
-		"<b>GAP</b>: p120GAP introduce la Arg789 en el sitio activo; el AlF<sub>3</sub> imita el estado de transición (PDB 1WQ1)."
+		"<b>GAP</b>: p120GAP introduce la Arg789 en el sitio activo de Ras (PDB 1WQ1)."
 	];
 	// El ciclo solo avanza en un sentido: OFF -> GEF -> ON -> GAP -> OFF
 	var tramos = [[2], [3,4,5,6,7,8,9,10,11,12], [13], [1]];   // fotogramas para salir de cada posición
@@ -51,6 +62,14 @@
 	function vistaInicial() {
 		Jmol.script(jmolApplet0, "spin off; " + vista);
 		var r = document.getElementById("rotacion"); if (r) r.checked = false;
+	}
+	// Tick del texto: muestra u oculta un elemento sin mover la vista
+	function marcarTicks() {
+		document.querySelectorAll("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); });
+	}
+	function alternar(b) {
+		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
+		Jmol.script(jmolApplet0, guion()); marcarTicks();
 	}
 	function etapa(p) { return { fotogramas: tramos[p], alTerminar: function () { posicion = (p + 1) % 4; intMarcar(".int-posiciones", posicion, pies[posicion]); } }; }
 	function irA(p) {
@@ -72,14 +91,17 @@
 		for (var k = 0; k < 4; k++) etapas.push(etapa((posicion + k) % 4));
 		intEtapas(etapas, 1300);
 	}
+	window.addEventListener("load", marcarTicks);
+	window.addEventListener("load", intColocar);
+	window.addEventListener("resize", intColocar);
 </script>
 </head>
 <body>
 <h1 class="solo-lectores">Proteínas G: el ciclo de Ras</h1>
 <font face="Tahoma">
 <div class="int-cuerpo">
-<div class="int-columna">
-	<div class="int-titulo">H-Ras: el ciclo GDP/GTP</div>
+<div class="int-columna int-fija">
+	<div class="int-titulo">Ras: el ciclo GDP/GTP</div>
 	<div class="int-etiqueta" id="etq-pos">Posición del interruptor</div>
 	<div class="int-posiciones" role="group" aria-labelledby="etq-pos">
 		<button type="button" aria-pressed="true" onclick="irA(0)"><span class="m-off" aria-hidden="true"></span>OFF</button>
@@ -104,33 +126,32 @@
 		<span style="color:#d89400">Lazo P</span>
 		<span style="color:#008cff">Switch I</span>
 		<span style="color:#dc0078">Switch II</span>
-		<span style="color:#ff8000">Fosfato &gamma;</span>
-		<span style="color:#7ac000">Mg<sup>2+</sup></span>
+		<span style="color:#00b4b4">Fosfato &gamma;</span>
+		<span style="color:#6aa800">Mg<sup>2+</sup></span>
 		<span style="color:#3c9c5a">SOS (GEF)</span>
 		<span style="color:#9a78d0">GAP</span>
 		<span style="color:#7800b4">Arg789</span>
 	</div>
-	<div class="int-esquema-visor"><img src="images/interruptores/esquema_g.svg" alt="Esquema: el GEF cambia el GDP por GTP y enciende la proteína G; el GAP acelera la hidrólisis del GTP y la apaga" width="350" height="156" style="width:100%;height:auto"></div>
 </div>
 <div class="int-texto">
 <h2>Proteínas G: interruptores con temporizador</h2>
 <p>Las proteínas que unen nucleótidos de guanina (proteínas G) actúan como interruptores y como temporizadores: alternan entre una forma inactiva unida a GDP (<b style="color:var(--off)">OFF</b>) y una forma activa unida a GTP (<b style="color:var(--on)">ON</b>) (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1062023">Vetter y Wittinghofer, 2001</a>). El ciclo tiene tres pasos:</p>
 <ul>
-<li><strong>Encendido</strong>: un factor intercambiador de nucleótidos de guanina (<strong>GEF</strong>) hace que la proteína suelte el GDP, y su lugar lo ocupa un GTP.</li>
+<li><strong>Encendido</strong>: la señal activa un factor intercambiador de nucleótidos de guanina (<strong>GEF</strong>), que hace que la proteína suelte el GDP; su lugar lo ocupa un GTP.</li>
 <li><strong>Duración del estado ON</strong>: depende de la velocidad de hidrólisis del GTP, que regulan las proteínas activadoras de la GTPasa (<strong>GAP</strong>).</li>
 <li><strong>Apagado</strong>: la proteína hidroliza el GTP con su actividad GTPasa intrínseca, libera el P<sub>i</sub> y vuelve a la forma OFF·GDP.</li>
 </ul>
 <p>Los GEF encienden la señal y los GAP la terminan; ambos son proteínas de varios dominios reguladas por señales extracelulares y por su localización en la célula (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2007.05.018">Bos et al., 2007</a>). Como el apagado lo hace la propia proteína, el interruptor tiene temporizador (“auto power off”). Pertenecen a esta superfamilia las proteínas G pequeñas como Ras, las subunidades &alpha; de las proteínas G heterotriméricas de los receptores acoplados a proteínas G y los factores de la traducción como EF-Tu (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/349117a0">Bourne et al., 1991</a>).</p>
-<div class="int-formula"><img src="images/interruptores/ciclo_g.svg" alt="Ciclo de la proteína G: el GEF cambia el GDP por GTP y la enciende; la GTPasa intrínseca, acelerada por el GAP, hidroliza el GTP, libera el fosfato y la apaga" width="480" height="290" style="max-width:440px;width:100%;height:auto"></div>
+<div class="int-formula"><img src="images/interruptores/ciclo_g.svg?v=20261205c" alt="Ciclo de la proteína G: la señal activa el GEF, que cambia el GDP por GTP y enciende la proteína; la GTPasa intrínseca, acelerada por el GAP, hidroliza el GTP, libera el fosfato y la apaga" width="410" height="292" style="max-width:410px;width:100%;height:auto"></div>
 
 <h3>Ras: los switches I y II</h3>
-<p>Los botones del visor recorren el ciclo de H-Ras en el único sentido en que ocurre en la célula: OFF &rarr; GEF &rarr; ON &rarr; GAP &rarr; OFF. El nucleótido se une al lazo P (<b style="color:#d89400">lazo P</b>, residuos 10–17) junto con un <b style="color:#7ac000">Mg<sup>2+</sup></b>. Lo que cambia entre las formas OFF y ON son dos regiones, el <b style="color:#008cff">switch I</b> (residuos 30–38) y el <b style="color:#dc0078">switch II</b> (residuos 59–76). En la forma ON, el <b style="color:#ff8000">fosfato &gamma;</b> del GTP sujeta a la Thr35 del switch I y a la Gly60 del switch II, que se cierran sobre el nucleótido como un muelle cargado; al hidrolizarse el GTP y liberarse el P<sub>i</sub>, los dos switches se relajan (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1062023">Vetter y Wittinghofer, 2001</a>). Las proteínas efectoras de la vía reconocen la conformación de los switches en la forma ON.</p>
-<div class="int-fijate"><b>Fíjate:</b> compara las posiciones OFF y ON. El núcleo de la proteína apenas se mueve; los que cambian son el <b style="color:#008cff">switch I</b> y el <b style="color:#dc0078">switch II</b>, alrededor del <b style="color:#ff8000">fosfato &gamma;</b>.</div>
-<p><strong>GEF.</strong> El GEF SOS introduce una hélice &alpha; en Ras que desplaza el switch I y abre el sitio de unión; además, altera el entorno de los fosfatos y del Mg<sup>2+</sup>, de modo que el nucleótido deja de unirse con fuerza. El complejo Ras–<b style="color:#3c9c5a">SOS</b> queda sin nucleótido, listo para unir otro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/28548">Boriack-Sjodin et al., 1998</a>). Como en la célula hay mucho más GTP que GDP, el nucleótido que entra suele ser GTP.</p>
-<p><strong>GAP.</strong> La actividad GTPasa intrínseca de Ras es muy lenta. El <b style="color:#9a78d0">GAP</b> p120GAP introduce en el sitio activo de Ras una cadena lateral de arginina, la <b style="color:#7800b4">Arg789</b> (el “dedo de arginina”), que neutraliza las cargas del estado de transición, y estabiliza el switch II para que la Gln61 de Ras participe en la catálisis. En la estructura, el AlF<sub>3</sub> (<b style="color:#ff8000">naranja</b>) imita al fosfato &gamma; en el estado de transición. Las mutaciones oncogénicas de la Gly12 y de la Gln61 de Ras impiden esta hidrólisis acelerada por el GAP (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.277.5324.333">Scheffzek et al., 1997</a>): Ras se queda encendida y envía de forma continua la señal de proliferación.</p>
+<p>Los botones del visor recorren el ciclo de Ras en el único sentido en que ocurre en la célula: OFF &rarr; GEF &rarr; ON &rarr; GAP &rarr; OFF. Los ticks del texto muestran u ocultan cada elemento en el visor. El nucleótido se une al <button type="button" class="int-tick" style="--c:#d89400" data-ver="lazo" aria-pressed="false" onclick="alternar(this)">lazo P</button> (residuos 10–17) junto con un <button type="button" class="int-tick" style="--c:#6aa800" data-ver="mg" aria-pressed="false" onclick="alternar(this)">Mg<sup>2+</sup></button>. Lo que cambia entre las formas OFF y ON son dos regiones, el <button type="button" class="int-tick" style="--c:#008cff" data-ver="sw1" aria-pressed="false" onclick="alternar(this)">switch I</button> (residuos 30–38) y el <button type="button" class="int-tick" style="--c:#dc0078" data-ver="sw2" aria-pressed="false" onclick="alternar(this)">switch II</button> (residuos 59–76). En la forma ON, el <button type="button" class="int-tick" style="--c:#00b4b4" data-ver="gamma" aria-pressed="false" onclick="alternar(this)">fosfato &gamma;</button> del GTP sujeta a la <button type="button" class="int-tick" style="--c:#003ca0" data-ver="t35" aria-pressed="false" onclick="alternar(this)">Thr35</button> del switch I y a la <button type="button" class="int-tick" style="--c:#8c0050" data-ver="g60" aria-pressed="false" onclick="alternar(this)">Gly60</button> del switch II, que se cierran sobre el nucleótido como un muelle cargado; al hidrolizarse el GTP y liberarse el P<sub>i</sub>, los dos switches se relajan (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1062023">Vetter y Wittinghofer, 2001</a>). Las proteínas efectoras de la vía reconocen la conformación de los switches en la forma ON.</p>
+<div class="int-fijate"><b>Fíjate:</b> compara las posiciones OFF y ON. El núcleo de la proteína apenas se mueve; los que cambian son el <b style="color:#008cff">switch I</b> y el <b style="color:#dc0078">switch II</b>, alrededor del <b style="color:#00b4b4">fosfato &gamma;</b>.</div>
+<p><strong>GEF.</strong> El GEF <button type="button" class="int-tick" style="--c:#3c9c5a" data-ver="sos" aria-pressed="false" onclick="alternar(this)">SOS</button> introduce una hélice &alpha; en Ras que desplaza el switch I y abre el sitio de unión; además, altera el entorno de los fosfatos y del Mg<sup>2+</sup>, de modo que el nucleótido deja de unirse con fuerza. El complejo Ras–SOS queda sin nucleótido, listo para unir otro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/28548">Boriack-Sjodin et al., 1998</a>). Como en la célula hay mucho más GTP que GDP, el nucleótido que entra suele ser GTP.</p>
+<p><strong>GAP.</strong> La actividad GTPasa intrínseca de Ras es muy lenta. El <button type="button" class="int-tick" style="--c:#9a78d0" data-ver="gap" aria-pressed="false" onclick="alternar(this)">GAP</button> p120GAP introduce en el sitio activo de Ras una cadena lateral de arginina, la <button type="button" class="int-tick" style="--c:#7800b4" data-ver="r789" aria-pressed="false" onclick="alternar(this)">Arg789</button> (el “dedo de arginina”), que neutraliza las cargas del estado de transición, y estabiliza el switch II para que la <button type="button" class="int-tick" style="--c:#006e28" data-ver="q61" aria-pressed="false" onclick="alternar(this)">Gln61</button> de Ras participe en la catálisis. Las mutaciones oncogénicas de la <button type="button" class="int-tick" style="--c:#8c5a00" data-ver="g12" aria-pressed="false" onclick="alternar(this)">Gly12</button> y de la Gln61 de Ras impiden esta hidrólisis acelerada por el GAP (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.277.5324.333">Scheffzek et al., 1997</a>): Ras se queda encendida y envía de forma continua la señal de proliferación.</p>
 
 <h3>Los modelos 3D</h3>
-<p>Las cuatro posiciones son estructuras experimentales de H-Ras (residuos 1–166) superpuestas por el núcleo del dominio G: OFF, Ras·GDP·Mg<sup>2+</sup> (PDB 4Q21; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.2406906">Milburn et al., 1990</a>); GEF, Ras sin nucleótido unida a SOS (PDB 1BKD; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/28548">Boriack-Sjodin et al., 1998</a>); ON, Ras con el análogo no hidrolizable del GTP GppNHp (PDB 5P21; <a target="_blank" rel="noopener" href="https://doi.org/10.1002/j.1460-2075.1990.tb07409.x">Pai et al., 1990</a>); y GAP, Ras·GDP·AlF<sub>3</sub>·Mg<sup>2+</sup> unida al dominio GAP de p120GAP (PDB 1WQ1; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.277.5324.333">Scheffzek et al., 1997</a>). Los fotogramas entre GEF y ON son una interpolación esquemática entre las formas GDP y GTP, no estructuras experimentales.</p>
+<p>Las cuatro posiciones son estructuras experimentales de H-Ras (residuos 1–166) superpuestas por el núcleo del dominio G, con el GDP y el GTP en esferas de van der Waals: OFF, Ras·GDP·Mg<sup>2+</sup> (PDB 4Q21; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.2406906">Milburn et al., 1990</a>); GEF, Ras sin nucleótido unida a SOS (PDB 1BKD; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/28548">Boriack-Sjodin et al., 1998</a>); ON, Ras con el análogo no hidrolizable del GTP GppNHp (PDB 5P21; <a target="_blank" rel="noopener" href="https://doi.org/10.1002/j.1460-2075.1990.tb07409.x">Pai et al., 1990</a>); y GAP, Ras·GDP·Mg<sup>2+</sup> unida al dominio GAP de p120GAP (PDB 1WQ1; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.277.5324.333">Scheffzek et al., 1997</a>). Los fotogramas entre GEF y ON son una interpolación esquemática entre las formas GDP y GTP, no estructuras experimentales.</p>
 
 <h3>EF-Tu: un temporizador en el ribosoma</h3>
 <p>El factor de elongación EF-Tu es también una proteína G, y el factor EF-Ts es su GEF. EF-Tu·GTP lleva el aminoacil-tRNA al sitio A del ribosoma; el enlace peptídico no se forma hasta que EF-Tu hidroliza el GTP, se inactiva y se separa del tRNA. Así, el temporizador da tiempo al ribosoma para comprobar el apareamiento codón–anticodón antes de que el aminoácido se incorpore a la cadena.</p>

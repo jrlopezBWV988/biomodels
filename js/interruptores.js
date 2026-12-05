@@ -56,3 +56,10 @@ function intMarcar(grupo, i, pie) {
 }
 
 function intGirando() { var r = document.getElementById("rotacion"); return !!(r && r.checked); }
+
+// Columna del visor fija al desplazar: la sitúa justo debajo de la barra superior del marco
+function intColocar() {
+	var barra = document.querySelector(".marco-superior");
+	var h = barra && getComputedStyle(barra).position.match(/fixed|sticky/) ? barra.getBoundingClientRect().height : 0;
+	document.documentElement.style.setProperty("--int-arriba", Math.max(0, h) + "px");
+}

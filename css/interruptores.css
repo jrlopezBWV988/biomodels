@@ -76,3 +76,26 @@
   .int-posiciones button { font-size: .9rem; padding: 6px 4px; }
   .int-leyenda { font-size: .95em; }
 }
+
+/* ---------- Columna del visor fija al desplazar (.int-fija) ---------- */
+.int-fija { position: sticky; top: calc(var(--int-arriba, 0px) + 6px); z-index: 5; }
+@media (min-width: 821px) {
+  .int-fija .int-visor { width: min(100%, max(300px, calc(100vh - 330px))); margin: 0 auto; }
+}
+@media (max-width: 820px) {
+  .int-fija { top: var(--int-arriba, 0px); background: var(--surface, #f5f7f9); padding: 6px 0 4px; border-bottom: 1px solid var(--line, #dbe2e9); }
+  .int-fija .int-titulo { font-size: 1.05em; margin: 0 0 4px; }
+  .int-fija .int-etiqueta, .int-fija .int-leyenda { display: none; }
+  .int-fija .int-posiciones { margin: 0 0 4px; }
+  .int-fija .int-visor { width: min(86%, 40vh); margin: 0 auto; }
+  .int-fija .int-pie { font-size: .85em; min-height: 0; margin: 4px 0 0; }
+  .int-fija .int-controles { margin-top: 4px; }
+}
+
+/* ---------- Ticks del texto: muestran u ocultan un elemento en el visor ---------- */
+.int-tick { display: inline-flex !important; align-items: center; gap: 4px; margin: 0 1px !important; padding: 0 7px 0 5px !important; min-height: 0 !important; height: auto !important;
+  border: 1px solid var(--c) !important; border-radius: 999px !important; background: #fff !important; font: inherit !important; font-weight: 700 !important;
+  color: var(--c) !important; line-height: 1.4 !important; cursor: pointer; vertical-align: baseline; box-shadow: none !important; }
+.int-tick::before { content: ""; display: inline-block; width: 11px; height: 11px; border: 1.6px solid currentColor; border-radius: 3px; box-sizing: border-box; flex: none; font-size: 9px; line-height: 8px; text-align: center; }
+.int-tick[aria-pressed="true"] { background: var(--c) !important; color: #fff !important; }
+.int-tick[aria-pressed="true"]::before { content: "✓"; }

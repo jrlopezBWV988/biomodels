@@ -101,3 +101,6 @@
 .int-tick[aria-pressed="true"]::before { content: "✓"; }
 /* Botón de posición con texto largo: ocupa más y puede partirse en dos líneas */
 .int-posiciones button.int-largo { flex: 2.6 1 0; white-space: normal; line-height: 1.2; }
+/* Página solo de texto (InterruptoresPMT.htm) */
+.int-solo { max-width: 860px; line-height: 1.5; }
+.int-botones { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }

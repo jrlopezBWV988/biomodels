@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/interruptores.css?v=20261205d">
+<script src="js/marco.js?v=20261205b"></script>
+<title>Códigos de barras: el código de fosforilación de la arrestina en 3D | Atlas de estructuras</title>
+<meta name="description" content="Varias modificaciones postraduccionales forman un código de barras: la GRK, la arrestina y la desensibilización del receptor V2, y la activación de la arrestina por los ocho fosfatos de la cola del receptor en 3D.">
+<link rel="canonical" href="https://biomodels.es/arrestina.htm">
+<meta property="og:title" content="Códigos de barras: el código de fosforilación de la arrestina en 3D">
+<meta property="og:description" content="Varias modificaciones postraduccionales forman un código de barras: la GRK, la arrestina y la desensibilización del receptor V2, y la activación de la arrestina por los ocho fosfatos de la cola del receptor en 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/arrestina.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script src="js/interruptores.js?v=20261205b"></script>
+<script>
+	// pdb/interruptores/arrestina_codigo.pdb.gz: 11 modelos de la beta-arrestina-1 (cadena A) superpuestos por el
+	// dominio N (133 Cα). 1 = forma inactiva con la cola C (383-393) unida al dominio N (PDB 1G4M);
+	// 2-10 = transición (interpolación); 11 = forma activa con el fosfopéptido V2Rpp (cadena V, 8 fosfatos; PDB 4JQI).
+	var archivo = "./pdb/interruptores/arrestina_codigo.pdb.gz";
+	var fotogramas = [1, 11];
+	// Elementos que se muestran u ocultan con los ticks del texto (true = visibles al cargar)
+	var ver = { cola: true, v2r: true, kr: true, np: false,
+		p347: true, p350: true, p357: true, p359: true, p360: true, p362: true, p363: true, p364: true };
+	var KR = "7,10,11,25,62,65,77,107,138,160,161,165,294";
+	function guion() {
+		var s = "select *; spacefill off; wireframe off; label off; cartoon on; background aliceblue; "
+			+ "select :A and 1-172; color [79,134,214]; select :A and 173-382; color [138,150,176]; ";
+		s += ver.cola ? "select :A and 383-393; color [192,0,192]; select :A and 383-393 and sidechain; wireframe 0.25; " : "select :A and 383-393; cartoon off; ";
+		s += ver.v2r ? "select :V; cartoon on; color [0,150,110]; select :V and sidechain; wireframe 0.2; " : "select :V; cartoon off; ";
+		if (ver.kr) s += "select :A and (" + KR + ") and sidechain; spacefill on; color [30,60,220]; ";
+		if (ver.np) s += "select :A and (26,169,290,297,393) and sidechain; spacefill on; color [170,0,0]; ";
+		for (var k in ver) if (k.charAt(0) == "p" && ver[k] && ver.v2r)
+			s += "select :V and " + k.substring(1) + " and (_P or *.O1P or *.O2P or *.O3P or *.OG or *.OG1); spacefill on; color [255,128,0]; ";
+		return s + "select *; ";
+	}
+	var estilo = guion();
+	var vista = "reset; zoom 120; ";
+	var pies = [
+		"<b style='color:var(--off)'>OFF</b>: arrestina inactiva; su propia cola C ocupa el surco del dominio N (PDB 1G4M).",
+		"<b style='color:var(--on)'>ON</b>: los 8 fosfatos del V2Rpp ocupan el surco, la cola C se suelta y los dominios N y C giran unos 20° (PDB 4JQI)."
+	];
+	function girando() { return intGirando(); }
+	function scriptCarga() { return "load " + archivo + "; frame 1; " + estilo + vista + (girando() ? "spin on; " : ""); }
+	function vistaInicial() {
+		Jmol.script(jmolApplet0, "spin off; " + vista);
+		var r = document.getElementById("rotacion"); if (r) r.checked = false;
+	}
+	function marcarTicks() {
+		document.querySelectorAll("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); });
+		// el código de barras sigue a los ticks de los fosfatos
+		document.querySelectorAll(".int-codigo .cb").forEach(function (g) {
+			var si = ver[g.getAttribute("data-p")];
+			g.querySelector(".cb-si").style.display = si ? "" : "none";
+			g.querySelector(".cb-no").style.display = si ? "none" : "";
+		});
+	}
+	function cambiar(k) { ver[k] = !ver[k]; Jmol.script(jmolApplet0, guion()); marcarTicks(); }
+	function alternar(b) { cambiar(b.getAttribute("data-ver")); }
+	window.addEventListener("load", function () {
+		document.querySelectorAll(".int-codigo .cb").forEach(function (g) { g.addEventListener("click", function () { cambiar(g.getAttribute("data-p")); }); });
+	});
+	function irA(p) {
+		intMarcar(".int-posiciones", p, pies[p]);
+		var destino = fotogramas[p];
+		if (destino == INT.fotograma) { Jmol.script(jmolApplet0, "frame " + destino); return; }
+		intRecorrer(intTramo(INT.fotograma, destino));
+	}
+	window.addEventListener("load", marcarTicks);
+	window.addEventListener("load", intColocar);
+	window.addEventListener("resize", intColocar);
+</script>
+</head>
+<body>
+<h1 class="solo-lectores">Códigos de barras: la arrestina y el código de fosfatos</h1>
+<font face="Tahoma">
+<div class="int-cuerpo">
+<div class="int-columna int-fija">
+	<div class="int-titulo">Arrestina: el código de fosfatos</div>
+	<div class="int-etiqueta" id="etq-pos">Posición del interruptor</div>
+	<div class="int-posiciones" role="group" aria-labelledby="etq-pos">
+		<button type="button" aria-pressed="true" onclick="irA(0)"><span class="m-off" aria-hidden="true"></span>OFF</button>
+		<button class="int-largo" type="button" aria-pressed="false" onclick="irA(1)"><span class="m-on" aria-hidden="true"></span>ON (Unida al GPCR fosforilado)</button>
+	</div>
+	<div class="int-visor">
+	<script>
+		jmolInitialize("./jsmol/js");
+		jmolSetParameter("UseCommandThread","true");
+		jmolApplet(["100%","100%"], scriptCarga());
+	</script>
+	</div>
+	<p class="int-pie" id="int-pie"><b style='color:var(--off)'>OFF</b>: arrestina inactiva; su propia cola C ocupa el surco del dominio N (PDB 1G4M).</p>
+	<div class="int-controles">
+
+		<input type="button" value="Vista inicial" onclick="vistaInicial()">
+		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotaci&oacute;n</label>
+	</div>
+	<div class="int-leyenda">
+		<span style="color:#4f86d6">Dominio N</span>
+		<span style="color:#8a96b0">Dominio C</span>
+		<span style="color:#c000c0">Cola C</span>
+		<span style="color:#009670">V2Rpp</span>
+		<span style="color:#ff8000">Fosfato</span>
+		<span style="color:#1e3cdc">Lys/Arg</span>
+		<span style="color:#aa0000">Núcleo polar</span>
+	</div>
+</div>
+<div class="int-texto">
+<h2>Varias PMT: un código de barras</h2>
+<p>Cuando una proteína tiene varios sitios de modificación, sus combinaciones forman un “código de barras” y la proteína funciona como un <strong>conmutador</strong> de varias posiciones. El supresor de tumores p53, por ejemplo, tiene 23 sitios de PMT, que teóricamente permiten 2<sup>23</sup> &asymp; 8,3·10<sup>6</sup> combinaciones. En las colas de las histonas, las combinaciones de acetilaciones, metilaciones y fosforilaciones forman un lenguaje que leen otras proteínas y que regula la expresión de los genes (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/47412">Strahl y Allis, 2000</a>).</p>
+<p>Los receptores acoplados a proteínas G (GPCR) activados son otro ejemplo. Las quinasas de los GPCR (GRK) fosforilan varias Ser y Thr de su cola C-terminal y de sus bucles intracelulares, y la fosforilación recluta a las arrestinas, que desensibilizan el receptor (impiden que active a la proteína G), lo llevan a la endocitosis y actúan como adaptadoras de otras vías de señalización. Cada GRK fosforila un conjunto distinto de sitios: el patrón de fosfatos es un código de barras que da a la arrestina conformaciones distintas y, con ellas, funciones distintas (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/scisignal.2001707">Nobles et al., 2011</a>). La arrestina lee el código con bolsillos de carga positiva de su dominio N (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2017.07.002">Zhou et al., 2017</a>).</p>
+<p>El receptor V2 de la vasopresina (V2R), del túbulo colector renal, sigue este ciclo. La vasopresina activa el V2R, que activa a la proteína Gs. La GRK, el escritor, fosforila la <b style="color:#009670">cola C-terminal</b> del receptor activo; la <b style="color:#4f86d6">arrestina</b>, el lector, se une a los <b style="color:#ff8000">fosfatos</b> e impide que el receptor siga activando a la Gs: es la <strong>desensibilización</strong>. La arrestina lleva además el receptor a la endocitosis; después se sueltan la arrestina y los fosfatos, y el receptor vuelve a la membrana.</p>
+<div class="int-formula"><img src="images/interruptores/desensibilizacion_v2r.svg" alt="Desensibilización del receptor V2: la vasopresina activa el receptor y la Gs; la GRK fosforila la cola del receptor; la arrestina se une a los fosfatos y bloquea la Gs; el complejo entra en una vesícula endocítica, donde se sueltan la arrestina y los fosfatos, y el receptor se recicla a la membrana" width="520" height="394" style="max-width:440px;width:100%;height:auto"></div>
+
+<h3>La arrestina: el código de fosfatos como interruptor</h3>
+<p>En la forma inactiva (<b style="color:var(--off)">OFF</b>), la &beta;-arrestina-1 se mantiene apagada por dos cierres internos. Su propia <button type="button" class="int-tick" style="--c:#c000c0" data-ver="cola" aria-pressed="false" onclick="alternar(this)">cola C</button> (residuos 383–393, rica en Asp y Glu) se une al <b style="color:#4f86d6">dominio N</b>, en un surco con varias <button type="button" class="int-tick" style="--c:#1e3cdc" data-ver="kr" aria-pressed="false" onclick="alternar(this)">Lys y Arg</button>; y en el interior de la proteína, entre el <b style="color:#4f86d6">dominio N</b> y el <b style="color:#8a96b0">dominio C</b>, se forma un <button type="button" class="int-tick" style="--c:#aa0000" data-ver="np" aria-pressed="false" onclick="alternar(this)">núcleo polar</button> de cadenas laterales con carga (Asp26, Arg169, Asp290, Asp297 y la Arg393 de la cola C) (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0969-2126(01)00644-X">Han et al., 2001</a>).</p>
+<p>En la forma activa (<b style="color:var(--on)">ON</b>), el <button type="button" class="int-tick" style="--c:#009670" data-ver="v2r" aria-pressed="false" onclick="alternar(this)">V2Rpp</button>, la cola C-terminal fosforilada del receptor V2 de la vasopresina, ocupa el surco del dominio N. Sus ocho fosfatos, <button type="button" class="int-tick" style="--c:#ff8000" data-ver="p347" aria-pressed="false" onclick="alternar(this)">pThr347</button>, <button type="button" class="int-tick" style="--c:#ff8000" data-ver="p350" aria-pressed="false" onclick="alternar(this)">pSer350</button>, <button type="button" class="int-tick" style="--c:#ff8000" data-ver="p357" aria-pressed="false" onclick="alternar(this)">pSer357</button>, <button type="button" class="int-tick" style="--c:#ff8000" data-ver="p359" aria-pressed="false" onclick="alternar(this)">pThr359</button>, <button type="button" class="int-tick" style="--c:#ff8000" data-ver="p360" aria-pressed="false" onclick="alternar(this)">pThr360</button>, <button type="button" class="int-tick" style="--c:#ff8000" data-ver="p362" aria-pressed="false" onclick="alternar(this)">pSer362</button>, <button type="button" class="int-tick" style="--c:#ff8000" data-ver="p363" aria-pressed="false" onclick="alternar(this)">pSer363</button> y <button type="button" class="int-tick" style="--c:#ff8000" data-ver="p364" aria-pressed="false" onclick="alternar(this)">pSer364</button>, se colocan frente a las <b style="color:#1e3cdc">Lys y Arg</b> del surco (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature12120">Shukla et al., 2013</a>): el receptor sustituye a la cola C, el núcleo polar se rompe y los dominios N y C giran unos 20° uno respecto al otro. La arrestina queda encendida mientras el receptor siga fosforilado.</p>
+<div class="int-formula int-codigo" role="img" aria-label="Código de barras del V2Rpp: secuencia de los residuos 343 a 371 del receptor V2 con barras altas en los residuos fosforilados y, debajo de cada uno, las Lys y Arg de la arrestina que unen ese fosfato"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 294" width="620" height="294" style="max-width:620px;width:100%;height:auto" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f4fd8"/></marker>
+<marker id="pg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7785"/></marker></defs>
+<text x="42" y="138" text-anchor="end" font-size="12" fill="#009670" font-weight="700" >V2R</text><rect x="54.2" y="84" width="3" height="34" fill="#b8c0c8"/><text x="55.7" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >A</text><text x="55.7" y="154" text-anchor="middle" font-size="11" fill="#6b7785" font-weight="400" >343</text><rect x="73.6" y="84" width="3" height="34" fill="#b8c0c8"/><text x="75.10000000000001" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >R</text><rect x="93.0" y="84" width="3" height="34" fill="#b8c0c8"/><text x="94.5" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >G</text><rect x="112.4" y="84" width="3" height="34" fill="#b8c0c8"/><text x="113.89999999999999" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >R</text><g class="cb" data-p="p347" style="cursor:pointer"><rect x="123.6" y="26" width="19.4" height="120" fill="transparent"/><g class="cb-si"><rect x="128.8" y="48" width="9" height="70" fill="#1a2633"/><circle cx="133.3" cy="38" r="8" fill="#ff8000" stroke="#8a4500" stroke-width="1.2"/><text x="133.29999999999998" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" >P</text><text x="133.29999999999998" y="138" text-anchor="middle" font-size="14" fill="#1a2633" font-weight="700" >T</text><text x="133.29999999999998" y="177" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Arg65</text><text x="133.29999999999998" y="191" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Lys77</text></g><g class="cb-no" style="display:none"><rect x="131.8" y="84" width="3" height="34" fill="#b8c0c8"/><text x="133.29999999999998" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >T</text></g></g><rect x="151.2" y="84" width="3" height="34" fill="#b8c0c8"/><text x="152.7" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >P</text><rect x="170.6" y="84" width="3" height="34" fill="#b8c0c8"/><text x="172.09999999999997" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >P</text><g class="cb" data-p="p350" style="cursor:pointer"><rect x="181.8" y="26" width="19.4" height="120" fill="transparent"/><g class="cb-si"><rect x="187.0" y="48" width="9" height="70" fill="#1a2633"/><circle cx="191.5" cy="38" r="8" fill="#ff8000" stroke="#8a4500" stroke-width="1.2"/><text x="191.49999999999997" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" >P</text><text x="191.49999999999997" y="138" text-anchor="middle" font-size="14" fill="#1a2633" font-weight="700" >S</text><text x="191.49999999999997" y="177" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Arg62</text><text x="191.49999999999997" y="191" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Lys138</text><text x="191.49999999999997" y="205" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Arg165</text></g><g class="cb-no" style="display:none"><rect x="190.0" y="84" width="3" height="34" fill="#b8c0c8"/><text x="191.49999999999997" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >S</text></g></g><text x="191.49999999999997" y="154" text-anchor="middle" font-size="11" fill="#6b7785" font-weight="400" >350</text><rect x="209.4" y="84" width="3" height="34" fill="#b8c0c8"/><text x="210.89999999999998" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >L</text><rect x="228.8" y="84" width="3" height="34" fill="#b8c0c8"/><text x="230.29999999999998" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >G</text><rect x="248.2" y="84" width="3" height="34" fill="#b8c0c8"/><text x="249.7" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >P</text><rect x="267.6" y="84" width="3" height="34" fill="#b8c0c8"/><text x="269.09999999999997" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >Q</text><rect x="287.0" y="84" width="3" height="34" fill="#b8c0c8"/><text x="288.49999999999994" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >D</text><rect x="306.4" y="84" width="3" height="34" fill="#b8c0c8"/><text x="307.9" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >E</text><g class="cb" data-p="p357" style="cursor:pointer"><rect x="317.6" y="26" width="19.4" height="120" fill="transparent"/><g class="cb-si"><rect x="322.8" y="48" width="9" height="70" fill="#1a2633"/><circle cx="327.3" cy="38" r="8" fill="#ff8000" stroke="#8a4500" stroke-width="1.2"/><text x="327.29999999999995" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" >P</text><text x="327.29999999999995" y="138" text-anchor="middle" font-size="14" fill="#1a2633" font-weight="700" >S</text><line x1="327.3" y1="186" x2="327.3" y2="216" stroke="#1e3cdc" stroke-width="0.8" stroke-dasharray="2,2"/><text x="327.29999999999995" y="229" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Lys11</text><text x="327.29999999999995" y="243" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Lys160</text></g><g class="cb-no" style="display:none"><rect x="325.8" y="84" width="3" height="34" fill="#b8c0c8"/><text x="327.29999999999995" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >S</text></g></g><rect x="345.2" y="84" width="3" height="34" fill="#b8c0c8"/><text x="346.7" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >C</text><g class="cb" data-p="p359" style="cursor:pointer"><rect x="356.4" y="26" width="19.4" height="120" fill="transparent"/><g class="cb-si"><rect x="361.6" y="48" width="9" height="70" fill="#1a2633"/><circle cx="366.1" cy="38" r="8" fill="#ff8000" stroke="#8a4500" stroke-width="1.2"/><text x="366.09999999999997" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" >P</text><text x="366.09999999999997" y="138" text-anchor="middle" font-size="14" fill="#1a2633" font-weight="700" >T</text><text x="366.09999999999997" y="177" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Arg161</text></g><g class="cb-no" style="display:none"><rect x="364.6" y="84" width="3" height="34" fill="#b8c0c8"/><text x="366.09999999999997" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >T</text></g></g><g class="cb" data-p="p360" style="cursor:pointer"><rect x="375.8" y="26" width="19.4" height="120" fill="transparent"/><g class="cb-si"><rect x="381.0" y="48" width="9" height="70" fill="#1a2633"/><circle cx="385.5" cy="38" r="8" fill="#ff8000" stroke="#8a4500" stroke-width="1.2"/><text x="385.49999999999994" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" >P</text><text x="385.49999999999994" y="138" text-anchor="middle" font-size="14" fill="#1a2633" font-weight="700" >T</text><line x1="385.5" y1="186" x2="385.5" y2="216" stroke="#1e3cdc" stroke-width="0.8" stroke-dasharray="2,2"/><text x="385.49999999999994" y="229" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Lys11</text><text x="385.49999999999994" y="243" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Arg25</text><text x="385.49999999999994" y="257" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Lys294</text></g><g class="cb-no" style="display:none"><rect x="384.0" y="84" width="3" height="34" fill="#b8c0c8"/><text x="385.49999999999994" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >T</text></g></g><text x="385.49999999999994" y="154" text-anchor="middle" font-size="11" fill="#6b7785" font-weight="400" >360</text><rect x="403.4" y="84" width="3" height="34" fill="#b8c0c8"/><text x="404.9" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >A</text><g class="cb" data-p="p362" style="cursor:pointer"><rect x="414.6" y="26" width="19.4" height="120" fill="transparent"/><g class="cb-si"><rect x="419.8" y="48" width="9" height="70" fill="#1a2633"/><circle cx="424.3" cy="38" r="8" fill="#ff8000" stroke="#8a4500" stroke-width="1.2"/><text x="424.29999999999995" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" >P</text><text x="424.29999999999995" y="138" text-anchor="middle" font-size="14" fill="#1a2633" font-weight="700" >S</text><text x="424.29999999999995" y="177" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Arg7</text></g><g class="cb-no" style="display:none"><rect x="422.8" y="84" width="3" height="34" fill="#b8c0c8"/><text x="424.29999999999995" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >S</text></g></g><g class="cb" data-p="p363" style="cursor:pointer"><rect x="434.0" y="26" width="19.4" height="120" fill="transparent"/><g class="cb-si"><rect x="439.2" y="48" width="9" height="70" fill="#1a2633"/><circle cx="443.7" cy="38" r="8" fill="#ff8000" stroke="#8a4500" stroke-width="1.2"/><text x="443.7" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" >P</text><text x="443.7" y="138" text-anchor="middle" font-size="14" fill="#1a2633" font-weight="700" >S</text><line x1="443.7" y1="186" x2="443.7" y2="216" stroke="#1e3cdc" stroke-width="0.8" stroke-dasharray="2,2"/><text x="443.7" y="229" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Lys10</text><text x="443.7" y="243" text-anchor="middle" font-size="12" fill="#1e3cdc" font-weight="700" >Lys107</text></g><g class="cb-no" style="display:none"><rect x="442.2" y="84" width="3" height="34" fill="#b8c0c8"/><text x="443.7" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >S</text></g></g><g class="cb" data-p="p364" style="cursor:pointer"><rect x="453.4" y="26" width="19.4" height="120" fill="transparent"/><g class="cb-si"><rect x="458.6" y="48" width="9" height="70" fill="#1a2633"/><circle cx="463.1" cy="38" r="8" fill="#ff8000" stroke="#8a4500" stroke-width="1.2"/><text x="463.09999999999997" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" >P</text><text x="463.09999999999997" y="138" text-anchor="middle" font-size="14" fill="#1a2633" font-weight="700" >S</text></g><g class="cb-no" style="display:none"><rect x="461.6" y="84" width="3" height="34" fill="#b8c0c8"/><text x="463.09999999999997" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >S</text></g></g><rect x="481.0" y="84" width="3" height="34" fill="#b8c0c8"/><text x="482.49999999999994" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >L</text><rect x="500.4" y="84" width="3" height="34" fill="#b8c0c8"/><text x="501.9" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >A</text><rect x="519.8" y="84" width="3" height="34" fill="#b8c0c8"/><text x="521.3" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >K</text><rect x="539.2" y="84" width="3" height="34" fill="#b8c0c8"/><text x="540.7" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >D</text><rect x="558.6" y="84" width="3" height="34" fill="#b8c0c8"/><text x="560.1" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >T</text><rect x="578.0" y="84" width="3" height="34" fill="#b8c0c8"/><text x="579.5" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >S</text><text x="579.5" y="154" text-anchor="middle" font-size="11" fill="#6b7785" font-weight="400" >370</text><rect x="597.4" y="84" width="3" height="34" fill="#b8c0c8"/><text x="598.9" y="138" text-anchor="middle" font-size="14" fill="#6b7785" font-weight="400" >S</text><line x1="46" y1="122" x2="608.5999999999999" y2="122" stroke="#6b7785" stroke-width="1"/><text x="608.5999999999999" y="286" text-anchor="end" font-size="13" fill="#1e3cdc" font-weight="700" >En azul: Lys y Arg de la arrestina que unen cada fosfato</text>
+</svg>
+</div>
+<div class="int-fijate"><b>Fíjate:</b> compara las posiciones OFF y ON. La <b style="color:#c000c0">cola C</b>, ácida, y los <b style="color:#ff8000">fosfatos</b> del <b style="color:#009670">V2Rpp</b> ocupan el mismo surco y tocan las mismas <b style="color:#1e3cdc">Lys y Arg</b> (por ejemplo, Arg7, Lys10 y Arg25): la fosforilación crea un ligando que desplaza al cierre interno, como en <a href="SRC.htm">Src</a>. Marca el <b style="color:#aa0000">núcleo polar</b> para ver cómo se separan sus cadenas laterales.</div>
+
+<h3>Los modelos 3D</h3>
+<p>Los botones OFF y ON llevan el visor de una estructura a la otra, y los ticks del texto muestran u ocultan cada elemento; los fosfatos también se quitan o se añaden al pulsar en las barras del código de barras. La posición OFF es la &beta;-arrestina-1 bovina inactiva (PDB 1G4M; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0969-2126(01)00644-X">Han et al., 2001</a>); la posición ON es la &beta;-arrestina-1 de rata unida al V2Rpp, un péptido de 29 residuos (343–371) del receptor V2 humano con ocho fosfatos (PDB 4JQI; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature12120">Shukla et al., 2013</a>). En esa estructura, la forma activa se estabilizó con un fragmento de anticuerpo (Fab30), que no se muestra. Los dos modelos están superpuestos por el dominio N; los fotogramas intermedios son una interpolación esquemática, no estructuras experimentales.</p>
+
+<h3>Referencias</h3>
+<ul class="referencias">
+<li>Han M, Gurevich VV, Vishnivetskiy SA, Sigler PB, Schubert C. (2001). Crystal structure of β-arrestin at 1.9 Å: possible mechanism of receptor binding and membrane translocation. <i>Structure</i> 9: 869–880. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0969-2126(01)00644-X">https://doi.org/10.1016/S0969-2126(01)00644-X</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1G4M">1G4M</a></li>
+<li>Nobles KN, Xiao K, Ahn S, Shukla AK, Lam CM, Rajagopal S, Strachan RT, Huang TY, Bressler EA, Hara MR, Shenoy SK, Gygi SP, Lefkowitz RJ. (2011). Distinct phosphorylation sites on the β<sub>2</sub>-adrenergic receptor establish a barcode that encodes differential functions of β-arrestin. <i>Sci Signal</i> 4: ra51. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/scisignal.2001707">https://doi.org/10.1126/scisignal.2001707</a></li>
+<li>Shukla AK, Manglik A, Kruse AC, Xiao K, Reis RI, Tseng WC, Staus DP, Hilger D, Uysal S, Huang LY, Paduch M, Tripathi-Shukla P, Koide A, Koide S, Weis WI, Kossiakoff AA, Kobilka BK, Lefkowitz RJ. (2013). Structure of active β-arrestin-1 bound to a G-protein-coupled receptor phosphopeptide. <i>Nature</i> 497: 137–141. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature12120">https://doi.org/10.1038/nature12120</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/4JQI">4JQI</a></li>
+<li>Strahl BD, Allis CD. (2000). The language of covalent histone modifications. <i>Nature</i> 403: 41–45. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/47412">https://doi.org/10.1038/47412</a></li>
+<li>Zhou XE, He Y, de Waal PW, Gao X, Kang Y, Van Eps N, Yin Y, Pal K, Goswami D, White TA, Barty A, Latorraca NR, Chapman HN, Hubbell WL, Dror RO, Stevens RC, Cherezov V, Gurevich VV, Griffin PR, Ernst OP, Melcher K, Xu HE. (2017). Identification of phosphorylation codes for arrestin recruitment by G protein-coupled receptors. <i>Cell</i> 170: 457–469. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2017.07.002">https://doi.org/10.1016/j.cell.2017.07.002</a></li>
+</ul>
+<p class="int-vuelta"><a class="int-ir" href="InterruptoresPMT.htm"><span class="tri" aria-hidden="true"></span>Volver a Interruptores generados por PMT</a></p>
+</div>
+</div>
+</font>
+</body>
+</html>

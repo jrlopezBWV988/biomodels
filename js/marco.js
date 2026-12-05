@@ -74,7 +74,6 @@
     { cat: "Enzimas: Motivos, Módulos y Dominios", items: [
       { t: "Catálisis", href: "catalisis.htm", sub: "catalisis" },
       { t: "Interruptores moleculares", href: "Interruptores.htm", sub: "interruptores" },
-      { t: "Tirosina quinasa Src", href: "SRC.htm" },
       { t: "PFK-2/FBPasa-2: Motivo vs Dominio", href: "Motivo.vs.Dominio.htm" },
       { t: "aa-tRNA Sintetasas", href: "tRNASintetasas.htm" },
       { t: "Acido Graso Sintasa", href: "proteinas/FAS.htm" }
@@ -157,7 +156,7 @@
       ]
     },
     interruptores: {
-      paginas: [],
+      paginas: ["arrestina.htm", "SRC.htm"],
       enlaces: [
         { t: "Interruptores moleculares", href: "Interruptores.htm" },
         { t: "Interruptores alostéricos", href: "InterruptoresAlostericos.htm" },
@@ -176,7 +175,9 @@
 
   // Páginas que no están en el índice: se resalta el enlace del que dependen.
   var PADRES = {
-    "MSC.htm": "tRNASintetasas.htm"
+    "MSC.htm": "tRNASintetasas.htm",
+    "arrestina.htm": "InterruptoresPMT.htm",
+    "SRC.htm": "InterruptoresPMT.htm"
   };
 
   // Ruta de la página actual relativa a la raíz, p. ej. "proteinas/TyR.htm".

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
-<link rel="stylesheet" href="css/interruptores.css?v=20261205">
+<link rel="stylesheet" href="css/interruptores.css?v=20261205d">
 <script src="js/marco.js?v=20261205b"></script>
-<title>Interruptores alostéricos: la hemoglobina en 3D | Atlas de estructuras</title>
-<meta name="description" content="La hemoglobina como interruptor alostérico: forma T (OFF) con 2,3-BPG y forma R (ON) con O2, y la respuesta sigmoide que filtra las señales débiles.">
+<title>Interruptores alostéricos: la proteína quinasa A en 3D | Atlas de estructuras</title>
+<meta name="description" content="La proteína quinasa A como interruptor alostérico: la holoenzima tetramérica R2C2 (OFF) y las subunidades R con AMPc que liberan a las dos subunidades C (ON), y la respuesta sigmoide al AMPc.">
 <link rel="canonical" href="https://biomodels.es/InterruptoresAlostericos.htm">
-<meta property="og:title" content="Interruptores alostéricos: la hemoglobina en 3D">
-<meta property="og:description" content="La hemoglobina como interruptor alostérico: forma T (OFF) con 2,3-BPG y forma R (ON) con O2, y la respuesta sigmoide que filtra las señales débiles.">
+<meta property="og:title" content="Interruptores alostéricos: la proteína quinasa A en 3D">
+<meta property="og:description" content="La proteína quinasa A como interruptor alostérico: la holoenzima tetramérica R2C2 (OFF) y las subunidades R con AMPc que liberan a las dos subunidades C (ON), y la respuesta sigmoide al AMPc.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/InterruptoresAlostericos.htm">
 <meta property="og:locale" content="es_ES">
@@ -19,21 +19,23 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
-<script src="js/interruptores.js?v=20261205"></script>
+<script src="js/interruptores.js?v=20261205b"></script>
 <script>
-	// pdb/interruptores/hb_alosterico.pdb.gz: 11 modelos. 1 = forma T (desoxihemoglobina, PDB 1A3N) con el
-	// 2,3-BPG de 1B86 (cadena E); 2-10 = transición (interpolación); 11 = forma R (oxihemoglobina, PDB 1HHO) con
-	// cuatro O2 (cadena O). Todos superpuestos por el dímero alfa1beta1 (cadenas A y B).
-	var archivo = "./pdb/interruptores/hb_alosterico.pdb.gz";
+	// pdb/interruptores/pka_alosterico.pdb.gz: 11 modelos. 1 = holoenzima tetramérica RIα2C2 (PDB 6NO7): subunidades
+	// R (cadenas A y B, desde el residuo 93) y C (cadenas C y D, con ATP y Mg); 2-10 = transición esquemática (con los
+	// AMPc, cadenas M y N); 11 = dos R con dos AMPc cada una (PDB 1RGS, superpuesta por el dominio CNB-A) y dos C libres.
+	var archivo = "./pdb/interruptores/pka_alosterico.pdb.gz";
 	var fotogramas = [1, 11];
 	var estilo = "select *; spacefill off; wireframe off; label off; cartoon on; background aliceblue; "
-		+ "select :A; color [0,204,255]; select :B; color [255,0,0]; select :C; color [0,0,255]; select :D; color [255,102,0]; "
-		+ "select hem; cartoon off; wireframe 0.18; color cpk; select hem and _Fe; spacefill 0.55; "
-		+ "select :E; spacefill on; color [208,0,208]; select :O; spacefill on; color [24,160,88]; select *; ";
-	var vista = "reset; zoom 100; ";
+		+ "select :C,:D; color [79,134,214]; select :A,:B; color [255,128,0]; select (:A,:B) and 260-380; color [0,150,112]; "
+		+ "select (:A,:B) and 90-112; color [208,0,208]; select (:A,:B) and 94-98; spacefill on; "
+		+ "select ATP; cartoon off; spacefill 0.5; color [139,69,19]; select _Mg; spacefill 0.6; color [139,69,19]; "
+		+ "select sep, tpo; cartoon on; "
+		+ "select :M,:N; spacefill on; color [200,160,0]; select *; ";
+	var vista = "reset; zoom 95; ";
 	var pies = [
-		"<b style='color:var(--off)'>OFF</b>: forma T (desoxihemoglobina) con el 2,3-BPG en la cavidad central (PDB 1A3N y 1B86).",
-		"<b style='color:var(--on)'>ON</b>: forma R (oxihemoglobina) con O<sub>2</sub> en los cuatro hemos (PDB 1HHO)."
+		"<b style='color:var(--off)'>OFF</b>: holoenzima R<sub>2</sub>C<sub>2</sub>; la secuencia inhibidora de cada R ocupa el centro activo de una C (PDB 6NO7).",
+		"<b style='color:var(--on)'>ON</b>: dos AMPc unidos a cada R; las dos C quedan libres y activas (PDB 1RGS y 6NO7)."
 	];
 	function girando() { return intGirando(); }
 	function scriptCarga() { return "load " + archivo + "; frame 1; " + estilo + vista + (girando() ? "spin on; " : ""); }
@@ -50,15 +52,15 @@
 </script>
 </head>
 <body>
-<h1 class="solo-lectores">Interruptores alostéricos: la hemoglobina</h1>
+<h1 class="solo-lectores">Interruptores alostéricos: la proteína quinasa A</h1>
 <font face="Tahoma">
 <div class="int-cuerpo">
 <div class="int-columna">
-	<div class="int-titulo">Hemoglobina: formas T y R</div>
+	<div class="int-titulo">PKA: holoenzima y AMPc</div>
 	<div class="int-etiqueta" id="etq-pos">Posición del interruptor</div>
 	<div class="int-posiciones" role="group" aria-labelledby="etq-pos">
-		<button type="button" aria-pressed="true" onclick="irA(0)"><span class="m-off" aria-hidden="true"></span>OFF: forma T</button>
-		<button type="button" aria-pressed="false" onclick="irA(1)"><span class="m-on" aria-hidden="true"></span>ON: forma R</button>
+		<button type="button" aria-pressed="true" onclick="irA(0)"><span class="m-off" aria-hidden="true"></span>OFF: R₂C₂</button>
+		<button type="button" aria-pressed="false" onclick="irA(1)"><span class="m-on" aria-hidden="true"></span>ON: R₂(AMPc)₄ + 2 C</button>
 	</div>
 	<div class="int-visor">
 	<script>
@@ -67,45 +69,45 @@
 		jmolApplet(["100%","100%"], scriptCarga());
 	</script>
 	</div>
-	<p class="int-pie" id="int-pie"><b style='color:var(--off)'>OFF</b>: forma T (desoxihemoglobina) con el 2,3-BPG en la cavidad central (PDB 1A3N y 1B86).</p>
+	<p class="int-pie" id="int-pie"><b style='color:var(--off)'>OFF</b>: holoenzima R<sub>2</sub>C<sub>2</sub>; la secuencia inhibidora de cada R ocupa el centro activo de una C (PDB 6NO7).</p>
 	<div class="int-controles">
 
 		<input type="button" value="Vista inicial" onclick="vistaInicial()">
 		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotaci&oacute;n</label>
 	</div>
 	<div class="int-leyenda">
-		<span style="color:#00a8e0">&alpha;1</span>
-		<span style="color:#e00000">&beta;1</span>
-		<span style="color:#0000ff">&alpha;2</span>
-		<span style="color:#ff6600">&beta;2</span>
-		<span style="color:#d000d0">2,3-BPG</span>
-		<span style="color:#18a058">O<sub>2</sub></span>
+		<span style="color:#4f86d6">Subunidad C</span>
+		<span style="color:#d000d0">Secuencia inhibidora</span>
+		<span style="color:#ff8000">Dominio A</span>
+		<span style="color:#009670">Dominio B</span>
+		<span style="color:#c8a000">AMPc</span>
+		<span style="color:#8b4513">ATP</span>
 	</div>
-	<div class="int-esquema-visor"><img src="images/interruptores/esquema_alo.svg" alt="Esquema del interruptor alostérico: la señal S desplaza el equilibrio de la forma OFF (T) a la forma ON (R)" width="350" height="124" style="width:100%;height:auto"></div>
+	<div class="int-esquema-visor"><img src="images/interruptores/esquema_pka.svg" alt="Esquema de la activación de la PKA: la holoenzima R2C2 inactiva une cuatro AMPc y libera dos subunidades C activas; las dos R siguen unidas" width="350" height="128" style="width:100%;height:auto"></div>
 </div>
 <div class="int-texto">
-<h2>La hemoglobina: un interruptor alostérico</h2>
-<p>En un interruptor alostérico la proteína existe en dos conformaciones en equilibrio: una inactiva, de baja afinidad (forma T, <b style="color:var(--off)">OFF</b>), y otra activa, de alta afinidad (forma R, <b style="color:var(--on)">ON</b>). La señal es un ligando que se une mejor a una de las dos formas y, al unirse, desplaza el equilibrio hacia ella. Los moduladores se unen en sitios distintos del sitio activo: el modulador positivo (activador) estabiliza la forma R y el negativo (inhibidor) estabiliza la forma T (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0022-2836(65)80285-6">Monod et al., 1965</a>). El interruptor permanece encendido solo mientras la señal está unida.</p>
-<p>La hemoglobina es el ejemplo clásico. Es un tetrámero de dos subunidades &alpha; y dos &beta; (<b style="color:#00a8e0">&alpha;1</b>, <b style="color:#e00000">&beta;1</b>, <b style="color:#0000ff">&alpha;2</b> y <b style="color:#ff6600">&beta;2</b> en el visor). El ligando es el O<sub>2</sub> (<b style="color:#18a058">verde</b>), que se une a los hemos y desplaza el equilibrio hacia la forma R; el 2,3-bisfosfoglicerato (<b style="color:#d000d0">2,3-BPG</b>) es un modulador negativo que se une a la forma T, en la cavidad central entre las dos cadenas &beta;, y la estabiliza.</p>
+<h2>La proteína quinasa A: un interruptor alostérico</h2>
+<p>En un interruptor alostérico la proteína existe en dos conformaciones en equilibrio: una inactiva (<b style="color:var(--off)">OFF</b>) y otra activa (<b style="color:var(--on)">ON</b>). La señal es un ligando que se une mejor a una de las dos formas y, al unirse, desplaza el equilibrio hacia ella. Los moduladores se unen en sitios distintos del sitio activo: el modulador positivo (activador) estabiliza la forma activa y el negativo (inhibidor) estabiliza la inactiva (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0022-2836(65)80285-6">Monod et al., 1965</a>). El interruptor permanece encendido solo mientras la señal está unida.</p>
+<p>La proteína quinasa A (PKA) es un buen ejemplo. Su señal es el AMPc (<b style="color:#c8a000">AMPc</b>), el segundo mensajero que sintetiza la adenilato ciclasa cuando un receptor acoplado a proteínas G activa la proteína G<sub>s</sub>. La PKA inactiva es una holoenzima de dos subunidades reguladoras (R) y dos catalíticas (C), R<sub>2</sub>C<sub>2</sub>. Cada subunidad R tiene una <b style="color:#d000d0">secuencia inhibidora</b> (RRGAI, residuos 94–98) que imita a un sustrato (pseudosustrato, con Ala en lugar de la Ser que se fosforila) y ocupa el centro activo de la <b style="color:#4f86d6">subunidad C</b>, y dos dominios de unión de AMPc, el <b style="color:#ff8000">dominio A</b> y el <b style="color:#009670">dominio B</b>. Al unirse dos AMPc a cada R, R cambia de conformación y suelta a C, que queda activa y fosforila sus sustratos. El AMPc es, por tanto, un activador alostérico: se une a R, lejos del centro activo de C.</p>
 
 <h3>Los modelos 3D</h3>
-<p>Los botones OFF y ON llevan el visor de una forma a la otra. La posición OFF es la desoxihemoglobina (PDB 1A3N; <a target="_blank" rel="noopener" href="https://doi.org/10.1107/S0907444900006387">Tame y Vallone, 2000</a>), con el 2,3-BPG de la estructura del complejo desoxihemoglobina–2,3-BPG (PDB 1B86; <a target="_blank" rel="noopener" href="https://doi.org/10.1006/jmbi.1993.1505">Richard et al., 1993</a>) superpuesta sobre ella. La posición ON es la oxihemoglobina (PDB 1HHO; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0022-2836(83)80313-1">Shaanan, 1983</a>), con O<sub>2</sub> en los cuatro hemos. Los dos modelos están superpuestos por el dímero <b style="color:#00a8e0">&alpha;1</b><b style="color:#e00000">&beta;1</b>; los fotogramas intermedios son una interpolación esquemática, no estructuras experimentales.</p>
-<div class="int-fijate"><b>Fíjate:</b> al pasar de OFF a ON, el dímero <b style="color:#0000ff">&alpha;2</b><b style="color:#ff6600">&beta;2</b> gira unos 15° respecto al <b style="color:#00a8e0">&alpha;1</b><b style="color:#e00000">&beta;1</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(79)90277-8">Baldwin y Chothia, 1979</a>) y la cavidad entre las dos cadenas <b style="color:#e00000">&beta;1</b> y <b style="color:#ff6600">&beta;2</b> se estrecha: en la forma R ya no cabe el <b style="color:#d000d0">2,3-BPG</b>. Por eso el 2,3-BPG solo se une a la forma T y la estabiliza.</div>
+<p>Los botones OFF y ON llevan el visor de una forma a la otra. La posición OFF es la holoenzima tetramérica RI&alpha;<sub>2</sub>C<sub>2</sub>, con dos <b style="color:#4f86d6">subunidades C</b> y dos subunidades R, y con <b style="color:#8b4513">ATP</b> y Mg<sup>2+</sup> en el centro activo de cada C (PDB 6NO7; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1906036116">Lu et al., 2019</a>). En la estructura, cada R se ve desde el residuo 93; el dominio de dimerización del extremo N, que une las dos R, no se ve. En la posición ON, cada R se ha sustituido por la estructura de la subunidad RI&alpha; con dos <b style="color:#c8a000">AMPc</b> (PDB 1RGS; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7638597">Su et al., 1995</a>), superpuesta por su <b style="color:#ff8000">dominio A</b>, y las dos C de 6NO7 se han separado. En 1RGS el segmento que contiene la <b style="color:#d000d0">secuencia inhibidora</b> no se ve, porque es flexible en la R libre, y por eso desaparece en la posición ON. Las dos R no se disocian: siguen unidas por el dominio de dimerización, que no se ve en las estructuras; solo se liberan las C. Los fotogramas intermedios son una interpolación esquemática, y la separación de las subunidades en la posición ON también es esquemática; no son estructuras experimentales.</p>
+<div class="int-fijate"><b>Fíjate:</b> en la holoenzima los dominios <b style="color:#ff8000">A</b> y <b style="color:#009670">B</b> de R están separados y abrazan el lóbulo grande de la <b style="color:#4f86d6">subunidad C</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2007.07.018">Kim et al., 2007</a>). Con los dos <b style="color:#c8a000">AMPc</b> unidos, el <b style="color:#009670">dominio B</b> se pliega sobre el <b style="color:#ff8000">dominio A</b>, R se compacta y ya no puede sujetar a C.</div>
 
 <h3>Una respuesta en forma de interruptor</h3>
-<p>Como la transición es concertada, la unión de las primeras moléculas de O<sub>2</sub> facilita la de las siguientes (unión cooperativa). La respuesta frente a la concentración de la señal deja de ser hiperbólica y se vuelve <strong>sigmoide</strong>:</p>
-<p class="int-formula">Hiperbólica: &theta; = [L] / ([L] + [L]<sub>0,5</sub>) &nbsp;&nbsp;&nbsp; Sigmoide: &theta; = [L]<sup>n</sup> / ([L]<sup>n</sup> + [L]<sub>0,5</sub><sup>n</sup>)</p>
-<div class="int-formula"><img src="images/interruptores/grafica_alosterica.svg" alt="Respuesta frente a la concentración de la señal: curva hiperbólica y curva sigmoide, con la zona de filtro a concentraciones bajas" width="420" height="250" style="max-width:420px;width:100%;height:auto"></div>
-<p>Con la curva sigmoide, las señales débiles apenas producen respuesta (la zona de <strong>filtro</strong>), y por encima del umbral un aumento pequeño de la señal enciende casi por completo el interruptor. Es lo que hace un interruptor con detector de presencia: no se enciende con cualquier movimiento, sino cuando la señal supera un umbral. Muchas proteínas de señalización funcionan así, por ejemplo la calmodulina con el Ca<sup>2+</sup> o la proteína quinasa A con el AMPc.</p>
-<p>Para saber más: <a href="proteinas/TyR.htm">Formas T y R</a>, <a href="proteinas/cooperatividad.htm">Unión cooperativa</a> y <a href="proteinas/2.3.BPG.htm">2,3 Bisfosfoglicerato</a>.</p>
+<p>La activación de la PKA es cooperativa. En la holoenzima solo el sitio del <b style="color:#009670">dominio B</b> está accesible; el AMPc unido a él abre el sitio del <b style="color:#ff8000">dominio A</b>, y la unión del AMPc a este último libera la subunidad C (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi951647c">Herberg et al., 1996</a>). Así, la unión de las primeras moléculas de AMPc facilita la de las siguientes, y la respuesta frente a la concentración de AMPc no es hiperbólica sino <strong>sigmoide</strong>:</p>
+<p class="int-formula">Respuesta = [AMPc]<sup>n</sup> / ([AMPc]<sup>n</sup> + [AMPc]<sub>0,5</sub><sup>n</sup>)</p>
+<div class="int-formula"><img src="images/interruptores/grafica_pka.svg" alt="Respuesta de la PKA frente a la concentración de AMPc: curva sigmoide" width="420" height="240" style="max-width:420px;width:100%;height:auto"></div>
+<p>Con la curva sigmoide, las concentraciones bajas de AMPc apenas producen respuesta, y por encima del umbral un aumento pequeño de AMPc enciende casi por completo el interruptor. Es lo que hace un interruptor con detector de presencia: no se enciende con cualquier movimiento, sino cuando la señal supera un umbral.</p>
+<p>Para saber más sobre otro interruptor alostérico, la hemoglobina: <a href="proteinas/TyR.htm">Formas T y R</a>, <a href="proteinas/cooperatividad.htm">Unión cooperativa</a> y <a href="proteinas/2.3.BPG.htm">2,3 Bisfosfoglicerato</a>.</p>
 
 <h3>Referencias</h3>
 <ul class="referencias">
-<li>Baldwin J, Chothia C. (1979). Haemoglobin: the structural changes related to ligand binding and its allosteric mechanism. <i>J Mol Biol</i> 129: 175–220. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0022-2836(79)90277-8">https://doi.org/10.1016/0022-2836(79)90277-8</a></li>
+<li>Herberg FW, Taylor SS, Dostmann WRG. (1996). Active site mutations define the pathway for the cooperative activation of cAMP-dependent protein kinase. <i>Biochemistry</i> 35: 2934–2942. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi951647c">https://doi.org/10.1021/bi951647c</a></li>
+<li>Kim C, Cheng CY, Saldanha SA, Taylor SS. (2007). PKA-I holoenzyme structure reveals a mechanism for cAMP-dependent activation. <i>Cell</i> 130: 1032–1043. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2007.07.018">https://doi.org/10.1016/j.cell.2007.07.018</a></li>
+<li>Lu TW, Wu J, Aoto PC, Weng JH, Ahuja LG, Sun N, Cheng CY, Zhang P, Taylor SS. (2019). Two PKA RIα holoenzyme states define ATP as an isoform-specific orthosteric inhibitor that competes with the allosteric activator, cAMP. <i>Proc Natl Acad Sci USA</i> 116: 16347–16356. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1906036116">https://doi.org/10.1073/pnas.1906036116</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/6NO7">6NO7</a></li>
 <li>Monod J, Wyman J, Changeux JP. (1965). On the nature of allosteric transitions: a plausible model. <i>J Mol Biol</i> 12: 88–118. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0022-2836(65)80285-6">https://doi.org/10.1016/s0022-2836(65)80285-6</a></li>
-<li>Richard V, Dodson GG, Mauguen Y. (1993). Human deoxyhaemoglobin-2,3-diphosphoglycerate complex low-salt structure at 2.5 Å resolution. <i>J Mol Biol</i> 233: 270–274. <a target="_blank" rel="noopener" href="https://doi.org/10.1006/jmbi.1993.1505">https://doi.org/10.1006/jmbi.1993.1505</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1B86">1B86</a></li>
-<li>Shaanan B. (1983). Structure of human oxyhaemoglobin at 2.1 Å resolution. <i>J Mol Biol</i> 171: 31–59. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0022-2836(83)80313-1">https://doi.org/10.1016/s0022-2836(83)80313-1</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1HHO">1HHO</a></li>
-<li>Tame JRH, Vallone B. (2000). The structures of deoxy human haemoglobin and the mutant Hb Tyrα42His at 120 K. <i>Acta Crystallogr D</i> 56: 805–811. <a target="_blank" rel="noopener" href="https://doi.org/10.1107/S0907444900006387">https://doi.org/10.1107/S0907444900006387</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1A3N">1A3N</a></li>
+<li>Su Y, Dostmann WRG, Herberg FW, Durick K, Xuong NH, Ten Eyck L, Taylor SS, Varughese KI. (1995). Regulatory subunit of protein kinase A: structure of deletion mutant with cAMP binding domains. <i>Science</i> 269: 807–813. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7638597">https://doi.org/10.1126/science.7638597</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1RGS">1RGS</a></li>
 </ul>
 <p class="int-vuelta"><a class="int-ir" href="Interruptores.htm"><span class="tri" aria-hidden="true"></span>Volver a Interruptores moleculares</a></p>
 </div>

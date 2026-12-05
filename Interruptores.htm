@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/interruptores.css?v=20261205">
+<script src="js/marco.js?v=20261205"></script>
+<title>Interruptores moleculares: proteínas que se encienden y se apagan | Atlas de estructuras</title>
+<meta name="description" content="Cómo un cambio conformacional convierte una proteína de señalización en un interruptor: proteínas alostéricas, modificaciones postraduccionales y proteínas G.">
+<link rel="canonical" href="https://biomodels.es/Interruptores.htm">
+<meta property="og:title" content="Interruptores moleculares: proteínas que se encienden y se apagan">
+<meta property="og:description" content="Cómo un cambio conformacional convierte una proteína de señalización en un interruptor: proteínas alostéricas, modificaciones postraduccionales y proteínas G.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Interruptores.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<h1 class="solo-lectores">Interruptores moleculares</h1>
+<div class="int-resumen">
+<h2>Las proteínas de señalización son interruptores moleculares</h2>
+<div class="int-intro">
+<p>Las proteínas que participan en las cascadas de señalización se comportan como <strong>interruptores</strong>: una señal (S) las hace pasar de una conformación inactiva (<strong style="color:var(--off)">OFF</strong>) a otra activa (<strong style="color:var(--on)">ON</strong>), y cuando la señal desaparece vuelven a la posición de partida. La “posición” del interruptor es la <strong>conformación</strong> de la proteína: el cambio conformacional que produce la señal equivale a pulsar el interruptor, y la nueva forma es la que interacciona con la siguiente proteína de la vía. Combinando varias señales que actúan sobre la misma proteína se obtienen también “puertas lógicas” (NOT, AND, OR…), de modo que las redes de proteínas de señalización procesan información como un circuito (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/376307a0">Bray, 1995</a>).</p>
+<p>Hay tres formas principales de construir un interruptor molecular. Cada una se parece a un tipo de interruptor de pared, y en su página se muestra un ejemplo en 3D.</p>
+</div>
+
+<section class="int-fila f-alo" aria-labelledby="t-alo">
+	<div class="int-esquema"><img src="images/interruptores/esquema_alo.svg" alt="Esquema: la señal S desplaza el equilibrio entre la forma OFF (T) y la forma ON (R)" width="350" height="124"><img src="images/interruptores/grafica_sigmoide.svg" alt="Respuesta sigmoide frente a la concentración de la señal, con una zona de filtro en la que la respuesta es casi nula" width="300" height="170" style="margin-top:8px"></div>
+	<div>
+		<h3 id="t-alo">Proteínas alostéricas</h3>
+		<p>La señal es un <strong>ligando</strong> o un <strong>modulador</strong> que se une a la proteína y desplaza el equilibrio entre la forma T (OFF) y la forma R (ON). Mientras la señal está presente, el interruptor está encendido; cuando se disocia, se apaga. Como la unión es cooperativa, la respuesta es <strong>sigmoide</strong>: casi nula por debajo de un umbral (el “filtro”, que ignora las señales débiles) y máxima en un intervalo estrecho de concentración. Se parece a un interruptor con <strong>detector de presencia</strong>, que solo se enciende cuando la señal supera un umbral.</p>
+		<a class="int-ir" href="InterruptoresAlostericos.htm"><span class="tri" aria-hidden="true"></span>Interruptores alostéricos: la hemoglobina en 3D</a>
+	</div>
+	<div class="int-icono"><img src="images/interruptores/icono_sensor.svg" alt="Interruptor con detector de presencia" width="120" height="120"><div class="pie-icono">Detector de presencia</div></div>
+</section>
+
+<section class="int-fila f-pmt" aria-labelledby="t-pmt">
+	<div class="int-esquema"><img src="images/interruptores/esquema_pmt.svg" alt="Esquema: una quinasa fosforila la proteína y una fosfatasa la desfosforila; según la proteína, la forma fosforilada es la OFF o la ON" width="350" height="210"></div>
+	<div>
+		<h3 id="t-pmt">Modificaciones postraduccionales (PMT): la fosforilación</h3>
+		<p>Una enzima “<strong>escritor</strong>” (por ejemplo, una proteína quinasa) añade un grupo químico a la proteína y otra enzima “<strong>borrador</strong>” (una proteína fosfatasa) lo quita. El grupo cambia la conformación, y la proteína se queda en esa posición hasta que el borrador actúa, como un <strong>interruptor de pared</strong>, que no vuelve solo a su posición. Según la proteína y la vía, la forma modificada puede ser la ON o la OFF. Cuando una misma proteína tiene varias PMT, sus combinaciones funcionan como un <strong>conmutador</strong> de varias posiciones (un “código de barras”).</p>
+		<a class="int-ir" href="InterruptoresPMT.htm"><span class="tri" aria-hidden="true"></span>Interruptores generados por PMT: la CSP en 3D</a>
+	</div>
+	<div class="int-icono"><img src="images/interruptores/icono_basculante.svg" alt="Interruptor de pared de dos teclas" width="120" height="120"><img src="images/interruptores/icono_regulador.svg" alt="Conmutador giratorio de varias posiciones" width="120" height="120" style="margin-top:6px"><div class="pie-icono">Interruptor y conmutador</div></div>
+</section>
+
+<section class="int-fila f-g" aria-labelledby="t-g">
+	<div class="int-esquema"><img src="images/interruptores/esquema_g.svg" alt="Esquema: el GEF cambia el GDP por GTP y enciende la proteína G; el GAP acelera la hidrólisis del GTP y la apaga" width="350" height="156"></div>
+	<div>
+		<h3 id="t-g">Proteínas G: interruptores con temporizador</h3>
+		<p>La proteína G está apagada (0) con <strong>GDP</strong> y encendida (1) con <strong>GTP</strong>. Un factor intercambiador de nucleótidos de guanina (<strong>GEF</strong>) la enciende al cambiar el GDP por GTP, y ella misma se apaga al hidrolizar el GTP con su actividad GTPasa intrínseca, que una proteína activadora (<strong>GAP</strong>) acelera. La velocidad de la hidrólisis fija cuánto dura el estado ON: es un interruptor con <strong>temporizador</strong> (“auto power off”).</p>
+		<a class="int-ir" href="ProteinasG.htm"><span class="tri" aria-hidden="true"></span>Proteínas G: el ciclo de Ras en 3D</a>
+	</div>
+	<div class="int-icono"><img src="images/interruptores/icono_temporizador.svg" alt="Interruptor con temporizador" width="120" height="120"><div class="pie-icono">Temporizador</div></div>
+</section>
+
+<div class="int-intro">
+<h3 style="color:#6633CC">Referencias</h3>
+<ul class="referencias" style="font-size:.9em">
+<li>Bray D. (1995). Protein molecules as computational elements in living cells. <i>Nature</i> 376: 307–312. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/376307a0">https://doi.org/10.1038/376307a0</a></li>
+</ul>
+</div>
+</div>
+</body>
+</html>

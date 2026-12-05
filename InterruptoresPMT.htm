@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/interruptores.css?v=20261205">
+<script src="js/marco.js?v=20261205"></script>
+<title>Interruptores generados por PMT: la fosforilación de la CSP en 3D | Atlas de estructuras</title>
+<meta name="description" content="Las modificaciones postraduccionales como interruptores: escritores, borradores y lectores, y el cambio conformacional de la CSP al fosforilarse la Ser10.">
+<link rel="canonical" href="https://biomodels.es/InterruptoresPMT.htm">
+<meta property="og:title" content="Interruptores generados por PMT: la fosforilación de la CSP en 3D">
+<meta property="og:description" content="Las modificaciones postraduccionales como interruptores: escritores, borradores y lectores, y el cambio conformacional de la CSP al fosforilarse la Ser10.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/InterruptoresPMT.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script src="js/interruptores.js?v=20261205"></script>
+<script>
+	// pdb/interruptores/csp_fosfo.pdb.gz: 11 modelos. 1 = CSP sin fosforilar (PDB 2N05, confórmero 1);
+	// 2-10 = transición (interpolación); 11 = CSP con pSer10 (PDB 2N04, confórmero 1). Residuos 1-100,
+	// superpuestos por las hélices II y III del dominio J (Cα 27-42 y 51-67).
+	var archivo = "./pdb/interruptores/csp_fosfo.pdb.gz";
+	var fotogramas = [1, 11];
+	var estilo = "select *; spacefill off; wireframe off; label off; cartoon on; background aliceblue; color [170,170,170]; "
+		+ "select 13-82; color [127,149,192]; select 1-12; color [216,148,0]; "
+		+ "select 43-45; color [0,140,0]; select 43-45 and (sidechain or *.CA); wireframe 0.3; "
+		+ "select 10; spacefill on; color [192,0,192]; select 10 and (_P or *.O1P or *.O2P or *.O3P); color [255,128,0]; "
+		+ "select 58 and (sidechain or *.CA); spacefill on; color [30,60,220]; select *; ";
+	var vista = "reset; center (*/1); zoom 125; ";
+	var pies = [
+		"<b>Ser10 sin fosforilar</b>: hélice N-terminal (6–11) formada y Ser10 lejos de la Lys58 (PDB 2N05).",
+		"<b>pSer10</b>: la hélice N-terminal se deshace y la pSer10 forma un puente salino con la Lys58 (PDB 2N04)."
+	];
+	function girando() { return intGirando(); }
+	function scriptCarga() { return "load " + archivo + "; frame 1; " + estilo + vista + (girando() ? "spin on; " : ""); }
+	function vistaInicial() {
+		Jmol.script(jmolApplet0, "spin off; " + vista);
+		var r = document.getElementById("rotacion"); if (r) r.checked = false;
+	}
+	function irA(p) {
+		intMarcar(".int-posiciones", p, pies[p]);
+		var destino = fotogramas[p];
+		if (destino == INT.fotograma) { Jmol.script(jmolApplet0, "frame " + destino); return; }
+		intRecorrer(intTramo(INT.fotograma, destino));
+	}
+</script>
+</head>
+<body>
+<h1 class="solo-lectores">Interruptores generados por modificaciones postraduccionales: la CSP</h1>
+<font face="Tahoma">
+<div class="int-cuerpo">
+<div class="int-columna">
+	<div class="int-titulo">CSP: fosforilación de la Ser10</div>
+	<div class="int-etiqueta" id="etq-pos">Estado de la Ser10</div>
+	<div class="int-posiciones" role="group" aria-labelledby="etq-pos">
+		<button type="button" aria-pressed="true" onclick="irA(0)"><span class="m-otro" style="background:#c000c0" aria-hidden="true"></span>Ser10</button>
+		<button type="button" aria-pressed="false" onclick="irA(1)"><span class="m-otro" style="background:#ff8000" aria-hidden="true"></span>pSer10 (fosforilada)</button>
+	</div>
+	<div class="int-visor">
+	<script>
+		jmolInitialize("./jsmol/js");
+		jmolSetParameter("UseCommandThread","true");
+		jmolApplet(["100%","100%"], scriptCarga());
+	</script>
+	</div>
+	<p class="int-pie" id="int-pie"><b>Ser10 sin fosforilar</b>: hélice N-terminal (6–11) formada y Ser10 lejos de la Lys58 (PDB 2N05).</p>
+	<div class="int-controles">
+
+		<input type="button" value="Vista inicial" onclick="vistaInicial()">
+		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotaci&oacute;n</label>
+	</div>
+	<div class="int-leyenda">
+		<span style="color:#d89400">Extremo N (1–12)</span>
+		<span style="color:#7f95c0">Dominio J</span>
+		<span style="color:#008c00">HPD</span>
+		<span style="color:#c000c0">Ser10</span>
+		<span style="color:#ff8000">Fosfato</span>
+		<span style="color:#1e3cdc">Lys58</span>
+	</div>
+	<div class="int-esquema-visor"><img src="images/interruptores/esquema_pmt.svg" alt="Esquema: según la proteína, la forma fosforilada es la OFF o la ON" width="350" height="210" style="width:100%;height:auto"></div>
+</div>
+<div class="int-texto">
+<h2>Interruptores generados por modificaciones postraduccionales</h2>
+<p>Las modificaciones postraduccionales (PMT) añaden un grupo químico a una cadena lateral. Algunas son estables y tienen un papel estructural (puentes disulfuro, glicosilación, lipidación); otras son transitorias y funcionan como interruptores ON/OFF (<a target="_blank" rel="noopener" href="https://doi.org/10.1002/anie.200501023">Walsh et al., 2005</a>):</p>
+<ul>
+<li>Fosforilación de Ser/Thr o de Tyr.</li>
+<li>Acetilación de Lys y metilación de Lys o Arg.</li>
+<li>ADP-ribosilación, hidroxilación de Pro, oxidación y nitrosilación de Cys.</li>
+<li>Unión de proteínas pequeñas: ubiquitinación, neddilación y sumoilación.</li>
+</ul>
+<p>Cada PMT transitoria tiene su enzima “<strong>escritor</strong>”, que la añade (la proteína quinasa en la fosforilación), y su enzima “<strong>borrador</strong>”, que la quita (la proteína fosfatasa). El grupo añadido cambia la conformación de la proteína o crea un sitio de unión que reconocen los “<strong>lectores</strong>”, proteínas efectoras con dominios especializados, como los dominios SH2 que se unen a las fosfotirosinas (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2010.08.023">Lim y Pawson, 2010</a>). La proteína se queda en la nueva posición hasta que actúa el borrador, como un interruptor de pared.</p>
+<div class="int-formula"><img src="images/interruptores/ciclo_fosforilacion.svg" alt="Ciclo de fosforilación: una proteína quinasa (escritor) fosforila la proteína con ATP y una proteína fosfatasa (borrador) libera el fosfato" width="480" height="284" style="max-width:440px;width:100%;height:auto"></div>
+<div class="int-fijate"><b>Fíjate:</b> la PMT cambia la posición del interruptor, pero qué posición es la activada depende de la vía. En la tirosina quinasa <a href="SRC.htm">Src</a> la fosforilación de Y527 la apaga y la de Y416 la lleva a su máxima actividad; en el <a href="PiruvatoDH_ciclo.htm">complejo piruvato deshidrogenasa</a>, la fosforilación de E1&alpha; lo inactiva.</div>
+<p>Cuando una proteína tiene varios sitios de modificación, sus combinaciones forman un “código de barras” y la proteína funciona como un <strong>conmutador</strong> de varias posiciones. El supresor de tumores p53, por ejemplo, tiene 23 sitios de PMT, que permiten 2<sup>23</sup> &asymp; 8,3·10<sup>6</sup> combinaciones.</p>
+
+<h3>La CSP: la fosforilación de Ser10 como interruptor</h3>
+<p>La proteína CSP (<em>cysteine string protein</em>) es una chaperona de la familia DnaJ/Hsp40 de las vesículas sinápticas. Su dominio J (<b style="color:#7f95c0">azul grisáceo</b>), con el motivo <b style="color:#008c00">HPD</b> (His43-Pro44-Asp45) que comparten todos los dominios J, interacciona con la chaperona Hsp70. La CSP se fosforila <em>in vivo</em> en la <b style="color:#c000c0">Ser10</b>, y esta fosforilación modifica sus interacciones con otras proteínas y sus efectos sobre la liberación de neurotransmisores (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2016.06.009">Patel et al., 2016</a>).</p>
+<p>Las estructuras de RMN de la CSP sin fosforilar y fosforilada muestran que la fosforilación es un interruptor conformacional: la hélice &alpha; del extremo N-terminal (<b style="color:#d89400">residuos 6–11</b>) se deshace, y el extremo N se pliega en una horquilla que se mantiene por la interacción iónica entre la <b style="color:#c000c0">pSer10</b> y la <b style="color:#1e3cdc">Lys58</b>, un residuo muy conservado del dominio J. El cambio modifica la forma de la proteína y la distribución de cargas de su superficie (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2016.06.009">Patel et al., 2016</a>). En los modelos del visor, la distancia mínima entre el grupo hidroxilo o <b style="color:#ff8000">fosfato</b> de la Ser10 y la <b style="color:#1e3cdc">Lys58</b> pasa de unos 20 Å a 2,5 Å.</p>
+
+<h3>Los modelos 3D</h3>
+<p>Los botones Ser10 y pSer10 llevan el visor de una estructura a la otra. Los dos modelos son el primer confórmero de las estructuras de RMN de la CSP humana, residuos 1–100, sin fosforilar (PDB 2N05) y con la pSer10 (PDB 2N04), superpuestos por las hélices II y III del dominio J (residuos 27–42 y 51–67). Los fotogramas intermedios son una interpolación esquemática, no estructuras experimentales.</p>
+
+<h3>Referencias</h3>
+<ul class="referencias">
+<li>Lim WA, Pawson T. (2010). Phosphotyrosine signaling: evolving a new cellular communication system. <i>Cell</i> 142: 661–667. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2010.08.023">https://doi.org/10.1016/j.cell.2010.08.023</a></li>
+<li>Patel P, Prescott GR, Burgoyne RD, Lian LY, Morgan A. (2016). Phosphorylation of cysteine string protein triggers a major conformational switch. <i>Structure</i> 24: 1380–1386. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2016.06.009">https://doi.org/10.1016/j.str.2016.06.009</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2N05">2N05</a>, <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2N04">2N04</a></li>
+<li>Walsh CT, Garneau-Tsodikova S, Gatto GJ Jr. (2005). Protein posttranslational modifications: the chemistry of proteome diversifications. <i>Angew Chem Int Ed</i> 44: 7342–7372. <a target="_blank" rel="noopener" href="https://doi.org/10.1002/anie.200501023">https://doi.org/10.1002/anie.200501023</a></li>
+</ul>
+<p class="int-vuelta"><a class="int-ir" href="Interruptores.htm"><span class="tri" aria-hidden="true"></span>Volver a Interruptores moleculares</a></p>
+</div>
+</div>
+</font>
+</body>
+</html>

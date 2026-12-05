@@ -73,6 +73,7 @@
     ]},
     { cat: "Enzimas: Motivos, Módulos y Dominios", items: [
       { t: "Catálisis", href: "catalisis.htm", sub: "catalisis" },
+      { t: "Interruptores moleculares", href: "Interruptores.htm", sub: "interruptores" },
       { t: "Tirosina quinasa Src", href: "SRC.htm" },
       { t: "PFK-2/FBPasa-2: Motivo vs Dominio", href: "Motivo.vs.Dominio.htm" },
       { t: "aa-tRNA Sintetasas", href: "tRNASintetasas.htm" },
@@ -153,6 +154,15 @@
         { t: "Ajuste inducido", href: "AjusteInducido.htm" },
         { t: "Inhibición", href: "Inhibicion.htm" },
         { t: "Coenzimas", href: "coenzimas.htm" }
+      ]
+    },
+    interruptores: {
+      paginas: [],
+      enlaces: [
+        { t: "Interruptores moleculares", href: "Interruptores.htm" },
+        { t: "Interruptores alostéricos", href: "InterruptoresAlostericos.htm" },
+        { t: "Interruptores generados por PMT", href: "InterruptoresPMT.htm" },
+        { t: "Proteínas G", href: "ProteinasG.htm" }
       ]
     },
     pdh: {

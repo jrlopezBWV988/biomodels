@@ -24,15 +24,25 @@
 	// pdb/interruptores/pka_alosterico.pdb.gz: 11 modelos. 1 = holoenzima tetramérica RIα2C2 (PDB 6NO7): subunidades
 	// R (cadenas A y B, desde el residuo 93) y C (cadenas C y D, con ATP y Mg); 2-10 = transición esquemática (con los
 	// AMPc, cadenas M y N); 11 = dos R con dos AMPc cada una (PDB 1RGS, superpuesta por el dominio CNB-A) y dos C libres.
+	// El segmento 93-112 de R gira de forma esquemática fuera de C. En todos los modelos: dominio de dimerización
+	// (PDB 3IM3, cadenas E y F, colocado de forma esquemática) y línea de puntos hasta el residuo 93 de cada R (cadena X).
 	var archivo = "./pdb/interruptores/pka_alosterico.pdb.gz";
 	var fotogramas = [1, 11];
-	var estilo = "select *; spacefill off; wireframe off; label off; cartoon on; background aliceblue; "
-		+ "select :C,:D; color [79,134,214]; select :A,:B; color [255,128,0]; select (:A,:B) and 260-380; color [0,150,112]; "
-		+ "select (:A,:B) and 90-112; color [208,0,208]; select (:A,:B) and 94-98; spacefill on; "
-		+ "select ATP; cartoon off; spacefill 0.5; color [139,69,19]; select _Mg; spacefill 0.6; color [139,69,19]; "
-		+ "select sep, tpo; cartoon on; "
-		+ "select :M,:N; spacefill on; color [200,160,0]; select *; ";
-	var vista = "reset; zoom 95; ";
+	// Elementos que se muestran u ocultan con los ticks del texto (true = visibles al cargar)
+	var ver = { cs: true, inh: true, da: true, db: true, amp: true, atp: true, dd: true };
+	function guion() {
+		var s = "select *; spacefill off; wireframe off; label off; cartoon off; background aliceblue; ";
+		if (ver.cs) s += "select :C,:D; cartoon on; color [79,134,214]; select sep, tpo; cartoon on; ";
+		if (ver.da) s += "select (:A,:B) and 113-259; cartoon on; color [255,128,0]; ";
+		if (ver.db) s += "select (:A,:B) and 260-380; cartoon on; color [0,150,112]; ";
+		if (ver.inh) s += "select (:A,:B) and 90-112; cartoon on; color [208,0,208]; select (:A,:B) and 94-98; spacefill on; ";
+		if (ver.atp) s += "select ATP; spacefill 0.5; color [139,69,19]; select _Mg; spacefill 0.6; color [139,69,19]; ";
+		if (ver.amp) s += "select :M,:N; spacefill on; color [200,160,0]; ";
+		if (ver.dd) s += "select :E,:F; cartoon on; color [90,105,119]; select :X; spacefill 0.6; color [90,105,119]; ";
+		return s + "select *; ";
+	}
+	var estilo = guion();
+	var vista = "reset; center {0 0 0}; zoom 105; ";
 	var pies = [
 		"<b style='color:var(--off)'>OFF</b>: holoenzima R<sub>2</sub>C<sub>2</sub>; la secuencia inhibidora de cada R ocupa el centro activo de una C (PDB 6NO7).",
 		"<b style='color:var(--on)'>ON</b>: dos AMPc unidos a cada R; las dos C quedan libres y activas (PDB 1RGS y 6NO7)."
@@ -49,13 +59,21 @@
 		if (destino == INT.fotograma) { Jmol.script(jmolApplet0, "frame " + destino); return; }
 		intRecorrer(intTramo(INT.fotograma, destino));
 	}
+	function marcarTicks() {
+		document.querySelectorAll("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); });
+	}
+	function cambiar(k) { ver[k] = !ver[k]; Jmol.script(jmolApplet0, guion()); marcarTicks(); }
+	function alternar(b) { cambiar(b.getAttribute("data-ver")); }
+	window.addEventListener("load", marcarTicks);
+	window.addEventListener("load", intColocar);
+	window.addEventListener("resize", intColocar);
 </script>
 </head>
 <body>
 <h1 class="solo-lectores">Interruptores alostéricos: la proteína quinasa A</h1>
 <font face="Tahoma">
 <div class="int-cuerpo">
-<div class="int-columna">
+<div class="int-columna int-fija">
 	<div class="int-titulo">PKA: holoenzima y AMPc</div>
 	<div class="int-etiqueta" id="etq-pos">Posición del interruptor</div>
 	<div class="int-posiciones" role="group" aria-labelledby="etq-pos">
@@ -82,6 +100,7 @@
 		<span style="color:#009670">Dominio B</span>
 		<span style="color:#c8a000">AMPc</span>
 		<span style="color:#8b4513">ATP</span>
+		<span style="color:#5a6977">Dominio de dimerización</span>
 	</div>
 	<div class="int-esquema-visor"><img src="images/interruptores/esquema_pka.svg" alt="Esquema de la activación de la PKA: la holoenzima R2C2 inactiva une cuatro AMPc y libera dos subunidades C activas; las dos R siguen unidas" width="350" height="128" style="width:100%;height:auto"></div>
 </div>
@@ -91,7 +110,7 @@
 <p>La proteína quinasa A (PKA) es un buen ejemplo. Su señal es el AMPc (<b style="color:#c8a000">AMPc</b>), el segundo mensajero que sintetiza la adenilato ciclasa cuando un receptor acoplado a proteínas G activa la proteína G<sub>s</sub>. La PKA inactiva es una holoenzima de dos subunidades reguladoras (R) y dos catalíticas (C), R<sub>2</sub>C<sub>2</sub>. Cada subunidad R tiene una <b style="color:#d000d0">secuencia inhibidora</b> (RRGAI, residuos 94–98) que imita a un sustrato (pseudosustrato, con Ala en lugar de la Ser que se fosforila) y ocupa el centro activo de la <b style="color:#4f86d6">subunidad C</b>, y dos dominios de unión de AMPc, el <b style="color:#ff8000">dominio A</b> y el <b style="color:#009670">dominio B</b>. Al unirse dos AMPc a cada R, R cambia de conformación y suelta a C, que queda activa y fosforila sus sustratos. El AMPc es, por tanto, un activador alostérico: se une a R, lejos del centro activo de C.</p>
 
 <h3>Los modelos 3D</h3>
-<p>Los botones OFF y ON llevan el visor de una forma a la otra. La posición OFF es la holoenzima tetramérica RI&alpha;<sub>2</sub>C<sub>2</sub>, con dos <b style="color:#4f86d6">subunidades C</b> y dos subunidades R, y con <b style="color:#8b4513">ATP</b> y Mg<sup>2+</sup> en el centro activo de cada C (PDB 6NO7; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1906036116">Lu et al., 2019</a>). En la estructura, cada R se ve desde el residuo 93; el dominio de dimerización del extremo N, que une las dos R, no se ve. En la posición ON, cada R se ha sustituido por la estructura de la subunidad RI&alpha; con dos <b style="color:#c8a000">AMPc</b> (PDB 1RGS; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7638597">Su et al., 1995</a>), superpuesta por su <b style="color:#ff8000">dominio A</b>, y las dos C de 6NO7 se han separado. En 1RGS el segmento que contiene la <b style="color:#d000d0">secuencia inhibidora</b> no se ve, porque es flexible en la R libre, y por eso desaparece en la posición ON. Las dos R no se disocian: siguen unidas por el dominio de dimerización, que no se ve en las estructuras; solo se liberan las C. Los fotogramas intermedios son una interpolación esquemática, y la separación de las subunidades en la posición ON también es esquemática; no son estructuras experimentales.</p>
+<p>Los botones OFF y ON llevan el visor de una forma a la otra, y los ticks del texto muestran u ocultan cada elemento. La posición OFF es la holoenzima tetramérica RI&alpha;<sub>2</sub>C<sub>2</sub>, con dos <button type="button" class="int-tick" style="--c:#4f86d6" data-ver="cs" aria-pressed="false" onclick="alternar(this)">subunidades C</button> y dos subunidades R, y con <button type="button" class="int-tick" style="--c:#8b4513" data-ver="atp" aria-pressed="false" onclick="alternar(this)">ATP</button> y Mg<sup>2+</sup> en el centro activo de cada C (PDB 6NO7; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1906036116">Lu et al., 2019</a>). En la estructura, cada R se ve desde el residuo 93, con su <button type="button" class="int-tick" style="--c:#d000d0" data-ver="inh" aria-pressed="false" onclick="alternar(this)">secuencia inhibidora</button>, su <button type="button" class="int-tick" style="--c:#ff8000" data-ver="da" aria-pressed="false" onclick="alternar(this)">dominio A</button> y su <button type="button" class="int-tick" style="--c:#009670" data-ver="db" aria-pressed="false" onclick="alternar(this)">dominio B</button>; el <button type="button" class="int-tick" style="--c:#5a6977" data-ver="dd" aria-pressed="false" onclick="alternar(this)">dominio de dimerización</button> del extremo N, que une las dos R, no se ve. En el visor se ha añadido la estructura de este dominio (residuos 12–61 de RI&alpha;; PDB 3IM3; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2009.12.012">Sarma et al., 2010</a>), colocada de forma esquemática sobre el tetrámero, y la línea de puntos representa el segmento flexible (residuos 62–92) que lo une a cada R. En la posición ON, cada R se ha sustituido por la estructura de la subunidad RI&alpha; con dos <button type="button" class="int-tick" style="--c:#c8a000" data-ver="amp" aria-pressed="false" onclick="alternar(this)">AMPc</button> (PDB 1RGS; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7638597">Su et al., 1995</a>), superpuesta por su <b style="color:#ff8000">dominio A</b>, y las dos C de 6NO7 se han separado. En 1RGS el segmento que contiene la <b style="color:#d000d0">secuencia inhibidora</b> (residuos 93–112) no se ve, porque es flexible en la R libre; durante la transición y en la posición ON se ha dejado unido a R, en una posición esquemática fuera del centro activo de C. Las dos R no se disocian: siguen unidas por el dominio de dimerización; solo se liberan las C. Los fotogramas intermedios son una interpolación esquemática, y la separación de las subunidades en la posición ON también es esquemática; no son estructuras experimentales.</p>
 <div class="int-fijate"><b>Fíjate:</b> en la holoenzima los dominios <b style="color:#ff8000">A</b> y <b style="color:#009670">B</b> de R están separados y abrazan el lóbulo grande de la <b style="color:#4f86d6">subunidad C</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2007.07.018">Kim et al., 2007</a>). Con los dos <b style="color:#c8a000">AMPc</b> unidos, el <b style="color:#009670">dominio B</b> se pliega sobre el <b style="color:#ff8000">dominio A</b>, R se compacta y ya no puede sujetar a C.</div>
 
 <h3>Una respuesta en forma de interruptor</h3>
@@ -107,6 +126,7 @@
 <li>Kim C, Cheng CY, Saldanha SA, Taylor SS. (2007). PKA-I holoenzyme structure reveals a mechanism for cAMP-dependent activation. <i>Cell</i> 130: 1032–1043. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2007.07.018">https://doi.org/10.1016/j.cell.2007.07.018</a></li>
 <li>Lu TW, Wu J, Aoto PC, Weng JH, Ahuja LG, Sun N, Cheng CY, Zhang P, Taylor SS. (2019). Two PKA RIα holoenzyme states define ATP as an isoform-specific orthosteric inhibitor that competes with the allosteric activator, cAMP. <i>Proc Natl Acad Sci USA</i> 116: 16347–16356. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1906036116">https://doi.org/10.1073/pnas.1906036116</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/6NO7">6NO7</a></li>
 <li>Monod J, Wyman J, Changeux JP. (1965). On the nature of allosteric transitions: a plausible model. <i>J Mol Biol</i> 12: 88–118. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0022-2836(65)80285-6">https://doi.org/10.1016/s0022-2836(65)80285-6</a></li>
+<li>Sarma GN, Kinderman FS, Kim C, von Daake S, Chen L, Wang BC, Taylor SS. (2010). Structure of D-AKAP2:PKA RI complex: insights into AKAP specificity and selectivity. <i>Structure</i> 18: 155–166. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.str.2009.12.012">https://doi.org/10.1016/j.str.2009.12.012</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/3IM3">3IM3</a></li>
 <li>Su Y, Dostmann WRG, Herberg FW, Durick K, Xuong NH, Ten Eyck L, Taylor SS, Varughese KI. (1995). Regulatory subunit of protein kinase A: structure of deletion mutant with cAMP binding domains. <i>Science</i> 269: 807–813. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.7638597">https://doi.org/10.1126/science.7638597</a>. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1RGS">1RGS</a></li>
 </ul>
 <p class="int-vuelta"><a class="int-ir" href="Interruptores.htm"><span class="tri" aria-hidden="true"></span>Volver a Interruptores moleculares</a></p>

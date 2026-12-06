@@ -111,3 +111,6 @@
 .int-formula math { font-size: 1.15em; }
 .int-modelos { font-size: .88em; line-height: 1.5; color: #3a4654; }
 .int-modelos h3 { font-size: 1.05em; }
+.int-grafica-hill{position:relative;max-width:420px;margin-left:auto;margin-right:auto}
+.int-grafica-hill math.int-hill{position:absolute;right:2%;top:27%;margin:0;font-size:.85em;background:rgba(255,255,255,.85);padding:2px 4px;border-radius:4px}
+@media (max-width:480px){.int-grafica-hill math.int-hill{font-size:.68em;top:30%}}

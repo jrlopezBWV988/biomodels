@@ -1,11 +1,11 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<HTML lang="es">
-<HEAD>
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/interruptores.css?v=20261206e">
 <script src="js/marco.js?v=20261206a"></script>
-
 <title>Motivo frente a dominio: la enzima bifuncional PFK-2/FBPasa-2 en 3D | Atlas de estructuras</title>
 <meta name="description" content="Modelo 3D de un monómero de la enzima bifuncional hepática PFK-2/FBPasa-2: dominios 6-fosfofructo-2-quinasa y fructosa-2,6-bisfosfatasa y motivos de fosforilación por PKA (RRGS32) y lazo P.">
 <link rel="canonical" href="https://biomodels.es/Motivo.vs.Dominio.htm">
@@ -14,212 +14,118 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/Motivo.vs.Dominio.htm">
 <meta property="og:locale" content="es_ES">
-<style>
-.controles-pfk { vertical-align: middle !important; text-align: center; padding: 4px !important; width: 1%; white-space: nowrap; }
-.controles-pfk .pila { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-.controles-pfk input[type="button"] { margin: 3px !important; min-width: 64px; white-space: nowrap; }
-.tabla-pfk { width: min-content !important; margin: 0; }
-.controles-pfk label { margin: 3px; white-space: nowrap; }
-.cabecera-pfk font[size="+2"] { font-size: 1.35em; }
-/* Botones con el mismo color que aplican al modelo */
-.controles-pfk input.b-qui  { background: #00C000; color: #000; border-color: #008a00; }
-.controles-pfk input.b-fos  { background: #FF0000; color: #fff; border-color: #b00000; }
-.controles-pfk input.b-pka  { background: #FF00FF; color: #000; border-color: #b000b0; }
-.controles-pfk input.b-lazo { background: #00C8FF; color: #000; border-color: #0090b8; }
-.controles-pfk input.b-qui:hover, .controles-pfk input.b-fos:hover,
-.controles-pfk input.b-pka:hover, .controles-pfk input.b-lazo:hover { filter: brightness(0.85); }
-.leyenda-pfk { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 1.25em; font-weight: 700; line-height: 1.3; }
-.mapa-pfk { text-align: center; padding-top: 12px; }
-.mapa-pfk svg { width: 100%; max-width: 980px; height: auto; }
-@media (max-width: 900px) { .mapa-pfk svg { width: calc(100vw - 30px); } }
-.texto-pfk { max-width: 980px; line-height: 1.5; }
-.texto-pfk h2 { color: #6633CC; font-size: 1.25em; margin: 18px 0 6px; }
-.texto-pfk h3 { color: #6633CC; font-size: 1.05em; margin: 26px 0 4px; }
-.texto-pfk .subparrafo { margin-left: 2em; }
-.texto-pfk h3 + h4, .texto-pfk h2 + p { margin-top: 6px; }
-.texto-pfk h4 { color: #6633CC; font-size: 0.98em; font-style: italic; margin: 10px 0 2px; }
-.texto-pfk p { margin: 6px 0; }
-.texto-pfk .secuencia { font-family: "Courier New", monospace; font-weight: 700; white-space: nowrap; }
-.texto-pfk .referencias { font-size: 0.9em; padding-left: 1.2em; }
-.texto-pfk .referencias li { margin-bottom: 4px; }
-</style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</HEAD>
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script src="js/interruptores.js?v=20261205b"></script>
+<style>.int-texto .secuencia { font-family: "Courier New", monospace; font-weight: 700; white-space: nowrap; }</style>
 <script>
 	// Modelo compuesto (pdb/PFK2_FBPasa2_monomero.pdb.gz): una subunidad (cadena A) de la enzima hepática
 	// humana (PDB 1K6M, residuos 39-470, con ATPgammaS), el segmento N-terminal 21-38 de AlphaFold
 	// (AF-P16118-F1) y fructosa-2,6-bisfosfato (FDP) modelada en el centro activo de la 2-fosfatasa a partir
 	// de la fructosa-6-fosfato de PDB 2I1V y de los dos fosfatos de 1K6M. Numeración de la proteína madura (sin la Met inicial): sitio de PKA = Ser32.
 	// Las coordenadas están centradas y giradas: dominio 2-quinasa a la izquierda y 2-fosfatasa a la derecha.
-	var NTER = "21-38", QUINASA = "39-249", FOSFATASA = "250-470";
-	var MOTIVO = "29-32", SER = "32", LAZO = "48-55";
-	var C_QUI = "[0,192,0]", C_FOS = "[255,0,0]", C_PKA = "magenta", C_SER = "[255,220,0]", C_LAZO = "[0,200,255]";
-	// Representación de base de cada visor: proteína en gris y ligandos ocultos; se borran barras y etiquetas.
-	// Izquierda: cintas (con superficie de van der Waals translúcida). Derecha: esferas (superficie).
-	var base = [
-		"select *; spacefill off; wireframe off; label off; select protein; cartoon on; color gray; ",
-		"select *; cartoon off; wireframe off; label off; spacefill off; select protein; spacefill on; color [235,235,235]; "
-	];
-	// Vistas: proteína completa (sin rotación) y acercamientos a cada motivo, que lo colocan de frente.
+	var QUINASA = "39-249", FOSFATASA = "250-470", MOTIVO = "29-32", SER = "32", LAZO = "48-55";
+	// Ticks del texto: cada uno colorea (o muestra) su elemento sobre la proteína en gris (true = marcado)
+	var ver = { qui: false, fos: false, atp: false, fbp: false, pka: false, lazo: false };
+	function pinta(sel, c) { return "select (" + sel + ") and protein; color " + c + "; "; }
+	function barras(sel) { return "select (" + sel + ") and protein; wireframe 0.25; "; }
+	function guion() {
+		var s = "select *; spacefill off; wireframe off; label off; select protein; cartoon on; color gray; ";
+		if (ver.qui) s += pinta(QUINASA, "[0,192,0]");
+		if (ver.fos) s += pinta(FOSFATASA, "[255,0,0]");
+		if (ver.lazo) s += pinta(LAZO, "[0,200,255]") + barras(LAZO);
+		if (ver.pka) s += pinta(MOTIVO, "magenta") + barras(MOTIVO) + pinta(SER, "[255,220,0]");
+		// ligandos en esferas (carbonos del ATPgammaS en naranja y de la fructosa-2,6-bisfosfato en violeta)
+		if (ver.atp) s += "select AGS; spacefill on; color cpk; select AGS and _C; color [255,130,0]; ";
+		if (ver.fbp) s += "select FDP; spacefill on; color cpk; select FDP and carbon; color [150,80,255]; ";
+		return s + "select *; ";
+	}
+	// Vistas: proteína completa (sin rotación) y acercamientos al motivo de PKA y al lazo P
 	var vista = "moveto 1 {0 0 1} 0 105 0 0 {0 0 0} 45; ";
 	var vistaPKA  = "moveto 1 {-0.7431 0.6691 -0.0073} 84.29 280 0 0 {-4.14 -2.59 30.13} 45; ";
 	var vistaLazo = "moveto 1 {0.9907 0.1357 0} 166 280 0 0 {-18.73 1.73 -7.93} 45; ";
-	var estiloInicial = [
-		"background aliceblue; set ambientPercent 30; " + base[0]
-			+ "isosurface superficie select(protein) ignore(not protein) color [245,245,245] vdw translucent 0.9; ",
-		"background aliceblue; set ambientPercent 30; " + base[1]
-	];
-	function pinta(sel, c) { return "select (" + sel + ") and protein; color " + c + "; "; }
-	// Ligandos en esferas (carbonos del ATPgammaS en naranja)
-	var ATP = "select AGS; spacefill on; color cpk; select AGS and _C; color [255,130,0]; ";
-	var FDP = "select FDP; spacefill on; color cpk; select FDP and carbon; color [150,80,255]; ";
-	// Motivos en la vista general
-	var motivoPKA = pinta(MOTIVO, C_PKA) + pinta(SER, C_SER);
-	var motivoLazo = pinta(LAZO, C_LAZO);
-	// Barras (varillas) de un grupo de residuos: cadena lateral y esqueleto
-	function barras(sel) { return "select (" + sel + ") and protein; wireframe 0.25; "; }
-	// Cada botón: [comandos del visor izquierdo, comandos del visor derecho, vista]
-	var botones = {
-		inicial: ["", "", vista],
-		todos: [pinta(QUINASA, C_QUI) + pinta(FOSFATASA, C_FOS) + ATP + FDP,
-			pinta(QUINASA, C_QUI) + pinta(FOSFATASA, C_FOS) + ATP + FDP, vista],
-		QUI: [pinta(QUINASA, C_QUI) + ATP, pinta(QUINASA, C_QUI) + ATP, vista],
-		FOS: [pinta(FOSFATASA, C_FOS) + FDP, pinta(FOSFATASA, C_FOS) + FDP, vista],
-		motivos: [motivoPKA + motivoLazo + barras(MOTIVO) + barras(LAZO) + pinta(SER, C_SER) + ATP,
-			motivoPKA + motivoLazo + ATP, vista],
-		// Motivo de PKA: el visor izquierdo lo muestra en barras; el derecho, como parche magenta
-		// en la superficie con la Ser32 en barras (amarilla) para que se vea el hidroxilo aceptor.
-		PKA: [motivoPKA + barras(MOTIVO) + pinta(SER, C_SER) + "select " + SER + " and *.CA; label Ser32; ",
-			pinta(MOTIVO, C_PKA) + "select " + SER + " and protein; spacefill off; wireframe 0.3; color " + C_SER + "; "
-			+ "select " + SER + " and *.OG; color red; select " + SER + " and *.CA; label Ser32; ", vistaPKA],
-		// Lazo P: en barras en el visor izquierdo y en la superficie en el derecho, con el ATPgammaS.
-		LAZO: [motivoLazo + barras(LAZO) + pinta(LAZO, C_LAZO) + ATP + "select 54 and *.CA; label Lys54; ",
-			motivoLazo + ATP + "select 54 and *.CA; label Lys54; ", vistaLazo]
-	};
-	var etiquetas = "set labelOffset 6 6; font label 16 sansserif bold; color label black; ";
-	function ambos(cmd) {
-		Jmol.script(jmolApplet0, cmd);
-		Jmol.script(jmolApplet1, cmd);
+	function scriptCarga() {
+		return "load ./pdb/PFK2_FBPasa2_monomero.pdb.gz?v=20261123b; background aliceblue; set ambientPercent 30; " + guion()
+			+ "isosurface superficie select(protein) ignore(not protein) color [245,245,245] vdw translucent 0.9; "
+			+ vista.replace("moveto 1", "moveto 0");
 	}
-	function aplica(d) {
-		var b = botones[d];
-		Jmol.script(jmolApplet0, base[0] + b[0] + etiquetas + "select *; " + b[2]);
-		Jmol.script(jmolApplet1, base[1] + b[1] + etiquetas + "select *; " + b[2]);
+	function marcarTicks() {
+		document.querySelectorAll("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); });
 	}
-	// Vista inicial: la proteína sin identificar nada y sin rotación
+	// Al marcar el motivo de PKA o el lazo P el visor se acerca a él; al desmarcarlo vuelve a la vista completa
+	function alternar(b) {
+		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
+		var mover = "";
+		if (k == "pka" || k == "lazo") mover = ver[k] ? (k == "pka" ? vistaPKA : vistaLazo) : vista;
+		Jmol.script(jmolApplet0, guion() + mover);
+		marcarTicks();
+	}
 	function vistaInicial() {
-		ambos("spin off; ");
-		aplica("inicial");
+		Jmol.script(jmolApplet0, "spin off; " + vista);
 		var r = document.getElementById("rotacion"); if (r) r.checked = false;
 	}
+	window.addEventListener("load", marcarTicks);
+	window.addEventListener("load", intColocar);
+	window.addEventListener("resize", intColocar);
 </script>
+</head>
 <body>
+<h1 class="solo-lectores">Dominios y motivos: la enzima bifuncional PFK-2/FBPasa-2</h1>
 <font face="Tahoma">
-<TABLE class="tabla-pfk" border="0" cellspacing="5">
-<TR>
-	<TD class="cabecera-pfk">
-	<CENTER>
-	<h1 class="titulo-pagina"><FONT SIZE="+2" COLOR="#6633CC"><B>Dominios y Motivos</B></FONT></h1>
-	<BR>
+<div class="int-cuerpo">
+<div class="int-columna int-fija">
+	<div class="int-titulo">Dominios y Motivos</div>
+	<div class="int-visor">
 	<script>
-		  jmolInitialize("./jsmol/js");
-		  jmolSetParameter("UseCommandThread","true");
-		  jmolApplet(420, "load ./pdb/PFK2_FBPasa2_monomero.pdb.gz?v=20261123b; " + estiloInicial[0] + vista.replace("moveto 1", "moveto 0"));
+		jmolInitialize("./jsmol/js");
+		jmolSetParameter("UseCommandThread","true");
+		jmolApplet(["100%","100%"], scriptCarga());
 	</script>
-	</CENTER>
-	</TD>
-	<TD class="controles-pfk">
-		<div class="pila">
-			<input type="button" value="Dominios" onclick="aplica('todos')">
-			<input type="button" class="b-qui" value="PFK-2" onclick="aplica('QUI')">
-			<input type="button" class="b-fos" value="FBPasa-2" onclick="aplica('FOS')">
-			<input type="button" value="Motivos" onclick="aplica('motivos')">
-			<input type="button" class="b-pka" value="Motivo PKA" onclick="aplica('PKA')">
-			<input type="button" class="b-lazo" value="Lazo P" onclick="aplica('LAZO')">
-			<input type="button" value="Vista inicial" onclick="vistaInicial()">
-			<label><input type="checkbox" id="rotacion" onclick="ambos(this.checked ? 'spin on' : 'spin off')"> Rotaci&oacute;n</label>
-			<div class="leyenda-pfk">
-				<span style="color:#c8a000">Ser32</span>
-				<span style="color:#0090b8">Lazo P</span>
-				<span style="color:#e07000">ATP&gamma;S</span>
-				<span style="color:#8a4be8">Fructosa-2,6-<br>bisfosfato</span>
-			</div>
-		</div>
-	</TD>
-	<TD class="cabecera-pfk">
-	<CENTER>
-	<FONT SIZE="+2" COLOR="#6633CC" style="visibility:hidden" aria-hidden="true"><B>Dominios y Motivos</B></FONT>
-	<BR>
-	<script>
-		  jmolApplet(420, "load ./pdb/PFK2_FBPasa2_monomero.pdb.gz?v=20261123b; " + estiloInicial[1] + vista.replace("moveto 1", "moveto 0"));
-	</script>
-	</CENTER>
-	</TD>
-</TR>
-<TR>
-	<TD colspan="3" class="mapa-pfk">
-	<svg viewBox="0 0 980 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa lineal de la cadena de la PFK-2/FBPasa-2 hepática: segmento N-terminal con el motivo de PKA RRGS32, dominio 2-quinasa (residuos 39-249) con el lazo P y dominio 2-fosfatasa (residuos 250-470)" font-family="Tahoma, sans-serif">
-		<!-- Escala: x = 40 + residuo * 1.9 -->
-		<text x="490" y="20" text-anchor="middle" font-size="16" font-weight="700" fill="#6633CC">Una cadena, dos dominios y dos motivos</text>
-		<!-- Motivo y lazo P: llamadas -->
-		<line x1="99" y1="58" x2="99" y2="88" stroke="#c000c0" stroke-width="2"/>
-		<text x="99" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#c000c0">Motivo PKA</text>
-		<text x="99" y="55" text-anchor="middle" font-size="13" font-family="Courier New, monospace" font-weight="700"><tspan fill="#c000c0">RRG</tspan><tspan fill="#b08c00">S</tspan><tspan fill="#444" font-size="11">32</tspan></text>
-		<line x1="137" y1="72" x2="137" y2="88" stroke="#0090b8" stroke-width="2"/>
-		<text x="160" y="68" text-anchor="start" font-size="13" fill="#0090b8" font-weight="700">Lazo P (48&#8211;55)</text>
-		<!-- Barra de la cadena -->
-		<rect x="40" y="88" width="72" height="34" fill="#d9d9d9" stroke="#777"/>
-		<rect x="95" y="88" width="8" height="34" fill="#ff00ff"/>
-		<rect x="112" y="88" width="401" height="34" fill="#00c000" stroke="#007a00"/>
-		<rect x="513" y="88" width="420" height="34" fill="#ff0000" stroke="#b00000"/>
-		<rect x="131" y="88" width="15" height="34" fill="#00c8ff"/>
-		<text x="312" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#000">Dominio 6-fosfofructo-2-quinasa (PFK-2)</text>
-		<text x="723" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Dominio fructosa-2,6-bisfosfatasa (FBPasa-2)</text>
-		<!-- Numeración -->
-		<g font-size="12" fill="#444" text-anchor="middle">
-			<text x="42" y="138">1</text><text x="112" y="138">39</text><text x="513" y="138">250</text><text x="933" y="138">470</text>
-		</g>
-		<text x="76" y="158" text-anchor="middle" font-size="12" fill="#444">N-terminal</text>
-		<text x="76" y="172" text-anchor="middle" font-size="12" fill="#444">regulador</text>
-	</svg>
-	</TD>
-</TR>
-</TABLE>
-<BR>
-<div class="texto-pfk">
+	</div>
+	<div class="int-controles">
+		<input type="button" value="Vista inicial" onclick="vistaInicial()">
+		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotaci&oacute;n</label>
+	</div>
+	<div class="int-leyenda">
+		<span style="color:#00a000">Dominio quinasa</span>
+		<span style="color:#e00000">Dominio fosfatasa</span>
+		<span style="color:#c000c0">Motivo PKA</span>
+		<span style="color:#b08c00">Ser32</span>
+		<span style="color:#0090b8">Lazo P</span>
+		<span style="color:#e07000">ATP&gamma;S</span>
+		<span style="color:#8a4be8">Fructosa-2,6-bisfosfato</span>
+	</div>
+	<div class="int-esquema-visor"><img class="int-esquema-pfk" src="images/motivos/esquema_pfk2.svg" alt="Esquema lineal de la cadena de la PFK-2/FBPasa-2 hepática: segmento N-terminal con el motivo de PKA RRGS32, dominio quinasa (residuos 39-249) con el lazo P y dominio fosfatasa (residuos 250-470)" width="340" height="104"></div>
+</div>
+<div class="int-texto">
 <h2>Dominios y motivos: la enzima bifuncional PFK-2/FBPasa-2</h2>
-<p>Un <strong>dominio</strong> es una región de la cadena polipeptídica que se pliega de forma compacta y relativamente independiente y que suele tener una función propia, como catalizar una reacción o unir un ligando. Un <strong>motivo</strong> es una secuencia corta, de unos pocos aminoácidos, con una función concreta: puede ser reconocido por otra proteína, por ejemplo por una quinasa que lo fosforila, o formar parte de un sitio de unión dentro de un dominio (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nrm2203">Ubersax y Ferrell, 2007</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>). La 6-fosfofructo-2-quinasa/fructosa-2,6-bisfosfatasa hepática (PFKFB1) reúne los dos conceptos: una misma cadena contiene dos dominios catalíticos con actividades opuestas y dos motivos, uno de fosforilación por la proteína quinasa dependiente de AMPc (PKA) y otro de unión de nucleótidos, el lazo P. La enzima es un homodímero cuyas dos subunidades se unen «cabeza con cabeza» por sus dominios PFK-2 (<a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>); por claridad, los visores muestran <strong>un solo monómero</strong>.</p>
+<p>Un <strong>dominio</strong> es una región de la cadena polipeptídica que se pliega de forma compacta y relativamente independiente y que suele tener una función propia, como catalizar una reacción o unir un ligando. Un <strong>motivo</strong> es una secuencia corta, de unos pocos aminoácidos, con una función concreta: puede ser reconocido por otra proteína, por ejemplo por una quinasa que lo fosforila, o formar parte de un sitio de unión dentro de un dominio (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nrm2203">Ubersax y Ferrell, 2007</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>). La 6-fosfofructo-2-quinasa/fructosa-2,6-bisfosfatasa hepática (PFKFB1) reúne los dos conceptos: una misma cadena contiene dos dominios catalíticos con actividades opuestas y dos motivos, uno de fosforilación por la proteína quinasa dependiente de AMPc (PKA) y otro de unión de nucleótidos, el lazo P. La enzima es un homodímero cuyas dos subunidades se unen «cabeza con cabeza» por sus dominios PFK-2 (<a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>); por claridad, el visor muestra <strong>un solo monómero</strong>.</p>
+
 <h3>Los dominios</h3>
-<h4>Dominio 6-fosfofructo-2-quinasa (PFK-2)</h4>
-<div class="subparrafo">
-<p>En verde (residuos 39–249). Sintetiza fructosa-2,6-bisfosfato a partir de fructosa-6-fosfato y ATP. En el modelo, el análogo del ATP (ATP&gamma;S) ocupa su centro activo (<a target="_blank" rel="noopener" href="https://doi.org/10.1074/jbc.M209105200">Lee et al., 2003</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>).</p>
-</div>
-<h4>Dominio fructosa-2,6-bisfosfatasa (FBPasa-2)</h4>
-<div class="subparrafo">
-<p>En rojo (residuos 250–470). Hidroliza la fructosa-2,6-bisfosfato a fructosa-6-fosfato y fosfato. En su centro activo el modelo contiene su sustrato, la fructosa-2,6-bisfosfato (<a target="_blank" rel="noopener" href="https://doi.org/10.1074/jbc.M209105200">Lee et al., 2003</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>).</p>
-</div>
+<p>El <button type="button" class="int-tick" style="--c:#00a000" data-ver="qui" aria-pressed="false" onclick="alternar(this)">dominio quinasa</button> (6-fosfofructo-2-quinasa, PFK-2; residuos 39–249) sintetiza fructosa-2,6-bisfosfato a partir de fructosa-6-fosfato y ATP. En el modelo, el análogo del ATP, el <button type="button" class="int-tick" style="--c:#e07000" data-ver="atp" aria-pressed="false" onclick="alternar(this)">ATP&gamma;S</button>, ocupa su centro activo (<a target="_blank" rel="noopener" href="https://doi.org/10.1074/jbc.M209105200">Lee et al., 2003</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>).</p>
+<p>El <button type="button" class="int-tick" style="--c:#e00000" data-ver="fos" aria-pressed="false" onclick="alternar(this)">dominio fosfatasa</button> (fructosa-2,6-bisfosfatasa, FBPasa-2; residuos 250–470) hidroliza la fructosa-2,6-bisfosfato a fructosa-6-fosfato y fosfato. En su centro activo el modelo contiene su sustrato, la <button type="button" class="int-tick" style="--c:#8a4be8" data-ver="fbp" aria-pressed="false" onclick="alternar(this)">fructosa-2,6-bisfosfato</button> (<a target="_blank" rel="noopener" href="https://doi.org/10.1074/jbc.M209105200">Lee et al., 2003</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>).</p>
+
 <h3>Los motivos</h3>
-<h4>Motivo de fosforilación por PKA</h4>
-<div class="subparrafo">
-<p>La PKA fosforila serinas o treoninas precedidas por dos argininas, con la secuencia consenso <span class="secuencia">R-R-X-S/T</span> (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nrm2203">Ubersax y Ferrell, 2007</a>). En la isoenzima hepática este motivo es <em><span class="secuencia">R29-R30-G31-S32</span></em>, en el extremo N-terminal. En los visores el motivo aparece en magenta, con la Ser32 en amarillo. En la superficie forma un <strong>parche expuesto</strong>, en un segmento flexible situado fuera de los dominios catalíticos y accesible para la PKA. El botón «Motivo PKA» acerca la vista al motivo.</p>
-<p><em>Cuando el glucagón eleva el AMPc en el hepatocito, la PKA fosforila la Ser32. La fosforilación inhibe la PFK-2, sobre todo porque aumenta su K<sub>m</sub> para la fructosa-6-fosfato, y activa la FBPasa-2, cuya V<sub>máx</sub> aumenta por un cambio conformacional que se transmite a ese dominio. Por eso cae la concentración de fructosa-2,6-bisfosfato: se activa menos la fosfofructoquinasa-1 y se inhibe menos la fructosa-1,6-bisfosfatasa, de modo que el hígado frena la glucólisis y favorece la gluconeogénesis. En la isoenzima cardiaca, en cambio, los sitios de fosforilación están en el extremo C-terminal y su fosforilación activa la PFK-2 (<a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>).</em></p>
-</div>
-<h4>Lazo P (motivo Walker A)</h4>
-<div class="subparrafo">
-<p>En cian (<span class="secuencia">G48-L-P-A-R-G-K54-T55</span>). Es el motivo «Walker A» de unión de nucleótidos, de secuencia consenso <span class="secuencia">G(X)<sub>4</sub>GKT/S</span>. En el modelo sus residuos contactan con el ATP&gamma;S, y la mutación de la Lys54 y la Thr55 reduce drásticamente la actividad PFK-2 (<a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>). A diferencia del motivo de PKA, el lazo P está dentro del dominio PFK-2 y forma parte de su centro activo. El botón «Lazo P» acerca la vista al motivo y al ATP&gamma;S.</p>
-</div>
+<p>La PKA fosforila serinas o treoninas precedidas por dos argininas, con la secuencia consenso <span class="secuencia">R-R-X-S/T</span> (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nrm2203">Ubersax y Ferrell, 2007</a>). En la isoenzima hepática el <button type="button" class="int-tick" style="--c:#c000c0" data-ver="pka" aria-pressed="false" onclick="alternar(this)">motivo de fosforilación por PKA</button> es <span class="secuencia">R29-R30-G31-<b style="color:#b08c00">S32</b></span>, en el extremo N-terminal; en el visor aparece en magenta, con la <b style="color:#b08c00">Ser32</b> en amarillo. En la superficie de la proteína forma un <strong>parche expuesto</strong>, en un segmento flexible situado fuera de los dominios catalíticos y accesible para la PKA. Al marcarlo, el visor se acerca al motivo.</p>
+<div class="int-fijate"><b>Fíjate:</b> cuando el glucagón eleva el AMPc en el hepatocito, la PKA fosforila la Ser32. La fosforilación inhibe la PFK-2, sobre todo porque aumenta su K<sub>m</sub> para la fructosa-6-fosfato, y activa la FBPasa-2, cuya V<sub>máx</sub> aumenta por un cambio conformacional que se transmite a ese dominio. Por eso cae la concentración de fructosa-2,6-bisfosfato: se activa menos la fosfofructoquinasa-1 y se inhibe menos la fructosa-1,6-bisfosfatasa, de modo que el hígado frena la glucólisis y favorece la gluconeogénesis. En la isoenzima cardiaca, en cambio, los sitios de fosforilación están en el extremo C-terminal y su fosforilación activa la PFK-2 (<a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>).</div>
+<p>El <button type="button" class="int-tick" style="--c:#0090b8" data-ver="lazo" aria-pressed="false" onclick="alternar(this)">lazo P</button> (<span class="secuencia">G48-L-P-A-R-G-K54-T55</span>) es el motivo «Walker A» de unión de nucleótidos, de secuencia consenso <span class="secuencia">G(X)<sub>4</sub>GKT/S</span>. En el modelo sus residuos contactan con el ATP&gamma;S, y la mutación de la Lys54 y la Thr55 reduce drásticamente la actividad PFK-2 (<a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">Rider et al., 2004</a>). A diferencia del motivo de PKA, el lazo P está dentro del dominio quinasa y forma parte de su centro activo. Al marcarlo, el visor se acerca al motivo y al ATP&gamma;S.</p>
+
+<div class="int-modelos">
 <h3>El modelo 3D</h3>
 <p>Es un modelo docente compuesto de un monómero. Los residuos 39–470 y el ATP&gamma;S proceden de la cadena A de la estructura cristalográfica de la enzima hepática humana (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1K6M">1K6M</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1074/jbc.M209105200">Lee et al., 2003</a>). La estructura no incluye el extremo N-terminal; el segmento 21–38, que contiene el motivo de PKA, procede del modelo AlphaFold <a target="_blank" rel="noopener" href="https://alphafold.ebi.ac.uk/entry/P16118">AF-P16118-F1</a> y se superpuso sobre los residuos 39–60. AlphaFold predice este segmento con confianza baja (pLDDT &lt; 50), lo que indica que es flexible: su posición en el modelo es solo ilustrativa. Los residuos 1–20 se han omitido. La fructosa-2,6-bisfosfato se ha modelado en el centro activo de la 2-fosfatasa a partir de la fructosa-6-fosfato de la isoenzima PFKFB3 (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2I1V">2I1V</a>), colocando sus dos grupos fosfato sobre los dos iones fosfato de 1K6M.</p>
+</div>
+
 <h3>Referencias</h3>
 <ul class="referencias">
 <li>Lee YH, Li Y, Uyeda K, Hasemann CA. (2003). Tissue-specific structure/function differentiation of the liver isoform of 6-phosphofructo-2-kinase/fructose-2,6-bisphosphatase. <i>J Biol Chem</i> 278: 523–530. <a target="_blank" rel="noopener" href="https://doi.org/10.1074/jbc.M209105200">https://doi.org/10.1074/jbc.M209105200</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1K6M">1K6M</a>.</li>
-<li>Rider MH, Bertrand L, Vertommen D, Michels PA, Rousseau GG, Hue L. (2004). 6-Phosphofructo-2-kinase/fructose-2,6-bisphosphatase: head-to-head with a bifunctional enzyme that controls glycolysis. <i>Biochem J</i> 381: 561–579. <a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">https://doi.org/10.1042/BJ20040752</a></li>
-<li>Ubersax JA, Ferrell JE Jr. (2007). Mechanisms of specificity in protein phosphorylation. <i>Nat Rev Mol Cell Biol</i> 8: 530–541. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nrm2203">https://doi.org/10.1038/nrm2203</a></li>
+<li>Rider MH, Bertrand L, Vertommen D, Michels PA, Rousseau GG, Hue L. (2004). 6-Phosphofructo-2-kinase/fructose-2,6-bisphosphatase: head-to-head with a bifunctional enzyme that controls glycolysis. <i>Biochem J</i> 381: 561–579. <a target="_blank" rel="noopener" href="https://doi.org/10.1042/BJ20040752">https://doi.org/10.1042/BJ20040752</a>.</li>
+<li>Ubersax JA, Ferrell JE Jr. (2007). Mechanisms of specificity in protein phosphorylation. <i>Nat Rev Mol Cell Biol</i> 8: 530–541. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nrm2203">https://doi.org/10.1038/nrm2203</a>.</li>
 </ul>
 </div>
-</BODY>
-</HTML>
+</div>
+</font>
+</body>
+</html>

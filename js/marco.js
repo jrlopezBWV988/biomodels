@@ -69,12 +69,12 @@
         { t: "Inmunoglobulinas", href: "proteinas/igg.htm", sub: "inmuno" },
         { t: "Colágeno", href: "proteinas/colageno.htm" },
         { t: "Actina y Miosina", href: "proteinas/ProteinasContractiles.htm" }
-      ]}
+      ]},
+      { t: "Motivos y Dominios", href: "Motivo.vs.Dominio.htm" }
     ]},
-    { cat: "Enzimas: Motivos, Módulos y Dominios", items: [
+    { cat: "Enzimas, Sensores y Efectores", items: [
       { t: "Catálisis", href: "catalisis.htm", sub: "catalisis" },
       { t: "Interruptores moleculares", href: "Interruptores.htm", sub: "interruptores" },
-      { t: "PFK-2/FBPasa-2: Motivo vs Dominio", href: "Motivo.vs.Dominio.htm" },
       { t: "aa-tRNA Sintetasas", href: "tRNASintetasas.htm" },
       { t: "Acido Graso Sintasa", href: "proteinas/FAS.htm" }
     ]},

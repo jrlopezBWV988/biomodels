@@ -104,3 +104,10 @@
 /* Página solo de texto (InterruptoresPMT.htm) */
 .int-solo { max-width: 860px; line-height: 1.5; }
 .int-botones { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+
+/* ---------- PKA: esquema bajo el visor, fórmula de Hill y nota de los modelos ---------- */
+.int-esquema-visor:has(.int-esquema-pka) { padding-top: 0; margin-top: -4px; }
+.int-esquema-pka { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+.int-formula math { font-size: 1.15em; }
+.int-modelos { font-size: .88em; line-height: 1.5; color: #3a4654; }
+.int-modelos h3 { font-size: 1.05em; }

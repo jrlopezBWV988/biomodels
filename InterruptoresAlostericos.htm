@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
-<link rel="stylesheet" href="css/interruptores.css?v=20261206b">
+<link rel="stylesheet" href="css/interruptores.css?v=20261206c">
 <script src="js/marco.js?v=20261205b"></script>
 <title>Interruptores alostéricos: la proteína quinasa A en 3D | Atlas de estructuras</title>
 <meta name="description" content="La proteína quinasa A como interruptor alostérico: la holoenzima tetramérica R2C2 (OFF) y las subunidades R con AMPc que liberan a las dos subunidades C (ON), y la respuesta sigmoide al AMPc.">
@@ -25,7 +25,7 @@
 	// R (cadenas A y B, desde el residuo 93) y C (cadenas C y D, con ATP y Mg); 2-10 = transición esquemática (con los
 	// AMPc, cadenas M y N); 11 = dos R con dos AMPc cada una (PDB 1RGS, superpuesta por el dominio CNB-A) y dos C libres.
 	// El segmento 93-112 de R gira de forma esquemática fuera de C. En todos los modelos: dominio de dimerización
-	// (PDB 3IM3, cadenas E y F, colocado de forma esquemática) y línea de puntos hasta el residuo 93 de cada R (cadena X).
+	// (PDB 3IM3, cadenas E y F, colocado de forma esquemática) y línea de puntos hasta el residuo 93 de cada R (cadena X: residuos 1-99 hacia R1 y 101-199 hacia R2).
 	var archivo = "./pdb/interruptores/pka_alosterico.pdb.gz";
 	var fotogramas = [1, 11];
 	// Ticks del texto: sin ninguno marcado, todo con sus colores; con alguno marcado, lo marcado conserva su color
@@ -44,8 +44,8 @@
 		s += "select :E,:F; cartoon on; color " + col("dd", "[123,79,160]") + "; select :X; spacefill 1.0; color " + col("dd", "[123,79,160]") + "; ";
 		s += "select ATP, _Mg; spacefill on; color " + ((!foco || ver.atp) ? "cpk" : GRIS) + "; ";
 		s += "select :M,:N; spacefill on; color " + ((!foco || ver.amp) ? "cpk" : GRIS) + "; ";
-		// subunidades: R1 y R2 en dos rojos, C1 y C2 en dos azules
-		if (ver.r) s += "select :A and protein; color [176,58,46]; select :B and protein; color [232,135,125]; ";
+		// subunidades: R1 y R2 (con su mitad del dominio de dimerización y su línea de puntos) en dos rojos, C1 y C2 en dos azules
+		if (ver.r) s += "select :A and protein, :E; color [176,58,46]; select :B and protein, :F; color [232,135,125]; select :X and 1-99; color [176,58,46]; select :X and 101-199; color [232,135,125]; ";
 		if (ver.c) s += "select :C and protein; color [26,79,156]; select :D and protein; color [127,178,238]; ";
 		return s + "select *; ";
 	}
@@ -71,7 +71,8 @@
 		document.querySelectorAll("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); });
 	}
 	function cambiar(k) { ver[k] = !ver[k]; Jmol.script(jmolApplet0, guion()); marcarTicks(); }
-	function alternar(b) { cambiar(b.getAttribute("data-ver")); }
+	// el tick del AMPc, al marcarse, lleva además el visor a la forma ON
+	function alternar(b) { var k = b.getAttribute("data-ver"); cambiar(k); if (k == "amp" && ver.amp) irA(1); }
 	window.addEventListener("load", marcarTicks);
 	window.addEventListener("load", intColocar);
 	window.addEventListener("resize", intColocar);

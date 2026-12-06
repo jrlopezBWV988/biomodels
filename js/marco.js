@@ -70,7 +70,7 @@
         { t: "Colágeno", href: "proteinas/colageno.htm" },
         { t: "Actina y Miosina", href: "proteinas/ProteinasContractiles.htm" }
       ]},
-      { t: "Motivos y Dominios", href: "Motivo.vs.Dominio.htm" }
+      { t: "Motivos y Dominios", href: "Motivo.vs.Dominio.htm", sub: "motivos" }
     ]},
     { cat: "Enzimas, Sensores y Efectores", items: [
       { t: "Catálisis", href: "catalisis.htm", sub: "catalisis" },
@@ -162,6 +162,14 @@
         { t: "Interruptores alostéricos", href: "InterruptoresAlostericos.htm" },
         { t: "Interruptores generados por PMT", href: "InterruptoresPMT.htm" },
         { t: "Proteínas G", href: "ProteinasG.htm" }
+      ]
+    },
+    motivos: {
+      paginas: ["Motivo.vs.Dominio.htm"],
+      enlaces: [
+        { t: "Clasificación Estructural", href: "Clas.Estructural.htm" },
+        { t: "Ejemplos de Motivo", href: "Motivos.htm", pendiente: true },
+        { t: "Ejemplos de Dominio", href: "Dominios.htm", pendiente: true }
       ]
     },
     pdh: {
@@ -293,7 +301,18 @@
       var ul = document.createElement("ul");
       SUBMENUS[subActual].enlaces.forEach(function (e) {
         var li = document.createElement("li");
-        li.appendChild(enlace(e));
+        if (e.pendiente) {
+          var sp = document.createElement("span");
+          sp.textContent = e.t;
+          sp.title = "Próximamente";
+          sp.style.opacity = ".45";
+          sp.style.cursor = "default";
+          sp.style.display = "inline-block";
+          sp.style.padding = "3px 11px";
+          li.appendChild(sp);
+        } else {
+          li.appendChild(enlace(e));
+        }
         ul.appendChild(li);
       });
       barra.appendChild(ul);

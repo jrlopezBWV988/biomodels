@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/interruptores.css?v=20261206e">
+<script src="js/marco.js?v=20261206b"></script>
+<title>Clasificación estructural de las proteínas | Atlas de estructuras</title>
+<meta name="description" content="Clasificación estructural de las proteínas: niveles (plegamiento, superfamilia, familia), bases de datos SCOP, CATH, ECOD, TED, InterPro, Pfam, SMART, CDD, PROSITE y ELM, comparación estructural y filogenia basada en estructuras.">
+<link rel="canonical" href="https://biomodels.es/Clas.Estructural.htm">
+<meta property="og:title" content="Clasificación estructural de las proteínas">
+<meta property="og:description" content="Clasificación estructural de las proteínas: niveles (plegamiento, superfamilia, familia), bases de datos SCOP, CATH, ECOD, TED, InterPro, Pfam, SMART, CDD, PROSITE y ELM, comparación estructural y filogenia basada en estructuras.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Clas.Estructural.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.ce-pagina { max-width: 920px; line-height: 1.55; }
+.ce-pagina h2 { margin-top: 0; }
+.ce-lista { margin: 4px 0 10px; padding-left: 22px; }
+.ce-lista li { margin: 3px 0; }
+.ce-figura { margin: 10px auto 14px; max-width: 640px; }
+.ce-svg { width: 100%; height: auto; display: block; }
+.ce-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 16px; }
+.ce-tarjeta { background: #fff; border: 1px solid var(--line, #dbe2e9); border-top: 4px solid #6633CC; border-radius: 10px; padding: 10px 14px; font-size: .93em; display: flex; flex-direction: column; }
+.ce-tarjeta h4 { margin: 0 0 6px; font-size: 1.08em; }
+.ce-tarjeta h4 a { color: #6633CC; }
+.ce-tarjeta p { margin: 0 0 6px; }
+.ce-tarjeta .ce-cita { margin-top: auto; font-size: .9em; color: #5b6773; }
+.ce-seq { font-family: "Courier New", monospace; font-weight: 700; white-space: nowrap; }
+.ce-detalle { border: 1px solid #c9b8ef; border-radius: 10px; background: #faf7ff; margin: 12px 0 18px; }
+.ce-detalle summary { cursor: pointer; padding: 10px 14px; font-weight: 700; color: #6633CC; list-style: none; }
+.ce-detalle summary::-webkit-details-marker { display: none; }
+.ce-detalle summary::before { content: "▸"; display: inline-block; width: 1.1em; transition: transform .2s; }
+.ce-detalle[open] summary::before { transform: rotate(90deg); }
+.ce-detalle > div { padding: 0 16px 10px; }
+.ce-detalle h4 { margin: 12px 0 4px; color: #3a2a7a; }
+.ce-tabla-envoltura { overflow-x: auto; margin: 8px 0 12px; }
+.ce-tabla { border-collapse: collapse; width: 100%; font-size: .93em; background: #fff; }
+.ce-tabla th, .ce-tabla td { border: 1px solid var(--line, #dbe2e9); padding: 6px 10px; text-align: left; vertical-align: top; }
+.ce-tabla thead th { background: #f3effc; }
+.ce-tabla tbody th { background: #f8f9fb; font-weight: 700; white-space: nowrap; }
+@media (max-width: 600px) { .ce-tabla { font-size: .82em; } .ce-tabla th, .ce-tabla td { padding: 5px 6px; } .ce-tabla tbody th { white-space: normal; } .ce-tarjetas { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1 class="solo-lectores">Clasificación estructural de las proteínas</h1>
+<font face="Tahoma">
+<div class="int-texto int-solo ce-pagina">
+<h2>Clasificación estructural de las proteínas</h2>
+<p>La estructura tridimensional de una proteína se determina experimentalmente sobre todo por tres técnicas: la <strong>cristalografía de rayos X</strong>, que deduce la posición de los átomos a partir de la difracción de un cristal de la proteína; la <strong>resonancia magnética nuclear</strong> (RMN), que mide distancias entre núcleos atómicos de la proteína en disolución; y la <strong>criomicroscopía electrónica</strong> (crio-EM), que reconstruye la estructura a partir de miles de imágenes de moléculas congeladas. Las coordenadas resultantes se depositan en el <a target="_blank" rel="noopener" href="https://www.rcsb.org/">Protein Data Bank (PDB)</a>, que reúne ya más de 260 000 estructuras experimentales. Desde 2021, además, el programa de inteligencia artificial <strong>AlphaFold</strong> predice la estructura a partir de la secuencia con una precisión cercana a la experimental en muchos casos (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41586-021-03819-2">Jumper et al., 2021</a>), y la <a target="_blank" rel="noopener" href="https://alphafold.ebi.ac.uk/">base de datos AlphaFold</a> ofrece modelos para más de 214 millones de proteínas, cada uno con una medida de confianza por residuo (pLDDT) (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkad1011">Varadi et al., 2024</a>). Hoy conocemos, por tanto, la forma de casi cualquier proteína, y el reto es ordenarla.</p>
+<p>Las proteínas se construyen combinando un repertorio limitado de <strong>dominios</strong>, y la estructura tridimensional se conserva durante más tiempo que la secuencia: dos proteínas pueden haber perdido casi todo parecido en su secuencia y seguir plegándose de la misma manera (<a target="_blank" rel="noopener" href="https://doi.org/10.1002/j.1460-2075.1986.tb04288.x">Chothia y Lesk, 1986</a>). Por eso las clasificaciones estructurales toman el dominio como unidad y lo agrupan en niveles jerárquicos que van del <strong>parecido geométrico</strong> al <strong>parentesco evolutivo</strong> (<a target="_blank" rel="noopener" href="https://doi.org/10.1006/jmbi.1995.0159">Murzin et al., 1995</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0969-2126(97)00260-8">Orengo et al., 1997</a>). Esta página describe esos niveles, las principales bases de datos de clasificación, de familias y de motivos, y cómo se usa la estructura para reconstruir la historia evolutiva de las proteínas.</p>
+
+<h3>Del parecido a la homología</h3>
+<p>Todas las clasificaciones distinguen, con nombres algo distintos, tres ideas:</p>
+<ul class="ce-lista">
+<li><b>Plegamiento</b> (o topología): los mismos elementos de estructura secundaria, en la misma disposición y con las mismas conexiones. Compartir plegamiento indica parecido de forma, pero no necesariamente origen común; un mismo plegamiento puede haber surgido más de una vez por <strong>convergencia</strong>.</li>
+<li><b>Superfamilia</b>: dominios con el mismo plegamiento y, además, indicios estructurales o funcionales de un <strong>origen común</strong>, aunque su secuencia apenas se parezca.</li>
+<li><b>Familia</b>: dominios cuyo parentesco ya se reconoce en la secuencia.</li>
+</ul>
+<p>El esquema compara cómo clasifican SCOPe y CATH el <a target="_blank" rel="noopener" href="Motivo.vs.Dominio.htm">dominio quinasa de la PFK-2/FBPasa-2</a> (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkab1054">Chandonia et al., 2022</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkae1087">Waman et al., 2025</a>):</p>
+<div class="ce-figura"><svg class="ce-svg" viewBox="0 0 630 268" role="img" aria-label="Niveles de clasificación del dominio quinasa de la PFK-2/FBPasa-2 en SCOPe (clase, plegamiento, superfamilia y familia) y en CATH (clase, arquitectura, topología y superfamilia homóloga)" font-family="Tahoma, sans-serif">
+
+<text x="155" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#6633CC">SCOPe</text><rect x="10" y="32" width="290" height="44" rx="7" fill="#fff" stroke="#6633CC" stroke-width="1.6"/><text x="20" y="49" font-size="11" font-weight="700" fill="#6633CC">Clase</text><text x="20" y="67" font-size="12.5" fill="#1d2733">α/β</text><path d="M155 77 v7" stroke="#7a8794" stroke-width="1.6"/><path d="M150 83 L160 83 L155 89 z" fill="#7a8794"/><rect x="10" y="90" width="290" height="44" rx="7" fill="#fff" stroke="#6633CC" stroke-width="1.6"/><text x="20" y="107" font-size="11" font-weight="700" fill="#6633CC">Plegamiento</text><text x="20" y="125" font-size="12.5" fill="#1d2733">Hidrolasas de NTP con lazo P</text><path d="M155 135 v7" stroke="#7a8794" stroke-width="1.6"/><path d="M150 141 L160 141 L155 147 z" fill="#7a8794"/><rect x="10" y="148" width="290" height="44" rx="7" fill="#fff" stroke="#6633CC" stroke-width="1.6"/><text x="20" y="165" font-size="11" font-weight="700" fill="#6633CC">Superfamilia</text><text x="20" y="183" font-size="12.5" fill="#1d2733">Hidrolasas de NTP con lazo P</text><path d="M155 193 v7" stroke="#7a8794" stroke-width="1.6"/><path d="M150 199 L160 199 L155 205 z" fill="#7a8794"/><rect x="10" y="206" width="290" height="44" rx="7" fill="#fff" stroke="#6633CC" stroke-width="1.6"/><text x="20" y="223" font-size="11" font-weight="700" fill="#6633CC">Familia</text><text x="20" y="241" font-size="12.5" fill="#1d2733">Dominio quinasa de la PFK-2/FBPasa-2</text><text x="475" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#0b6e8a">CATH</text><rect x="330" y="32" width="290" height="44" rx="7" fill="#fff" stroke="#0b6e8a" stroke-width="1.6"/><text x="340" y="49" font-size="11" font-weight="700" fill="#0b6e8a">C · 3</text><text x="340" y="67" font-size="12.5" fill="#1d2733">Alfa-Beta</text><path d="M475 77 v7" stroke="#7a8794" stroke-width="1.6"/><path d="M470 83 L480 83 L475 89 z" fill="#7a8794"/><rect x="330" y="90" width="290" height="44" rx="7" fill="#fff" stroke="#0b6e8a" stroke-width="1.6"/><text x="340" y="107" font-size="11" font-weight="700" fill="#0b6e8a">A · 3.40</text><text x="340" y="125" font-size="12.5" fill="#1d2733">Sándwich de tres capas (αβα)</text><path d="M475 135 v7" stroke="#7a8794" stroke-width="1.6"/><path d="M470 141 L480 141 L475 147 z" fill="#7a8794"/><rect x="330" y="148" width="290" height="44" rx="7" fill="#fff" stroke="#0b6e8a" stroke-width="1.6"/><text x="340" y="165" font-size="11" font-weight="700" fill="#0b6e8a">T · 3.40.50</text><text x="340" y="183" font-size="12.5" fill="#1d2733">Plegamiento tipo Rossmann</text><path d="M475 193 v7" stroke="#7a8794" stroke-width="1.6"/><path d="M470 199 L480 199 L475 205 z" fill="#7a8794"/><rect x="330" y="206" width="290" height="44" rx="7" fill="#fff" stroke="#0b6e8a" stroke-width="1.6"/><text x="340" y="223" font-size="11" font-weight="700" fill="#0b6e8a">H · 3.40.50.300</text><text x="340" y="241" font-size="12.5" fill="#1d2733">Hidrolasas de NTP con lazo P</text>
+<text x="10" y="262" font-size="11" fill="#5b6773">Parecido geométrico arriba · parentesco evolutivo abajo</text>
+</svg></div>
+<div class="int-fijate"><b>Fíjate:</b> las clasificaciones no siempre trazan las fronteras en el mismo sitio. En CATH, el <b style="color:#00a000">dominio quinasa</b> y el <b style="color:#e00000">dominio fosfatasa</b> de la PFK-2/FBPasa-2 comparten topología (3.40.50, tipo Rossmann) y solo se separan en la superfamilia (3.40.50.300 y 3.40.50.1240); en SCOPe pertenecen ya a plegamientos distintos (hidrolasas de NTP con lazo P y tipo fosfoglicerato mutasa). Lo que coincide en ambas es lo esencial: son dos dominios sin parentesco evolutivo entre sí, cada uno emparentado con una superfamilia diferente (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0969-2126(96)00109-8">Hasemann et al., 1996</a>).</div>
+<h3>Bases de datos de clasificación estructural</h3>
+<div class="ce-tarjetas"><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/pdbe/scop/">SCOP2</a></h4>
+<p>La clasificación estructural «clásica», hecha por inspección manual de las estructuras del PDB y mantenida ahora en el EMBL-EBI. Se centra en familias y superfamilias representativas de todas las estructuras conocidas.</p>
+<p class="ce-niveles"><b>Niveles:</b> clase, plegamiento, superfamilia y familia.</p><p class="ce-uso"><b>Para qué sirve:</b> saber con qué proteínas de estructura conocida está emparentado un dominio, con la máxima fiabilidad de una revisión experta.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkz1064">Andreeva et al., 2020</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://scop.berkeley.edu/">SCOPe</a></h4>
+<p>Versión extendida de la SCOP original: conserva su jerarquía y añade de forma automática y validada las estructuras nuevas del PDB.</p>
+<p class="ce-niveles"><b>Niveles:</b> clase, plegamiento, superfamilia, familia, proteína y especie.</p><p class="ce-uso"><b>Para qué sirve:</b> trabajar con conjuntos de dominios bien definidos, por ejemplo para comparar estructuras o entrenar métodos de predicción.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkab1054">Chandonia et al., 2022</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://www.cathdb.info/">CATH</a></h4>
+<p>Clasificación semiautomática de dominios del PDB y, desde la versión 4.4, también de modelos de AlphaFold; con Gene3D extiende la clasificación a millones de secuencias.</p>
+<p class="ce-niveles"><b>Niveles:</b> Clase, Arquitectura, Topología y superfamilia Homóloga (de ahí el nombre); cada dominio recibe un código como 3.40.50.300.</p><p class="ce-uso"><b>Para qué sirve:</b> situar un dominio en la «geografía» de los plegamientos y encontrar familias funcionales dentro de una superfamilia.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkae1087">Waman et al., 2025</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="http://prodata.swmed.edu/ecod/">ECOD</a></h4>
+<p>Clasificación que prioriza el parentesco evolutivo sobre el parecido geométrico: agrupa dominios con homología probable aunque su forma haya cambiado.</p>
+<p class="ce-niveles"><b>Niveles:</b> arquitectura (A), posible homología (X), homología (H), topología (T) y familia (F).</p><p class="ce-uso"><b>Para qué sirve:</b> detectar parentescos lejanos entre dominios que otras clasificaciones colocan en plegamientos distintos.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1371/journal.pcbi.1003926">Cheng et al., 2014</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://ted.cathdb.info/">TED (The Encyclopedia of Domains)</a></h4>
+<p>Delimita y clasifica, con métodos de aprendizaje profundo, los dominios de todos los modelos de la base de datos AlphaFold: unos 365 millones de dominios.</p>
+<p class="ce-niveles"><b>Niveles:</b> asigna cada dominio a una superfamilia de CATH cuando es posible.</p><p class="ce-uso"><b>Para qué sirve:</b> ver cómo se divide en dominios cualquier proteína de UniProt, aunque no tenga estructura experimental.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.adq4946">Lau et al., 2024</a>)</p>
+</article></div><h3>Familias y dominios a partir de la secuencia</h3>
+<p>Estas bases de datos describen cada familia o dominio con un modelo estadístico (normalmente un modelo oculto de Markov) construido a partir de un alineamiento de secuencias. Permiten reconocer dominios en cualquier secuencia, tenga o no estructura conocida.</p>
+<div class="ce-tarjetas"><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/">InterPro</a></h4>
+<p>Integra en un solo recurso las firmas de Pfam, CATH-Gene3D, CDD, PROSITE, SMART, PANTHER y otras bases de datos, y muestra la arquitectura de dominios de cada proteína.</p>
+<p class="ce-niveles"><b>Niveles:</b> familias, dominios, repeticiones y sitios conservados.</p><p class="ce-uso"><b>Para qué sirve:</b> el punto de partida para saber qué dominios tiene una proteína; InterProScan analiza secuencias nuevas.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkae1082">Blum et al., 2025</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/">Pfam</a></h4>
+<p>La colección de familias de proteínas más usada. Desde 2022 solo se consulta a través de InterPro, y sus familias se han armonizado con las de ECOD.</p>
+<p class="ce-niveles"><b>Niveles:</b> familias agrupadas en clanes cuando hay indicios de origen común.</p><p class="ce-uso"><b>Para qué sirve:</b> anotar genomas y asignar un dominio a una familia conocida.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkae997">Paysan-Lafosse et al., 2025</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://smart.embl.de/">SMART</a></h4>
+<p>Más de 1300 dominios curados manualmente, con especial atención a los dominios de señalización, extracelulares y de cromatina.</p>
+<p class="ce-uso"><b>Para qué sirve:</b> analizar arquitecturas de dominios, por ejemplo en proteínas de señalización con varios módulos.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkaf1023">Letunic y Bork, 2026</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/Structure/cdd/cdd.shtml">CDD</a></h4>
+<p>La base de datos de dominios conservados del NCBI; combina modelos propios, curados con ayuda de las estructuras, con modelos de Pfam y SMART.</p>
+<p class="ce-niveles"><b>Niveles:</b> superfamilias y jerarquías de familias.</p><p class="ce-uso"><b>Para qué sirve:</b> identificar dominios y residuos funcionales directamente desde una búsqueda BLAST.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkac1096">Wang et al., 2023</a>)</p>
+</article></div><h3>Bases de datos de motivos</h3>
+<p>Los motivos son demasiado cortos para un modelo de dominio: se describen con <strong>patrones</strong> (expresiones regulares de aminoácidos) o perfiles. Un patrón corto aparece a menudo por azar, así que una coincidencia es solo una predicción, que gana valor si el motivo está expuesto, en una región flexible y conservado.</p>
+<div class="ce-tarjetas"><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://prosite.expasy.org/">PROSITE</a></h4>
+<p>Patrones y perfiles de dominios, familias y sitios funcionales, con documentación de cada entrada. ScanProsite busca los patrones en cualquier secuencia.</p>
+<p class="ce-niveles"><b>Niveles:</b> patrones, perfiles y reglas (ProRule) que señalan los residuos críticos.</p><p class="ce-uso"><b>Para qué sirve:</b> reconocer sitios funcionales. El <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS00004">sitio de fosforilación por PKA</a> se describe como <span class="ce-seq">[RK](2)-x-[ST]</span>, y el <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS00017">lazo P</a> como <span class="ce-seq">[AG]-x(4)-G-K-[ST]</span>.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkaf1188">Sigrist et al., 2026</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="http://elm.eu.org/">ELM (Eukaryotic Linear Motif)</a></h4>
+<p>Motivos lineales cortos de eucariotas (de unión, de modificación, de localización o de degradación), cada uno con sus casos validados experimentalmente y la proteína que lo reconoce.</p>
+<p class="ce-niveles"><b>Niveles:</b> clases de motivos, con su expresión regular y sus ejemplos anotados.</p><p class="ce-uso"><b>Para qué sirve:</b> predecir motivos en regiones desordenadas, como el <a target="_blank" rel="noopener" href="http://elm.eu.org/elms/MOD_PKA_1">sitio principal de fosforilación por PKA</a>, y saber qué proteína los reconoce.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkad1058">Kumar et al., 2024</a>)</p>
+</article></div><h3>Herramientas de comparación estructural</h3>
+<div class="ce-tarjetas"><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="http://ekhidna2.biocenter.helsinki.fi/dali/">DALI</a></h4>
+<p>Compara una estructura con el PDB o con la base de datos AlphaFold comparando los mapas de distancias entre residuos, lo que detecta parecidos aunque cambie el orden de los elementos.</p>
+<p class="ce-uso"><b>Para qué sirve:</b> encontrar homólogos lejanos de una estructura nueva y ver alineamientos estructurales anotados.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkac387">Holm, 2022</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://search.foldseek.com/">Foldseek</a></h4>
+<p>Describe la estructura de cada residuo con un «alfabeto estructural» de 20 letras (3Di) y la compara como si fuera una secuencia, miles de veces más rápido que los métodos clásicos.</p>
+<p class="ce-uso"><b>Para qué sirve:</b> buscar estructuras parecidas en cientos de millones de modelos en segundos.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41587-023-01773-0">van Kempen et al., 2024</a>)</p>
+</article><article class="ce-tarjeta">
+<h4><a target="_blank" rel="noopener" href="https://www.rcsb.org/">PDB y AlphaFold DB</a></h4>
+<p>El <a target="_blank" rel="noopener" href="https://www.rcsb.org/">PDB</a> reúne las estructuras experimentales; la <a target="_blank" rel="noopener" href="https://alphafold.ebi.ac.uk/">base de datos AlphaFold</a> ofrece modelos predichos para más de 214 millones de secuencias, con una medida de confianza por residuo (pLDDT).</p>
+<p class="ce-uso"><b>Para qué sirve:</b> obtener la estructura de partida. Las páginas del PDB incluyen las anotaciones de SCOP, CATH, ECOD y Pfam de cada cadena.</p>
+<p class="ce-cita">(<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkad1011">Varadi et al., 2024</a>)</p>
+</article></div><h3>Estructura y filogenia</h3>
+<p>A medida que dos proteínas homólogas divergen, su secuencia acumula sustituciones hasta saturarse: por debajo de un 30 % de identidad (la <strong>zona de penumbra</strong>) es difícil distinguir el parentesco del parecido casual, y los árboles basados solo en la secuencia pierden resolución en las ramas más profundas (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/gbe/evaf139">Puente-Lelievre et al., 2025</a>). La estructura cambia mucho más despacio. Chothia y Lesk midieron la desviación cuadrática media (RMSD) entre los átomos de la cadena principal del núcleo de pares de proteínas homólogas y comprobaron que crece de forma exponencial, pero lenta, con la fracción de residuos distintos (H): incluso con muy poca identidad, el núcleo sigue superponiéndose con unos 2 Å de diferencia (<a target="_blank" rel="noopener" href="https://doi.org/10.1002/j.1460-2075.1986.tb04288.x">Chothia y Lesk, 1986</a>).</p>
+<div class="ce-figura"><svg class="ce-svg" viewBox="0 0 610 250" role="img" aria-label="Curva de Chothia y Lesk: la desviación cuadrática media entre las cadenas principales de dos proteínas homólogas aumenta de forma exponencial, pero lenta, a medida que disminuye su identidad de secuencia" font-family="Tahoma, sans-serif">
+<rect x="472.2" y="25" width="117.8" height="185" fill="#fff4d6"/>
+<text x="531.1" y="41" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">zona de penumbra</text>
+<text x="531.1" y="56" text-anchor="middle" font-size="10.5" fill="#8a5a00">(&lt; 30 % de identidad)</text>
+<line x1="60" y1="210" x2="590" y2="210" stroke="#444"/><line x1="60" y1="210" x2="60" y2="25" stroke="#444"/>
+<line x1="60.0" y1="210" x2="60.0" y2="215" stroke="#444"/><text x="60.0" y="229" text-anchor="middle" font-size="11" fill="#444">100</text><line x1="118.9" y1="210" x2="118.9" y2="215" stroke="#444"/><text x="118.9" y="229" text-anchor="middle" font-size="11" fill="#444">90</text><line x1="177.8" y1="210" x2="177.8" y2="215" stroke="#444"/><text x="177.8" y="229" text-anchor="middle" font-size="11" fill="#444">80</text><line x1="236.7" y1="210" x2="236.7" y2="215" stroke="#444"/><text x="236.7" y="229" text-anchor="middle" font-size="11" fill="#444">70</text><line x1="295.6" y1="210" x2="295.6" y2="215" stroke="#444"/><text x="295.6" y="229" text-anchor="middle" font-size="11" fill="#444">60</text><line x1="354.4" y1="210" x2="354.4" y2="215" stroke="#444"/><text x="354.4" y="229" text-anchor="middle" font-size="11" fill="#444">50</text><line x1="413.3" y1="210" x2="413.3" y2="215" stroke="#444"/><text x="413.3" y="229" text-anchor="middle" font-size="11" fill="#444">40</text><line x1="472.2" y1="210" x2="472.2" y2="215" stroke="#444"/><text x="472.2" y="229" text-anchor="middle" font-size="11" fill="#444">30</text><line x1="531.1" y1="210" x2="531.1" y2="215" stroke="#444"/><text x="531.1" y="229" text-anchor="middle" font-size="11" fill="#444">20</text><line x1="590.0" y1="210" x2="590.0" y2="215" stroke="#444"/><text x="590.0" y="229" text-anchor="middle" font-size="11" fill="#444">10</text><line x1="55" y1="210.0" x2="60" y2="210.0" stroke="#444"/><text x="51" y="214.0" text-anchor="end" font-size="11" fill="#444">0</text><line x1="55" y1="148.3" x2="60" y2="148.3" stroke="#444"/><text x="51" y="152.3" text-anchor="end" font-size="11" fill="#444">1</text><line x1="55" y1="86.7" x2="60" y2="86.7" stroke="#444"/><text x="51" y="90.7" text-anchor="end" font-size="11" fill="#444">2</text><line x1="55" y1="25.0" x2="60" y2="25.0" stroke="#444"/><text x="51" y="29.0" text-anchor="end" font-size="11" fill="#444">3</text>
+<polyline points="60.0,185.3 65.9,184.9 71.8,184.4 77.7,183.9 83.6,183.4 89.4,182.9 95.3,182.4 101.2,181.9 107.1,181.4 113.0,180.8 118.9,180.3 124.8,179.7 130.7,179.1 136.6,178.5 142.4,178.0 148.3,177.3 154.2,176.7 160.1,176.1 166.0,175.5 171.9,174.8 177.8,174.1 183.7,173.5 189.6,172.8 195.4,172.1 201.3,171.4 207.2,170.6 213.1,169.9 219.0,169.1 224.9,168.4 230.8,167.6 236.7,166.8 242.6,166.0 248.4,165.1 254.3,164.3 260.2,163.4 266.1,162.5 272.0,161.6 277.9,160.7 283.8,159.8 289.7,158.9 295.6,157.9 301.4,156.9 307.3,155.9 313.2,154.9 319.1,153.8 325.0,152.8 330.9,151.7 336.8,150.6 342.7,149.5 348.6,148.3 354.4,147.2 360.3,146.0 366.2,144.8 372.1,143.5 378.0,142.3 383.9,141.0 389.8,139.7 395.7,138.4 401.6,137.0 407.4,135.7 413.3,134.2 419.2,132.8 425.1,131.4 431.0,129.9 436.9,128.4 442.8,126.8 448.7,125.3 454.6,123.7 460.4,122.0 466.3,120.4 472.2,118.7 478.1,116.9 484.0,115.2 489.9,113.4 495.8,111.6 501.7,109.7 507.6,107.8 513.4,105.9 519.3,103.9 525.2,101.9 531.1,99.9 537.0,97.8 542.9,95.7 548.8,93.5 554.7,91.3 560.6,89.1 566.4,86.8 572.3,84.5 578.2,82.1 584.1,79.7 590.0,77.3" fill="none" stroke="#6633CC" stroke-width="2.6"/>
+<text x="325.0" y="247" text-anchor="middle" font-size="12" fill="#1d2733">Identidad de secuencia (%)</text>
+<text transform="translate(16 117.5) rotate(-90)" text-anchor="middle" font-size="12" fill="#1d2733">RMSD del núcleo (Å)</text>
+<text x="189.6" y="114.4" font-size="12.5" fill="#6633CC" font-style="italic">Δ = 0,40 · e<tspan baseline-shift="super" font-size="9">1,87·H</tspan> Å</text>
+</svg></div>
+<p>Por eso la estructura permite reconocer parentescos que la secuencia ya no muestra. Un ejemplo es el de la PFK-2/FBPasa-2: su estructura reveló que el dominio quinasa está emparentado con las adenilato quinasas y con la región de unión de nucleótidos de las proteínas G, y el dominio fosfatasa con la fosfoglicerato mutasa y las fosfatasas ácidas (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0969-2126(96)00109-8">Hasemann et al., 1996</a>). Con millones de modelos de AlphaFold disponibles, la estructura se está convirtiendo en una fuente habitual de información filogenética (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkad1011">Varadi et al., 2024</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1093/gbe/evaf139">Puente-Lelievre et al., 2025</a>).</p>
+
+<details class="ce-detalle">
+<summary>Cómo se construye un árbol a partir de estructuras</summary>
+<div>
+<h4>1. Distancias estructurales</h4>
+<p>El método más directo superpone cada par de estructuras (con DALI, TM-align o Foldseek), convierte el parecido en una distancia (por ejemplo, 1 − TM-score o el RMSD) y construye el árbol a partir de la matriz de distancias con métodos como neighbor-joining. El problema clásico era medir la confianza de esos árboles, porque no hay columnas de alineamiento que remuestrear con un bootstrap. Una solución es generar variantes de cada estructura mediante dinámica molecular o Monte Carlo y repetir el árbol con ellas; este análisis mostró además que el método funciona mejor con estructuras de longitud parecida (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/molbev/msaa100">Malik et al., 2020</a>).</p>
+<h4>2. FoldTree: secuencia alineada con ayuda de la estructura</h4>
+<p>FoldTree usa Foldseek para alinear las proteínas combinando la secuencia y el alfabeto 3Di, y calcula como distancia la fracción de residuos idénticos en ese alineamiento estructural, corregida estadísticamente para la saturación. En pruebas con miles de familias, sus árboles fueron más coherentes con la taxonomía que los obtenidos solo con la secuencia, sobre todo en familias muy divergentes, y permitió reconstruir la historia de los receptores de péptidos de comunicación RRNPPA de bacterias grampositivas y sus virus (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41594-025-01649-8">Moi et al., 2025</a>).</p>
+<h4>3. La estructura como carácter: el alfabeto 3Di</h4>
+<p>Como el alfabeto 3Di tiene 20 estados, igual que los aminoácidos, cada residuo puede tratarse como un carácter más en los programas de máxima verosimilitud (como IQ-TREE), con una matriz de sustitución propia para 3Di. Los análisis que combinan aminoácidos y 3Di en particiones separadas recuperan mejor las ramas profundas y permiten calcular soportes por bootstrap en minutos (<a target="_blank" rel="noopener" href="https://doi.org/10.1101/2023.12.12.571181">Puente-Lelievre et al., 2024</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1093/gbe/evaf139">Puente-Lelievre et al., 2025</a>).</p>
+<h4>4. Limitaciones</h4>
+<ul class="ce-lista">
+<li><b>Convergencia:</b> un plegamiento parecido no garantiza origen común; algunos plegamientos sencillos han surgido varias veces.</li>
+<li><b>Conformación y flexibilidad:</b> la misma proteína puede adoptar formas distintas (por ejemplo, con y sin ligando, o fosforilada), y las regiones flexibles añaden ruido.</li>
+<li><b>Límites de dominio e inserciones:</b> hay que comparar dominios equivalentes; las proteínas multidominio deben dividirse primero.</li>
+<li><b>Calidad de los modelos:</b> las regiones de AlphaFold con pLDDT bajo no deben usarse como si fueran estructura.</li>
+<li><b>No siempre es mejor:</b> en filogenómica a gran escala, los métodos estructurales no superan a los de secuencia (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/molbev/msaf149">Mutti et al., 2025</a>); su ventaja se espera sobre todo en la zona de penumbra.</li>
+</ul>
+<p>En la práctica, la estrategia más sólida es combinar ambas fuentes: la secuencia para las ramas recientes y la estructura para los parentescos profundos (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/gbe/evaf139">Puente-Lelievre et al., 2025</a>).</p>
+</div>
+</details>
+<h3>Ejemplo: la PFK-2/FBPasa-2 en las bases de datos</h3>
+<p>Así aparecen los dos dominios de la enzima hepática humana (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/annotations/1K6M">1K6M</a>) y sus dos motivos en las bases de datos de esta página:</p>
+<div class="ce-tabla-envoltura"><table class="ce-tabla">
+<thead><tr><th></th><th style="color:#00a000">Dominio quinasa</th><th style="color:#e00000">Dominio fosfatasa</th></tr></thead>
+<tbody>
+<tr><th>SCOPe (plegamiento)</th><td>Hidrolasas de NTP con lazo P</td><td>Tipo fosfoglicerato mutasa</td></tr>
+<tr><th>SCOP2 (superfamilia)</th><td><a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/pdbe/scop/term/3002021">Tipo quinasa de nucleótidos/nucleósidos con lazo P</a></td><td><a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/pdbe/scop/term/3000781">Tipo histidina fosfatasa</a></td></tr>
+<tr><th>CATH (superfamilia)</th><td><a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/3.40.50.300">3.40.50.300</a></td><td><a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/3.40.50.1240">3.40.50.1240</a></td></tr>
+<tr><th>Pfam</th><td><a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF01591/">PF01591 (6PF2K)</a></td><td><a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00300/">PF00300 (His_Phos_1)</a></td></tr>
+<tr><th>Motivo (PROSITE)</th><td>Lazo P <span class="ce-seq">GLPARGKT</span> → <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS00017">PS00017</a></td><td>—</td></tr>
+</tbody></table></div>
+<p>El motivo de fosforilación por PKA (<span class="ce-seq">RRGS</span>), en el extremo N-terminal y fuera de ambos dominios, coincide con el patrón <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS00004">PS00004</a>. La arquitectura completa de la proteína puede verse en <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/protein/UniProt/P16118/">InterPro</a> y su división en dominios a partir del modelo de AlphaFold, en <a target="_blank" rel="noopener" href="https://ted.cathdb.info/uniprot/P16118">TED</a>.</p>
+<h3>Referencias</h3>
+<ul class="referencias">
+<li>Andreeva A, Kulesha E, Gough J, Murzin AG. (2020). The SCOP database in 2020: expanded classification of representative family and superfamily domains of known protein structures. <i>Nucleic Acids Res</i> 48: D376–D382. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkz1064">https://doi.org/10.1093/nar/gkz1064</a>.</li>
+<li>Blum M et al. (2025). InterPro: the protein sequence classification resource in 2025. <i>Nucleic Acids Res</i> 53: D444–D456. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkae1082">https://doi.org/10.1093/nar/gkae1082</a>.</li>
+<li>Chandonia JM et al. (2022). SCOPe: improvements to the structural classification of proteins – extended database to facilitate variant interpretation and machine learning. <i>Nucleic Acids Res</i> 50: D553–D559. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkab1054">https://doi.org/10.1093/nar/gkab1054</a>.</li>
+<li>Cheng H, Schaeffer RD, Liao Y, Kinch LN, Pei J, Shi S, Kim BH, Grishin NV. (2014). ECOD: an evolutionary classification of protein domains. <i>PLoS Comput Biol</i> 10: e1003926. <a target="_blank" rel="noopener" href="https://doi.org/10.1371/journal.pcbi.1003926">https://doi.org/10.1371/journal.pcbi.1003926</a>.</li>
+<li>Chothia C, Lesk AM. (1986). The relation between the divergence of sequence and structure in proteins. <i>EMBO J</i> 5: 823–826. <a target="_blank" rel="noopener" href="https://doi.org/10.1002/j.1460-2075.1986.tb04288.x">https://doi.org/10.1002/j.1460-2075.1986.tb04288.x</a>.</li>
+<li>Hasemann CA, Istvan ES, Uyeda K, Deisenhofer J. (1996). The crystal structure of the bifunctional enzyme 6-phosphofructo-2-kinase/fructose-2,6-bisphosphatase reveals distinct domain homologies. <i>Structure</i> 4: 1017–1029. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0969-2126(96)00109-8">https://doi.org/10.1016/S0969-2126(96)00109-8</a>.</li>
+<li>Holm L. (2022). Dali server: structural unification of protein families. <i>Nucleic Acids Res</i> 50: W210–W215. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkac387">https://doi.org/10.1093/nar/gkac387</a>.</li>
+<li>Jumper J, Evans R, Pritzel A, Green T, Figurnov M et al. (2021). Highly accurate protein structure prediction with AlphaFold. <i>Nature</i> 596: 583–589. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41586-021-03819-2">https://doi.org/10.1038/s41586-021-03819-2</a>.</li>
+<li>Kumar M et al. (2024). ELM—the Eukaryotic Linear Motif resource—2024 update. <i>Nucleic Acids Res</i> 52: D442–D455. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkad1058">https://doi.org/10.1093/nar/gkad1058</a>.</li>
+<li>Lau AM, Bordin N, Kandathil SM, Sillitoe I, Waman VP, Wells J, Orengo CA, Jones DT. (2024). Exploring structural diversity across the protein universe with The Encyclopedia of Domains. <i>Science</i> 386: eadq4946. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.adq4946">https://doi.org/10.1126/science.adq4946</a>.</li>
+<li>Letunic I, Bork P. (2026). SMART v10: three decades of the protein domain annotation resource. <i>Nucleic Acids Res</i> 54: D499–D503. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkaf1023">https://doi.org/10.1093/nar/gkaf1023</a>.</li>
+<li>Malik AJ, Poole AM, Allison JR. (2020). Structural phylogenetics with confidence. <i>Mol Biol Evol</i> 37: 2711–2726. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/molbev/msaa100">https://doi.org/10.1093/molbev/msaa100</a>.</li>
+<li>Moi D, Bernard C, Steinegger M, Nevers Y, Langleib M, Dessimoz C. (2025). Structural phylogenetics unravels the evolutionary diversification of communication systems in gram-positive bacteria and their viruses. <i>Nat Struct Mol Biol</i> 32: 2492–2502. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41594-025-01649-8">https://doi.org/10.1038/s41594-025-01649-8</a>.</li>
+<li>Murzin AG, Brenner SE, Hubbard T, Chothia C. (1995). SCOP: a structural classification of proteins database for the investigation of sequences and structures. <i>J Mol Biol</i> 247: 536–540. <a target="_blank" rel="noopener" href="https://doi.org/10.1006/jmbi.1995.0159">https://doi.org/10.1006/jmbi.1995.0159</a>.</li>
+<li>Mutti G, Ocaña-Pallarès E, Gabaldón T. (2025). Newly developed structure-based methods do not outperform standard sequence-based methods for large-scale phylogenomics. <i>Mol Biol Evol</i> 42: msaf149. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/molbev/msaf149">https://doi.org/10.1093/molbev/msaf149</a>.</li>
+<li>Orengo CA, Michie AD, Jones S, Jones DT, Swindells MB, Thornton JM. (1997). CATH – a hierarchic classification of protein domain structures. <i>Structure</i> 5: 1093–1108. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0969-2126(97)00260-8">https://doi.org/10.1016/S0969-2126(97)00260-8</a>.</li>
+<li>Paysan-Lafosse T et al. (2025). The Pfam protein families database: embracing AI/ML. <i>Nucleic Acids Res</i> 53: D523–D534. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkae997">https://doi.org/10.1093/nar/gkae997</a>.</li>
+<li>Puente-Lelievre C et al. (2024). Tertiary-interaction characters enable fast, model-based structural phylogenetics beyond the twilight zone. <i>bioRxiv</i> (preprint, sin revisión por pares) 2023.12.12.571181. <a target="_blank" rel="noopener" href="https://doi.org/10.1101/2023.12.12.571181">https://doi.org/10.1101/2023.12.12.571181</a>.</li>
+<li>Puente-Lelievre C, Malik AJ, Douglas J. (2025). Protein structural phylogenetics. <i>Genome Biol Evol</i> 17: evaf139. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/gbe/evaf139">https://doi.org/10.1093/gbe/evaf139</a>.</li>
+<li>Sigrist CJA, Cuche BA, de Castro E, Coudert E, Redaschi N, Bridge A. (2026). The PROSITE database for protein families, domains, and sites. <i>Nucleic Acids Res</i> 54: D451–D458. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkaf1188">https://doi.org/10.1093/nar/gkaf1188</a>.</li>
+<li>van Kempen M, Kim SS, Tumescheit C, Mirdita M, Lee J, Gilchrist CLM, Söding J, Steinegger M. (2024). Fast and accurate protein structure search with Foldseek. <i>Nat Biotechnol</i> 42: 243–246. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41587-023-01773-0">https://doi.org/10.1038/s41587-023-01773-0</a>.</li>
+<li>Varadi M et al. (2024). AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences. <i>Nucleic Acids Res</i> 52: D368–D375. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkad1011">https://doi.org/10.1093/nar/gkad1011</a>.</li>
+<li>Waman VP, Bordin N, Lau A, Kandathil S, Wells J, Miller D, Velankar S, Jones DT, Sillitoe I, Orengo C. (2025). CATH v4.4: major expansion of CATH by experimental and predicted structural data. <i>Nucleic Acids Res</i> 53: D348–D355. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkae1087">https://doi.org/10.1093/nar/gkae1087</a>.</li>
+<li>Wang J et al. (2023). The conserved domain database in 2023. <i>Nucleic Acids Res</i> 51: D384–D388. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkac1096">https://doi.org/10.1093/nar/gkac1096</a>.</li>
+</ul>
+</div>
+</font>
+</body>
+</html>

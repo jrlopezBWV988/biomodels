@@ -169,8 +169,8 @@
       enlaces: [
         { t: "¿Motivo o Dominio?", href: "Motivo.vs.Dominio.htm" },
         { t: "Clasificación Estructural", href: "Clas.Estructural.htm" },
-        { t: "Ejemplos de Motivo", href: "Motivos.htm", pendiente: true },
-        { t: "Ejemplos de Dominio", href: "Dominios.htm", pendiente: true }
+        { t: "Ejemplos de Motivo", href: "Motivos.htm" },
+        { t: "Ejemplos de Dominio", href: "Dominios.htm" }
       ]
     },
     pdh: {

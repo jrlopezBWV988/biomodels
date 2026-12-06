@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/interruptores.css?v=20261206e">
+<script src="js/marco.js?v=20261206d"></script>
+<title>Ejemplos de dominios en proteínas | Atlas de estructuras</title>
+<meta name="description" content="Doce ejemplos de dominios proteicos con modelos 3D en JSmol: SH2, SH3, PH, PDZ, C2, bromodominio, homeodominio, fibronectina III, EGF, barril TIM, dominio quinasa y propulsor β WD40.">
+<link rel="canonical" href="https://biomodels.es/Dominios.htm">
+<meta property="og:title" content="Ejemplos de dominios en proteínas">
+<meta property="og:description" content="Doce ejemplos de dominios proteicos con modelos 3D en JSmol: SH2, SH3, PH, PDZ, C2, bromodominio, homeodominio, fibronectina III, EGF, barril TIM, dominio quinasa y propulsor β WD40.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Dominios.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script src="js/interruptores.js?v=20261205b"></script>
+<style>
+.ej-select { display: block; width: 100%; max-width: 420px; margin: 0 auto 8px; padding: 6px 10px; font: inherit; font-size: 1rem; border: 1px solid #b9a6e8; border-radius: 8px; background: #fff; color: #1d2733; }
+.ej-art h2 { margin-top: 0; }
+.ej-art .ej-modelo { color: #5b6773; font-size: .93em; margin-top: -4px; }
+.ej-art h3 { font-size: 1.05em; margin: 14px 0 4px; }
+.ej-art .ej-ref { font-size: .9em; color: #44505c; border-top: 1px solid var(--line, #dbe2e9); padding-top: 8px; margin-top: 14px; }
+@media (max-width: 820px) { .int-fija .ej-select { margin-bottom: 4px; font-size: .95rem; padding: 4px 8px; } }
+</style>
+<script>
+var EJ = {"sh2": {"f": "1SPS", "x": "", "v": "", "p": [{"k": "hoja", "n": "Hoja β central", "c": "#00a000", "j": "[0,190,0]", "s": "(28-33 or 41-49 or 53-63) and :A", "e": "c", "x": ""}, {"k": "ha", "n": "Hélice αA", "c": "#1f5fd6", "j": "[40,100,230]", "s": "11-20:A", "e": "c", "x": ""}, {"k": "hb", "n": "Hélice αB", "c": "#0090b8", "j": "[0,200,255]", "s": "79-90:A", "e": "c", "x": ""}, {"k": "arg", "n": "Arg32", "c": "#b08c00", "j": "[255,215,0]", "s": "(32:A) and (sidechain or *.CA)", "e": "b", "x": ""}, {"k": "pep", "n": "Péptido pYEEI", "c": "#c000c0", "j": "magenta", "s": ":D", "e": "b", "x": ""}]}, "sh3": {"f": "1CKA", "x": "", "v": "", "p": [{"k": "hebras", "n": "Hebras β", "c": "#00a000", "j": "[0,190,0]", "s": "(136-139 or 158-163 or 169-173 or 179-183 or 187-189) and :A", "e": "c", "x": ""}, {"k": "rt", "n": "Lazo RT", "c": "#1f5fd6", "j": "[40,100,230]", "s": "140-157:A", "e": "c", "x": ""}, {"k": "nsrc", "n": "Lazo n-Src", "c": "#e07000", "j": "[255,140,0]", "s": "164-168:A", "e": "c", "x": ""}, {"k": "pep", "n": "Péptido", "c": "#c000c0", "j": "magenta", "s": ":B", "e": "b", "x": ""}]}, "ph": {"f": "1MAI", "x": "", "v": "", "p": [{"k": "hoja", "n": "Sándwich β", "c": "#00a000", "j": "[0,190,0]", "s": "sheet", "e": "c", "x": ""}, {"k": "hc", "n": "Hélice C-terminal", "c": "#1f5fd6", "j": "[40,100,230]", "s": "115-128", "e": "c", "x": ""}, {"k": "bas", "n": "Lys y Arg del sitio", "c": "#b08c00", "j": "[255,215,0]", "s": "(30,32,40,56,57) and (sidechain or *.CA)", "e": "b", "x": ""}, {"k": "ip3", "n": "IP₃", "c": "#c000c0", "j": "magenta", "s": "I3P", "e": "ec", "x": ""}]}, "pdz": {"f": "1BE9", "x": "", "v": "", "p": [{"k": "bb", "n": "Hebra βB", "c": "#00a000", "j": "[0,190,0]", "s": "325-329:A", "e": "c", "x": ""}, {"k": "ab", "n": "Hélice αB", "c": "#1f5fd6", "j": "[40,100,230]", "s": "372-380:A", "e": "c", "x": ""}, {"k": "glgf", "n": "Lazo GLGF", "c": "#e07000", "j": "[255,140,0]", "s": "322-325:A", "e": "c", "x": ""}, {"k": "his", "n": "His372", "c": "#b08c00", "j": "[255,215,0]", "s": "(372:A) and (sidechain or *.CA)", "e": "b", "x": ""}, {"k": "pep", "n": "Péptido KQTSV", "c": "#c000c0", "j": "magenta", "s": ":B", "e": "b", "x": ""}]}, "c2": {"f": "1BYN", "x": "", "v": "", "p": [{"k": "hoja", "n": "Sándwich β", "c": "#00a000", "j": "[0,190,0]", "s": "sheet", "e": "c", "x": ""}, {"k": "l1", "n": "Lazo de unión 1", "c": "#1f5fd6", "j": "[40,100,230]", "s": "171-178", "e": "c", "x": ""}, {"k": "l3", "n": "Lazo de unión 3", "c": "#e07000", "j": "[255,140,0]", "s": "230-238", "e": "c", "x": ""}, {"k": "asp", "n": "Asp ligandos", "c": "#b08c00", "j": "[255,215,0]", "s": "(172,178,230,232,238) and (sidechain or *.CA)", "e": "b", "x": ""}, {"k": "ca", "n": "Ca²⁺", "c": "#5b6773", "j": "[120,130,140]", "s": "_Ca", "e": "e", "x": ""}]}, "bromo": {"f": "1E6I", "x": "", "v": "", "p": [{"k": "hel", "n": "Hélices Z, A, B y C", "c": "#00a000", "j": "[0,190,0]", "s": "332-346 or 373-383 or 388-407 or 411-438", "e": "c", "x": ""}, {"k": "za", "n": "Lazo ZA", "c": "#1f5fd6", "j": "[40,100,230]", "s": "347-372", "e": "c", "x": ""}, {"k": "asn", "n": "Asn407", "c": "#b08c00", "j": "[255,215,0]", "s": "(407:A) and (sidechain or *.CA)", "e": "b", "x": ""}, {"k": "pep", "n": "Péptido H4", "c": "#c000c0", "j": "magenta", "s": ":P", "e": "b", "x": ""}, {"k": "kac", "n": "Lys16 acetilada", "c": "#e07000", "j": "[255,140,0]", "s": "16:P", "e": "ec", "x": ""}]}, "homeo": {"f": "1HDD", "x": "", "v": "", "p": [{"k": "brazo", "n": "Brazo N-terminal", "c": "#1f5fd6", "j": "[40,100,230]", "s": "3-9 and (:C or :D)", "e": "c", "x": ""}, {"k": "h12", "n": "Hélices 1 y 2", "c": "#00a000", "j": "[0,190,0]", "s": "(10-22 or 28-38) and (:C or :D)", "e": "c", "x": ""}, {"k": "h3", "n": "Hélice 3 (reconocimiento)", "c": "#e00000", "j": "[255,0,0]", "s": "42-59 and (:C or :D)", "e": "c", "x": ""}, {"k": "adn", "n": "DNA", "c": "#e07000", "j": "[255,140,0]", "s": "nucleic", "e": "c", "x": ""}]}, "fn3": {"f": "1TTG", "x": "", "v": "", "p": [{"k": "abe", "n": "Hoja ABE", "c": "#1f5fd6", "j": "[40,100,230]", "s": "9-14 or 17-23 or 56-60", "e": "c", "x": ""}, {"k": "cfg", "n": "Hoja C'CFG", "c": "#00a000", "j": "[0,190,0]", "s": "31-38 or 46-51 or 66-76 or 88-94", "e": "c", "x": ""}, {"k": "rgd", "n": "RGD", "c": "#c000c0", "j": "magenta", "s": "78-80", "e": "ec", "x": ""}]}, "egf": {"f": "1EGF", "x": "", "v": "", "p": [{"k": "hor", "n": "Horquilla β principal", "c": "#00a000", "j": "[0,190,0]", "s": "19-32", "e": "c", "x": ""}, {"k": "cys", "n": "Cisteínas", "c": "#b08c00", "j": "[255,215,0]", "s": "(6,14,20,31,33,42) and (sidechain or *.CA)", "e": "b", "x": "set ssbonds sidechain; select cys; ssbonds 0.3; color ssbonds [255,215,0]; "}]}, "tim": {"f": "7TIM", "x": "", "v": "", "p": [{"k": "beta", "n": "Hebras β del barril", "c": "#00a000", "j": "[0,190,0]", "s": "sheet", "e": "c", "x": ""}, {"k": "alfa", "n": "Hélices α externas", "c": "#1f5fd6", "j": "[40,100,230]", "s": "helix", "e": "c", "x": ""}, {"k": "cat", "n": "Lys12, His95 y Glu165", "c": "#b08c00", "j": "[255,215,0]", "s": "(12,95,165) and (sidechain or *.CA)", "e": "b", "x": ""}, {"k": "inh", "n": "Inhibidor", "c": "#c000c0", "j": "magenta", "s": "PGH", "e": "ec", "x": ""}]}, "quinasa": {"f": "1ATP", "x": "", "v": "", "p": [{"k": "n", "n": "Lóbulo N", "c": "#1f5fd6", "j": "[40,100,230]", "s": "33-126:E", "e": "c", "x": ""}, {"k": "c", "n": "Lóbulo C", "c": "#00a000", "j": "[0,190,0]", "s": "127-300:E", "e": "c", "x": ""}, {"k": "gly", "n": "Lazo rico en Gly", "c": "#e07000", "j": "[255,140,0]", "s": "50-55:E", "e": "c", "x": ""}, {"k": "atp", "n": "ATP y Mn²⁺", "c": "#c000c0", "j": "magenta", "s": "ATP or _Mn", "e": "ec", "x": ""}, {"k": "pki", "n": "PKI(5-24)", "c": "#e00000", "j": "[255,0,0]", "s": ":I", "e": "c", "x": ""}]}, "wd40": {"f": "1TBG", "x": "", "v": "moveto 0 {0.494 -0.870 0} 70; ", "p": [{"k": "hojas", "n": "Siete hojas", "c": "#1f5fd6", "hojas": [["(53-96:A)", "[40,100,230]"], ["(97-141:A)", "[0,190,0]"], ["(142-183:A)", "[255,140,0]"], ["(184-225:A)", "[150,80,255]"], ["(226-268:A)", "[0,200,255]"], ["(269-311:A)", "[255,105,180]"], ["(312-340:A or 46-52:A)", "[160,82,45]"]]}, {"k": "cierre", "n": "Hebra N-terminal de cierre", "c": "#e00000", "j": "[255,0,0]", "s": "46-52:A", "e": "c", "x": ""}, {"k": "g", "n": "Subunidad γ", "c": "#c000c0", "j": "magenta", "s": ":E", "e": "c", "x": ""}]}};
+
+	// Estilo base: proteína en gris claro (cartoon) y DNA en gris azulado; cada parte marcada se colorea encima
+	var actual = null, ver = {};
+	function guion() {
+		var e = EJ[actual], s = "select *; spacefill off; wireframe off; cartoon off; label off; ssbonds off; color cpk; select protein or nucleic; cartoon on; color cartoon [205,205,205]; select nucleic; color cartoon [175,185,205]; ";
+		e.p.forEach(function (p) {
+			if (!ver[p.k]) return;
+			if (p.hojas) { p.hojas.forEach(function (h) { s += "select " + h[0] + "; color cartoon " + h[1] + "; "; }); return; }
+			var sel = "select (" + p.s + "); ";
+			if (p.e == "c") s += sel + "color cartoon " + p.j + "; ";
+			else if (p.e == "b") s += sel + "wireframe 0.3; spacefill 0.35; color cpk; select (" + p.s + ") and _C; color " + p.j + "; ";
+			else if (p.e == "e") s += sel + "spacefill 1.3; color " + p.j + "; ";
+			else if (p.e == "ec") s += sel + "spacefill on; color cpk; select (" + p.s + ") and _C; color " + p.j + "; ";
+			if (p.x) s += p.x;
+		});
+		return s + "select *; ";
+	}
+	function preparar(k) { actual = k; ver = {}; EJ[k].p.forEach(function (p) { ver[p.k] = true; }); }
+	function scriptCarga(k) {
+		preparar(k);
+		return "load ./pdb/ejemplos/" + EJ[k].f + ".pdb.gz?v=20261206a; background aliceblue; set ambientPercent 30; set cartoonFancy true; " + EJ[k].x + guion() + "reset; " + EJ[k].v + "zoom 90; ";
+	}
+	function leyenda() {
+		var l = document.getElementById("ej-leyenda"); if (!l) return;
+		l.innerHTML = EJ[actual].p.map(function (p) { return '<span style="color:' + p.c + '">' + p.n + '</span>'; }).join("");
+	}
+	function marcarTicks() {
+		document.querySelectorAll("#art-" + actual + " [data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); });
+	}
+	function elegir(k, cargar) {
+		if (!EJ[k]) k = Object.keys(EJ)[0];
+		preparar(k);
+		document.querySelectorAll(".ej-art").forEach(function (a) { a.hidden = (a.id != "art-" + k); });
+		var s = document.getElementById("ej-select"); if (s) s.value = k;
+		leyenda(); marcarTicks();
+		var r = document.getElementById("rotacion"); if (r) r.checked = false;
+		if (cargar !== false) Jmol.script(jmolApplet0, scriptCarga(k));
+		if (history.replaceState) history.replaceState(null, "", "#" + k);
+	}
+	function alternar(b) {
+		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
+		Jmol.script(jmolApplet0, guion());
+		marcarTicks();
+	}
+	function vistaInicial() {
+		Jmol.script(jmolApplet0, "spin off; reset; " + EJ[actual].v + "zoom 90; ");
+		var r = document.getElementById("rotacion"); if (r) r.checked = false;
+	}
+	var INICIAL = (location.hash || "").slice(1);
+	if (!EJ[INICIAL]) INICIAL = Object.keys(EJ)[0];
+	window.addEventListener("load", function () { elegir(INICIAL, false); });
+	window.addEventListener("hashchange", function () { var k = location.hash.slice(1); if (EJ[k] && k != actual) elegir(k); });
+	window.addEventListener("load", intColocar);
+	window.addEventListener("resize", intColocar);
+</script>
+</head>
+<body>
+<h1 class="solo-lectores">Ejemplos de Dominio</h1>
+<font face="Tahoma">
+<div class="int-cuerpo">
+<div class="int-columna int-fija">
+	<div class="int-titulo">Ejemplos de Dominio</div>
+	<select id="ej-select" class="ej-select" aria-label="Elige un ejemplo" onchange="elegir(this.value)">
+		<option value="sh2">1. Dominio SH2</option>
+		<option value="sh3">2. Dominio SH3</option>
+		<option value="ph">3. Dominio PH (homología con la pleckstrina)</option>
+		<option value="pdz">4. Dominio PDZ</option>
+		<option value="c2">5. Dominio C2</option>
+		<option value="bromo">6. Bromodominio</option>
+		<option value="homeo">7. Homeodominio</option>
+		<option value="fn3">8. Dominio fibronectina de tipo III</option>
+		<option value="egf">9. Dominio EGF</option>
+		<option value="tim">10. Barril TIM (α/β)₈</option>
+		<option value="quinasa">11. Dominio proteína quinasa</option>
+		<option value="wd40">12. Propulsor β (repeticiones WD40)</option>
+	</select>
+	<div class="int-visor">
+	<script>
+		jmolInitialize("./jsmol/js");
+		jmolSetParameter("UseCommandThread","true");
+		jmolApplet(["100%","100%"], scriptCarga(INICIAL));
+	</script>
+	</div>
+	<div class="int-controles">
+		<input type="button" value="Vista inicial" onclick="vistaInicial()">
+		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotaci&oacute;n</label>
+	</div>
+	<div class="int-leyenda" id="ej-leyenda"></div>
+</div>
+<div class="int-texto">
+<p class="ej-intro">Elige un dominio en el desplegable. Cada dominio es una unidad que se pliega por sí misma, tiene una función propia y aparece combinado con otros en muchas proteínas distintas (véanse <a target="_blank" rel="noopener" href="Motivo.vs.Dominio.htm">¿Motivo o dominio?</a> y <a target="_blank" rel="noopener" href="Clas.Estructural.htm">Clasificación estructural</a>). Las casillas del texto colorean cada elemento en el visor.</p>
+<article class="ej-art" id="art-sh2">
+<h2>Dominio SH2</h2>
+<p class="ej-modelo">Modelo: dominio SH2 de Src con el péptido pYEEI (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1SPS">1SPS</a>).</p>
+<h3>Estructura</h3>
+<p>Unos 100 residuos: una <button type="button" class="int-tick" style="--c:#00a000" data-ver="hoja" aria-pressed="true" onclick="alternar(this)">hoja β central</button> antiparalela flanqueada por dos hélices, la <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="ha" aria-pressed="true" onclick="alternar(this)">hélice αA</button> y la <button type="button" class="int-tick" style="--c:#0090b8" data-ver="hb" aria-pressed="true" onclick="alternar(this)">hélice αB</button>. La hoja divide la superficie en dos bolsillos: uno, con la <button type="button" class="int-tick" style="--c:#b08c00" data-ver="arg" aria-pressed="true" onclick="alternar(this)">Arg32</button> (ArgβB5), une la fosfotirosina, y el otro aloja el residuo +3 del <button type="button" class="int-tick" style="--c:#c000c0" data-ver="pep" aria-pressed="true" onclick="alternar(this)">péptido</button>. Los extremos N y C del dominio quedan juntos, en el lado opuesto al sitio de unión, lo que facilita insertarlo en proteínas mayores sin alterar su función <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0092-8674(93)90405-f">Waksman et al., 1993</a>.</p>
+<h3>Función</h3>
+<p>Reconocer secuencias con fosfotirosina. Los dominios SH2 acoplan la fosforilación en tirosina a la formación de complejos: llevan quinasas, fosfatasas, fosfolipasas y adaptadores hasta los receptores activados. La especificidad se debe a los residuos que siguen a la fosfotirosina (véase el motivo pY-E-E-I en <a target="_blank" rel="noopener" href="Motivos.htm#pyeei">Ejemplos de Motivo</a>).</p>
+<h3>Proteínas que lo tienen</h3>
+<p>Quinasas Src y Abl, la fosfolipasa Cγ, la PI3K, las fosfatasas SHP, los adaptadores Grb2 y Crk y los factores de transcripción STAT; en el genoma humano hay unos 120 dominios SH2.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00017/">PF00017</a>; InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR000980/">IPR000980</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/3.30.505.10">3.30.505.10</a>; PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50001">PS50001</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Waksman G, Shoelson SE, Pant N, Cowburn D, Kuriyan J. (1993). Binding of a high affinity phosphotyrosyl peptide to the Src SH2 domain: crystal structures of the complexed and peptide-free forms. <i>Cell</i> 72: 779–790. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0092-8674(93)90405-f">https://doi.org/10.1016/0092-8674(93)90405-f</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1SPS">1SPS</a>.</p>
+</article><article class="ej-art" id="art-sh3" hidden>
+<h2>Dominio SH3</h2>
+<p class="ej-modelo">Modelo: dominio SH3 de Crk con un péptido rico en prolina (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1CKA">1CKA</a>).</p>
+<h3>Estructura</h3>
+<p>Unos 60 residuos que forman un barril β pequeño de cinco <button type="button" class="int-tick" style="--c:#00a000" data-ver="hebras" aria-pressed="true" onclick="alternar(this)">hebras</button>, dispuestas en dos hojas casi perpendiculares. Entre las hebras hay dos lazos largos, el <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="rt" aria-pressed="true" onclick="alternar(this)">lazo RT</button> y el <button type="button" class="int-tick" style="--c:#e07000" data-ver="nsrc" aria-pressed="true" onclick="alternar(this)">lazo n-Src</button>, que delimitan una superficie rica en residuos aromáticos donde se une el <button type="button" class="int-tick" style="--c:#c000c0" data-ver="pep" aria-pressed="true" onclick="alternar(this)">péptido</button> rico en prolina, en conformación de poliprolina II <a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0969-2126(01)00151-4">Wu et al., 1995</a>.</p>
+<h3>Función</h3>
+<p>Unir segmentos ricos en prolina (motivo PxxP; véase <a target="_blank" rel="noopener" href="Motivos.htm#pxxp">Ejemplos de Motivo</a>) para montar complejos de señalización y del citoesqueleto. En las quinasas Src, el SH3 también cumple una función reguladora interna: se une al conector entre el SH2 y el dominio quinasa y ayuda a mantener la enzima inactiva (véase <a target="_blank" rel="noopener" href="SRC.htm">c-Src</a>).</p>
+<h3>Proteínas que lo tienen</h3>
+<p>Quinasas Src y Abl, adaptadores Grb2, Crk y Nck, la fosfolipasa Cγ, la espectrina, la cortactina y proteínas de endocitosis.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00018/">PF00018</a>; InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001452/">IPR001452</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/2.30.30.40">2.30.30.40</a>; PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50002">PS50002</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Wu X, Knudsen B, Feller SM, Zheng J, Sali A, Cowburn D et al. (1995). Structural basis for the specific interaction of lysine-containing proline-rich peptides with the N-terminal SH3 domain of c-Crk. <i>Structure</i> 3: 215–226. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0969-2126(01)00151-4">https://doi.org/10.1016/s0969-2126(01)00151-4</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1CKA">1CKA</a>.</p>
+</article><article class="ej-art" id="art-ph" hidden>
+<h2>Dominio PH (homología con la pleckstrina)</h2>
+<p class="ej-modelo">Modelo: dominio PH de la fosfolipasa Cδ1 con IP₃ (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1MAI">1MAI</a>).</p>
+<h3>Estructura</h3>
+<p>Unos 120 residuos que forman un <button type="button" class="int-tick" style="--c:#00a000" data-ver="hoja" aria-pressed="true" onclick="alternar(this)">sándwich de siete hebras β</button> en dos hojas, cerrado por un extremo por una <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="hc" aria-pressed="true" onclick="alternar(this)">hélice C-terminal</button>. En el otro extremo, los lazos entre las primeras hebras forman un bolsillo muy básico donde se une la cabeza del fosfoinosítido; en esta estructura el ligando es el <button type="button" class="int-tick" style="--c:#c000c0" data-ver="ip3" aria-pressed="true" onclick="alternar(this)">inositol 1,4,5-trisfosfato</button>, cuyos fosfatos interaccionan con <button type="button" class="int-tick" style="--c:#b08c00" data-ver="bas" aria-pressed="true" onclick="alternar(this)">Lys30, Lys32, Arg40, Arg56 y Lys57</button> <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0092-8674(95)90219-8">Ferguson et al., 1995</a>.</p>
+<h3>Función</h3>
+<p>Dirigir proteínas a la membrana. Muchos dominios PH se unen a fosfoinosítidos concretos, como el PI(4,5)P<sub>2</sub> o el PI(3,4,5)P<sub>3</sub>, y llevan a su proteína a la cara citosólica de la membrana cuando esos lípidos aparecen; en la fosfolipasa Cδ1, el dominio PH ancla la enzima cerca de su propio sustrato.</p>
+<h3>Proteínas que lo tienen</h3>
+<p>Fosfolipasas C, la quinasa Akt (PKB), la PDK1, la dinamina, la pleckstrina de las plaquetas y muchos factores de intercambio de proteínas G pequeñas.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF16457/">PF16457</a>; InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001849/">IPR001849</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/2.30.29.30">2.30.29.30</a>; PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50003">PS50003</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Ferguson KM, Lemmon MA, Schlessinger J, Sigler PB. (1995). Structure of the high affinity complex of inositol trisphosphate with a phospholipase C pleckstrin homology domain. <i>Cell</i> 83: 1037–1046. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0092-8674(95)90219-8">https://doi.org/10.1016/0092-8674(95)90219-8</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1MAI">1MAI</a>.</p>
+</article><article class="ej-art" id="art-pdz" hidden>
+<h2>Dominio PDZ</h2>
+<p class="ej-modelo">Modelo: tercer dominio PDZ de PSD-95 con un péptido C-terminal (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1BE9">1BE9</a>).</p>
+<h3>Estructura</h3>
+<p>Unos 90 residuos que forman un sándwich de seis hebras β y dos hélices. El <button type="button" class="int-tick" style="--c:#c000c0" data-ver="pep" aria-pressed="true" onclick="alternar(this)">péptido</button> se introduce en un surco entre la <button type="button" class="int-tick" style="--c:#00a000" data-ver="bb" aria-pressed="true" onclick="alternar(this)">hebra βB</button> y la <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="ab" aria-pressed="true" onclick="alternar(this)">hélice αB</button> y se empareja con βB como una hebra más de la hoja (<strong>aumento de hoja β</strong>). El carboxilato terminal del péptido queda sujeto por el <button type="button" class="int-tick" style="--c:#e07000" data-ver="glgf" aria-pressed="true" onclick="alternar(this)">lazo Gly-Leu-Gly-Phe</button> (322–325), y la Thr de la posición −2 forma un puente de hidrógeno con la <button type="button" class="int-tick" style="--c:#b08c00" data-ver="his" aria-pressed="true" onclick="alternar(this)">His372</button> de la hélice αB <a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0092-8674(00)81307-0">Doyle et al., 1996</a>.</p>
+<h3>Función</h3>
+<p>Reconocer los extremos C-terminales de otras proteínas. Las proteínas con varios PDZ actúan como andamios que agrupan receptores, canales y enzimas en lugares concretos de la célula, como la densidad postsináptica de las sinapsis excitadoras o las uniones estrechas de los epitelios.</p>
+<h3>Proteínas que lo tienen</h3>
+<p>PSD-95 y otras MAGUK, ZO-1, la sintrofina, la sintenina y NHERF, entre muchas otras proteínas de andamiaje.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00595/">PF00595</a>; InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001478/">IPR001478</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/2.30.42.10">2.30.42.10</a>; PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50106">PS50106</a>. El péptido K-Q-T-S-V cumple el motivo C-terminal de clase I de ELM <a target="_blank" rel="noopener" href="http://elm.eu.org/elms/LIG_PDZ_Class_1">LIG_PDZ_Class_1</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Doyle DA, Lee A, Lewis J, Kim E, Sheng M, MacKinnon R. (1996). Crystal structures of a complexed and peptide-free membrane protein-binding domain: molecular basis of peptide recognition by PDZ. <i>Cell</i> 85: 1067–1076. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/s0092-8674(00)81307-0">https://doi.org/10.1016/s0092-8674(00)81307-0</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1BE9">1BE9</a>.</p>
+</article><article class="ej-art" id="art-c2" hidden>
+<h2>Dominio C2</h2>
+<p class="ej-modelo">Modelo: primer dominio C2 de la sinaptotagmina I con Ca²⁺ (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1BYN">1BYN</a>).</p>
+<h3>Estructura</h3>
+<p>Unos 130 residuos que forman un <button type="button" class="int-tick" style="--c:#00a000" data-ver="hoja" aria-pressed="true" onclick="alternar(this)">sándwich β de ocho hebras</button> en dos hojas de cuatro. En un extremo del sándwich, tres lazos forman el sitio de unión de calcio; en esta estructura de RMN se ven tres iones <button type="button" class="int-tick" style="--c:#5b6773" data-ver="ca" aria-pressed="true" onclick="alternar(this)">Ca²⁺</button> coordinados sobre todo por los <button type="button" class="int-tick" style="--c:#b08c00" data-ver="asp" aria-pressed="true" onclick="alternar(this)">aspartatos 172, 178, 230, 232 y 238</button> del <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="l1" aria-pressed="true" onclick="alternar(this)">lazo 1</button> y del <button type="button" class="int-tick" style="--c:#e07000" data-ver="l3" aria-pressed="true" onclick="alternar(this)">lazo 3</button> <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi981789h">Shao et al., 1998</a>.</p>
+<h3>Función</h3>
+<p>Unirse a membranas en respuesta al Ca²⁺. Los iones neutralizan las cargas negativas de los aspartatos y forman un puente con los fosfolípidos ácidos de la membrana. En la sinaptotagmina, esta unión acopla la entrada de Ca²⁺ en la terminal nerviosa con la fusión de las vesículas sinápticas y la liberación del neurotransmisor.</p>
+<h3>Proteínas que lo tienen</h3>
+<p>Sinaptotagminas, la proteína quinasa C convencional, la fosfolipasa A<sub>2</sub> citosólica, la fosfolipasa C y la PI3K; algunos dominios C2 no unen Ca²⁺ y median interacciones con otras proteínas.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00168/">PF00168</a>; InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR000008/">IPR000008</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/2.60.40.150">2.60.40.150</a>; PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50004">PS50004</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Shao X, Fernandez I, Südhof TC, Rizo J. (1998). Solution structures of the Ca2+-free and Ca2+-bound C2A domain of synaptotagmin I: does Ca2+ induce a conformational change?. <i>Biochemistry</i> 37: 16106–16115. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi981789h">https://doi.org/10.1021/bi981789h</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1BYN">1BYN</a>.</p>
+</article><article class="ej-art" id="art-bromo" hidden>
+<h2>Bromodominio</h2>
+<p class="ej-modelo">Modelo: bromodominio de GCN5 con un péptido de la histona H4 acetilado (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1E6I">1E6I</a>).</p>
+<h3>Estructura</h3>
+<p>Unos 110 residuos que forman un haz levógiro de cuatro <button type="button" class="int-tick" style="--c:#00a000" data-ver="hel" aria-pressed="true" onclick="alternar(this)">hélices (Z, A, B y C)</button>. En un extremo del haz, el largo <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="za" aria-pressed="true" onclick="alternar(this)">lazo ZA</button> y el corto lazo BC forman un bolsillo hidrofóbico profundo donde entra la cadena lateral de la <button type="button" class="int-tick" style="--c:#e07000" data-ver="kac" aria-pressed="true" onclick="alternar(this)">lisina acetilada</button> del <button type="button" class="int-tick" style="--c:#c000c0" data-ver="pep" aria-pressed="true" onclick="alternar(this)">péptido de la histona H4</button> (Lys16); el oxígeno del grupo acetilo forma un puente de hidrógeno con la <button type="button" class="int-tick" style="--c:#b08c00" data-ver="asn" aria-pressed="true" onclick="alternar(this)">Asn407</button>, conservada en los bromodominios <a target="_blank" rel="noopener" href="https://doi.org/10.1093/emboj/19.22.6141">Owen et al., 2000</a>.</p>
+<h3>Función</h3>
+<p>Leer la acetilación de lisinas. La acetilación neutraliza la carga positiva de la lisina y crea una marca que los bromodominios reconocen; así se reclutan complejos que remodelan la cromatina o activan la transcripción. Son «lectores» en el esquema de escritores, borradores y lectores de las modificaciones de las histonas.</p>
+<h3>Proteínas que lo tienen</h3>
+<p>Acetiltransferasas de histonas como GCN5 y PCAF, coactivadores como CBP/p300, la subunidad TAF1 de TFIID, remodeladores SWI/SNF y las proteínas BET (BRD2, BRD3, BRD4), dianas de fármacos antitumorales.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00439/">PF00439</a>; InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001487/">IPR001487</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/1.20.920.10">1.20.920.10</a>; PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50014">PS50014</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Owen DJ, Ornaghi P, Yang JC, Lowe N, Evans PR, Ballario P et al. (2000). The structural basis for the recognition of acetylated histone H4 by the bromodomain of histone acetyltransferase gcn5p. <i>EMBO J</i> 19: 6141–6149. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/emboj/19.22.6141">https://doi.org/10.1093/emboj/19.22.6141</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1E6I">1E6I</a>.</p>
+</article><article class="ej-art" id="art-homeo" hidden>
+<h2>Homeodominio</h2>
+<p class="ej-modelo">Modelo: homeodominio de Engrailed unido a DNA (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1HDD">1HDD</a>).</p>
+<h3>Estructura</h3>
+<p>Sesenta residuos que forman tres hélices: las <button type="button" class="int-tick" style="--c:#00a000" data-ver="h12" aria-pressed="true" onclick="alternar(this)">hélices 1 y 2</button>, antiparalelas, se apoyan sobre la <button type="button" class="int-tick" style="--c:#e00000" data-ver="h3" aria-pressed="true" onclick="alternar(this)">hélice 3</button>, que es la hélice de reconocimiento y se sitúa en el surco mayor del <button type="button" class="int-tick" style="--c:#e07000" data-ver="adn" aria-pressed="true" onclick="alternar(this)">DNA</button>. Las hélices 2 y 3 forman un motivo hélice-giro-hélice. Además, el <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="brazo" aria-pressed="true" onclick="alternar(this)">brazo N-terminal</button> flexible entra en el surco menor. La estructura contiene dos homeodominios unidos al mismo DNA <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0092-8674(90)90453-l">Kissinger et al., 1990</a>.</p>
+<h3>Función</h3>
+<p>Factores de transcripción que controlan el desarrollo embrionario: deciden la identidad de los segmentos del cuerpo y de muchos tipos celulares. Como el homeodominio aislado reconoce secuencias cortas (con un núcleo TAAT), la especificidad depende también de otras proteínas con las que coopera.</p>
+<h3>Proteínas que lo tienen</h3>
+<p>Las proteínas Hox, Engrailed, Pax, Oct-1 y Pit-1 (dominio POU), y la Nkx2.5 del corazón; está codificado por la secuencia de DNA llamada homeobox.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00046/">PF00046</a>; InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001356/">IPR001356</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/1.10.10.60">1.10.10.60</a>; PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50071">PS50071</a>. El motivo hélice-giro-hélice está en <a target="_blank" rel="noopener" href="Motivos.htm#hth">Ejemplos de Motivo</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Kissinger CR, Liu BS, Martin-Blanco E, Kornberg TB, Pabo CO. (1990). Crystal structure of an engrailed homeodomain-DNA complex at 2.8 A resolution: a framework for understanding homeodomain-DNA interactions. <i>Cell</i> 63: 579–590. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0092-8674(90)90453-l">https://doi.org/10.1016/0092-8674(90)90453-l</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1HDD">1HDD</a>.</p>
+</article><article class="ej-art" id="art-fn3" hidden>
+<h2>Dominio fibronectina de tipo III</h2>
+<p class="ej-modelo">Modelo: décimo módulo de tipo III de la fibronectina (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1TTG">1TTG</a>).</p>
+<h3>Estructura</h3>
+<p>Unos 90 residuos que forman un sándwich β de siete hebras en dos hojas: la <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="abe" aria-pressed="true" onclick="alternar(this)">hoja ABE</button>, de tres hebras, y la <button type="button" class="int-tick" style="--c:#00a000" data-ver="cfg" aria-pressed="true" onclick="alternar(this)">hoja C'CFG</button>, de cuatro. Su topología es la misma que la del dominio inmunoglobulina, aunque sin el puente disulfuro entre las hojas y sin parecido de secuencia. Los lazos de un extremo, como el lazo FG con el <button type="button" class="int-tick" style="--c:#c000c0" data-ver="rgd" aria-pressed="true" onclick="alternar(this)">tripéptido RGD</button>, quedan expuestos y median interacciones <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0092-8674(92)90600-h">Main et al., 1992</a>.</p>
+<h3>Función</h3>
+<p>Es un módulo de construcción: se repite en tándem para formar proteínas alargadas de la matriz extracelular y de la superficie celular. Los distintos módulos llevan sitios de unión a integrinas, heparina o colágeno; el décimo módulo de la fibronectina contiene el motivo RGD (véase <a target="_blank" rel="noopener" href="Motivos.htm#rgd">Ejemplos de Motivo</a>).</p>
+<h3>Proteínas que lo tienen</h3>
+<p>Fibronectina, tenascina, la titina del sarcómero y los receptores de citoquinas y de hormonas como la del crecimiento; es uno de los dominios más frecuentes en proteínas animales.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00041/">PF00041</a>; InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR003961/">IPR003961</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/2.60.40.10">2.60.40.10</a> (la misma superfamilia de tipo inmunoglobulina que el <a target="_blank" rel="noopener" href="proteinas/Igdomain.htm">dominio inmunoglobulina</a>).</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Main AL, Harvey TS, Baron M, Boyd J, Campbell ID. (1992). The three-dimensional structure of the tenth type III module of fibronectin: an insight into RGD-mediated interactions. <i>Cell</i> 71: 671–678. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0092-8674(92)90600-h">https://doi.org/10.1016/0092-8674(92)90600-h</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1TTG">1TTG</a>.</p>
+</article><article class="ej-art" id="art-egf" hidden>
+<h2>Dominio EGF</h2>
+<p class="ej-modelo">Modelo: factor de crecimiento epidérmico de ratón (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1EGF">1EGF</a>).</p>
+<h3>Estructura</h3>
+<p>Unos 40 residuos con seis <button type="button" class="int-tick" style="--c:#b08c00" data-ver="cys" aria-pressed="true" onclick="alternar(this)">cisteínas</button> que forman tres puentes disulfuro (en el EGF de ratón, Cys6–Cys20, Cys14–Cys31 y Cys33–Cys42). Tiene poca estructura secundaria: una <button type="button" class="int-tick" style="--c:#00a000" data-ver="hor" aria-pressed="true" onclick="alternar(this)">horquilla β principal</button> de dos hebras y una pequeña horquilla en el extremo C. Al ser tan pequeño y carecer de núcleo hidrofóbico, son los disulfuros los que mantienen el plegamiento <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00116a033">Montelione et al., 1992</a>.</p>
+<h3>Función</h3>
+<p>El EGF es una hormona peptídica que se une a su receptor tirosina quinasa y estimula la proliferación celular. El mismo plegamiento aparece repetido en muchas proteínas extracelulares, donde sirve de espaciador rígido o de sitio de unión; algunos dominios EGF unen Ca²⁺, que los rigidiza.</p>
+<h3>Proteínas que lo tienen</h3>
+<p>EGF y TGF-α, el receptor Notch y sus ligandos, el receptor de LDL, los factores de la coagulación VII, IX y X, la proteína C y las fibrilinas.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00008/">PF00008</a>; InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR000742/">IPR000742</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/2.10.25.10">2.10.25.10</a>; PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50026">PS50026</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Montelione GT, Wüthrich K, Burgess AW, Nice EC, Wagner G, Gibson KD et al. (1992). Solution structure of murine epidermal growth factor determined by NMR spectroscopy and refined by energy minimization with restraints. <i>Biochemistry</i> 31: 236–249. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00116a033">https://doi.org/10.1021/bi00116a033</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1EGF">1EGF</a>.</p>
+</article><article class="ej-art" id="art-tim" hidden>
+<h2>Barril TIM (α/β)₈</h2>
+<p class="ej-modelo">Modelo: triosa fosfato isomerasa con un análogo del estado de transición (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/7TIM">7TIM</a>).</p>
+<h3>Estructura</h3>
+<p>Ocho unidades β-α que se repiten: las ocho <button type="button" class="int-tick" style="--c:#00a000" data-ver="beta" aria-pressed="true" onclick="alternar(this)">hebras β</button>, paralelas, forman un barril interno, y las ocho <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="alfa" aria-pressed="true" onclick="alternar(this)">hélices α</button> lo rodean por fuera. El centro activo está siempre en el mismo sitio, en los lazos que unen el extremo C de cada hebra con la hélice siguiente. En la triosa fosfato isomerasa, el <button type="button" class="int-tick" style="--c:#c000c0" data-ver="inh" aria-pressed="true" onclick="alternar(this)">análogo del estado de transición</button> (fosfoglicolohidroxamato) queda junto a los <button type="button" class="int-tick" style="--c:#b08c00" data-ver="cat" aria-pressed="true" onclick="alternar(this)">residuos catalíticos Lys12, His95 y Glu165</button> <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00238a002">Davenport et al., 1991</a>.</p>
+<h3>Función</h3>
+<p>Es el plegamiento enzimático más común: el armazón del barril es muy estable y los lazos del extremo C pueden variar para catalizar reacciones muy distintas. La triosa fosfato isomerasa interconvierte la dihidroxiacetona fosfato y el gliceraldehído-3-fosfato en la glucólisis, a una velocidad limitada casi solo por la difusión.</p>
+<h3>Proteínas que lo tienen</h3>
+<p>Triosa fosfato isomerasa, aldolasa, enolasa, piruvato quinasa (uno de sus dominios), la rubisco y muchas glucosidasas.</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00121/">PF00121</a> (familia de la triosa fosfato isomerasa); InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR013785/">IPR013785</a> (barril TIM de tipo aldolasa); CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/3.20.20.70">3.20.20.70</a>. La unidad repetida está en <a target="_blank" rel="noopener" href="Motivos.htm#bab">Ejemplos de Motivo</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Davenport RC, Bash PA, Seaton BA, Karplus M, Petsko GA, Ringe D. (1991). Structure of the triosephosphate isomerase-phosphoglycolohydroxamate complex: an analogue of the intermediate on the reaction pathway. <i>Biochemistry</i> 30: 5821–5826. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/bi00238a002">https://doi.org/10.1021/bi00238a002</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/7TIM">7TIM</a>.</p>
+</article><article class="ej-art" id="art-quinasa" hidden>
+<h2>Dominio proteína quinasa</h2>
+<p class="ej-modelo">Modelo: subunidad catalítica de la PKA con ATP y el inhibidor PKI (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1ATP">1ATP</a>).</p>
+<h3>Estructura</h3>
+<p>Unos 250 residuos en dos lóbulos. El <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="n" aria-pressed="true" onclick="alternar(this)">lóbulo N</button> es sobre todo una hoja β de cinco hebras con una hélice (αC); el <button type="button" class="int-tick" style="--c:#00a000" data-ver="c" aria-pressed="true" onclick="alternar(this)">lóbulo C</button>, mayor, es casi todo α. El <button type="button" class="int-tick" style="--c:#c000c0" data-ver="atp" aria-pressed="true" onclick="alternar(this)">ATP</button> se une en la hendidura entre ambos, bajo el <button type="button" class="int-tick" style="--c:#e07000" data-ver="gly" aria-pressed="true" onclick="alternar(this)">lazo rico en glicina</button> (Gly-Thr-Gly-Ser-Phe-Gly, residuos 50–55), y el sustrato proteico se coloca en el lóbulo C. En esta estructura lo ocupa un péptido del inhibidor <button type="button" class="int-tick" style="--c:#e00000" data-ver="pki" aria-pressed="true" onclick="alternar(this)">PKI</button> cuya secuencia R-R-N-A-I imita a un sustrato con Ala en lugar de la Ser fosforilable (un <strong>pseudosustrato</strong>) <a target="_blank" rel="noopener" href="https://doi.org/10.1107/s0907444993000423">Zheng et al., 1993</a>.</p>
+<h3>Función</h3>
+<p>Transferir el fosfato γ del ATP a una serina, treonina o tirosina de una proteína. El movimiento relativo de los lóbulos y la posición de la hélice αC y del lazo de activación regulan la actividad, y la secuencia que rodea al residuo diana decide qué proteínas se fosforilan (véase el motivo de la PKA en <a target="_blank" rel="noopener" href="Motivo.vs.Dominio.htm">Motivo frente a dominio</a>).</p>
+<h3>Proteínas que lo tienen</h3>
+<p>Las más de 500 proteínas quinasas humanas: PKA, PKC, quinasas dependientes de ciclinas, MAP quinasas, Src y los receptores tirosina quinasa (véanse <a target="_blank" rel="noopener" href="InterruptoresAlostericos.htm">Interruptores alostéricos</a> y <a target="_blank" rel="noopener" href="SRC.htm">c-Src</a>).</p>
+<h3>En las bases de datos</h3>
+<p>Pfam <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00069/">PF00069</a> (Pkinase); InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR000719/">IPR000719</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/3.30.200.20">3.30.200.20</a> (lóbulo N) y <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/1.10.510.10">1.10.510.10</a> (lóbulo C); PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50011">PS50011</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Zheng J, Trafny EA, Knighton DR, Xuong NH, Taylor SS, Ten Eyck LF et al. (1993). 2.2 A refined crystal structure of the catalytic subunit of cAMP-dependent protein kinase complexed with MnATP and a peptide inhibitor. <i>Acta Crystallogr D Biol Crystallogr</i> 49: 362–365. <a target="_blank" rel="noopener" href="https://doi.org/10.1107/s0907444993000423">https://doi.org/10.1107/s0907444993000423</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1ATP">1ATP</a>.</p>
+</article><article class="ej-art" id="art-wd40" hidden>
+<h2>Propulsor β (repeticiones WD40)</h2>
+<p class="ej-modelo">Modelo: dímero βγ de la transducina (PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1TBG">1TBG</a>).</p>
+<h3>Estructura</h3>
+<p>Siete <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="hojas" aria-pressed="true" onclick="alternar(this)">hojas β</button>, cada una de cuatro hebras antiparalelas, dispuestas alrededor de un eje central como las palas de una hélice de barco. Cada hoja corresponde aproximadamente a una repetición de unos 40 residuos que suele terminar en Trp-Asp (WD). El anillo se cierra como un velcro: la última hoja se completa con una <button type="button" class="int-tick" style="--c:#e00000" data-ver="cierre" aria-pressed="true" onclick="alternar(this)">hebra de la región N-terminal</button>. En la subunidad β de la transducina, la hélice N-terminal y la <button type="button" class="int-tick" style="--c:#c000c0" data-ver="g" aria-pressed="true" onclick="alternar(this)">subunidad γ</button> forman un coiled coil que se extiende sobre el propulsor <a target="_blank" rel="noopener" href="https://doi.org/10.1038/379369a0">Sondek et al., 1996</a>.</p>
+<h3>Función</h3>
+<p>Servir de plataforma para interacciones proteína-proteína: las superficies superior, inferior y lateral del propulsor pueden unir compañeros distintos a la vez. El dímero Gβγ se une a la subunidad Gα inactiva y, cuando esta se activa y se separa, regula por sí mismo canales iónicos y enzimas.</p>
+<h3>Proteínas que lo tienen</h3>
+<p>La subunidad β de las proteínas G heterotriméricas, el regulador del ciclo celular Cdc20, la proteína LIS1, la RACK1 y numerosas subunidades de complejos de transcripción y de ubicuitinación.</p>
+<h3>En las bases de datos</h3>
+<p>InterPro <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001680/">IPR001680</a> (repetición WD40) y <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR036322/">IPR036322</a>; CATH <a target="_blank" rel="noopener" href="https://www.cathdb.info/version/latest/superfamily/2.130.10.10">2.130.10.10</a>; PROSITE <a target="_blank" rel="noopener" href="https://prosite.expasy.org/PS50294">PS50294</a>. Las proteínas G heterotriméricas aparecen en <a target="_blank" rel="noopener" href="ProteinasG.htm">Proteínas G</a>.</p>
+<p class="ej-ref"><b>Referencia de la estructura:</b> Sondek J, Bohm A, Lambright DG, Hamm HE, Sigler PB. (1996). Crystal structure of a G-protein beta gamma dimer at 2.1A resolution. <i>Nature</i> 379: 369–374. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/379369a0">https://doi.org/10.1038/379369a0</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1TBG">1TBG</a>.</p>
+</article>
+</div>
+</div>
+</font>
+</body>
+</html>

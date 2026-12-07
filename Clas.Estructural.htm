@@ -167,21 +167,22 @@
 <details class="ce-detalle">
 <summary>Cómo se construye un árbol a partir de estructuras</summary>
 <div>
-<h4>1. Distancias estructurales</h4>
-<p>El método más directo superpone cada par de estructuras (con DALI, TM-align o Foldseek), convierte el parecido en una distancia (por ejemplo, 1 − TM-score o el RMSD) y construye el árbol a partir de la matriz de distancias con métodos como neighbor-joining. El problema clásico era medir la confianza de esos árboles, porque no hay columnas de alineamiento que remuestrear con un bootstrap. Una solución es generar variantes de cada estructura mediante dinámica molecular o Monte Carlo y repetir el árbol con ellas; este análisis mostró además que el método funciona mejor con estructuras de longitud parecida (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/molbev/msaa100">Malik et al., 2020</a>).</p>
-<h4>2. FoldTree: secuencia alineada con ayuda de la estructura</h4>
-<p>FoldTree usa Foldseek para alinear las proteínas combinando la secuencia y el alfabeto 3Di, y calcula como distancia la fracción de residuos idénticos en ese alineamiento estructural, corregida estadísticamente para la saturación. En pruebas con miles de familias, sus árboles fueron más coherentes con la taxonomía que los obtenidos solo con la secuencia, sobre todo en familias muy divergentes, y permitió reconstruir la historia de los receptores de péptidos de comunicación RRNPPA de bacterias grampositivas y sus virus (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41594-025-01649-8">Moi et al., 2025</a>).</p>
-<h4>3. La estructura como carácter: el alfabeto 3Di</h4>
-<p>Como el alfabeto 3Di tiene 20 estados, igual que los aminoácidos, cada residuo puede tratarse como un carácter más en los programas de máxima verosimilitud (como IQ-TREE), con una matriz de sustitución propia para 3Di. Los análisis que combinan aminoácidos y 3Di en particiones separadas recuperan mejor las ramas profundas y permiten calcular soportes por bootstrap en minutos (<a target="_blank" rel="noopener" href="https://doi.org/10.1101/2023.12.12.571181">Puente-Lelievre et al., 2024</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1093/gbe/evaf139">Puente-Lelievre et al., 2025</a>).</p>
-<h4>4. Limitaciones</h4>
+<p>Hay tres ideas principales para usar la forma de las proteínas al reconstruir su historia.</p>
+<h4>1. Medir cuánto se parecen dos formas</h4>
+<p>La idea más directa es superponer cada pareja de estructuras, como se superponen dos piezas para ver cuánto coinciden, y convertir ese parecido en una <strong>distancia</strong>: cuanto menos coinciden, más lejos están. Con las distancias de todas las parejas se dibuja un árbol en el que las proteínas más parecidas quedan juntas. La dificultad está en saber cuánto fiarse de cada rama. Una forma de comprobarlo es dejar que cada estructura se mueva un poco, como lo hace en la célula, y ver si el árbol cambia; así se vio también que el método funciona mejor con proteínas de tamaño parecido (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/molbev/msaa100">Malik et al., 2020</a>).</p>
+<h4>2. Alinear las secuencias con ayuda de la forma</h4>
+<p>Cuando dos secuencias se parecen poco, es difícil saber qué aminoácido de una corresponde a cuál de la otra. La superposición de las estructuras lo indica, y con ese emparejamiento se vuelve a contar cuántos aminoácidos coinciden. Probado en miles de familias, este método dio árboles más acordes con el parentesco de las especies que los basados solo en la secuencia, sobre todo en las familias más antiguas, y permitió reconstruir la historia de unas proteínas que usan las bacterias y sus virus para comunicarse (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41594-025-01649-8">Moi et al., 2025</a>).</p>
+<h4>3. Escribir la forma como si fuera una secuencia</h4>
+<p>La tercera idea es traducir la forma a letras: el entorno de cada residuo se describe con una de 20 letras, igual que hay 20 aminoácidos. Cada proteína tiene así dos «textos», el de sus aminoácidos y el de su forma, y los programas habituales de filogenia pueden analizarlos juntos. Combinar los dos recupera mejor las ramas más antiguas y permite comprobar con rapidez la fiabilidad de cada rama (<a target="_blank" rel="noopener" href="https://doi.org/10.1101/2023.12.12.571181">Puente-Lelievre et al., 2024</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1093/gbe/evaf139">Puente-Lelievre et al., 2025</a>).</p>
+<h4>4. Precauciones</h4>
 <ul class="ce-lista">
-<li><b>Convergencia:</b> un plegamiento parecido no garantiza origen común; algunos plegamientos sencillos han surgido varias veces.</li>
-<li><b>Conformación y flexibilidad:</b> la misma proteína puede adoptar formas distintas (por ejemplo, con y sin ligando, o fosforilada), y las regiones flexibles añaden ruido.</li>
-<li><b>Límites de dominio e inserciones:</b> hay que comparar dominios equivalentes; las proteínas multidominio deben dividirse primero.</li>
-<li><b>Calidad de los modelos:</b> las regiones de AlphaFold con pLDDT bajo no deben usarse como si fueran estructura.</li>
-<li><b>No siempre es mejor:</b> en filogenómica a gran escala, los métodos estructurales no superan a los de secuencia (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/molbev/msaf149">Mutti et al., 2025</a>); su ventaja se espera sobre todo en la zona de penumbra.</li>
+<li><b>Parecido no siempre es parentesco:</b> una forma sencilla puede haber aparecido más de una vez por separado.</li>
+<li><b>Una proteína puede cambiar de forma:</b> con o sin su ligando, o fosforilada, la misma proteína adopta formas distintas, y las partes móviles confunden la comparación.</li>
+<li><b>Hay que comparar piezas equivalentes:</b> las proteínas con varios dominios se dividen primero y se comparan dominio a dominio.</li>
+<li><b>Un modelo no es un experimento:</b> las zonas de un modelo de AlphaFold con poca confianza no deben tratarse como estructura real.</li>
+<li><b>No siempre es mejor:</b> en análisis con muchas proteínas y especies, la estructura no supera a la secuencia (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/molbev/msaf149">Mutti et al., 2025</a>); su ventaja aparece sobre todo cuando la secuencia ya no basta.</li>
 </ul>
-<p>En la práctica, la estrategia más sólida es combinar ambas fuentes: la secuencia para las ramas recientes y la estructura para los parentescos profundos (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/gbe/evaf139">Puente-Lelievre et al., 2025</a>).</p>
+<p>En la práctica, lo más sólido es combinar ambas fuentes: la secuencia para los parentescos recientes y la forma para los más antiguos (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/gbe/evaf139">Puente-Lelievre et al., 2025</a>).</p>
 <p>Un ejemplo sencillo, con ocho globinas, combina el alineamiento de secuencias y el estructural y compara los dos árboles:</p>
 <p><a class="int-ir" href="Filogenia.Globinas.htm"><span class="tri" aria-hidden="true"></span>Ejemplo: filogenia de las globinas</a></p>
 </div>

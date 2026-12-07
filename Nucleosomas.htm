@@ -44,8 +44,8 @@ var DATOS = {"h": {"H3": {"ch": ["A", "E"], "j": "[40,100,230]", "colas": "1-43:
 		var V = "(" + vis.join(" or ") + ")";
 		s += "select protein and " + V + "; cartoon on; ";
 		Object.keys(G.h).forEach(function (k) { s += "select protein and (" + G.h[k].ch.map(function (c) { return ":" + c; }).join(" or ") + "); color cartoon " + ((!a || ver[k]) ? G.h[k].j : GRIS) + "; "; });
-		if (ver.colas) Object.keys(G.h).forEach(function (k) { s += "select protein and (" + G.h[k].colas + "); color cartoon " + G.colas + "; "; });
-		if (ver.arg) s += "select (" + G.arg + ") and " + V + " and (sidechain or *.CA); wireframe 0.35; color cpk; select (" + G.arg + ") and " + V + " and _C; color " + G.argj + "; ";
+		if (ver.colas) Object.keys(G.h).forEach(function (k) { s += "select protein and (" + G.h[k].colas + ") and " + V + "; spacefill on; color " + G.colas + "; color cartoon " + G.colas + "; "; });
+		if (ver.arg) s += "select (" + G.arg + ") and " + V + " and (sidechain or *.CA); spacefill on; color cpk; select (" + G.arg + ") and " + V + " and _C; color " + G.argj + "; ";
 		if (ver.parche) s += "select (" + G.parche + ") and " + V + " and sidechain; spacefill on; color cpk; select (" + G.parche + ") and " + V + " and sidechain and _C; color " + G.parchej + "; ";
 		return s + "select *; ";
 	}

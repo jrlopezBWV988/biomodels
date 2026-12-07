@@ -86,6 +86,7 @@
     ]},
     { cat: "Macroestructuras", items: [
       { t: "Ribosomas", href: "ribosoma.htm" },
+      { t: "Nucleosomas", href: "Nucleosomas.htm" },
       { t: "Lipoproteínas", href: "Lipoproteinas.htm" },
       { t: "Piruvato Deshidrogenasa", href: "PiruvatoDH.htm", sub: "pdh" }
     ]}

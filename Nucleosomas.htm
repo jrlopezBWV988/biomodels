@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/interruptores.css?v=20261206e">
+<script src="js/marco.js?v=20261207b"></script>
+<title>Nucleosomas | Atlas de estructuras</title>
+<meta name="description" content="La partícula núcleo del nucleosoma en 3D (PDB 1KX5): octámero de histonas H3, H4, H2A y H2B, DNA enrollado en superhélice, colas de las histonas y parche ácido, con DNA espaciador y la histona H1, con JSmol.">
+<link rel="canonical" href="https://biomodels.es/Nucleosomas.htm">
+<meta property="og:title" content="Nucleosomas">
+<meta property="og:description" content="La partícula núcleo del nucleosoma en 3D (PDB 1KX5): octámero de histonas H3, H4, H2A y H2B, DNA enrollado en superhélice, colas de las histonas y parche ácido, con DNA espaciador y la histona H1, con JSmol.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Nucleosomas.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script src="js/interruptores.js?v=20261205b"></script>
+<style>
+.gl-botones button { margin: 2px 2px !important; }
+.gl-refs { font-size: .9em; }
+.gl-refs li { margin-bottom: 4px; }
+</style>
+<script>
+var DATOS = {"h": {"H3": {"ch": ["A", "E"], "j": "[40,100,230]", "colas": "1-43:A or 1-43:E"}, "H4": {"ch": ["B", "F"], "j": "[0,190,0]", "colas": "1-23:B or 1-23:F"}, "H2A": {"ch": ["C", "G"], "j": "[255,200,0]", "colas": "1-15:C or 119-128:C or 1-15:G or 119-128:G"}, "H2B": {"ch": ["D", "H"], "j": "[230,0,0]", "colas": "1-33:D or 1-33:H"}}, "adn": "[175,175,175]", "colas": "[150,80,255]", "arg": "40:A or 83:A or 40:E or 83:E or 45:B or 45:F or 42:C or 42:G or 30:D or 30:H", "argj": "[255,140,0]", "parche": "56:C or 61:C or 64:C or 90:C or 91:C or 92:C or 56:G or 61:G or 64:G or 90:G or 91:G or 92:G or 102:D or 110:D or 102:H or 110:H", "parchej": "magenta", "esp": "[200,150,90]", "h1": "[0,200,225]"};
+
+	var G = DATOS, TODAS = ["A","B","C","D","E","F","G","H"], sub = TODAS.slice();
+	var INI = {H3: true, H4: true, H2A: true, H2B: true, adn: true, colas: false, arg: false, parche: false, esp: false, h1: false};
+	var ver = Object.assign({}, INI);
+	function zv() { return (ver.esp || ver.h1) ? ZESP : ZNUC; }
+	function guion() {
+		var s = "select *; cartoon off; spacefill off; wireframe off; ", vis = [];
+		Object.keys(G.h).forEach(function (k) { if (ver[k]) G.h[k].ch.forEach(function (c) { if (sub.indexOf(c) >= 0) vis.push(":" + c); }); });
+		if (ver.adn) s += "select nucleic and (:I or :J); cartoon on; color cartoon " + G.adn + "; select nucleic and :J; color cartoon [130,130,130]; ";
+		if (ver.esp) s += "select :K or :L; cartoon on; color cartoon " + G.esp + "; ";
+		if (ver.h1) s += "select :M; cartoon on; color cartoon " + G.h1 + "; ";
+		if (!vis.length) return s + "select *; ";
+		var V = "(" + vis.join(" or ") + ")";
+		s += "select protein and " + V + "; cartoon on; ";
+		Object.keys(G.h).forEach(function (k) { s += "select protein and (" + G.h[k].ch.map(function (c) { return ":" + c; }).join(" or ") + "); color cartoon " + G.h[k].j + "; "; });
+		if (ver.colas) Object.keys(G.h).forEach(function (k) { s += "select protein and (" + G.h[k].colas + "); color cartoon " + G.colas + "; "; });
+		if (ver.arg) s += "select (" + G.arg + ") and " + V + " and (sidechain or *.CA); wireframe 0.35; color cpk; select (" + G.arg + ") and " + V + " and _C; color " + G.argj + "; ";
+		if (ver.parche) s += "select (" + G.parche + ") and " + V + " and sidechain; spacefill on; color cpk; select (" + G.parche + ") and " + V + " and sidechain and _C; color " + G.parchej + "; ";
+		return s + "select *; ";
+	}
+	function marcar() { document.querySelectorAll("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); }); }
+	function alternar(b) {
+		var k = b.getAttribute("data-ver");
+		if (G.h[k]) { if (sub.length < TODAS.length) { sub = TODAS.slice(); Object.keys(G.h).forEach(function (h) { ver[h] = false; }); ver[k] = true; } else ver[k] = !ver[k]; }
+		else ver[k] = !ver[k];
+		var z = (k == "esp" || k == "h1") ? vista() : "";
+		Jmol.script(jmolApplet0, guion() + z); marcar();
+	}
+	function solo(cadenas, adn) {
+		sub = cadenas.slice();
+		Object.keys(G.h).forEach(function (k) { ver[k] = G.h[k].ch.some(function (c) { return sub.indexOf(c) >= 0; }); });
+		ver.adn = adn;
+		Jmol.script(jmolApplet0, guion()); marcar();
+	}
+	var ZNUC = "145 0 0 {0 0 0}", ZESP = "100 0 0 {0 43 0}", eje = "{0 0 1} 0";
+	function vista() { return "moveto 1 " + eje + " " + zv() + "; "; }
+	function frente() { eje = "{0 0 1} 0"; Jmol.script(jmolApplet0, "spin off; " + vista()); var r = document.getElementById("rotacion"); if (r) r.checked = false; }
+	function canto() { eje = "{0 1 0} 90"; Jmol.script(jmolApplet0, "spin off; " + vista()); var r = document.getElementById("rotacion"); if (r) r.checked = false; }
+	function vistaInicial() { sub = TODAS.slice(); ver = Object.assign({}, INI); eje = "{0 0 1} 0"; Jmol.script(jmolApplet0, guion() + "spin off; " + vista().replace("moveto 1", "moveto 0.1")); marcar(); var r = document.getElementById("rotacion"); if (r) r.checked = false; }
+	window.addEventListener("load", function () { marcar(); intColocar(); });
+	window.addEventListener("resize", intColocar);
+</script>
+</head>
+<body>
+<h1 class="solo-lectores">Nucleosomas</h1>
+<font face="Tahoma">
+<div class="int-cuerpo">
+<div class="int-columna int-fija">
+	<div class="int-titulo">Nucleosomas</div>
+	<div class="int-visor">
+	<script>
+		jmolInitialize("./jsmol/js");
+		jmolSetParameter("UseCommandThread","true");
+		jmolApplet(["100%","100%"], "load ./pdb/nucleosoma_1KX5_H1.pdb.gz?v=20261207; background aliceblue; set ambientPercent 30; set cartoonFancy true; set hermiteLevel 4; " + guion() + vista().replace("moveto 1", "moveto 0.1"));
+	</script>
+	</div>
+	<div class="int-controles">
+		<input type="button" value="Vista inicial" onclick="vistaInicial()">
+		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotaci&oacute;n</label>
+	</div>
+	<div class="int-leyenda"><span style="color:#1f5fd6">H3</span><span style="color:#00a000">H4</span><span style="color:#b08c00">H2A</span><span style="color:#e00000">H2B</span><span style="color:#6b7785">DNA</span><span style="color:#9a6420">DNA espaciador</span><span style="color:#008ba3">H1</span></div>
+</div>
+<div class="int-texto">
+
+<p>En el núcleo de las células eucariotas, el DNA no está suelto: se enrolla alrededor de unas proteínas básicas, las <b>histonas</b>, y forma la <b>cromatina</b>. La unidad que se repite a lo largo de la cromatina es el <b>nucleosoma</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.184.4139.868">Kornberg, 1974</a>), que aparece cada 160 a 240 pares de bases del genoma. Cada nucleosoma tiene una parte central, la <b>partícula núcleo</b>, en la que 145-147 pares de bases de DNA se enrollan alrededor de un octámero de histonas; un tramo de <b>DNA espaciador</b>, al que a menudo se une la histona H1, la une con la siguiente (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>).</p>
+<p>El visor muestra la partícula núcleo a 1,9 Å de resolución, con histonas de la rana <i>Xenopus laevis</i> y 147 pares de bases de DNA de secuencia humana (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(02)00386-8">Davey et al., 2002</a>). Las casillas del texto muestran u ocultan cada parte y la colorean en el visor; al final de la página se puede añadir un tramo de DNA espaciador con la histona H1.</p>
+<p class="gl-botones"><b>Vista:</b> <button type="button" onclick="frente()">De frente</button> <button type="button" onclick="canto()">De canto</button></p>
+
+<h2>El octámero de histonas</h2>
+<p>El octámero tiene dos copias de cada una de las cuatro histonas del núcleo: <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="H3" aria-pressed="true" onclick="alternar(this)">H3</button>, <button type="button" class="int-tick" style="--c:#00a000" data-ver="H4" aria-pressed="true" onclick="alternar(this)">H4</button>, <button type="button" class="int-tick" style="--c:#b08c00" data-ver="H2A" aria-pressed="true" onclick="alternar(this)">H2A</button> y <button type="button" class="int-tick" style="--c:#e00000" data-ver="H2B" aria-pressed="true" onclick="alternar(this)">H2B</button>. Las cuatro comparten el mismo <b>pliegue de histona</b>: tres hélices α unidas por dos lazos (α1-L1-α2-L2-α3), con una hélice central larga y dos cortas que se doblan sobre ella. Cada pliegue se empareja con uno complementario, <b style="color:#1f5fd6">H3</b> con <b style="color:#00a000">H4</b> y <b style="color:#b08c00">H2A</b> con <b style="color:#e00000">H2B</b>, en un abrazo cabeza con cola llamado <b>apretón de manos</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>).</p>
+<p>Los cuatro dímeros se unen siempre de la misma manera, mediante haces de cuatro hélices: dos dímeros <b style="color:#1f5fd6">H3</b>-<b style="color:#00a000">H4</b> se unen a través de sus <b style="color:#1f5fd6">H3</b> y forman el <b>tetrámero (H3-H4)₂</b>, y a cada lado del tetrámero se une un dímero <b style="color:#b08c00">H2A</b>-<b style="color:#e00000">H2B</b> a través de <b style="color:#00a000">H4</b> y <b style="color:#e00000">H2B</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>).</p>
+<p class="gl-botones"><b>Ver:</b> <button type="button" onclick="solo(TODAS, true)">Todo</button> <button type="button" onclick="solo(TODAS, false)">Octámero</button> <button type="button" onclick="solo(['A','B','E','F'], false)">Tetrámero (H3-H4)₂</button> <button type="button" onclick="solo(['A','B'], false)">Dímero H3-H4</button> <button type="button" onclick="solo(['C','D'], false)">Dímero H2A-H2B</button></p>
+<div class="int-fijate"><b>Fíjate.</b> Con el botón «Dímero H3-H4», gira el visor: las hélices centrales largas de las dos histonas se cruzan, y las cortas de cada una se doblan sobre ellas. Con «Octámero» y la vista «De canto», el conjunto tiene forma de disco, como un carrete.</div>
+
+<h2>El DNA enrollado</h2>
+<p>El <button type="button" class="int-tick" style="--c:#6b7785" data-ver="adn" aria-pressed="true" onclick="alternar(this)">DNA</button> da 1,65 vueltas alrededor del octámero, en una <b>superhélice levógira</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/38444">Luger et al., 1997</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>). Un solo par de bases queda en el centro, en el <b>eje diádico</b>, que divide la partícula en dos mitades casi iguales: en la vista «De frente» el eje es vertical y pasa por arriba, entre las dos <b style="color:#1f5fd6">H3</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>).</p>
+<p>Las histonas son ricas en lisinas y argininas, con carga positiva, que neutralizan los fosfatos del DNA. A intervalos regulares, allí donde el surco menor del DNA mira hacia el octámero, una <button type="button" class="int-tick" style="--c:#e07000" data-ver="arg" aria-pressed="false" onclick="alternar(this)">arginina entra en el surco menor</button> (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>). Muchos de estos contactos se apoyan en moléculas de agua, tantas como los enlaces de hidrógeno directos entre proteína y DNA. El agua de la interfase acomoda además las pequeñas diferencias de forma entre secuencias, de modo que la posición del nucleosoma depende poco de la secuencia del DNA (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(02)00386-8">Davey et al., 2002</a>).</p>
+<div class="int-fijate"><b>Fíjate.</b> Con la vista «De canto», se ven las dos vueltas del DNA, una al lado de la otra. Compara su curvatura con la de la <a target="_blank" rel="noopener" href="DNA.htm">doble hélice del DNA</a> libre, que es casi recta.</div>
+
+<h2>Las colas de las histonas</h2>
+<p>De la partícula salen diez <button type="button" class="int-tick" style="--c:#8a4be8" data-ver="colas" aria-pressed="false" onclick="alternar(this)">colas</button> flexibles: una N-terminal de cada histona y dos C-terminales de las <b style="color:#b08c00">H2A</b>. Las de <b style="color:#1f5fd6">H3</b> y <b style="color:#e00000">H2B</b> salen entre las dos vueltas del DNA; las de <b style="color:#00a000">H4</b> y <b style="color:#b08c00">H2A</b>, por fuera. Tienen entre 15 y 36 aminoácidos y pueden unirse al DNA o a los nucleosomas vecinos (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/38444">Luger et al., 1997</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>).</p>
+<p>Las colas son el principal lugar de <b>modificaciones postraduccionales</b> (acetilación y metilación de lisinas, fosforilación de serinas, entre otras). Estas marcas atraen a las enzimas de la cromatina y cambian la estabilidad del nucleosoma y lo compacta que está la cromatina (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>).</p>
+<div class="int-fijate"><b>Fíjate.</b> En el cristal, las colas ocupan posiciones concretas porque se apoyan en las partículas vecinas; en la célula son flexibles. Activa la casilla de las colas y compara su longitud con la parte del pliegue de cada histona.</div>
+
+<h2>El parche ácido</h2>
+<p>En la cara del disco, el dímero <b style="color:#b08c00">H2A</b>-<b style="color:#e00000">H2B</b> forma una superficie con ocho residuos ácidos, seis de <b style="color:#b08c00">H2A</b> y dos de <b style="color:#e00000">H2B</b>: el <button type="button" class="int-tick" style="--c:#c000c0" data-ver="parche" aria-pressed="false" onclick="alternar(this)">parche ácido</button>. En el cristal, los residuos 16 a 25 de la cola de <b style="color:#00a000">H4</b> de una partícula se unen al parche ácido de la vecina, y la lisina 16 se introduce en una cavidad del parche (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/38444">Luger et al., 1997</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>).</p>
+<p>El parche ácido es también el punto de anclaje de muchas proteínas que se unen a la cromatina: casi todas lo hacen introduciendo una arginina en él, un «anclaje de arginina». Así se unen, por ejemplo, un péptido de la proteína LANA del herpesvirus del sarcoma de Kaposi y la proteína RCC1, que activa a la proteína Ran (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>).</p>
+
+<h2>El DNA espaciador y la histona H1</h2>
+<p>Entre una partícula núcleo y la siguiente queda un tramo de DNA espaciador, al que a menudo se une una histona de unión, la <b>H1</b>. La partícula núcleo con unos 165 pares de bases de DNA y la H1 forma el <b>cromatosoma</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>). La H1 tiene un dominio globular central y dos extremos, N- y C-terminal, sin estructura fija; el dominio globular y el extremo C-terminal son los que se unen a la cromatina y la compactan (<a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">McGinty y Tan, 2015</a>).</p>
+<p>Para verlo, el visor añade a la partícula núcleo un <button type="button" class="int-tick" style="--c:#9a6420" data-ver="esp" aria-pressed="false" onclick="alternar(this)">DNA espaciador</button> de unos 25 pares de bases a cada lado y el dominio globular de la <button type="button" class="int-tick" style="--c:#008ba3" data-ver="h1" aria-pressed="false" onclick="alternar(this)">H1</button>, tomados de un cromatosoma humano de 197 pares de bases resuelto por criomicroscopía electrónica y superpuesto sobre el octámero (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.molcel.2020.10.038">Zhou et al., 2021</a>). El dominio globular se apoya sobre el eje diádico, entre el DNA que entra y el que sale de la partícula; los extremos de la H1, que no se ven en la estructura, controlan sobre todo la orientación del DNA espaciador (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.molcel.2020.10.038">Zhou et al., 2021</a>).</p>
+<div class="int-fijate"><b>Fíjate.</b> Activa las dos casillas. En la vista «De frente», los dos tramos de DNA espaciador salen por arriba, junto al eje diádico, y la <b style="color:#008ba3">H1</b> queda entre ellos, tocando los dos; en la vista «De canto», se ve que salen casi paralelos.</div>
+
+<h2>Referencias</h2>
+<ol class="gl-refs"><li>Kornberg RD. (1974). Chromatin structure: a repeating unit of histones and DNA. <i>Science</i> 184: 868-71. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.184.4139.868">https://doi.org/10.1126/science.184.4139.868</a>.</li><li>Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ. (1997). Crystal structure of the nucleosome core particle at 2.8 Å resolution. <i>Nature</i> 389: 251-60. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/38444">https://doi.org/10.1038/38444</a>.</li><li>Davey CA, Sargent DF, Luger K, Maeder AW, Richmond TJ. (2002). Solvent mediated interactions in the structure of the nucleosome core particle at 1.9 Å resolution. <i>J Mol Biol</i> 319: 1097-113. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1KX5">1KX5</a>. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/S0022-2836(02)00386-8">https://doi.org/10.1016/S0022-2836(02)00386-8</a>.</li><li>McGinty RK, Tan S. (2015). Nucleosome structure and function. <i>Chem Rev</i> 115: 2255-73. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/cr500373h">https://doi.org/10.1021/cr500373h</a>.</li><li>Zhou BR, Feng H, Kale S, Fox T, Khant H, de Val N, Ghirlando R, Panchenko AR, Bai Y. (2021). Distinct structures and dynamics of chromatosomes with different human linker histone isoforms. <i>Mol Cell</i> 81: 166-182.e6. Coordenadas: <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/7K5Y">7K5Y</a>. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.molcel.2020.10.038">https://doi.org/10.1016/j.molcel.2020.10.038</a>.</li></ol>
+
+</div>
+</div>
+</font>
+</body>
+</html>

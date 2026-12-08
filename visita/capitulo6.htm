@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
+<script src="../js/marco.js?v=20261208a"></script>
+
+<title>Visita guiada · Capítulo 6: macroestructuras | Atlas de estructuras</title>
+<meta name="description" content="Séptimo y último capítulo de la visita guiada: una tabla de tamaños, el nucleosoma, el ribosoma y la lectura del mRNA, la actina y la miosina, el complejo piruvato deshidrogenasa con su brazo de lipoamida y la partícula LDL, con modelos JSmol y un test de comprobación.">
+<link rel="canonical" href="https://biomodels.es/visita/capitulo6.htm">
+<meta property="og:title" content="Visita guiada · Capítulo 6: macroestructuras">
+<meta property="og:description" content="Tamaños comparados, el nucleosoma, el ribosoma, la actina y la miosina, el complejo piruvato deshidrogenasa y la LDL, con modelos JSmol y un test de comprobación.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/visita/capitulo6.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="../jsmol/JSmol.min.js?v=20261113"></script>
+<link rel="stylesheet" href="capitulo.css?v=20261128.1">
+<script src="capitulo.js?v=20261125.3"></script>
+<style>
+/* Tabla de tamaños: la barra es proporcional a la dimensión mayor (miosina-2 = 100 %) */
+.vc-tamanos { max-width: 1000px; margin: 0 0 30px; }
+.vc-tamanos h2 { margin: 0 0 6px; font-size: 1.35rem; }
+.vc-tamanos > p { margin: 0 0 8px; max-width: 860px; line-height: 1.55; }
+.vc-tabla-scroll { overflow-x: auto; }
+table.vc-tabla.vc-tam { width: 100%; min-width: 720px; }
+table.vc-tam td.num { white-space: nowrap; text-align: right; }
+table.vc-tam th.num { text-align: right; }
+table.vc-tam tr.ref td { color: var(--muted); }
+table.vc-tam tr.grupo td { background: var(--surface-soft); font-weight: 600; color: var(--title); }
+table.vc-tam td.barra { width: 28%; min-width: 160px; }
+.vc-barra { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.vc-barra i { flex: none; display: block; height: 10px; border-radius: 3px; background: #3d7ea6; min-width: 2px; }
+.vc-barra span { font-size: .92em; line-height: 1.3; }
+@media (max-width: 640px) {
+  table.vc-tabla.vc-tam { min-width: 0; font-size: .86em; }
+  table.vc-tam th:nth-child(2), table.vc-tam tr:not(.grupo) td:nth-child(2) { display: none; }
+  table.vc-tam td.barra { min-width: 80px; width: 30%; }
+  table.vc-tam td.num { white-space: normal; }
+  table.vc-tam th, table.vc-tam td { padding: 6px 5px; }
+}
+.vc-tamanos .vc-nota { font-size: .9em; color: var(--muted); }
+</style>
+<script>
+// ---------------------------------------------------------------
+// Modelos del test: los mismos ficheros y colores de las páginas del índice.
+// Sin etiquetas: las preguntas se refieren a los colores.
+// ---------------------------------------------------------------
+var TEST_ESTILO = 'set antialiasDisplay true; select *; colour cpk; ';
+var TEST_MODELOS = {
+  // Pregunta 1: la partícula núcleo de «Nucleosomas» (1KX5), con las argininas que entran en el surco menor
+  T1: 'load ../pdb/nucleosoma_1KX5_H1.pdb.gz?v=20261207; ' + TEST_ESTILO + 'set ambientPercent 30; set cartoonFancy true; set hermiteLevel 4; '
+      + 'select *; cartoon off; spacefill off; wireframe off; '
+      + 'select nucleic and (:I or :J); cartoon on; colour cartoon [175,175,175]; select nucleic and :J; colour cartoon [130,130,130]; '
+      + 'select protein and (:A or :B or :C or :D or :E or :F or :G or :H); cartoon on; '
+      + 'select :A or :E; colour cartoon [40,100,230]; select :B or :F; colour cartoon [0,190,0]; '
+      + 'select :C or :G; colour cartoon [255,200,0]; select :D or :H; colour cartoon [230,0,0]; '
+      + 'select (40:A or 83:A or 40:E or 83:E or 45:B or 45:F or 42:C or 42:G or 30:D or 30:H) and (sidechain or *.CA); spacefill on; colour cpk; '
+      + 'select (40:A or 83:A or 40:E or 83:E or 45:B or 45:F or 42:C or 42:G or 30:D or 30:H) and (sidechain or *.CA) and _C; colour [255,140,0]; '
+      + 'select none; center {0 0 0}; moveto 0 {0 0 1} 0 150;',
+  // Pregunta 3: el ribosoma 70S de «Ribosoma» (2QNH + 1VSP), en la vista inicial y con sus colores
+  T3: "load files '../pdb/2QNH.pdb.gz' '../pdb/1VSP.pdb.gz'; model all; set chainCaseSensitive true; " + TEST_ESTILO
+      + 'set ambientPercent 30; set cartoonFancy true; select *; cartoon off; spacefill off; wireframe off; '
+      + 'select (:y/1.1) and not hetero; cartoon on; colour [0,150,0]; select (protein and */1.1) and not hetero; cartoon on; colour [150,225,110]; '
+      + 'select (:w/2.1) and not hetero; cartoon on; colour [200,0,0]; select (:x/2.1) and not hetero; cartoon on; colour [255,110,175]; '
+      + 'select (protein and */2.1) and not hetero; cartoon on; colour [255,165,130]; '
+      + 'select none; moveto 0 { 465 -752 -468 135.8} 106.12 0.1 0.0 {-138.0435 24.96 -103.537994} 157.06401 {0.0 0.0 0.0} -44.765408 34.166775 0.0;',
+  // Pregunta 5: el sitio P de «Ribosoma», con «Acercar al sitio P»
+  T5: "load files '../pdb/2QNH.pdb.gz' '../pdb/1VSP.pdb.gz' '../pdb/ribosoma_ARNm_largo.pdb.gz?v=20261208b'; model all; set chainCaseSensitive true; " + TEST_ESTILO
+      + 'set ambientPercent 30; set cartoonFancy true; select *; cartoon off; spacefill off; wireframe off; '
+      + 'select (:y/1.1 or protein and */1.1 or */2.1) and not hetero; backbone on; colour [205,205,205]; '
+      + 'select (:3/3.1) and not hetero; cartoon on; colour [30,90,255]; '
+      + 'select (:z/1.1) and not hetero; cartoon on; colour [255,140,0]; '
+      + 'select :3/3.1 and 13-15; spacefill on; colour [175,80,25]; '
+      + 'select :z/1.1 and 34-36; spacefill on; colour [230,40,200]; '
+      + 'select :f/3.1; spacefill on; colour cpk; '
+      + 'select none; center (:3/3.1 and 13-15) or (:z/1.1 and 34-36) or :f/3.1; moveto 0 { 399 -902 -165 139.41} 260;',
+  // Pregunta 7: la miosina-2 extendida de «Actina y miosina», con «Regiones»
+  T7: 'load ../pdb/miosina.pdb.gz; ' + TEST_ESTILO + 'set cartoonFancy true; '
+      + 'select *; spacefill off; wireframe off; cartoon off; model 1.1; display */1.1; '
+      + 'select protein; cartoon on; '
+      + 'select (:A or :B) and resno<=718; colour [125,80,195]; select (:A or :B) and resno>=719 and resno<=783; colour [225,50,170]; '
+      + 'select (:A or :B) and resno>=784 and resno<=854; colour [210,30,30]; '
+      + 'select (:G or :H or ((:A or :B) and resno>=855)); colour [115,70,35]; '
+      + 'select :C or :F; colour [240,140,30]; select :D or :E; colour [60,165,75]; '
+      + 'select */1.1 and (:A or :B) and resno>=853; cartoon 1.2; select hetero; spacefill on; colour cpk; '
+      + 'select none; reset; zoomTo 0 (*/1.1 and (resno<=900 or :C or :D or :E or :F)) 0; zoom *1.05;',
+  // Pregunta 9: la unidad catalítica de «Brazo de lipoamida y regulación», con el dominio lipoílo en uno de los tres sitios
+  T9: 'load ../pdb/PDC_modulo.pdb.gz; ' + TEST_ESTILO + 'set zShade false; set cartoonFancy false; '
+      + 'select *; spacefill off; backbone off; cartoon only; '
+      + 'select :A or :C; colour cartoon [30,80,180]; select :H; colour cartoon [70,140,230]; select :L; colour cartoon [130,190,255]; '
+      + 'select :B; colour cartoon [125,60,170]; select :K; colour cartoon [185,125,225]; '
+      + 'select :D or :F; colour cartoon [200,30,30]; select :E or :G; colour cartoon [245,140,140]; '
+      + 'select :I; colour cartoon [30,130,50]; select :J; colour cartoon [120,200,120]; '
+      + 'select :M or :N; cartoon off; backbone 0.8; colour [70,100,160]; select :O; cartoon off; backbone 0.8; colour [130,90,170]; '
+      + 'select [TPP] or [FAD]; spacefill on; colour cpk; '
+      + 'select :L and (resno=259 and not backbone or [LPA]); spacefill 1.5; colour [255,200,0]; select :L and [LPA] and _S; colour [255,240,60]; '
+      + 'select (:A or :B or :C) and resno=620 and sidechain; spacefill on; colour [255,120,0]; '
+      + 'select (:I or :J) and (resno=45 or resno=50) and sidechain; spacefill on; colour [255,240,60]; '
+      + 'moveto 0 {0 0 1} 0; zoom 100; rotate y -65; rotate x -5; rotate z 5; zoom 125; frame 3; select none;',
+  // Pregunta 11: la partícula LDL de «Lipoproteínas», con el corte
+  T11: 'load ../pdb/LDL_9EA7_esquema.pdb.gz; ' + TEST_ESTILO + 'set ambientPercent 30; set cartoonFancy true; set zShade false; '
+      + 'select *; cartoon off; spacefill off; wireframe off; backbone off; '
+      + 'select 38-1010:A; cartoon on; colour [40,90,200]; '
+      + 'select 1011-4563:A and not (1186-1275:A,1288-1355:A,2016-2049:A,2063-2754:A,3122-3166:A,3175-3336:A,3669-3698:A,3712-3881:A,4059-4551:A); cartoon on; colour [235,140,20]; '
+      + 'select 1186-1275:A,1288-1355:A,2016-2049:A,2063-2754:A,3122-3166:A,3175-3336:A,3669-3698:A,3712-3881:A,4059-4551:A; cartoon on; colour [60,160,90]; '
+      + 'select [CAB]; spacefill 3.4; colour [150,190,230]; select [COL]; spacefill 3.2; colour [240,222,160]; select [NUC]; spacefill 3.6; colour [225,175,40]; '
+      + 'select none; set rotationRadius 125; moveto 0 {1 0 0} 0 100 0 0 {249.22 246.90 238.81} 125; slab on; slab 50;'
+};
+// Jmol.getAppletHtml(id) deja el visor en window[id]
+function testVista(id) { Jmol.script(window[id], TEST_MODELOS[id]); }
+
+$(document).ready(function () {
+  for (var id in TEST_MODELOS) $('#JmolDiv_' + id).html(Jmol.getAppletHtml(id, JmolInfo));
+  setTimeout(function () { for (var id in TEST_MODELOS) testVista(id); }, 300);
+});
+</script>
+</head>
+<body>
+<main class="vc">
+  <p class="vc-migas"><a href="./">Visita guiada</a> › Capítulo 6</p>
+  <h1>Capítulo 6. Macroestructuras</h1>
+  <p class="vc-entradilla">En los capítulos anteriores viste moléculas sueltas: una proteína, un par de bases, un tRNA. Aquí se reúnen decenas o cientos de cadenas en estructuras mucho mayores, que hacen trabajos que ninguna pieza podría hacer sola: empaquetar el DNA, fabricar proteínas, producir movimiento, pasar un intermediario de una enzima a otra o transportar lípidos por la sangre. Ninguna necesita enlaces covalentes entre sus piezas: se mantienen unidas con las mismas interacciones no covalentes de los capítulos 1 a 5, y funcionan gracias a cambios de conformación y a partes flexibles.</p>
+
+  <section class="vc-objetivos" aria-labelledby="obj-titulo">
+    <h2 id="obj-titulo">Al terminar este capítulo deberías saber</h2>
+    <ul>
+      <li>Comparar el tamaño de estas estructuras con el de una proteína globular como la mioglobina.</li>
+      <li>Explicar cómo se enrolla el DNA alrededor del octámero de histonas y qué lo mantiene allí.</li>
+      <li>Describir el ribosoma como una ribozima, y cómo sitúa el codón de iniciación AUG en el sitio P.</li>
+      <li>Relacionar el filamento de actina y el ciclo de la miosina con cambios de conformación que producen trabajo mecánico.</li>
+      <li>Explicar cómo el brazo de lipoamida del complejo piruvato deshidrogenasa lleva los intermediarios de un centro activo a otro.</li>
+      <li>Describir una lipoproteína: una proteína anfipática alrededor de un núcleo de lípidos.</li>
+    </ul>
+  </section>
+
+  <!-- Tabla de tamaños -->
+  <section class="vc-tamanos" id="tamanos" aria-labelledby="tam-titulo">
+    <h2 id="tam-titulo">¿Cómo de grandes son?</h2>
+    <p>Antes de empezar, compara los tamaños. La mioglobina del capítulo 1, una sola cadena de 153 aminoácidos, sirve de unidad: la columna «Mioglobinas» dice cuántas cabrían en la masa de cada estructura. La barra es proporcional a la dimensión mayor de cada modelo.</p>
+    <div class="vc-tabla-scroll">
+    <table class="vc-tabla vc-tam">
+      <thead>
+        <tr><th>Estructura</th><th>Composición</th><th class="num">Masa</th><th class="num">Mioglobinas</th><th>Dimensión mayor</th></tr>
+      </thead>
+      <tbody>
+        <tr class="grupo"><td colspan="5">Para comparar: proteínas de capítulos anteriores</td></tr>
+        <tr class="ref"><td>Mioglobina (capítulo 1)</td><td>1 cadena</td><td class="num">17 kDa</td><td class="num">1</td><td class="barra"><div class="vc-barra"><i style="width:3.7%"></i><span>6 nm</span></div></td></tr>
+        <tr class="ref"><td>Hemoglobina (capítulo 4)</td><td>4 cadenas, α₂β₂</td><td class="num">62 kDa</td><td class="num">4</td><td class="barra"><div class="vc-barra"><i style="width:4.1%"></i><span>7 nm</span></div></td></tr>
+        <tr class="ref"><td>Inmunoglobulina G (capítulo 3)</td><td>4 cadenas: 2 pesadas y 2 ligeras</td><td class="num">147 kDa</td><td class="num">9</td><td class="barra"><div class="vc-barra"><i style="width:9.9%"></i><span>17 nm</span></div></td></tr>
+        <tr class="grupo"><td colspan="5">Las macroestructuras de este capítulo</td></tr>
+        <tr><td>Nucleosoma, partícula núcleo (parada 1)</td><td>8 histonas y 147 pares de bases de DNA; algo más de la mitad de la masa es proteína</td><td class="num">199 kDa</td><td class="num">12</td><td class="barra"><div class="vc-barra"><i style="width:10.1%"></i><span>17 nm con las colas; el disco de DNA, 12 nm</span></div></td></tr>
+        <tr><td>Ribosoma 70S (paradas 2 y 3)</td><td>3 rRNA y 48 proteínas; el rRNA es casi el 70 % de la masa</td><td class="num">2,1 MDa</td><td class="num">125</td><td class="barra"><div class="vc-barra"><i style="width:16.5%"></i><span>28 nm</span></div></td></tr>
+        <tr><td>Filamento de actina, una vuelta (parada 4)</td><td>13 protómeros iguales; el filamento real sigue creciendo por sus extremos</td><td class="num">537 kDa</td><td class="num">32</td><td class="barra"><div class="vc-barra"><i style="width:23.4%"></i><span>40 nm de largo</span></div></td></tr>
+        <tr><td>Miosina-2 (parada 4)</td><td>6 cadenas: 2 pesadas y 4 ligeras</td><td class="num">508 kDa</td><td class="num">30</td><td class="barra"><div class="vc-barra"><i style="width:100%"></i><span>172 nm</span></div></td></tr>
+        <tr><td>Complejo piruvato deshidrogenasa (paradas 5 y 6)</td><td>164 cadenas: 48 de E2, 12 de E3BP, 20 tetrámeros de E1 y 12 dímeros de E3</td><td class="num">7,0 MDa</td><td class="num">410</td><td class="barra"><div class="vc-barra"><i style="width:30.8%"></i><span>53 nm</span></div></td></tr>
+        <tr><td>LDL (parada 7)</td><td>1 apoB100 de unos 4500 aminoácidos, alrededor de un núcleo de lípidos</td><td class="num">512 kDa, solo la proteína</td><td class="num">30, más los lípidos</td><td class="barra"><div class="vc-barra"><i style="width:14.2%"></i><span>24 nm; la partícula, unos 17 × 20 nm</span></div></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="vc-nota">Masas y dimensiones calculadas a partir de los mismos modelos que se ven en cada página: la masa es la de las cadenas de aminoácidos y nucleótidos, sin hemos, azúcares ni lípidos; la dimensión mayor es la distancia entre los dos átomos más alejados. La miosina-2 y el complejo piruvato deshidrogenasa son modelos ilustrativos construidos a partir de estructuras experimentales, como se explica en su página.</p>
+    <p>Fíjate en que masa y tamaño no van juntos. El ribosoma, compacto, tiene cuatro veces la masa de la miosina-2, pero la miosina es seis veces más larga: su cola, de solo dos hélices α enrolladas, mide unos 160 nm. El complejo piruvato deshidrogenasa, el mayor de la tabla, tiene la masa de unas 400 mioglobinas.</p>
+  </section>
+
+  <p class="vc-texto">Todas las paradas de este capítulo están en páginas del índice. Al abrirlas verás arriba una barra para volver aquí. Lee primero lo que hay que observar en cada una; después, en la página, usa los botones y las casillas que se citan.</p>
+
+  <!-- Parada 1 -->
+  <section class="vc-parada" id="p1" aria-labelledby="p1-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">1</span><h2 id="p1-titulo">El nucleosoma: empaquetar el DNA</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>En el núcleo, el DNA se enrolla alrededor de proteínas básicas, las <b>histonas</b>. En la partícula núcleo del nucleosoma, 147 pares de bases dan 1,65 vueltas, en una superhélice levógira, alrededor de un <b>octámero</b> con dos copias de H3, H4, H2A y H2B. Las cuatro histonas comparten el mismo pliegue de tres hélices α y se emparejan de dos en dos: H3 con H4 y H2A con H2B.</p>
+        <p>Entre las histonas y el DNA no hay enlaces covalentes. Las lisinas y argininas, con carga positiva, neutralizan los fosfatos, y allí donde el surco menor mira al octámero entra una arginina. Como estos contactos son con el esqueleto y no con los bordes de las bases, el nucleosoma puede formarse sobre casi cualquier secuencia. De la partícula salen las <b>colas</b> de las histonas, flexibles, donde se acumulan las modificaciones postraduccionales que regulan la cromatina.</p>
+        <a class="vc-ir" href="../Nucleosomas.htm?visita=6.1">Abrir «Nucleosomas» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Dímero H3-H4», cómo se cruzan las hélices centrales largas de las dos histonas; con «Octámero» y la vista «De canto», la forma de disco;</li>
+          <li>con «De canto», las dos vueltas del DNA una junto a otra, muy curvadas comparadas con la doble hélice libre del capítulo 5;</li>
+          <li>marca «arginina entra en el surco menor» y gira el visor: una arginina en cada sitio donde el surco menor mira al octámero;</li>
+          <li>marca «par de bases central» y pulsa «Girar media vuelta»: la partícula queda casi igual alrededor del eje diádico;</li>
+          <li>al final, marca «DNA espaciador» y «H1»: la H1 queda entre el DNA que entra y el que sale de la partícula.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 2 -->
+  <section class="vc-parada" id="p2" aria-labelledby="p2-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">2</span><h2 id="p2-titulo">El ribosoma: dos subunidades de RNA y proteína</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>El ribosoma bacteriano 70S tiene dos subunidades. En la <b>30S</b>, el rRNA 16S forma el núcleo y 20 proteínas se reparten por la superficie; en la <b>50S</b>, el rRNA 23S forma el núcleo, y el rRNA 5S y 28 proteínas lo completan. Muchas proteínas meten lazos largos, como serpientes, entre las hélices del rRNA.</p>
+        <p>El rRNA no es solo un andamio: el rRNA 23S cataliza la formación del enlace peptídico. En el centro peptidil transferasa solo hay rRNA; ninguna cadena lateral de proteína llega a menos de unos 18 Å del enlace que se forma. El ribosoma es una <b>ribozima</b>.</p>
+        <a class="vc-ir" href="../ribosoma.htm?visita=6.2">Abrir «Ribosoma» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>marca solo «rRNA 16S»: él solo ya tiene la forma de la subunidad 30S; las proteínas quedan por fuera;</li>
+          <li>marca «proteínas de la 50S» y gira el visor: busca los lazos que se meten entre el rRNA 23S;</li>
+          <li>con «Esferas» y «subunidad 30S» y «subunidad 50S» marcadas, la hendidura entre las dos subunidades, donde se colocan el mRNA y los tRNAs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 3 -->
+  <section class="vc-parada" id="p3" aria-labelledby="p3-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">3</span><h2 id="p3-titulo">El ribosoma lee el mRNA</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Para empezar a traducir, el ribosoma tiene que encontrar el codón de iniciación. En las bacterias lo hace con el mismo apareamiento de bases del capítulo 5: cerca de su extremo 5′, el mRNA tiene la <b>secuencia de Shine-Dalgarno</b> (GGAGG), que se aparea con la secuencia complementaria del extremo 3′ del rRNA 16S. Esa pequeña doble hélice coloca el codón <b>AUG</b>, unos pocos nucleótidos más abajo, en el <b>sitio P</b>.</p>
+        <p>Allí, el anticodón CAU del tRNA iniciador se aparea con el AUG. El tRNA, con la L del capítulo 5, cruza la hendidura: el anticodón queda en la 30S, sobre el mRNA, y el extremo CCA, con la N-formilmetionina, en la 50S, junto al centro peptidil transferasa.</p>
+        <a class="vc-ir" href="../ribosoma.htm?visita=6.3">Abrir «Ribosoma» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>pulsa «Acercar a la hélice de Shine-Dalgarno» y marca «secuencia de Shine-Dalgarno» y «extremo 3′ del rRNA 16S»: las dos hebras de esferas forman una pequeña doble hélice;</li>
+          <li>pulsa «Acercar al sitio P» y marca «codón AUG» y «anticodón CAU»: se tocan, como un par de bases más;</li>
+          <li>marca «fMet» y «tRNA del sitio P»: el aminoácido queda en la otra punta de la L, lejos del codón;</li>
+          <li>con «Orientar hacia el mRNA y los tRNAs», marca «mRNA», «tRNA del sitio P» y «tRNA del sitio E»: los tRNAs ocupan la hendidura entre las dos subunidades.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 4 -->
+  <section class="vc-parada" id="p4" aria-labelledby="p4-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">4</span><h2 id="p4-titulo">Filamentos y motores: actina y miosina</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Los monómeros de <b>actina G</b> se unen cabeza con cola y forman la <b>actina F</b>: dos hebras que se enrollan una sobre otra. Como todos los protómeros apuntan igual, el filamento es polar, con un extremo + y un extremo −. La <b>miosina-2</b> tiene dos cabezas, cada una con un dominio motor que hidroliza ATP y se une a la actina, y una cola larga de dos hélices α enrolladas.</p>
+        <p>El motor funciona con cambios de conformación. Según haya en el bolsillo ATP, ADP y P<sub>i</sub> o nada, el dominio motor cambia un poco de forma; el convertidor amplifica ese cambio y hace girar el <b>brazo de palanca</b>, una hélice α rígida gracias a las dos cadenas ligeras. En cada ciclo de los puentes cruzados se hidroliza un ATP y el filamento de actina avanza unos 9 nm hacia la línea M.</p>
+        <a class="vc-ir" href="../proteinas/ProteinasContractiles.htm?visita=6.4">Abrir «Actina y miosina» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en «Actina», con «Actina F (filamento)», que todos los protómeros están orientados igual que el central;</li>
+          <li>en «Miosina», con «Regiones», el brazo de palanca, una sola hélice α rodeada por las cadenas ligeras, y con «Sitio ATPasa», lo pequeño que es el bolsillo del nucleótido;</li>
+          <li>en «Contracción», pulsa los pasos de «1 · ATP» a «6 · Rigor»: la cabeza se separa de la actina al unir el ATP, no al hidrolizarlo;</li>
+          <li>con «4 · Pi y golpe», que el dominio motor apenas se mueve sobre la actina: lo que gira son el convertidor y el brazo de palanca.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 5 -->
+  <section class="vc-parada" id="p5" aria-labelledby="p5-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">5</span><h2 id="p5-titulo">Un complejo multienzimático: la piruvato deshidrogenasa</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>El complejo piruvato deshidrogenasa, en la matriz mitocondrial, convierte el piruvato en acetil-CoA con tres enzimas: <b>E1</b> descarboxila el piruvato, <b>E2</b> pasa el acetilo a la CoA y <b>E3</b> reoxida la lipoamida y reduce el NAD<sup>+</sup>. Los dominios catalíticos de E2 y de <b>E3BP</b> forman el núcleo, y E1 y E3 se unen alrededor.</p>
+        <p>E3BP no tiene actividad catalítica, pero sin ella E3 no queda anclada: en el complejo humano, E3 se une a E3BP y no a E2. Entre los dominios de E2 y de E3BP hay conectores tan flexibles que no se ven en las estructuras experimentales; son los que permiten que los dominios lipoílo se muevan por el hueco entre el núcleo y la capa externa.</p>
+        <a class="vc-ir" href="../PiruvatoDH.htm?visita=6.5">Abrir «Complejo piruvato deshidrogenasa» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>marca «E2» y «E3BP» y luego «corte»: el núcleo por dentro, y el hueco que lo separa de la capa de E1 y E3;</li>
+          <li>marca «un tetrámero α₂β₂» y «un dímero»: una E1 y una E3 de las que rodean el núcleo;</li>
+          <li>con «una subunidad de E2», todos los dominios de una sola cadena, unidos por los «conectores»;</li>
+          <li>con «una subunidad de E3BP», su dominio de unión a E3, que sujeta un dímero de E3.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 6 -->
+  <section class="vc-parada" id="p6" aria-labelledby="p6-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">6</span><h2 id="p6-titulo">El brazo de lipoamida</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>El intermediario no se libera al medio: viaja unido al grupo lipoílo, que forma un enlace amida con una lisina del dominio lipoílo de E2. La cadena de la lisina y el ácido lipoico forman un brazo largo, y los conectores flexibles permiten al dominio visitar los tres centros activos: recoge el acetilo en E1, lo entrega a la CoA en E2 y se reoxida en E3. Es una <b>canalización</b> de sustratos.</p>
+        <p>El complejo se regula por fosforilación, como los interruptores del capítulo 4: las quinasas de la piruvato deshidrogenasa (PDK) fosforilan tres serinas de E1α y lo inactivan; las fosfatasas (PDP) lo reactivan.</p>
+        <a class="vc-ir" href="../PiruvatoDH_ciclo.htm?visita=6.6">Abrir «Brazo de lipoamida y regulación» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>pulsa «1. En E1», «2. En E2» y «3. En E3»: el dominio lipoílo, en azul claro con el brazo amarillo, llega a la ThDP de E1, a la His620 de E2, en naranja, y a las cisteínas de E3, junto al FAD;</li>
+          <li>con «Animar ciclo», que lo que se mueve es el dominio entero, gracias a sus conectores, y no solo el brazo;</li>
+          <li>con «Serinas reguladoras», las tres serinas de E1α, en cian, que fosforilan las PDK.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 7 -->
+  <section class="vc-parada" id="p7" aria-labelledby="p7-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">7</span><h2 id="p7-titulo">Lipoproteínas: la LDL</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Los lípidos que no se disuelven en agua viajan por la sangre en lipoproteínas. La <b>LDL</b> tiene una monocapa de fosfolípidos y colesterol libre, con las cabezas polares hacia el agua, que rodea un <b>núcleo</b> apolar de triacilgliceroles y ésteres de colesterol. Es el efecto hidrofóbico del capítulo 1, ahora a escala de una partícula de unos 20 nm.</p>
+        <p>Una sola proteína, la <b>apoB100</b>, rodea la partícula. Su cinturón β es una lámina anfipática de unos 61 nm de largo, con una cara hacia los lípidos y la otra hacia el agua, y nueve inserciones se extienden sobre la superficie lipídica a ambos lados.</p>
+        <a class="vc-ir" href="../Lipoproteinas.htm?visita=6.7">Abrir «Lipoproteínas» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>marca «Cinturón β» y gira el visor: la lámina abraza la partícula como un cinturón;</li>
+          <li>marca «Inserciones»: las dos mayores cubren las dos caras de la partícula;</li>
+          <li>marca «corte» y luego «cabezas polares», «colas» y «núcleo»: las tres capas, de fuera adentro.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excursiones opcionales -->
+  <section class="vc-excursiones" id="excursiones" aria-labelledby="exc-titulo">
+    <h2 id="exc-titulo">Excursiones opcionales</h2>
+    <p>Para quien quiera profundizar antes de seguir. No son necesarias para el test.</p>
+    <ul>
+      <li><a href="../proteinas/FAS.htm?visita=6.e">Ácido graso sintasa</a>: todas las actividades en una sola cadena, con otro brazo móvil, el de fosfopanteteína de la ACP, que pasa el intermediario de un dominio a otro.</li>
+      <li><a href="../Membranas.htm?visita=6.e">Membranas</a>: un repaso del capítulo 2, con las cadenas saturadas y poliinsaturadas junto al colesterol, como en la monocapa de la LDL.</li>
+      <li><a href="../MSC.htm?visita=6.e">El complejo multisintetasa humano</a>, del capítulo 5: otra partícula que reúne varias enzimas.</li>
+    </ul>
+  </section>
+
+  <!-- Comprueba -->
+  <section class="vc-test" aria-labelledby="test">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">✓</span><h2 id="test">Comprueba lo que has aprendido</h2></div>
+    <p class="vc-texto" style="margin-top:8px">Elige una respuesta en cada pregunta. Si fallas, la explicación te dice dónde está el error. En las preguntas con un modelo, gíralo antes de responder.</p>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T1" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T1')"></div></div>
+      <div>
+        <p>1. La partícula núcleo del nucleosoma, con los colores de «Nucleosomas»: H3 en azul, H4 en verde, H2A en amarillo, H2B en rojo y el DNA en gris. En esferas, con los carbonos en naranja, las argininas que entran en el surco menor. ¿Qué mantiene el DNA unido al octámero?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Enlaces covalentes entre las histonas y los fosfatos" onclick="responder(this, false, 'Entre las histonas y el DNA no hay enlaces covalentes: el DNA puede desenrollarse y volver a enrollarse. Lo sujetan interacciones no covalentes: las lisinas y argininas, con carga positiva, frente a los fosfatos, y las argininas que entran en el surco menor.')">
+          <input type="button" value="Interacciones no covalentes: lisinas y argininas con los fosfatos, y argininas en el surco menor" data-ok="1" onclick="responder(this, true, 'Las histonas son ricas en lisinas y argininas, que neutralizan los fosfatos. En cada sitio donde el surco menor mira al octámero entra una arginina, la naranja. Muchos contactos se apoyan además en moléculas de agua.')">
+          <input type="button" value="Puentes de hidrógeno con los bordes de las bases, que eligen una secuencia concreta" onclick="responder(this, false, 'Los contactos son sobre todo con el esqueleto de azúcar-fosfato, igual en cualquier secuencia; por eso la posición del nucleosoma depende poco de la secuencia del DNA. Las que leen los bordes de las bases en el surco mayor son los factores de transcripción del capítulo 5.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>2. Según la tabla del principio, ¿qué estructura es la más larga, aunque su masa sea la cuarta parte de la del ribosoma?</p>
+      <div class="vc-opciones">
+        <input type="button" value="El complejo piruvato deshidrogenasa" onclick="responder(this, false, 'El complejo piruvato deshidrogenasa es el de mayor masa (7,0 MDa, más de tres veces la del ribosoma), pero mide unos 53 nm. La más larga, con 172 nm, es la miosina-2, de 508 kDa: su cola de dos hélices α es muy larga y delgada.')">
+        <input type="button" value="La miosina-2" data-ok="1" onclick="responder(this, true, 'Con 508 kDa, la miosina-2 tiene la cuarta parte de la masa del ribosoma (2,1 MDa), pero mide 172 nm, seis veces más que el ribosoma. Casi toda esa longitud es la cola, de solo dos hélices α enrolladas.')">
+        <input type="button" value="El nucleosoma" onclick="responder(this, false, 'El nucleosoma tiene unos 199 kDa y mide 17 nm con las colas: es compacto, un disco. La más larga es la miosina-2, de 172 nm, con una masa de 508 kDa, la cuarta parte de la del ribosoma.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T3" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T3')"></div></div>
+      <div>
+        <p>3. El ribosoma 70S, con los colores de «Ribosoma»: el rRNA 16S en verde oscuro, el 23S en rojo y el 5S en rosa; las proteínas de la 30S en verde claro y las de la 50S en salmón. ¿Qué forma el núcleo de cada subunidad y cataliza el enlace peptídico?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Las proteínas, que forman el núcleo y el centro activo" onclick="responder(this, false, 'Las proteínas, en tonos claros, se reparten por la superficie y meten lazos entre el rRNA. El núcleo de cada subunidad lo forman el rRNA 16S y el 23S, y en el centro peptidil transferasa solo hay rRNA: el ribosoma es una ribozima.')">
+          <input type="button" value="El rRNA, que forma el núcleo y cataliza el enlace peptídico" data-ok="1" onclick="responder(this, true, 'El rRNA 16S tiene él solo la forma de la 30S, y el 23S, la de la 50S. El rRNA 23S cataliza la formación del enlace peptídico: ninguna cadena lateral de proteína está a menos de unos 18 Å. El ribosoma es una ribozima.')">
+          <input type="button" value="El mRNA, que recorre las dos subunidades" onclick="responder(this, false, 'El mRNA solo tiene que ser leído: se coloca en la 30S, en la hendidura entre las dos subunidades, y en este modelo no aparece. El núcleo de cada subunidad lo forma el rRNA, y el 23S cataliza el enlace peptídico.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>4. En las bacterias, ¿con qué se aparea la secuencia de Shine-Dalgarno del mRNA?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Con el anticodón del tRNA iniciador" onclick="responder(this, false, 'El anticodón CAU del tRNA iniciador se aparea con el codón AUG, en el sitio P. La secuencia de Shine-Dalgarno (GGAGG), unos nucleótidos antes, se aparea con la secuencia anti-Shine-Dalgarno del extremo 3′ del rRNA 16S.')">
+        <input type="button" value="Con el rRNA 23S, junto al centro peptidil transferasa" onclick="responder(this, false, 'El mRNA se coloca en la subunidad pequeña, la 30S, y no llega al centro peptidil transferasa de la 50S. La secuencia de Shine-Dalgarno se aparea con el extremo 3′ del rRNA 16S.')">
+        <input type="button" value="Con el extremo 3′ del rRNA 16S" data-ok="1" onclick="responder(this, true, 'La secuencia GGAGG del mRNA forma una pequeña doble hélice con la secuencia complementaria CCUCC del extremo 3′ del rRNA 16S. Así queda el codón AUG, unos nucleótidos más abajo, en el sitio P.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T5" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T5')"></div></div>
+      <div>
+        <p>5. El sitio P del ribosoma, con los colores de «Ribosoma»: el mRNA en azul, con tres nucleótidos en esferas marrones; el tRNA del sitio P en naranja, con tres nucleótidos en esferas magenta; y un aminoácido en los colores de los elementos. ¿Qué se ve?</p>
+        <div class="vc-opciones">
+          <input type="button" value="El codón AUG apareado con el anticodón CAU del tRNA iniciador, que lleva fMet" data-ok="1" onclick="responder(this, true, 'Las esferas marrones son el codón AUG, y las magenta, el anticodón CAU: forman tres pares de bases. En la otra punta de la L, en la 50S, el tRNA iniciador lleva la N-formilmetionina, con la que empieza la síntesis de las proteínas bacterianas.')">
+          <input type="button" value="Un codón de terminación, con un tRNA que lo reconoce" onclick="responder(this, false, 'Los codones de terminación no tienen tRNA: los reconocen proteínas, los factores de liberación. Aquí el codón es el AUG de iniciación, apareado con el anticodón CAU del tRNA iniciador, que lleva fMet.')">
+          <input type="button" value="La secuencia de Shine-Dalgarno apareada con el rRNA 16S" onclick="responder(this, false, 'La hélice de Shine-Dalgarno se forma entre el mRNA y el rRNA 16S, unos nucleótidos antes del codón de iniciación. Aquí el mRNA se aparea con un tRNA, el naranja: es el codón AUG frente al anticodón CAU, en el sitio P.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>6. ¿Por qué el filamento de actina tiene un extremo + y un extremo −?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Porque sus dos hebras son de proteínas distintas" onclick="responder(this, false, 'Las dos hebras son de la misma proteína, la actina. El filamento es polar porque todos los protómeros se unen cabeza con cola y apuntan en la misma dirección.')">
+        <input type="button" value="Porque el extremo + tiene carga positiva" onclick="responder(this, false, 'Los signos no indican carga: el extremo + o barbado es el que crece antes. El filamento es polar porque todos los protómeros apuntan en la misma dirección.')">
+        <input type="button" value="Porque todos los protómeros apuntan en la misma dirección" data-ok="1" onclick="responder(this, true, 'Los monómeros se unen cabeza con cola, todos orientados igual. Por eso los dos extremos son distintos: en el extremo + se añaden antes los monómeros con ATP, y la miosina-2 camina hacia él.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T7" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T7')"></div></div>
+      <div>
+        <p>7. Las cabezas de la miosina-2, con los colores de «Regiones»: el dominio motor en violeta, el convertidor en magenta, una hélice en rojo y la cola en marrón; las cadenas ligeras, en naranja y verde. ¿Qué es la hélice roja?</p>
+        <div class="vc-opciones">
+          <input type="button" value="El sitio de unión a la actina" onclick="responder(this, false, 'El sitio de unión a la actina está en el dominio motor, el violeta, junto al sitio que hidroliza el ATP. La hélice roja, rodeada por las cadenas ligeras, es el brazo de palanca.')">
+          <input type="button" value="El brazo de palanca" data-ok="1" onclick="responder(this, true, 'Es la hélice del cuello, el brazo de palanca. Las cadenas ligeras esencial y reguladora la hacen rígida, y el convertidor la hace girar cuando cambia lo que hay en el sitio ATPasa: así un cambio pequeño se convierte en un desplazamiento de varios nanómetros.')">
+          <input type="button" value="El principio de la cola, que forma el filamento grueso" onclick="responder(this, false, 'La cola es la marrón: las dos hélices enrolladas que forman el filamento grueso. La roja, rodeada por las cadenas ligeras, está entre el convertidor y la cola: es el brazo de palanca.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>8. En el ciclo de los puentes cruzados, ¿qué hace que la cabeza de miosina se separe de la actina?</p>
+      <div class="vc-opciones">
+        <input type="button" value="La hidrólisis del ATP" onclick="responder(this, false, 'La hidrólisis ocurre después, con la cabeza ya separada: amartilla la cabeza y levanta el brazo de palanca. Lo que la separa de la actina es la unión del ATP.')">
+        <input type="button" value="La unión del ATP" data-ok="1" onclick="responder(this, true, 'Sin nucleótido, la cabeza está unida con fuerza a la actina: es el estado de rigor. Al unirse el ATP, la miosina se separa. Por eso, sin ATP, tras la muerte, los músculos quedan rígidos: el rigor mortis.')">
+        <input type="button" value="La liberación del fosfato" onclick="responder(this, false, 'La liberación del fosfato hace lo contrario: la unión a la actina se vuelve fuerte y se produce el golpe de fuerza. La cabeza se separa de la actina al unir el ATP.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T9" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T9')"></div></div>
+      <div>
+        <p>9. Una unidad catalítica del complejo piruvato deshidrogenasa, con los colores de su página: E1 en rojos, E2 en azules, E3 en verdes y E3BP en violetas. El dominio lipoílo, en azul claro con el brazo amarillo, está en uno de los tres centros activos. ¿Cuál visita?</p>
+        <div class="vc-opciones">
+          <input type="button" value="E1, junto a la tiamina difosfato" onclick="responder(this, false, 'E1, en rojos, está arriba en esta vista. El brazo amarillo llega a las cisteínas redox de E3, en verde, junto al FAD, en los colores de los elementos: es el paso en el que se reoxida la lipoamida.')">
+          <input type="button" value="E2, junto a la His620" onclick="responder(this, false, 'La His620 de E2, en naranja, está en el núcleo azul. El brazo amarillo llega a las cisteínas redox de E3, en verde, junto al FAD: es el paso en el que se reoxida la lipoamida.')">
+          <input type="button" value="E3, junto al FAD" data-ok="1" onclick="responder(this, true, 'El brazo llega a las cisteínas redox de E3, en verde, junto al FAD. Allí se reoxida la dihidrolipoamida, y los electrones pasan al FAD y después al NAD⁺. Es el último paso: el brazo vuelve a E1, listo para otro piruvato.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>10. E3BP no tiene actividad catalítica. ¿Por qué es necesaria para el complejo humano?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Porque ancla E3 al núcleo" data-ok="1" onclick="responder(this, true, 'En el complejo humano, E3 se une a E3BP y no a E2. Sin E3BP, E3 no queda anclada y el complejo pierde actividad aunque E1, E2 y E3 sean normales: es la deficiencia de E3BP.')">
+        <input type="button" value="Porque descarboxila el piruvato" onclick="responder(this, false, 'La que descarboxila el piruvato es E1, con tiamina difosfato. E3BP, homóloga de E2 pero sin actividad, ancla E3 al núcleo con su dominio de unión a E3.')">
+        <input type="button" value="Porque fosforila E1α e inactiva el complejo" onclick="responder(this, false, 'Las que fosforilan E1α son las quinasas de la piruvato deshidrogenasa (PDK). E3BP es necesaria porque ancla E3 al núcleo; sin ella, el complejo pierde actividad.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T11" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T11')"></div></div>
+      <div>
+        <p>11. La partícula LDL cortada por la mitad, con los colores de «Lipoproteínas»: la apoB100 en azul, naranja y verde; las cabezas polares en azul claro, las colas en amarillo pálido y el centro en dorado. ¿Qué hay en el centro dorado?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Fosfolípidos y colesterol libre" onclick="responder(this, false, 'Los fosfolípidos y el colesterol libre forman la monocapa de la superficie, con las cabezas polares hacia el agua. El núcleo, apolar, tiene triacilgliceroles y ésteres de colesterol.')">
+          <input type="button" value="Agua, rodeada por una bicapa" onclick="responder(this, false, 'La LDL no es una vesícula: tiene una sola capa de fosfolípidos, no una bicapa, y su interior es apolar. El núcleo tiene triacilgliceroles y ésteres de colesterol.')">
+          <input type="button" value="Triacilgliceroles y ésteres de colesterol" data-ok="1" onclick="responder(this, true, 'Son los lípidos más apolares: no tienen grupos que puedan mirar al agua, y quedan dentro de la monocapa. La LDL es pobre en triacilgliceroles y rica en ésteres de colesterol.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>12. Repaso de toda la visita. ¿Cuál de estos procesos rompe o forma un enlace covalente?</p>
+      <div class="vc-opciones">
+        <input type="button" value="El golpe de fuerza de la miosina" onclick="responder(this, false, 'El golpe de fuerza es un cambio de conformación: giran el convertidor y el brazo de palanca, sin romper enlaces covalentes de la proteína. El único de los tres que forma un enlace covalente es el enlace peptídico del ribosoma.')">
+        <input type="button" value="El enrollamiento del DNA alrededor del octámero" onclick="responder(this, false, 'El DNA se une a las histonas con interacciones no covalentes, y se enrolla cambiando la conformación de su doble hélice. El único de los tres que forma un enlace covalente es el enlace peptídico del ribosoma.')">
+        <input type="button" value="La formación del enlace peptídico en el centro peptidil transferasa" data-ok="1" onclick="responder(this, true, 'El rRNA 23S cataliza una reacción química: forma un nuevo enlace covalente entre el péptido y el aminoácido siguiente. En los otros dos procesos cambian la conformación y las interacciones no covalentes, la idea que recorre toda la visita.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <p class="vc-marcador" id="marcador" aria-live="polite"></p>
+    <div class="vc-controles"><input type="button" value="Repetir el test" onclick="repetirTest()"></div>
+  </section>
+
+  <nav class="vc-nav" aria-label="Capítulos">
+    <a href="capitulo5.htm">← Capítulo 5 · Ácidos nucleicos</a>
+    <a href="./">Mapa de la visita</a>
+  </nav>
+</main>
+</body>
+</html>

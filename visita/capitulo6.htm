@@ -21,28 +21,44 @@
 <link rel="stylesheet" href="capitulo.css?v=20261128.1">
 <script src="capitulo.js?v=20261125.3"></script>
 <style>
-/* Tabla de tamaños: la barra es proporcional a la dimensión mayor (miosina-2 = 100 %) */
-.vc-tamanos { max-width: 1000px; margin: 0 0 30px; }
+/* Tablas de tamaños: ortoedros dibujados a escala (2 unidades del viewBox por nm, el mismo ancho en todas las filas de cada tabla) */
+.vc-tamanos { max-width: 1040px; margin: 0 0 30px; }
 .vc-tamanos h2 { margin: 0 0 6px; font-size: 1.35rem; }
+.vc-tamanos h3 { margin: 18px 0 6px; font-size: 1.1rem; color: var(--title); }
 .vc-tamanos > p { margin: 0 0 8px; max-width: 860px; line-height: 1.55; }
 .vc-tabla-scroll { overflow-x: auto; }
-table.vc-tabla.vc-tam { width: 100%; min-width: 720px; }
+table.vc-tabla.vc-tam { width: 100%; }
+table.vc-tam td { vertical-align: middle; }
 table.vc-tam td.num { white-space: nowrap; text-align: right; }
 table.vc-tam th.num { text-align: right; }
+table.vc-tam td.dim { white-space: nowrap; }
+table.vc-tam td.dim small { white-space: normal; color: var(--muted); }
 table.vc-tam tr.ref td { color: var(--muted); }
 table.vc-tam tr.grupo td { background: var(--surface-soft); font-weight: 600; color: var(--title); }
-table.vc-tam td.barra { width: 28%; min-width: 160px; }
-.vc-barra { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-.vc-barra i { flex: none; display: block; height: 10px; border-radius: 3px; background: #3d7ea6; min-width: 2px; }
-.vc-barra span { font-size: .92em; line-height: 1.3; }
+table.vc-tam th.dib, table.vc-tam td.dib { width: 22%; min-width: 150px; }
+table.vc-tam svg.vc-caja { display: block; width: 100%; height: auto; }
+.vc-escala { display: block; font-weight: 400; font-size: .85em; margin-top: 4px; }
+.vc-escala svg { display: block; width: 100%; height: auto; }
+table.vc-fil th.dib, table.vc-fil td.dib { width: 38%; min-width: 220px; }
 @media (max-width: 640px) {
-  table.vc-tabla.vc-tam { min-width: 0; font-size: .86em; }
-  table.vc-tam th:nth-child(2), table.vc-tam tr:not(.grupo) td:nth-child(2) { display: none; }
-  table.vc-tam td.barra { min-width: 80px; width: 30%; }
-  table.vc-tam td.num { white-space: normal; }
-  table.vc-tam th, table.vc-tam td { padding: 6px 5px; }
+  /* En el móvil, cada fila es una ficha: nombre, datos y el dibujo a todo el ancho */
+  table.vc-tabla.vc-tam { font-size: .9em; }
+  table.vc-tam thead tr { display: block; }
+  table.vc-tam thead th { display: none; }
+  table.vc-tam thead th.dib { display: block; width: auto; min-width: 0; }
+  table.vc-tam tbody tr:not(.grupo) { display: grid; grid-template-columns: auto auto 1fr; column-gap: 12px; padding: 8px 6px; border-top: 1px solid var(--border, #d5dde3); }
+  table.vc-tam tbody tr:not(.grupo) td { border: 0; padding: 2px 0; text-align: left; white-space: normal; }
+  table.vc-tam tbody tr:not(.grupo) td:nth-child(1) { grid-column: 1 / -1; font-weight: 600; }
+  table.vc-tam tbody tr:not(.grupo) td:nth-child(2) { display: none; }
+  table.vc-tam tbody tr:not(.grupo) td.dib { grid-column: 1 / -1; width: auto; min-width: 0; padding-top: 6px; }
+  table.vc-tam tbody tr:not(.grupo) td.dim { grid-column: 1 / -1; }
+  table.vc-tam td[data-l]::before { content: attr(data-l); color: var(--muted); }
+  table.vc-tam tr.grupo, table.vc-tam tr.grupo td { display: block; }
+  table.vc-tam:not(.vc-fil) svg.vc-caja, table.vc-tam:not(.vc-fil) .vc-escala svg { max-width: 200px; }
 }
 .vc-tamanos .vc-nota { font-size: .9em; color: var(--muted); }
+.vc-subparada { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border, #d5dde3); }
+.vc-subparada h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--title); }
 </style>
 <script>
 // ---------------------------------------------------------------
@@ -137,32 +153,48 @@ $(document).ready(function () {
     </ul>
   </section>
 
-  <!-- Tabla de tamaños -->
+  <!-- Tablas de tamaños -->
   <section class="vc-tamanos" id="tamanos" aria-labelledby="tam-titulo">
     <h2 id="tam-titulo">¿Cómo de grandes son?</h2>
-    <p>Antes de empezar, compara los tamaños. La mioglobina del capítulo 1, una sola cadena de 153 aminoácidos, sirve de unidad: la columna «Mioglobinas» dice cuántas cabrían en la masa de cada estructura. La barra es proporcional a la dimensión mayor de cada modelo.</p>
+    <p>Antes de empezar, compara los tamaños. La mioglobina del capítulo 1, una sola cadena de 153 aminoácidos, sirve de unidad: la columna «Mioglobinas» dice cuántas cabrían en la masa de cada estructura. Cada modelo se encierra en un ortoedro, una caja orientada según sus ejes principales, y se dibuja a escala, con la misma escala en todas las filas de cada tabla. Las estructuras globulares y las filamentosas van en tablas separadas: en las globulares, las tres medidas son parecidas y la caja es casi un cubo; en las filamentosas, una medida es mucho mayor que las otras dos.</p>
+    <h3>Estructuras globulares</h3>
     <div class="vc-tabla-scroll">
     <table class="vc-tabla vc-tam">
       <thead>
-        <tr><th>Estructura</th><th>Composición</th><th class="num">Masa</th><th class="num">Mioglobinas</th><th>Dimensión mayor</th></tr>
+        <tr><th>Estructura</th><th>Composición</th><th class="num">Masa</th><th class="num">Mioglobinas</th><th>Ortoedro</th><th class="dib">A escala <span class="vc-escala"><svg viewBox="0 0 150 6" aria-hidden="true"><rect x="1" y="1" width="20.0" height="4" fill="#2f6a8f"/></svg><span>10 nm</span></span></th></tr>
       </thead>
       <tbody>
-        <tr class="grupo"><td colspan="5">Para comparar: proteínas de capítulos anteriores</td></tr>
-        <tr class="ref"><td>Mioglobina (capítulo 1)</td><td>1 cadena</td><td class="num">17 kDa</td><td class="num">1</td><td class="barra"><div class="vc-barra"><i style="width:3.7%"></i><span>6 nm</span></div></td></tr>
-        <tr class="ref"><td>Hemoglobina (capítulo 4)</td><td>4 cadenas, α₂β₂</td><td class="num">62 kDa</td><td class="num">4</td><td class="barra"><div class="vc-barra"><i style="width:4.1%"></i><span>7 nm</span></div></td></tr>
-        <tr class="ref"><td>Inmunoglobulina G (capítulo 3)</td><td>4 cadenas: 2 pesadas y 2 ligeras</td><td class="num">147 kDa</td><td class="num">9</td><td class="barra"><div class="vc-barra"><i style="width:9.9%"></i><span>17 nm</span></div></td></tr>
-        <tr class="grupo"><td colspan="5">Las macroestructuras de este capítulo</td></tr>
-        <tr><td>Nucleosoma, partícula núcleo (parada 1)</td><td>8 histonas y 147 pares de bases de DNA; algo más de la mitad de la masa es proteína</td><td class="num">199 kDa</td><td class="num">12</td><td class="barra"><div class="vc-barra"><i style="width:10.1%"></i><span>17 nm con las colas; el disco de DNA, 12 nm</span></div></td></tr>
-        <tr><td>Ribosoma 70S (paradas 2 y 3)</td><td>3 rRNA y 48 proteínas; el rRNA es casi el 70 % de la masa</td><td class="num">2,1 MDa</td><td class="num">125</td><td class="barra"><div class="vc-barra"><i style="width:16.5%"></i><span>28 nm</span></div></td></tr>
-        <tr><td>Filamento de actina, una vuelta (parada 4)</td><td>13 protómeros iguales; el filamento real sigue creciendo por sus extremos</td><td class="num">537 kDa</td><td class="num">32</td><td class="barra"><div class="vc-barra"><i style="width:23.4%"></i><span>40 nm de largo</span></div></td></tr>
-        <tr><td>Miosina-2 (parada 4)</td><td>6 cadenas: 2 pesadas y 4 ligeras</td><td class="num">508 kDa</td><td class="num">30</td><td class="barra"><div class="vc-barra"><i style="width:100%"></i><span>172 nm</span></div></td></tr>
-        <tr><td>Complejo piruvato deshidrogenasa (paradas 5 y 6)</td><td>164 cadenas: 48 de E2, 12 de E3BP, 20 tetrámeros de E1 y 12 dímeros de E3</td><td class="num">7,0 MDa</td><td class="num">410</td><td class="barra"><div class="vc-barra"><i style="width:30.8%"></i><span>53 nm</span></div></td></tr>
-        <tr><td>LDL (parada 7)</td><td>1 apoB100 de unos 4500 aminoácidos, alrededor de un núcleo de lípidos</td><td class="num">512 kDa, solo la proteína</td><td class="num">30, más los lípidos</td><td class="barra"><div class="vc-barra"><i style="width:14.2%"></i><span>24 nm; la partícula, unos 17 × 20 nm</span></div></td></tr>
+        <tr class="grupo"><td colspan="6">Para comparar: proteínas de capítulos anteriores</td></tr>
+        <tr class="ref"><td>Mioglobina (capítulo 1)</td><td>1 cadena</td><td class="num" data-l="Masa: ">17 kDa</td><td class="num" data-l="Mioglobinas: ">1</td><td class="dim">4,9 × 4,2 × 2,9 nm</td><td class="dib"><svg class="vc-caja" viewBox="0 0 150 11.8" role="img" aria-label="Ortoedro de 4,9 × 4,2 × 2,9 nm"><polygon points="1.0,2.4 3.5,1.0 13.3,1.0 10.8,2.4" fill="#b4cfe0" stroke="#7f9aab" stroke-width=".6"/><polygon points="10.8,2.4 13.3,1.0 13.3,9.4 10.8,10.8" fill="#9dbdd2" stroke="#7f9aab" stroke-width=".6"/><rect x="1" y="2.4" width="9.8" height="8.4" fill="#e7eef3" stroke="#7f9aab" stroke-width=".6"/></svg></td></tr>
+        <tr class="ref"><td>Hemoglobina (capítulo 4)</td><td>4 cadenas, α₂β₂</td><td class="num" data-l="Masa: ">62 kDa</td><td class="num" data-l="Mioglobinas: ">4</td><td class="dim">6,4 × 5,7 × 5,4 nm</td><td class="dib"><svg class="vc-caja" viewBox="0 0 150 16.1" role="img" aria-label="Ortoedro de 6,4 × 5,7 × 5,4 nm"><polygon points="1.0,3.7 5.7,1.0 18.5,1.0 13.8,3.7" fill="#b4cfe0" stroke="#7f9aab" stroke-width=".6"/><polygon points="13.8,3.7 18.5,1.0 18.5,12.4 13.8,15.1" fill="#9dbdd2" stroke="#7f9aab" stroke-width=".6"/><rect x="1" y="3.7" width="12.8" height="11.4" fill="#e7eef3" stroke="#7f9aab" stroke-width=".6"/></svg></td></tr>
+        <tr class="ref"><td>Inmunoglobulina G (capítulo 3)</td><td>4 cadenas: 2 pesadas y 2 ligeras</td><td class="num" data-l="Masa: ">147 kDa</td><td class="num" data-l="Mioglobinas: ">9</td><td class="dim">16,4 × 13,1 × 6,7 nm</td><td class="dib"><svg class="vc-caja" viewBox="0 0 150 31.5" role="img" aria-label="Ortoedro de 16,4 × 13,1 × 6,7 nm"><polygon points="1.0,4.3 6.8,1.0 39.6,1.0 33.8,4.3" fill="#b4cfe0" stroke="#7f9aab" stroke-width=".6"/><polygon points="33.8,4.3 39.6,1.0 39.6,27.2 33.8,30.5" fill="#9dbdd2" stroke="#7f9aab" stroke-width=".6"/><rect x="1" y="4.3" width="32.8" height="26.2" fill="#e7eef3" stroke="#7f9aab" stroke-width=".6"/></svg></td></tr>
+        <tr class="grupo"><td colspan="6">Las macroestructuras globulares de este capítulo</td></tr>
+        <tr><td>Nucleosoma, partícula núcleo (parada 1)</td><td>8 histonas y 147 pares de bases de DNA; algo más de la mitad de la masa es proteína</td><td class="num" data-l="Masa: ">199 kDa</td><td class="num" data-l="Mioglobinas: ">12</td><td class="dim">16,3 × 13,3 × 7,0 nm<br><small>con las colas; el disco de DNA, 10,5 × 10,3 × 5,5 nm</small></td><td class="dib"><svg class="vc-caja" viewBox="0 0 150 32.1" role="img" aria-label="Ortoedro de 16,3 × 13,3 × 7,0 nm"><polygon points="1.0,4.5 7.1,1.0 39.7,1.0 33.6,4.5" fill="#8fb9d3" stroke="#2f6a8f" stroke-width=".6"/><polygon points="33.6,4.5 39.7,1.0 39.7,27.6 33.6,31.1" fill="#5f9cc2" stroke="#2f6a8f" stroke-width=".6"/><rect x="1" y="4.5" width="32.6" height="26.6" fill="#cfe1ec" stroke="#2f6a8f" stroke-width=".6"/></svg></td></tr>
+        <tr><td>Ribosoma 70S (parada 2)</td><td>3 rRNA y 48 proteínas; el rRNA es casi el 70 % de la masa</td><td class="num" data-l="Masa: ">2,1 MDa</td><td class="num" data-l="Mioglobinas: ">125</td><td class="dim">27,3 × 26,0 × 24,1 nm</td><td class="dib"><svg class="vc-caja" viewBox="0 0 150 66.0" role="img" aria-label="Ortoedro de 27,3 × 26,0 × 24,1 nm"><polygon points="1.0,13.0 21.9,1.0 76.5,1.0 55.6,13.0" fill="#8fb9d3" stroke="#2f6a8f" stroke-width=".6"/><polygon points="55.6,13.0 76.5,1.0 76.5,53.0 55.6,65.0" fill="#5f9cc2" stroke="#2f6a8f" stroke-width=".6"/><rect x="1" y="13.0" width="54.6" height="52.0" fill="#cfe1ec" stroke="#2f6a8f" stroke-width=".6"/></svg></td></tr>
+        <tr><td>Complejo piruvato deshidrogenasa (parada 4)</td><td>164 cadenas: 48 de E2, 12 de E3BP, 20 tetrámeros de E1 y 12 dímeros de E3</td><td class="num" data-l="Masa: ">7,0 MDa</td><td class="num" data-l="Mioglobinas: ">410</td><td class="dim">52,8 × 51,5 × 49,7 nm</td><td class="dib"><svg class="vc-caja" viewBox="0 0 150 129.8" role="img" aria-label="Ortoedro de 52,8 × 51,5 × 49,7 nm"><polygon points="1.0,25.8 44.0,1.0 149.6,1.0 106.6,25.8" fill="#8fb9d3" stroke="#2f6a8f" stroke-width=".6"/><polygon points="106.6,25.8 149.6,1.0 149.6,104.0 106.6,128.8" fill="#5f9cc2" stroke="#2f6a8f" stroke-width=".6"/><rect x="1" y="25.8" width="105.6" height="103.0" fill="#cfe1ec" stroke="#2f6a8f" stroke-width=".6"/></svg></td></tr>
+        <tr><td>LDL (parada 5)</td><td>1 apoB100 de unos 4500 aminoácidos, alrededor de un núcleo de lípidos</td><td class="num" data-l="Masa: ">512 kDa (proteína)</td><td class="num" data-l="Mioglobinas: ">30 + lípidos</td><td class="dim">24,4 × 22,0 × 17,5 nm<br><small>con los lípidos</small></td><td class="dib"><svg class="vc-caja" viewBox="0 0 150 54.8" role="img" aria-label="Ortoedro de 24,4 × 22,0 × 17,5 nm"><polygon points="1.0,9.7 16.2,1.0 65.0,1.0 49.8,9.7" fill="#8fb9d3" stroke="#2f6a8f" stroke-width=".6"/><polygon points="49.8,9.7 65.0,1.0 65.0,45.0 49.8,53.8" fill="#5f9cc2" stroke="#2f6a8f" stroke-width=".6"/><rect x="1" y="9.7" width="48.8" height="44.0" fill="#cfe1ec" stroke="#2f6a8f" stroke-width=".6"/></svg></td></tr>
       </tbody>
     </table>
     </div>
-    <p class="vc-nota">Masas y dimensiones calculadas a partir de los mismos modelos que se ven en cada página: la masa es la de las cadenas de aminoácidos y nucleótidos, sin hemos, azúcares ni lípidos; la dimensión mayor es la distancia entre los dos átomos más alejados. La miosina-2 y el complejo piruvato deshidrogenasa son modelos ilustrativos construidos a partir de estructuras experimentales, como se explica en su página.</p>
-    <p>Fíjate en que masa y tamaño no van juntos. El ribosoma, compacto, tiene cuatro veces la masa de la miosina-2, pero la miosina es seis veces más larga: su cola, de solo dos hélices α enrolladas, mide unos 160 nm. El complejo piruvato deshidrogenasa, el mayor de la tabla, tiene la masa de unas 400 mioglobinas.</p>
+    <h3>Estructuras filamentosas</h3>
+    <div class="vc-tabla-scroll">
+    <table class="vc-tabla vc-tam vc-fil">
+      <thead>
+        <tr><th>Estructura</th><th>Composición</th><th class="num">Masa</th><th class="num">Mioglobinas</th><th>Largo × ancho × grosor</th><th class="dib">A escala <span class="vc-escala"><svg viewBox="0 0 360 6" aria-hidden="true"><rect x="1" y="1" width="20.0" height="4" fill="#2f6a8f"/></svg><span>10 nm</span></span></th></tr>
+      </thead>
+      <tbody>
+        <tr class="grupo"><td colspan="6">Para comparar: fibras de capítulos anteriores</td></tr>
+        <tr class="ref"><td>Colágeno, triple hélice (capítulo 3)</td><td>3 cadenas; el modelo es un fragmento: la molécula entera mide unos 300 nm de largo</td><td class="num" data-l="Masa: ">8 kDa el fragmento</td><td class="num" data-l="Mioglobinas: ">0,5</td><td class="dim">8,7 × 1,4 × 1,2 nm</td><td class="dib"><svg class="vc-caja" viewBox="0 0 360 5.4" role="img" aria-label="Ortoedro de 8,7 × 1,4 × 1,2 nm"><polygon points="1.0,1.6 2.0,1.0 19.4,1.0 18.4,1.6" fill="#b4cfe0" stroke="#7f9aab" stroke-width=".6"/><polygon points="18.4,1.6 19.4,1.0 19.4,3.8 18.4,4.4" fill="#9dbdd2" stroke="#7f9aab" stroke-width=".6"/><rect x="1" y="1.6" width="17.4" height="2.8" fill="#e7eef3" stroke="#7f9aab" stroke-width=".6"/></svg></td></tr>
+        <tr class="ref"><td>DNA B (capítulo 5)</td><td>12 pares de bases</td><td class="num" data-l="Masa: ">7 kDa</td><td class="num" data-l="Mioglobinas: ">0,4</td><td class="dim">4,3 × 2,2 × 2,1 nm</td><td class="dib"><svg class="vc-caja" viewBox="0 0 360 7.5" role="img" aria-label="Ortoedro de 4,3 × 2,2 × 2,1 nm"><polygon points="1.0,2.0 2.8,1.0 11.4,1.0 9.6,2.0" fill="#b4cfe0" stroke="#7f9aab" stroke-width=".6"/><polygon points="9.6,2.0 11.4,1.0 11.4,5.4 9.6,6.5" fill="#9dbdd2" stroke="#7f9aab" stroke-width=".6"/><rect x="1" y="2.0" width="8.6" height="4.4" fill="#e7eef3" stroke="#7f9aab" stroke-width=".6"/></svg></td></tr>
+        <tr class="grupo"><td colspan="6">Los filamentos de este capítulo</td></tr>
+        <tr><td>Filamento de actina, una vuelta (parada 3)</td><td>13 protómeros iguales; el filamento real sigue creciendo por sus extremos</td><td class="num" data-l="Masa: ">537 kDa</td><td class="num" data-l="Mioglobinas: ">32</td><td class="dim">40,2 × 8,6 × 8,6 nm</td><td class="dib"><svg class="vc-caja" viewBox="0 0 360 23.5" role="img" aria-label="Ortoedro de 40,2 × 8,6 × 8,6 nm"><polygon points="1.0,5.3 8.4,1.0 88.8,1.0 81.4,5.3" fill="#8fb9d3" stroke="#2f6a8f" stroke-width=".6"/><polygon points="81.4,5.3 88.8,1.0 88.8,18.2 81.4,22.5" fill="#5f9cc2" stroke="#2f6a8f" stroke-width=".6"/><rect x="1" y="5.3" width="80.4" height="17.2" fill="#cfe1ec" stroke="#2f6a8f" stroke-width=".6"/></svg></td></tr>
+        <tr><td>Miosina-2 (parada 3)</td><td>6 cadenas: 2 pesadas y 4 ligeras; la cola, de dos hélices α enrolladas, es casi toda la longitud</td><td class="num" data-l="Masa: ">508 kDa</td><td class="num" data-l="Mioglobinas: ">30</td><td class="dim">171,7 × 27,5 × 10,6 nm<br><small>con las dos cabezas separadas</small></td><td class="dib"><svg class="vc-caja" viewBox="0 0 360 62.3" role="img" aria-label="Ortoedro de 171,7 × 27,5 × 10,6 nm"><polygon points="1.0,6.3 10.2,1.0 353.6,1.0 344.4,6.3" fill="#8fb9d3" stroke="#2f6a8f" stroke-width=".6"/><polygon points="344.4,6.3 353.6,1.0 353.6,56.0 344.4,61.3" fill="#5f9cc2" stroke="#2f6a8f" stroke-width=".6"/><rect x="1" y="6.3" width="343.4" height="55.0" fill="#cfe1ec" stroke="#2f6a8f" stroke-width=".6"/></svg></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="vc-nota">Masas y medidas calculadas a partir de los mismos modelos que se ven en cada página: la masa es la de las cadenas de aminoácidos y nucleótidos, sin hemos, azúcares ni lípidos; las medidas son las del ortoedro que contiene todos los átomos del modelo. Las dos tablas tienen escalas distintas: la barra de 10 nm de cada una da la suya. La miosina-2 y el complejo piruvato deshidrogenasa son modelos ilustrativos construidos a partir de estructuras experimentales, como se explica en su página.</p>
+    <p>Fíjate en que masa y tamaño no van juntos. El ribosoma tiene cuatro veces la masa de la miosina-2, pero cabe en una caja de unos 27 nm de lado; la miosina-2, con casi la misma masa que una vuelta del filamento de actina, mide cuatro veces más de largo, porque casi toda su longitud es una cola de solo dos hélices α. En los filamentos, la masa crece con la longitud y el grosor no cambia: la actina F mide unos 9 nm de grosor, se alargue lo que se alargue. El complejo piruvato deshidrogenasa, el mayor de las estructuras globulares, tiene la masa de unas 400 mioglobinas.</p>
+    <p>Para ver muchas más moléculas a la misma escala, abre <a href="https://cdn.rcsb.org/pdb101/molecular-machinery/index.html" target="_blank" rel="noopener">Molecular Machinery: A Tour of the Protein Data Bank</a>, del PDB-101 del RCSB, de David S. Goodsell y colaboradores. Es un póster interactivo, en inglés, con proteínas y complejos macromoleculares de la célula dibujados a la misma escala, que se pueden ordenar por su localización (fuera de la célula, en la membrana, en el citosol y en el núcleo). Al pulsar una molécula se ve en 3D, con un resumen de su papel biológico y enlaces a su entrada del PDB y a su «Molecule of the Month». Busca allí el ribosoma y otras estructuras de este capítulo, y compara su tamaño con el de las moléculas que las rodean.</p>
   </section>
 
   <p class="vc-texto">Todas las paradas de este capítulo están en páginas del índice. Al abrirlas verás arriba una barra para volver aquí. Lee primero lo que hay que observar en cada una; después, en la página, usa los botones y las casillas que se citan.</p>
@@ -205,36 +237,34 @@ $(document).ready(function () {
         </ul>
       </div>
     </div>
-  </section>
-
-  <!-- Parada 3 -->
-  <section class="vc-parada" id="p3" aria-labelledby="p3-titulo">
-    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">3</span><h2 id="p3-titulo">El ribosoma lee el mRNA</h2></div>
-    <div class="vc-fila">
-      <div class="vc-texto">
-        <p>Para empezar a traducir, el ribosoma tiene que encontrar el codón de iniciación. En las bacterias lo hace con el mismo apareamiento de bases del capítulo 5: cerca de su extremo 5′, el mRNA tiene la <b>secuencia de Shine-Dalgarno</b> (GGAGG), que se aparea con la secuencia complementaria del extremo 3′ del rRNA 16S. Esa pequeña doble hélice coloca el codón <b>AUG</b>, unos pocos nucleótidos más abajo, en el <b>sitio P</b>.</p>
-        <p>Allí, el anticodón CAU del tRNA iniciador se aparea con el AUG. El tRNA, con la L del capítulo 5, cruza la hendidura: el anticodón queda en la 30S, sobre el mRNA, y el extremo CCA, con la N-formilmetionina, en la 50S, junto al centro peptidil transferasa.</p>
-        <a class="vc-ir" href="../ribosoma.htm?visita=6.3">Abrir «Ribosoma» <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="vc-fijate"><strong>Fíjate en…</strong>
-        <ul>
-          <li>pulsa «Acercar a la hélice de Shine-Dalgarno» y marca «secuencia de Shine-Dalgarno» y «extremo 3′ del rRNA 16S»: las dos hebras de esferas forman una pequeña doble hélice;</li>
-          <li>pulsa «Acercar al sitio P» y marca «codón AUG» y «anticodón CAU»: se tocan, como un par de bases más;</li>
-          <li>marca «fMet» y «tRNA del sitio P»: el aminoácido queda en la otra punta de la L, lejos del codón;</li>
-          <li>con «Orientar hacia el mRNA y los tRNAs», marca «mRNA», «tRNA del sitio P» y «tRNA del sitio E»: los tRNAs ocupan la hendidura entre las dos subunidades.</li>
-        </ul>
+    <div class="vc-subparada">
+    <h3>El ribosoma lee el mRNA</h3>
+      <div class="vc-fila">
+        <div class="vc-texto">
+          <p>Para empezar a traducir, el ribosoma tiene que encontrar el codón de iniciación. En las bacterias lo hace con el mismo apareamiento de bases del capítulo 5: cerca de su extremo 5′, el mRNA tiene la <b>secuencia de Shine-Dalgarno</b> (GGAGG), que se aparea con la secuencia complementaria del extremo 3′ del rRNA 16S. Esa pequeña doble hélice coloca el codón <b>AUG</b>, unos pocos nucleótidos más abajo, en el <b>sitio P</b>.</p>
+          <p>Allí, el anticodón CAU del tRNA iniciador se aparea con el AUG. El tRNA, con la L del capítulo 5, cruza la hendidura: el anticodón queda en la 30S, sobre el mRNA, y el extremo CCA, con la N-formilmetionina, en la 50S, junto al centro peptidil transferasa.</p>
+          <a class="vc-ir" href="../ribosoma.htm?visita=6.2">Abrir «Ribosoma» <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="vc-fijate"><strong>Fíjate en…</strong>
+          <ul>
+            <li>pulsa «Acercar a la hélice de Shine-Dalgarno» y marca «secuencia de Shine-Dalgarno» y «extremo 3′ del rRNA 16S»: las dos hebras de esferas forman una pequeña doble hélice;</li>
+            <li>pulsa «Acercar al sitio P» y marca «codón AUG» y «anticodón CAU»: se tocan, como un par de bases más;</li>
+            <li>marca «fMet» y «tRNA del sitio P»: el aminoácido queda en la otra punta de la L, lejos del codón;</li>
+            <li>con «Orientar hacia el mRNA y los tRNAs», marca «mRNA», «tRNA del sitio P» y «tRNA del sitio E»: los tRNAs ocupan la hendidura entre las dos subunidades.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Parada 4 -->
-  <section class="vc-parada" id="p4" aria-labelledby="p4-titulo">
-    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">4</span><h2 id="p4-titulo">Filamentos y motores: actina y miosina</h2></div>
+  <!-- Parada 3 -->
+  <section class="vc-parada" id="p3" aria-labelledby="p3-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">3</span><h2 id="p3-titulo">Filamentos y motores: actina y miosina</h2></div>
     <div class="vc-fila">
       <div class="vc-texto">
         <p>Los monómeros de <b>actina G</b> se unen cabeza con cola y forman la <b>actina F</b>: dos hebras que se enrollan una sobre otra. Como todos los protómeros apuntan igual, el filamento es polar, con un extremo + y un extremo −. La <b>miosina-2</b> tiene dos cabezas, cada una con un dominio motor que hidroliza ATP y se une a la actina, y una cola larga de dos hélices α enrolladas.</p>
         <p>El motor funciona con cambios de conformación. Según haya en el bolsillo ATP, ADP y P<sub>i</sub> o nada, el dominio motor cambia un poco de forma; el convertidor amplifica ese cambio y hace girar el <b>brazo de palanca</b>, una hélice α rígida gracias a las dos cadenas ligeras. En cada ciclo de los puentes cruzados se hidroliza un ATP y el filamento de actina avanza unos 9 nm hacia la línea M.</p>
-        <a class="vc-ir" href="../proteinas/ProteinasContractiles.htm?visita=6.4">Abrir «Actina y miosina» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../proteinas/ProteinasContractiles.htm?visita=6.3">Abrir «Actina y miosina» <span aria-hidden="true">→</span></a>
       </div>
       <div class="vc-fijate"><strong>Fíjate en…</strong>
         <ul>
@@ -247,14 +277,14 @@ $(document).ready(function () {
     </div>
   </section>
 
-  <!-- Parada 5 -->
-  <section class="vc-parada" id="p5" aria-labelledby="p5-titulo">
-    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">5</span><h2 id="p5-titulo">Un complejo multienzimático: la piruvato deshidrogenasa</h2></div>
+  <!-- Parada 4 -->
+  <section class="vc-parada" id="p4" aria-labelledby="p4-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">4</span><h2 id="p4-titulo">Un complejo multienzimático: la piruvato deshidrogenasa</h2></div>
     <div class="vc-fila">
       <div class="vc-texto">
         <p>El complejo piruvato deshidrogenasa, en la matriz mitocondrial, convierte el piruvato en acetil-CoA con tres enzimas: <b>E1</b> descarboxila el piruvato, <b>E2</b> pasa el acetilo a la CoA y <b>E3</b> reoxida la lipoamida y reduce el NAD<sup>+</sup>. Los dominios catalíticos de E2 y de <b>E3BP</b> forman el núcleo, y E1 y E3 se unen alrededor.</p>
         <p>E3BP no tiene actividad catalítica, pero sin ella E3 no queda anclada: en el complejo humano, E3 se une a E3BP y no a E2. Entre los dominios de E2 y de E3BP hay conectores tan flexibles que no se ven en las estructuras experimentales; son los que permiten que los dominios lipoílo se muevan por el hueco entre el núcleo y la capa externa.</p>
-        <a class="vc-ir" href="../PiruvatoDH.htm?visita=6.5">Abrir «Complejo piruvato deshidrogenasa» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../PiruvatoDH.htm?visita=6.4">Abrir «Complejo piruvato deshidrogenasa» <span aria-hidden="true">→</span></a>
       </div>
       <div class="vc-fijate"><strong>Fíjate en…</strong>
         <ul>
@@ -265,35 +295,33 @@ $(document).ready(function () {
         </ul>
       </div>
     </div>
-  </section>
-
-  <!-- Parada 6 -->
-  <section class="vc-parada" id="p6" aria-labelledby="p6-titulo">
-    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">6</span><h2 id="p6-titulo">El brazo de lipoamida</h2></div>
-    <div class="vc-fila">
-      <div class="vc-texto">
-        <p>El intermediario no se libera al medio: viaja unido al grupo lipoílo, que forma un enlace amida con una lisina del dominio lipoílo de E2. La cadena de la lisina y el ácido lipoico forman un brazo largo, y los conectores flexibles permiten al dominio visitar los tres centros activos: recoge el acetilo en E1, lo entrega a la CoA en E2 y se reoxida en E3. Es una <b>canalización</b> de sustratos.</p>
-        <p>El complejo se regula por fosforilación, como los interruptores del capítulo 4: las quinasas de la piruvato deshidrogenasa (PDK) fosforilan tres serinas de E1α y lo inactivan; las fosfatasas (PDP) lo reactivan.</p>
-        <a class="vc-ir" href="../PiruvatoDH_ciclo.htm?visita=6.6">Abrir «Brazo de lipoamida y regulación» <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="vc-fijate"><strong>Fíjate en…</strong>
-        <ul>
-          <li>pulsa «1. En E1», «2. En E2» y «3. En E3»: el dominio lipoílo, en azul claro con el brazo amarillo, llega a la ThDP de E1, a la His620 de E2, en naranja, y a las cisteínas de E3, junto al FAD;</li>
-          <li>con «Animar ciclo», que lo que se mueve es el dominio entero, gracias a sus conectores, y no solo el brazo;</li>
-          <li>con «Serinas reguladoras», las tres serinas de E1α, en cian, que fosforilan las PDK.</li>
-        </ul>
+    <div class="vc-subparada">
+    <h3>El brazo de lipoamida</h3>
+      <div class="vc-fila">
+        <div class="vc-texto">
+          <p>El intermediario no se libera al medio: viaja unido al grupo lipoílo, que forma un enlace amida con una lisina del dominio lipoílo de E2. La cadena de la lisina y el ácido lipoico forman un brazo largo, y los conectores flexibles permiten al dominio visitar los tres centros activos: recoge el acetilo en E1, lo entrega a la CoA en E2 y se reoxida en E3. Es una <b>canalización</b> de sustratos.</p>
+          <p>El complejo se regula por fosforilación, como los interruptores del capítulo 4: las quinasas de la piruvato deshidrogenasa (PDK) fosforilan tres serinas de E1α y lo inactivan; las fosfatasas (PDP) lo reactivan.</p>
+          <a class="vc-ir" href="../PiruvatoDH_ciclo.htm?visita=6.4">Abrir «Brazo de lipoamida y regulación» <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="vc-fijate"><strong>Fíjate en…</strong>
+          <ul>
+            <li>pulsa «1. En E1», «2. En E2» y «3. En E3»: el dominio lipoílo, en azul claro con el brazo amarillo, llega a la ThDP de E1, a la His620 de E2, en naranja, y a las cisteínas de E3, junto al FAD;</li>
+            <li>con «Animar ciclo», que lo que se mueve es el dominio entero, gracias a sus conectores, y no solo el brazo;</li>
+            <li>con «Serinas reguladoras», las tres serinas de E1α, en cian, que fosforilan las PDK.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Parada 7 -->
-  <section class="vc-parada" id="p7" aria-labelledby="p7-titulo">
-    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">7</span><h2 id="p7-titulo">Lipoproteínas: la LDL</h2></div>
+  <!-- Parada 5 -->
+  <section class="vc-parada" id="p5" aria-labelledby="p5-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">5</span><h2 id="p5-titulo">Lipoproteínas: la LDL</h2></div>
     <div class="vc-fila">
       <div class="vc-texto">
         <p>Los lípidos que no se disuelven en agua viajan por la sangre en lipoproteínas. La <b>LDL</b> tiene una monocapa de fosfolípidos y colesterol libre, con las cabezas polares hacia el agua, que rodea un <b>núcleo</b> apolar de triacilgliceroles y ésteres de colesterol. Es el efecto hidrofóbico del capítulo 1, ahora a escala de una partícula de unos 20 nm.</p>
         <p>Una sola proteína, la <b>apoB100</b>, rodea la partícula. Su cinturón β es una lámina anfipática de unos 61 nm de largo, con una cara hacia los lípidos y la otra hacia el agua, y nueve inserciones se extienden sobre la superficie lipídica a ambos lados.</p>
-        <a class="vc-ir" href="../Lipoproteinas.htm?visita=6.7">Abrir «Lipoproteínas» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../Lipoproteinas.htm?visita=6.5">Abrir «Lipoproteínas» <span aria-hidden="true">→</span></a>
       </div>
       <div class="vc-fijate"><strong>Fíjate en…</strong>
         <ul>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
+<script src="../js/marco.js?v=20261208a"></script>
+
+<title>Visita guiada · Capítulo 4: estructura y función | Atlas de estructuras</title>
+<meta name="description" content="Quinto capítulo de la visita guiada: la unión del O₂ al hemo, la unión cooperativa y las formas T y R de la hemoglobina, el reconocimiento antígeno-anticuerpo, el centro activo de la quimotripsina, el ajuste inducido, la inhibición competitiva, los interruptores moleculares y el canal de potasio KcsA, con modelos JSmol y un test de comprobación.">
+<link rel="canonical" href="https://biomodels.es/visita/capitulo4.htm">
+<meta property="og:title" content="Visita guiada · Capítulo 4: estructura y función">
+<meta property="og:description" content="La unión del O₂ al hemo, la hemoglobina, el reconocimiento antígeno-anticuerpo, la catálisis enzimática, el ajuste inducido, la inhibición, los interruptores moleculares y un canal de potasio, con modelos JSmol y un test de comprobación.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/visita/capitulo4.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="../jsmol/JSmol.min.js?v=20261113"></script>
+<link rel="stylesheet" href="capitulo.css?v=20261128.1">
+<script src="capitulo.js?v=20261125.3"></script>
+<script>
+// ---------------------------------------------------------------
+// Modelos del test: los mismos ficheros de las páginas del índice.
+// Sin etiquetas: las preguntas se refieren a los colores y a los halos.
+// ---------------------------------------------------------------
+var TEST_ESTILO = 'set antialiasDisplay true; select *; colour cpk; set hbondsSolid false; ';
+// Mioglobina con O2 (1MBO, la de «Unión del oxígeno al hemo»)
+var MB_PORF = '(hem and not (atomname="O1" or atomname="O2"))';
+var MB_O2 = '(hem and (atomname="O1" or atomname="O2"))';
+var MB_H93 = '(resno=93 and (sidechain or atomname="CA"))';
+var MB_H64 = '(resno=64 and (sidechain or atomname="CA"))';
+var MB_FE = '(hem and elemno=26)';
+var TEST_MODELOS = {
+  // Pregunta 2: el hemo con el O2 y las dos histidinas, con halos de dos colores
+  T2: 'load ../pdb/mioglobinaO2_HisH.pdb.gz; ' + TEST_ESTILO + 'restrict not (sulfate or water); '
+      + 'spacefill off; wireframe off; cartoons off; '
+      + 'connect ({' + MB_FE + '}) ({(resno=93 and atomname="NE2") or (hem and atomname="O1") or (hem and _N)}) SINGLE; '
+      + 'connect ({resno=64 and atomname="HE2"}) ({hem and atomname="O2"}) HBOND; '
+      + 'display ' + MB_PORF + ' or ' + MB_O2 + ' or ' + MB_H93 + ' or ' + MB_H64 + '; '
+      + 'select ' + MB_PORF + '; wireframe 0.12; spacefill 0.18; select hem and _N; spacefill 0.3; '
+      + 'select ' + MB_FE + '; spacefill 0.5; select ' + MB_O2 + '; spacefill 0.38; wireframe 0.18; '
+      + 'select ' + MB_H93 + ' or ' + MB_H64 + '; wireframe 0.16; spacefill 0.28; '
+      + 'select (resno=64 and atomname="HE2") or (hem and atomname="O2"); hbonds 0.08; colour hbonds [0,170,0]; '
+      + 'select ' + MB_H64 + '; halos on; colour halos [255,140,0]; '
+      + 'select ' + MB_H93 + '; halos on; colour halos [40,110,220]; '
+      + 'select none; reset; moveTo 0 {0.8574 0.4718 0.2054} 179.06 100 0 0 {16.18 28.75 0.41} 8.5; rotate x -20; zoom 95;',
+  // Pregunta 7: un bolsillo S1 de «Catálisis» (modelo 2 = tripsina, 3PTB, con benzamidina)
+  T7: 'load ../pdb/enzimas/serinproteasas.pdb.gz; ' + TEST_ESTILO + 'frame 2; '
+      + 'spacefill off; wireframe off; cartoons off; select modelindex=1 and protein and within(12, modelindex=1 and group=BEN); trace 0.12; colour trace [xc8cdd2]; '
+      + 'select modelindex=1 and resno=190,195,216,226 and (sidechain or atomname="CA"); wireframe 0.15; spacefill 0.25; '
+      + 'select modelindex=1 and resno=189 and (sidechain or atomname="CA"); wireframe 0.22; spacefill 0.35; '
+      + 'select modelindex=1 and group=BEN; wireframe 0.2; spacefill 0.3; select modelindex=1 and group=BEN and carbon; colour [x2ca02c]; '
+      + 'select modelindex=1 and resno=195 and (sidechain or atomname="CA"); halos on; colour halos [255,140,0]; '
+      + 'select none; reset; center (modelindex=1 and (group=BEN or resno=189)); rotate y 90; zoom 330;',
+  // Pregunta 8: la glucocinasa de «Ajuste inducido» en esferas, con sus dos dominios
+  T8: 'load ../pdb/enzimas/glucocinasa_ajuste.pdb.gz; ' + TEST_ESTILO + 'frame 1; '
+      + 'spacefill off; wireframe off; cartoons off; select modelindex=0 and protein; spacefill on; '
+      + 'select modelindex=0 and (15-64,201-443) and protein; colour [x4e79a7]; '
+      + 'select modelindex=0 and (65-200,444-461) and protein; colour [xe8743b]; '
+      + 'select none; reset; moveto 0.0 {0 0 1 0.1} 88 0 0 {0 1 0} 50; rotate y 90;',
+  // Pregunta 10: Ras de «Proteínas G» (modelo 12 = 5P21) con el nucleótido en CPK
+  T10: 'load ../pdb/interruptores/ras_ciclo.pdb.gz; ' + TEST_ESTILO + 'frame 12; '
+      + 'spacefill off; wireframe off; select :R and protein; cartoons on; colour cartoons [190,190,190]; '
+      + 'select :R and 30-38; colour cartoons [0,140,255]; select :R and 59-76; colour cartoons [220,0,120]; '
+      + 'select modelindex=11 and (gdp or gnp); spacefill 0.4; wireframe 0.2; select modelindex=11 and (gdp or gnp) and phosphorus; spacefill 0.6; select modelindex=11 and mg; spacefill 0.8; colour [106,168,0]; '
+      + 'select none; reset; center (modelindex=11 and (gdp or gnp)); zoom 290;',
+  // Pregunta 12: el filtro de KcsA (1K4C) en dos subunidades, con los K+ en violeta
+  T12: 'set chainCaseSensitive true; load ../pdb/KcsA_1K4C_TBA.pdb.gz; ' + TEST_ESTILO
+      + 'spacefill off; wireframe off; cartoons off; '
+      + 'display ((:A or :C) and resno>=74 and resno<=80 and protein) or (:K and resno<=4); '
+      + 'select (:A or :C) and resno>=74 and resno<=80 and protein; wireframe 0.16; spacefill 0.25; '
+      + 'select :A and carbon; colour [x2f5fd0]; select :C and carbon; colour [x2a9d3c]; '
+      + 'select :K and resno<=4; spacefill 0.7; colour [xa300b5]; '
+      + 'connect 2.4 3.5 (:K and resno<=4) (oxygen and (:A or :C)) hbond; select :K; hbonds 0.06; colour hbonds [xa300b5]; '
+      + 'select none; reset; center (:K and resno<=4); zoom 230;'
+};
+// Jmol.getAppletHtml(id) deja el visor en window[id]
+function testVista(id) { Jmol.script(window[id], TEST_MODELOS[id]); }
+
+$(document).ready(function () {
+  for (var id in TEST_MODELOS) $('#JmolDiv_' + id).html(Jmol.getAppletHtml(id, JmolInfo));
+  setTimeout(function () { for (var id in TEST_MODELOS) testVista(id); }, 300);
+});
+</script>
+</head>
+<body>
+<main class="vc">
+  <p class="vc-migas"><a href="./">Visita guiada</a> › Capítulo 4</p>
+  <h1>Capítulo 4. Estructura y función</h1>
+  <p class="vc-entradilla">Una proteína plegada no es una escultura: funciona porque une otras moléculas en sitios de forma y carga precisas, y porque cambia de forma al unirlas. Este capítulo recorre esa idea en proteínas que ya conoces o que vas a conocer: la mioglobina y la hemoglobina, que unen el O<sub>2</sub>; un anticuerpo que reconoce su antígeno; dos enzimas, una que cataliza la hidrólisis de un enlace peptídico y otra que se cierra sobre su sustrato; un fármaco que bloquea una enzima; las proteínas de señalización que se encienden y se apagan; y un canal que deja pasar iones a través de la membrana. En todas, el cambio clave es de conformación: giros alrededor de enlaces sencillos e interacciones no covalentes que se forman y se rompen, como en el capítulo 1.</p>
+
+  <section class="vc-objetivos" aria-labelledby="obj-titulo">
+    <h2 id="obj-titulo">Al terminar este capítulo deberías saber</h2>
+    <ul>
+      <li>Explicar cómo la proteína que rodea el hemo controla la unión del O<sub>2</sub>, y por qué la hemoglobina lo une de forma cooperativa y la mioglobina no.</li>
+      <li>Relacionar las formas T y R de la hemoglobina con los puentes salinos y con el 2,3-bisfosfoglicerato.</li>
+      <li>Explicar en qué se basa la complementariedad entre un anticuerpo y su antígeno.</li>
+      <li>Describir un centro activo: la tríada catalítica, el hueco oxianiónico y el bolsillo de especificidad, y explicar por qué una enzima baja la energía de activación.</li>
+      <li>Distinguir el modelo de llave y cerradura del ajuste inducido, y reconocer un inhibidor competitivo.</li>
+      <li>Explicar cómo los ligandos alostéricos, la fosforilación y el GTP encienden y apagan las proteínas de señalización.</li>
+      <li>Explicar cómo un canal de K<sup>+</sup> deja pasar el K<sup>+</sup> y no el Na<sup>+</sup>, y cómo se abre y se cierra.</li>
+    </ul>
+  </section>
+
+  <p class="vc-texto">Todas las paradas de este capítulo están en páginas del índice. Al abrirlas verás arriba una barra para volver aquí. Lee primero lo que hay que observar en cada una; después, en la página, usa los botones y los ticks que se citan.</p>
+
+  <!-- Parada 1 -->
+  <section class="vc-parada" id="p1" aria-labelledby="p1-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">1</span><h2 id="p1-titulo">El hemo y la unión del O<sub>2</sub>: lo decide la proteína</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>El O<sub>2</sub> no se une a la cadena de la mioglobina ni de la hemoglobina, sino al hierro ferroso (Fe<sup>2+</sup>) del <b>grupo hemo</b>, una porfirina plana con el hierro en el centro. El hierro forma seis enlaces coordinados, dirigidos a los vértices de un octaedro: cuatro con los N de la porfirina, uno con la <b>His93</b> (la histidina proximal) y el sexto con el O<sub>2</sub>.</p>
+        <p>La misma molécula de hemo une O<sub>2</sub> en la mioglobina y transfiere electrones en los citocromos: lo que cambia es la proteína que la rodea. En la mioglobina, el bolsillo apolar protege al Fe<sup>2+</sup> de la oxidación, y la <b>His64</b> (la histidina distal), sin tocar el hierro, forma un puente de hidrógeno con el O<sub>2</sub> unido. Ese puente estabiliza el O<sub>2</sub> y casi no el CO: es una interacción no covalente que decide qué ligando prefiere la proteína.</p>
+        <a class="vc-ir" href="../proteinas/O2Hem.htm?visita=4.1">Abrir «Unión del oxígeno al hemo» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../proteinas/Hem.htm?visita=4.1">Abrir «Grupo hemo» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en «Unión del oxígeno al hemo», recorre los pasos del 1 al 6 con «Siguiente paso»: los cuatro enlaces en el plano, la His93 debajo, el O<sub>2</sub> encima y el octaedro;</li>
+          <li>con «5 · Puente de H con la His64», que la His64 no está unida al Fe: su H apunta al oxígeno terminal del O<sub>2</sub>, el que no está unido al hierro;</li>
+          <li>en el visor de la hemoglobina, con «Desoxihemoglobina (T)» y «Oxihemoglobina (R)», que sin O<sub>2</sub> el Fe queda fuera del plano del anillo, y que al unirse el O<sub>2</sub> entra en él y arrastra la hélice F: ese pequeño movimiento es el comienzo de la parada 3;</li>
+          <li>en «Grupo hemo», con «Ligandos del Fe», que en el citocromo c las dos posiciones axiales están ocupadas por la proteína y no queda sitio para el O<sub>2</sub>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 2 -->
+  <section class="vc-parada" id="p2" aria-labelledby="p2-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">2</span><h2 id="p2-titulo">Unión cooperativa: mioglobina frente a hemoglobina</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>La mioglobina tiene un solo sitio de unión: la fracción de sitios ocupados frente a la presión de O<sub>2</sub> es una <b>hipérbola</b>, y con muy poco O<sub>2</sub> ya está casi saturada. La hemoglobina, con cuatro sitios, da una curva en forma de S, <b>sigmoidea</b>: une mal el primer O<sub>2</sub> y cada vez mejor los siguientes. Es la <b>unión cooperativa</b>.</p>
+        <p>La explicación es que la hemoglobina existe en dos conformaciones en equilibrio: la forma <b>T</b>, de baja afinidad, y la forma <b>R</b>, de alta afinidad. Sin O<sub>2</sub> predomina la T; cada O<sub>2</sub> que se une estabiliza la R, y la molécula cambia de forma en bloque. El resultado es una proteína que se carga en los pulmones y cede alrededor de la mitad de su O<sub>2</sub> en los tejidos, algo que ni la forma R ni la forma T podrían hacer por separado.</p>
+        <a class="vc-ir" href="../proteinas/cooperatividad.htm?visita=4.2">Abrir «Unión cooperativa» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «▶ Recorrer», que a presiones bajas la curva de la hemoglobina sigue a la de la forma T y, al subir la presión, se separa de ella y se acerca a la de la forma R;</li>
+          <li>en el contador de debajo, cómo cambia la proporción de moléculas en forma T y en forma R a medida que se une el O<sub>2</sub>;</li>
+          <li>con «Tejidos (25 mmHg)» y «Pulmones (100 mmHg)», cuánto O<sub>2</sub> cede cada curva entre los dos: la forma R casi nada, la forma T poco y la hemoglobina alrededor de la mitad de su carga;</li>
+          <li>que la forma R se comporta como la mioglobina: una hipérbola que se satura con muy poco O<sub>2</sub>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 3 -->
+  <section class="vc-parada" id="p3" aria-labelledby="p3-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">3</span><h2 id="p3-titulo">Formas T y R: puentes salinos y 2,3-bisfosfoglicerato</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>La hemoglobina es un tetrámero de dos dímeros, α1β1 y α2β2. Al pasar de T a R, el dímero α2β2 gira unos 15° respecto al α1β1: es la estructura cuaternaria del capítulo 3 puesta a trabajar. En la forma T, los extremos C-terminales de las cuatro cadenas forman <b>puentes salinos</b> que la sujetan como amarres; para pasar a R hay que romperlos, y esa energía se descuenta de la afinidad por el O<sub>2</sub>.</p>
+        <p>El <b>2,3-bisfosfoglicerato</b> (2,3-BPG), muy cargado negativamente, se une en la cavidad central, entre las dos cadenas β, a grupos con carga positiva. Solo cabe en la forma T: en la R la cavidad se estrecha. Por eso estabiliza la forma T, baja la afinidad por el O<sub>2</sub> y favorece su liberación en los tejidos. Es un <b>regulador alostérico</b>: se une lejos de los hemos y actúa a través del cambio de conformación.</p>
+        <a class="vc-ir" href="../proteinas/TyR.htm?visita=4.3">Abrir «Formas tensa y relajada» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../proteinas/2.3.BPG.htm?visita=4.3">Abrir «2,3 Bisfosfoglicerato» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en «Formas tensa y relajada», con «Traza de referencia» activada, que el dímero α1β1 coincide en las dos formas y el α2β2 no; con «▶ Animar la transición T ⇄ R», que el α2β2 gira en bloque;</li>
+          <li>con los botones de los puentes salinos, por ejemplo «His146–Asp94», cómo la distancia entre los grupos cargados pasa de unos 2,7 Å en T a más de 12 Å en R;</li>
+          <li>en «2,3 Bisfosfoglicerato», con «Bolsillo del 2,3-BPG», los residuos con carga positiva de las dos cadenas β (Val1, His2, Lys82 e His143) alrededor de los fosfatos;</li>
+          <li>cambiando a la forma R sin salir del bolsillo, que las dos cadenas β se acercan y el 2,3-BPG fantasma choca con la His143 de β2.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 4 -->
+  <section class="vc-parada" id="p4" aria-labelledby="p4-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">4</span><h2 id="p4-titulo">Reconocimiento molecular: el anticuerpo y su antígeno</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Un anticuerpo reconoce su antígeno sin enlaces covalentes: lo une por una superficie de forma y carga complementarias, con muchos puentes de hidrógeno, interacciones iónicas y contactos de van der Waals a la vez. El modelo es el fragmento Fab del anticuerpo D1.3 unido a la lisozima de huevo de gallina.</p>
+        <p>La superficie de unión la forman seis lazos de los dominios variables, tres de la cadena ligera y tres de la pesada: las <b>regiones determinantes de la complementariedad</b> (CDR), donde se concentra la variación de secuencia entre los anticuerpos. El resto del dominio es el sándwich de hojas β que viste en el capítulo 3, el mismo en todos ellos: un armazón constante que sostiene unos lazos variables.</p>
+        <a class="vc-ir" href="../proteinas/cdrs.htm?visita=4.4">Abrir «Complejo Fab-lisozima» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Ligera», «Pesada» y «Lisozima», que el antígeno se une en el extremo del Fab, sobre los dos dominios variables a la vez;</li>
+          <li>con el botón «x» de las regiones hipervariables, los seis CDR en colores: los tres de cada cadena rodean el sitio de unión;</li>
+          <li>con el botón «x» del epítopo, los átomos en contacto, a menos de 4 Å de la otra molécula: las dos superficies encajan como piezas complementarias;</li>
+          <li>que en la lisozima solo una pequeña parte de la superficie, el epítopo, toca el anticuerpo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 5 -->
+  <section class="vc-parada" id="p5" aria-labelledby="p5-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">5</span><h2 id="p5-titulo">Centro activo y catálisis: la quimotripsina</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Sin enzima, la hidrólisis de un enlace peptídico tarda años; la quimotripsina la hace en milisegundos. No cambia el equilibrio de la reacción: <b>baja la energía de activación</b>, porque su centro activo une y estabiliza el estado de transición mejor que el sustrato. El plegamiento junta en el centro activo tres residuos muy separados en la secuencia, la <b>tríada catalítica</b> Ser195, His57 y Asp102: la His57 toma el protón de la Ser195, y el oxígeno de la serina ataca el carbonilo del enlace que se va a cortar.</p>
+        <p>El oxianión del intermedio tetraédrico se aloja en el <b>hueco oxianiónico</b>, entre dos grupos NH de la cadena principal. Junto a la serina, el <b>bolsillo S1</b> acoge la cadena lateral del residuo que precede al enlace que se corta y decide la especificidad: en la quimotripsina es hidrofóbico, en la tripsina tiene un aspartato en el fondo, y en la elastasa está casi tapado.</p>
+        <a class="vc-ir" href="../catalisis.htm?visita=4.5">Abrir «Catálisis» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «2. Tríada catalítica», que la His57 queda entre el Asp102 y la Ser195, a distancias de puente de hidrógeno;</li>
+          <li>con «3. Hueco oxianiónico», los dos NH de la cadena principal (Gly193 y Ser195) que apuntan al oxígeno del inhibidor;</li>
+          <li>con «Quimotripsina», «Tripsina» y «Elastasa», qué hay en el fondo y en la entrada de cada bolsillo S1, y con «Superponer las tres», que el resto de la enzima casi coincide;</li>
+          <li>con «6. Activación del zimógeno», el puente salino Ile16–Asp194: el precursor ya tiene la tríada, pero no el bolsillo S1 ni el hueco oxianiónico;</li>
+          <li>en el perfil de energía, que reactivos y productos tienen la misma energía libre con y sin enzima.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 6 -->
+  <section class="vc-parada" id="p6" aria-labelledby="p6-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">6</span><h2 id="p6-titulo">Ajuste inducido: la glucocinasa se cierra sobre la glucosa</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>En el modelo de <b>llave y cerradura</b>, el centro activo tiene ya la forma del sustrato. Muchas enzimas, en cambio, cambian de forma al unirlo: es el <b>ajuste inducido</b>, como una mano que entra en un guante. La glucocinasa, que fosforila la glucosa con ATP, tiene dos dominios separados por una hendidura; al unirse la glucosa en el fondo, el dominio pequeño gira unos 100° y se cierra sobre ella, y un lazo que estaba desordenado se ordena y completa el sitio de unión.</p>
+        <p>Cerrarse tiene una razón química: apartar el agua. Si el centro activo estuviera siempre abierto, el agua atacaría el ATP y la enzima lo gastaría sin fosforilar nada. Solo un sustrato capaz de unir los dos dominios, como la glucosa, paga el coste de cerrarlos.</p>
+        <a class="vc-ir" href="../AjusteInducido.htm?visita=4.6">Abrir «Ajuste inducido» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Ver el cierre ▸», el dominio naranja que gira sobre el azul y cierra la hendidura como una tapa;</li>
+          <li>con «La hendidura», en esferas, cómo la ranura de la forma «Abierta» desaparece en la «Cerrada» y la glucosa casi no se ve;</li>
+          <li>con «Glucosa y su sitio», en la forma cerrada, que los ligandos de la glucosa vienen de los dos dominios;</li>
+          <li>con «Lazo 151–180», que el lazo solo existe en la forma cerrada: en la abierta la cadena se interrumpe.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 7 -->
+  <section class="vc-parada" id="p7" aria-labelledby="p7-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">7</span><h2 id="p7-titulo">Inhibición: el metotrexato ocupa el sitio del sustrato</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>La dihidrofolato reductasa (DHFR) reduce el dihidrofolato a tetrahidrofolato con el NADPH; sin ella, la célula no puede fabricar timidilato y deja de sintetizar DNA. El <b>metotrexato</b>, un fármaco contra el cáncer, se parece al folato y se aloja en el mismo bolsillo: el sustrato y el inhibidor no pueden estar a la vez en la enzima. Es un <b>inhibidor competitivo</b>.</p>
+        <p>El metotrexato se une unas mil veces más fuerte que el sustrato, sin enlace covalente: con el anillo de pteridina dado la vuelta, forma un par iónico doble con el Asp27, en el fondo del bolsillo, y más puentes de hidrógeno que el folato. Y, dado la vuelta, su anillo no queda en posición de recibir el hidruro del NADPH.</p>
+        <a class="vc-ir" href="../Inhibicion.htm?visita=4.7">Abrir «Inhibición» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Esferas de van der Waals» y luego «Superpuestos», que el folato y el metotrexato llenan el mismo hueco de la proteína;</li>
+          <li>que la proteína apenas cambia entre los dos cristales: el inhibidor ocupa un sitio que ya existe;</li>
+          <li>con «Pteridina girada», que los átomos del mismo color son distintos en cada molécula pero ocupan el mismo sitio;</li>
+          <li>con «NADPH», cambiando entre «Sustrato (folato)» e «Inhibidor (metotrexato)», la distancia entre la nicotinamida y el C6 de la pteridina.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 8 -->
+  <section class="vc-parada" id="p8" aria-labelledby="p8-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">8</span><h2 id="p8-titulo">Interruptores moleculares: encender y apagar proteínas</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Las proteínas de señalización se comportan como interruptores: una señal las lleva de una conformación inactiva (OFF) a otra activa (ON), y la nueva forma es la que interacciona con la siguiente proteína de la vía. Hay tres formas principales de construirlos. En los <b>alostéricos</b>, un ligando desplaza el equilibrio entre las dos formas, como el O<sub>2</sub> en la hemoglobina: el AMPc se une a las subunidades reguladoras de la proteína quinasa A y libera las catalíticas.</p>
+        <p>En los interruptores por <b>modificación postraduccional</b>, una quinasa añade un fosfato y una fosfatasa lo quita: en la tirosina quinasa Src, la fosfotirosina 527 se une al dominio SH2 de la propia molécula y la mantiene cerrada. Y las <b>proteínas G</b>, como Ras, están encendidas con GTP y se apagan solas al hidrolizarlo: son interruptores con temporizador.</p>
+        <a class="vc-ir" href="../Interruptores.htm?visita=4.8">Abrir «Interruptores moleculares» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../InterruptoresAlostericos.htm?visita=4.8">Abrir «Interruptores alostéricos» (PKA) <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../SRC.htm?visita=4.8">Abrir «Tirosina quinasa Src» <span aria-hidden="true">→</span></a>
+        <a class="vc-ir" href="../ProteinasG.htm?visita=4.8">Abrir «Proteínas G» (Ras) <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en la PKA, con «OFF: R₂C₂» y «ON: R₂(AMPc)₄ + 2 C», que la secuencia inhibidora de cada subunidad reguladora ocupa el centro activo de una catalítica, y que con el AMPc unido el dominio B se pliega sobre el A y suelta la subunidad C;</li>
+          <li>en Src, con «OFF» y «ON», cómo se separan el SH2 de la pY527 y el SH3 de la hélice de poliprolina II, y con los ticks «Y416» e «Y527», dónde están las dos tirosinas reguladoras;</li>
+          <li>en Ras, con «▶ Ciclo completo», que el núcleo de la proteína apenas se mueve y que los que cambian son el switch I y el switch II, alrededor del fosfato γ del GTP;</li>
+          <li>en Ras, con «GAP» y el tick «Arg789», el dedo de arginina que el GAP introduce en el sitio activo para acelerar la hidrólisis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 9 -->
+  <section class="vc-parada" id="p9" aria-labelledby="p9-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">9</span><h2 id="p9-titulo">Un canal de potasio: permeación y compuerta en KcsA</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Los canales iónicos son enzimas que catalizan el paso de iones a través de una membrana prácticamente impermeable para ellos: en el capítulo 2 viste que el interior de la bicapa es apolar, y un ion rodeado de agua no puede atravesarlo. KcsA, un canal de K<sup>+</sup> bacteriano, es un tetrámero que forma un poro en el eje. Para entenderlo hay que responder dos preguntas: cómo distingue el K<sup>+</sup> del Na<sup>+</sup> cuando está abierto (la <b>permeación</b>) y por qué se abre y se cierra (la <b>compuerta</b>).</p>
+        <p>La permeación ocurre en el <b>filtro de selectividad</b>, la secuencia TVGYG, en el extremo externo del poro. Allí el K<sup>+</sup> pierde su capa de agua y la sustituyen los oxígenos de los carbonilos de la cadena principal, colocados como estaban las moléculas de agua: el ion pasa sin apenas coste de energía. El Na<sup>+</sup>, más pequeño, no encaja en esa jaula. La compuerta es una puerta interna, el cruce de las hélices internas en el lado del citoplasma, que se abre doblándose por una glicina.</p>
+        <a class="vc-ir" href="../Kcsa.htm?visita=4.9">Abrir «Canales Iónicos» (KcsA) <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con el tick «filtro de selectividad» y «Dos subunidades», que los carbonilos de TVGYG apuntan al eje del poro y forman cuatro sitios, S1 a S4, cada uno ocupado por un K<sup>+</sup> en el cristal;</li>
+          <li>con «K⁺ hidratado», que fuera del canal el K<sup>+</sup> está rodeado por ocho aguas, y en el filtro por ocho oxígenos de la proteína: la proteína imita el agua;</li>
+          <li>con «animación del paso de los iones», que el K<sup>+</sup> nuevo llega del citoplasma con su capa de agua, mientras los iones del filtro avanzan sin ella;</li>
+          <li>en el esquema de las energías de activación, por qué el K<sup>+</sup> pasa por el canal y no por la bicapa, y por qué el Na<sup>+</sup> tampoco pasa por el canal;</li>
+          <li>con los botones «Cerrado» y «Abierto», cómo se separan las hélices internas en la puerta, y con «tetrabutilamonio (TBA)», un bloqueante que ocupa la cavidad del canal.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excursiones opcionales -->
+  <section class="vc-excursiones" id="excursiones" aria-labelledby="exc-titulo">
+    <h2 id="exc-titulo">Excursiones opcionales</h2>
+    <p>Para quien quiera profundizar antes de seguir. No son necesarias para el test.</p>
+    <ul>
+      <li><a href="../coenzimas.htm?visita=4.e">Coenzimas en acción</a>: el NADH, el PLP, el FAD, la CoA y el TPP dentro de sus enzimas, con la parte reactiva de cada coenzima frente al sustrato.</li>
+      <li><a href="../arrestina.htm?visita=4.e">Códigos de barras</a>: la arrestina lee la combinación de fosfatos de un receptor, un interruptor por fosforilación con varias posiciones.</li>
+      <li><a href="../Motivo.vs.Dominio.htm?visita=4.e">¿Motivo o dominio?</a> y <a href="../Dominios.htm?visita=4.e">Ejemplos de dominios</a>: entre ellos, los dominios SH2 y SH3 que cierran la Src de la parada 8.</li>
+      <li><a href="../Filogenia.Globinas.htm?visita=4.e">Filogenia de las globinas</a>: la mioglobina, la hemoglobina y sus parientes, comparadas por secuencia y por estructura.</li>
+    </ul>
+  </section>
+
+  <!-- Comprueba -->
+  <section class="vc-test" aria-labelledby="test">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">✓</span><h2 id="test">Comprueba lo que has aprendido</h2></div>
+    <p class="vc-texto" style="margin-top:8px">Elige una respuesta en cada pregunta. Si fallas, la explicación te dice dónde está el error. En las preguntas con un modelo, gíralo antes de responder.</p>
+
+    <div class="vc-pregunta">
+      <p>1. ¿A qué se une el O<sub>2</sub> en la mioglobina?</p>
+      <div class="vc-opciones">
+        <input type="button" value="A una histidina de la cadena" onclick="responder(this, false, 'Las dos histidinas del bolsillo rodean el O₂, pero no lo unen covalentemente: la His93 está unida al Fe, y la His64 solo forma un puente de hidrógeno con el O₂. El O₂ se une al Fe²⁺ del hemo, en la sexta posición de coordinación.')">
+        <input type="button" value="Al Fe²⁺ del grupo hemo" data-ok="1" onclick="responder(this, true, 'El O₂ ocupa la sexta posición del octaedro del Fe²⁺, encima del plano de la porfirina y al otro lado de la His93. Si el hierro se oxida a Fe³⁺, ya no une O₂.')">
+        <input type="button" value="A los nitrógenos de la porfirina" onclick="responder(this, false, 'Los cuatro N de la porfirina están unidos al Fe en el plano del anillo. El O₂ se une al propio Fe²⁺, en una de las dos posiciones axiales, la opuesta a la His93.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T2" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T2')"></div></div>
+      <div>
+        <p>2. El hemo de la mioglobina con el O<sub>2</sub> (en rojo, encima del Fe) y las dos histidinas del bolsillo, una con halo naranja y otra con halo azul. ¿Qué hace cada una?</p>
+        <div class="vc-opciones">
+          <input type="button" value="La naranja forma un puente de hidrógeno con el O₂; la azul está unida al Fe" data-ok="1" onclick="responder(this, true, 'La naranja es la His64 (distal): su N–H da un puente de hidrógeno, en verde, al oxígeno terminal del O₂. La azul es la His93 (proximal), el quinto ligando del Fe, debajo del plano del hemo.')">
+          <input type="button" value="Las dos están unidas al Fe, una a cada lado del plano" onclick="responder(this, false, 'Solo una está unida al Fe: la azul, la His93, debajo del plano. La posición de encima la ocupa el O₂, y la histidina naranja, la His64, queda al lado y solo forma un puente de hidrógeno con él.')">
+          <input type="button" value="La azul forma un puente de hidrógeno con el O₂; la naranja está unida al Fe" onclick="responder(this, false, 'Es al revés. La azul, debajo del plano, es la His93, unida al Fe. La naranja, junto al O₂, es la His64: no toca el Fe y da un puente de hidrógeno, en verde, al oxígeno terminal.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>3. Entre los pulmones y los tejidos, ¿por qué la hemoglobina cede mucho más O<sub>2</sub> que la mioglobina?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Porque tiene más afinidad por el O₂ que la mioglobina" onclick="responder(this, false, 'Una proteína con más afinidad retendría el O₂ en los tejidos. La mioglobina, con una curva hiperbólica de alta afinidad, se carga pero apenas lo suelta. La hemoglobina cede O₂ porque su curva sigmoidea pasa de baja a alta afinidad justo entre los tejidos y los pulmones.')">
+        <input type="button" value="Porque su unión es cooperativa: pasa de la forma T, de baja afinidad, a la R, de alta afinidad" data-ok="1" onclick="responder(this, true, 'La curva sigmoidea sube de forma brusca entre las presiones de los tejidos y las de los pulmones. La hemoglobina se carga casi por completo en los pulmones y, en los tejidos, al volver a la forma T, cede alrededor de la mitad de su O₂.')">
+        <input type="button" value="Porque cada cadena de la hemoglobina une cuatro O₂" onclick="responder(this, false, 'Cada cadena tiene un hemo y une un solo O₂: cuatro por tetrámero. Lo que importa no es el número de sitios, sino que se unen de forma cooperativa, y eso da la curva sigmoidea.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>4. El 2,3-bisfosfoglicerato disminuye la afinidad de la hemoglobina por el O<sub>2</sub>. ¿Cómo lo hace?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Ocupa el sitio del O₂ en el hierro" onclick="responder(this, false, 'El 2,3-BPG no se une a los hemos, sino a la cavidad central entre las dos cadenas β, lejos de ellos. Actúa como regulador alostérico: estabiliza la forma T, de baja afinidad.')">
+        <input type="button" value="Se une entre las dos cadenas β de la forma T, a grupos con carga positiva, y la estabiliza" data-ok="1" onclick="responder(this, true, 'Sus fosfatos y su carboxilato forman interacciones iónicas con Val1, His2, Lys82 e His143 de las dos cadenas β. En la forma R la cavidad se estrecha y no cabe, así que desplaza el equilibrio hacia la forma T.')">
+        <input type="button" value="Se une a la forma R y la desnaturaliza" onclick="responder(this, false, 'En la forma R la cavidad entre las cadenas β se estrecha y el 2,3-BPG no cabe. Se une a la forma T, la estabiliza y desplaza el equilibrio hacia ella, sin desnaturalizar la proteína.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>5. ¿Qué parte de un anticuerpo forma la superficie que reconoce el antígeno?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Los dominios constantes de la cadena pesada" onclick="responder(this, false, 'Los dominios constantes son iguales en todos los anticuerpos de una misma clase y no tocan el antígeno. La superficie de unión la forman los seis lazos hipervariables (CDR) de los dominios variables.')">
+        <input type="button" value="Los seis lazos hipervariables (CDR) de los dominios variables de las dos cadenas" data-ok="1" onclick="responder(this, true, 'Tres CDR de la cadena ligera y tres de la pesada forman una superficie complementaria al epítopo, en forma y en carga. El resto del dominio variable, un sándwich de hojas β, es un armazón casi constante.')">
+        <input type="button" value="Un puente disulfuro entre el anticuerpo y el antígeno" onclick="responder(this, false, 'La unión antígeno-anticuerpo es no covalente: muchos puentes de hidrógeno, interacciones iónicas y contactos de van der Waals entre superficies complementarias. La forman los seis CDR de los dominios variables.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>6. En la tríada catalítica de la quimotripsina, ¿qué residuo ataca el carbonilo del enlace peptídico?</p>
+      <div class="vc-opciones">
+        <input type="button" value="La Ser195" data-ok="1" onclick="responder(this, true, 'La His57, orientada por el Asp102, toma el protón del hidroxilo de la Ser195, y el oxígeno de la serina, ahora un nucleófilo fuerte, ataca el carbono del carbonilo. Se forma un intermedio tetraédrico y, después, la acil-enzima.')">
+        <input type="button" value="La His57" onclick="responder(this, false, 'La His57 actúa como base general: toma el protón de la Ser195 y, más adelante, lo cede al grupo saliente. El ataque lo hace el oxígeno de la Ser195.')">
+        <input type="button" value="El Asp102" onclick="responder(this, false, 'El Asp102 está enterrado detrás de la His57: la orienta y estabiliza su carga positiva cuando se protona. El residuo que ataca el carbonilo es la Ser195.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T7" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T7')"></div></div>
+      <div>
+        <p>7. El bolsillo S1 de una serín proteasa, con un inhibidor (carbonos verdes) dentro y la serina catalítica con halo naranja. En el fondo, más grueso, el residuo 189. ¿De qué enzima es?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Quimotripsina" onclick="responder(this, false, 'En la quimotripsina el residuo 189 es una serina y el bolsillo es hidrofóbico. Aquí el fondo es un aspartato, con dos oxígenos (en rojo) cargados negativamente, frente al grupo amidinio del inhibidor: es la tripsina.')">
+          <input type="button" value="Tripsina" data-ok="1" onclick="responder(this, true, 'En el fondo hay un Asp189, con carga negativa, que forma un puente salino con el grupo amidinio de la benzamidina, un inhibidor que imita la cadena lateral de la arginina. Por eso la tripsina corta después de lisina o arginina.')">
+          <input type="button" value="Elastasa" onclick="responder(this, false, 'En la elastasa, Val216 y Thr226 tapan casi por completo la entrada del bolsillo y no cabe un inhibidor como este. Aquí el bolsillo es profundo y tiene un Asp189 en el fondo: es la tripsina.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T8" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T8')"></div></div>
+      <div>
+        <p>8. La glucocinasa en esferas de van der Waals, con el dominio grande en azul y el pequeño en naranja. ¿Está abierta o cerrada?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Abierta, sin glucosa" data-ok="1" onclick="responder(this, true, 'Se ve una ranura ancha entre los dos dominios, abierta al disolvente, y no hay glucosa. Al unirse la glucosa, el dominio naranja gira unos 100° y cierra la hendidura: es el ajuste inducido.')">
+          <input type="button" value="Cerrada, con la glucosa dentro" onclick="responder(this, false, 'En la forma cerrada la hendidura desaparece y la glucosa, en verde, queda casi oculta. Aquí la ranura entre el dominio azul y el naranja está abierta y no hay glucosa: es la forma abierta.')">
+          <input type="button" value="No se puede saber: la enzima tiene siempre la misma forma" onclick="responder(this, false, 'La glucocinasa cambia mucho de forma: el dominio pequeño gira unos 100° al unirse la glucosa. Aquí la ranura entre los dos dominios está abierta y no hay glucosa: es la forma abierta.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>9. El metotrexato se une a la DHFR en el mismo sitio que el dihidrofolato, sin enlace covalente. ¿Qué tipo de inhibidor es?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Competitivo" data-ok="1" onclick="responder(this, true, 'El sustrato y el inhibidor compiten por el mismo sitio: no pueden estar a la vez en la enzima. El metotrexato se une unas mil veces más fuerte, por eso a las concentraciones de la célula la inhibición es casi completa.')">
+        <input type="button" value="Irreversible, como el inhibidor de la quimotripsina" onclick="responder(this, false, 'El inhibidor de la quimotripsina forma un enlace covalente con la Ser195. El metotrexato no forma ninguno: se une por interacciones no covalentes en el sitio del sustrato, y compite con él.')">
+        <input type="button" value="Alostérico: cambia la forma del sitio activo desde otro lugar" onclick="responder(this, false, 'Un regulador alostérico se une lejos del sitio activo, como el 2,3-BPG en la hemoglobina. El metotrexato ocupa el propio sitio del sustrato y la proteína apenas cambia: es un inhibidor competitivo.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T10" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T10')"></div></div>
+      <div>
+        <p>10. Ras con su nucleótido en bolas y varillas (fósforos, más grandes, en naranja) y el Mg<sup>2+</sup> en verde. El switch I está en azul y el switch II, en magenta. ¿Está encendida (GTP) o apagada (GDP)?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Encendida: el nucleótido tiene tres fosfatos" data-ok="1" onclick="responder(this, true, 'Hay tres fósforos: es la forma ON, con un análogo del GTP que no se hidroliza (GppNHp). El fosfato γ sujeta los switches I y II, que se cierran sobre el nucleótido.')">
+          <input type="button" value="Apagada: el nucleótido tiene dos fosfatos" onclick="responder(this, false, 'Cuenta las bolas naranjas: son tres fósforos, α, β y γ. Es la forma ON, con un análogo del GTP. Con GDP faltaría el fosfato γ y los switches estarían relajados.')">
+          <input type="button" value="No se puede saber: Ras tiene la misma forma con GTP y con GDP" onclick="responder(this, false, 'El núcleo de Ras apenas cambia, pero los switches I y II sí: con GTP se cierran sobre el fosfato γ. Aquí el nucleótido tiene tres fósforos: Ras está encendida.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>11. La PKA se activa al unirse el AMPc a sus subunidades reguladoras, lejos del centro activo, y se apaga cuando el AMPc se va. ¿Qué tipo de interruptor es?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Alostérico" data-ok="1" onclick="responder(this, true, 'El AMPc se une a las subunidades R, cambia su conformación y libera las catalíticas. El interruptor está encendido mientras el AMPc está unido, y la unión es cooperativa, como la del O₂ a la hemoglobina.')">
+        <input type="button" value="Por modificación postraduccional" onclick="responder(this, false, 'En estos interruptores una enzima añade un grupo químico, como un fosfato, y otra lo quita; la proteína se queda en esa posición hasta que actúa la segunda. El AMPc no se une covalentemente: se une y se disocia, como un ligando alostérico.')">
+        <input type="button" value="Una proteína G" onclick="responder(this, false, 'Las proteínas G se encienden al unir GTP y se apagan solas al hidrolizarlo. La PKA no hidroliza el AMPc: lo une en sus subunidades reguladoras y se activa mientras está unido. Es un interruptor alostérico.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T12" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T12')"></div></div>
+      <div>
+        <p>12. El filtro de selectividad de KcsA en dos de sus cuatro subunidades, con los cuatro K<sup>+</sup> en violeta. Las líneas de puntos unen cada K<sup>+</sup> con los oxígenos más cercanos. ¿Qué oxígenos son?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Los de los carbonilos de la cadena principal" data-ok="1" onclick="responder(this, true, 'Los C=O de la cadena principal de TVGYG (y, en el sitio más interno, los hidroxilos de la Thr75) apuntan al eje del poro y rodean cada K⁺ como lo hacía su capa de agua. Por eso el K⁺ se deshidrata sin apenas coste de energía; el Na⁺, más pequeño, no encaja en esa jaula.')">
+          <input type="button" value="Los de los carboxilatos de glutamatos y aspartatos" onclick="responder(this, false, 'En el filtro no hay cadenas laterales con carga apuntando al poro. Los oxígenos que rodean los K⁺ son los de los C=O de la cadena principal de TVGYG, que sustituyen al agua de hidratación.')">
+          <input type="button" value="Los de moléculas de agua que acompañan a cada K⁺" onclick="responder(this, false, 'El K⁺ pierde su capa de agua al entrar en el filtro: el poro es demasiado estrecho para un ion hidratado. Lo rodean los oxígenos de los C=O de la cadena principal, colocados como estaban las aguas.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <p class="vc-marcador" id="marcador" aria-live="polite"></p>
+    <div class="vc-controles"><input type="button" value="Repetir el test" onclick="repetirTest()"></div>
+  </section>
+
+  <nav class="vc-nav" aria-label="Capítulos">
+    <a href="capitulo3.htm">← Capítulo 3 · Arquitectura de las proteínas</a>
+    <a href="./">Mapa de la visita</a>
+    <span>Capítulo 5 · Ácidos nucleicos (en construcción)</span>
+  </nav>
+</main>
+</body>
+</html>

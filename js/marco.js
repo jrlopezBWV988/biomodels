@@ -75,6 +75,7 @@
     { cat: "Enzimas, Sensores y Efectores", items: [
       { t: "Catálisis", href: "catalisis.htm", sub: "catalisis" },
       { t: "Interruptores moleculares", href: "Interruptores.htm", sub: "interruptores" },
+      { t: "Canales Iónicos", href: "Kcsa.htm" },
       { t: "aa-tRNA Sintetasas", href: "tRNASintetasas.htm" },
       { t: "Acido Graso Sintasa", href: "proteinas/FAS.htm" }
     ]},

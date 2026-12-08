@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/interruptores.css?v=20261206e">
+<script src="js/marco.js?v=20261208a"></script>
+<title>Canales iónicos: el canal de potasio KcsA | Atlas de estructuras</title>
+<meta name="description" content="Modelo 3D del canal de potasio bacteriano KcsA (PDB 1K4C): tetrámero, topología de cada subunidad, filtro de selectividad TVGYG con sus iones K⁺, cavidad central con un K⁺ hidratado y el bloqueante tetrabutilamonio.">
+<link rel="canonical" href="https://biomodels.es/Kcsa.htm">
+<meta property="og:title" content="Canales iónicos: el canal de potasio KcsA">
+<meta property="og:description" content="Modelo 3D del canal de potasio bacteriano KcsA (PDB 1K4C): tetrámero, topología de cada subunidad, filtro de selectividad TVGYG con sus iones K⁺, cavidad central con un K⁺ hidratado y el bloqueante tetrabutilamonio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Kcsa.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script src="js/interruptores.js?v=20261205b"></script>
+<style>
+.kc-topo { margin: 6px auto 12px; max-width: 420px; }
+.kc-topo svg { display: block; width: 100%; height: auto; }
+.kc-topo figcaption { font-size: .88em; line-height: 1.6; color: #3a4654; margin-top: 4px; }
+.como-se-hizo { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line, #dbe2e9); font-size: 0.86em; font-style: italic; line-height: 1.45; color: #444; }
+.como-se-hizo h3 { margin: 0 0 6px; font-size: 1.05em; color: #6633CC; }
+.como-se-hizo p { margin: 0 0 7px; }
+.gl-refs { font-size: .9em; }
+.gl-refs li { margin-bottom: 4px; }
+</style>
+<script>
+var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and protein", "r": "cad", "solo": false}, "B": {"j": "[40,180,210]", "s": ":B and protein", "r": "cad", "solo": false}, "C": {"j": "[50,170,70]", "s": ":C and protein", "r": "cad", "solo": false}, "D": {"j": "[235,195,20]", "s": ":D and protein", "r": "cad", "solo": false}, "ext": {"j": "[240,130,30]", "s": "23-52 and protein", "r": "", "solo": true}, "torre": {"j": "[150,150,30]", "s": "53-60 and protein", "r": "", "solo": true}, "hporo": {"j": "[230,90,140]", "s": "61-74 and protein", "r": "", "solo": true}, "filtro": {"j": "cpk", "s": "75-79 and protein", "r": "wireframe 0.25; spacefill 0.4", "solo": true}, "int": {"j": "[140,75,205]", "s": "85-124 and protein", "r": "", "solo": true}, "carb": {"j": "[230,30,30]", "s": "(75-78 and protein and *.O) or (75 and protein and *.OG1)", "r": "spacefill 0.8", "solo": true}, "arom": {"j": "[150,95,40]", "s": "(resno=67 or resno=68 or resno=78) and protein and sidechain", "r": "wireframe 0.3; spacefill 0.4", "solo": true}, "acid": {"j": "[215,25,25]", "s": "(resno=71 or resno=80) and protein and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "kfil": {"j": "[190,0,210]", "s": "1-4:K", "r": "spacefill 1.33", "solo": false}, "kext": {"j": "[190,0,210]", "s": "6-7:K", "r": "spacefill 1.33", "solo": false}, "khid": {"j": "[190,0,210]", "s": "1:H", "r": "spacefill 1.33", "solo": false}, "kcav": {"j": "[190,0,210]", "s": "5:K or :W", "r": "spacefill 1.33", "solo": false}, "tba": {"j": "cpk", "s": ":T", "r": "wireframe 0.25; spacefill 0.45", "solo": true}};
+
+	var G = DATOS, GRIS = "[228,228,228]", VISTA = "moveto 0 {0 0 1} 0; zoom 100; ";
+	var PRES = ["dos", "vdw", "corte", "arriba"];
+	var INI = {};
+	Object.keys(G).concat(PRES).forEach(function (k) { INI[k] = false; });
+	var ver = Object.assign({}, INI);
+	function alguno() { return Object.keys(G).some(function (k) { return ver[k]; }); }
+	function guion() {
+		var s = "select *; cartoon off; spacefill off; wireframe off; backbone off; ", a = alguno();
+		Object.keys(G).forEach(function (k) {
+			var p = G[k];
+			if (p.solo && !ver[k]) return;
+			if (k == "tba" || k == "kcav") { if ((k == "kcav") == ver.tba) return; }
+			var col = (!a || ver[k]) ? p.j : GRIS;
+			var rep = p.r == "cad" ? (ver.vdw ? "spacefill on" : "cartoon on") : p.r;
+			if (p.r == "spacefill 1.33" && ver.vdw) rep = "spacefill 1.33";
+			s += "select " + p.s + "; " + (rep ? rep + "; " : "") + "color " + col + "; ";
+			var agua = {kcav: ":W", khid: "11-18:H"}[k];
+			if (agua) s += "select " + agua + "; spacefill 0.6; color " + (!a || ver[k] ? "[235,40,40]" : GRIS) + "; ";
+		});
+		if (ver.dos) s += "select :B or :D; cartoon off; spacefill off; wireframe off; ";
+		s += ver.corte ? "slab on; slab 50; " : "slab off; ";
+		return s + "select none; ";
+	}
+	function marcar() {
+		document.querySelectorAll("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); });
+	}
+	function sinGiro() { var r = document.getElementById("rotacion"); if (r) r.checked = false; }
+	function alternar(b) {
+		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
+		var s = guion();
+		if (k == "arriba") { s += ver.arriba ? "spin off; moveto 0 {1 0 0} 90; zoom 100; " : "spin off; " + VISTA; sinGiro(); }
+		Jmol.script(jmolApplet0, s); marcar();
+	}
+	function vistaInicial() { ver = Object.assign({}, INI); Jmol.script(jmolApplet0, guion() + "spin off; " + VISTA); marcar(); sinGiro(); }
+	window.addEventListener("load", function () { marcar(); intColocar(); });
+	window.addEventListener("resize", intColocar);
+</script>
+</head>
+<body>
+<h1 class="solo-lectores">Canales iónicos: el canal de potasio KcsA</h1>
+<font face="Tahoma">
+<div class="int-cuerpo">
+<div class="int-columna int-fija">
+	<div class="int-titulo">Canal de potasio KcsA</div>
+	<div class="int-visor">
+	<script>
+		jmolInitialize("./jsmol/js");
+		jmolSetParameter("UseCommandThread","true");
+		jmolApplet(["100%","100%"], "load ./pdb/KcsA_1K4C_TBA.pdb.gz; background aliceblue; set ambientPercent 30; set cartoonFancy true; set antialiasDisplay true; set zShade false; center protein; " + guion() + VISTA);
+	</script>
+	</div>
+	<div class="int-controles">
+		<input type="button" value="Vista inicial" onclick="vistaInicial()">
+		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'set spinY 15; spin on' : 'spin off')"> Rotaci&oacute;n</label>
+	</div>
+	<div class="int-leyenda"><span style="color:#2f5fd0"><b>A</b></span><span style="color:#0f93b3"><b>B</b></span><span style="color:#2a9d3c"><b>C</b></span><span style="color:#a88600"><b>D</b></span><span style="color:#d9730d">Hélice externa</span><span style="color:#d6407a">Hélice del poro</span><span style="color:#7b3fc4">Hélice interna</span><span style="color:#a300b5">Iones K⁺</span></div>
+</div>
+<div class="int-texto">
+
+<h2>Un canal de K⁺ bacteriano</h2>
+<p>KcsA es un canal de potasio de la bacteria <i>Streptomyces lividans</i>. Su secuencia se parece a la de todos los canales de K⁺ conocidos, sobre todo en la región del poro, y fue el primer canal iónico cuya estructura se resolvió por difracción de rayos X (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.280.5360.69">Doyle et al., 1998</a>). Este trabajo forma parte del <a target="_blank" rel="noopener" href="https://www.nobelprize.org/prizes/chemistry/2003/summary/">premio Nobel de Química de 2003</a>, concedido a Roderick MacKinnon por sus estudios estructurales y mecanísticos de los canales iónicos.</p>
+<p>El canal es un tetrámero de cuatro subunidades idénticas, las cadenas <button type="button" class="int-tick" style="--c:#2f5fd0" data-ver="A" aria-pressed="false" onclick="alternar(this)">A</button>, <button type="button" class="int-tick" style="--c:#0f93b3" data-ver="B" aria-pressed="false" onclick="alternar(this)">B</button>, <button type="button" class="int-tick" style="--c:#2a9d3c" data-ver="C" aria-pressed="false" onclick="alternar(this)">C</button> y <button type="button" class="int-tick" style="--c:#a88600" data-ver="D" aria-pressed="false" onclick="alternar(this)">D</button>, dispuestas alrededor de un poro central que coincide con el eje de simetría de orden cuatro. En el visor, el exterior de la célula queda arriba y el citoplasma, abajo. La <button type="button" class="int-tick" style="--c:#555555" data-ver="arriba" aria-pressed="false" onclick="alternar(this)">vista desde el exterior</button> permite mirar el canal a lo largo del poro.</p>
+<p>Al marcar una casilla de color, esa parte conserva su color en el visor y el resto se vuelve gris; al desmarcarla, el visor vuelve a como estaba. Las casillas grises solo cambian la presentación.</p>
+
+<h2>Dos hélices y un lazo P</h2>
+<figure class="kc-topo">
+<svg viewBox="0 0 360 200" role="img" aria-label="Topología de una subunidad de KcsA: hélice externa, torreta, hélice del poro, filtro de selectividad y hélice interna">
+  <rect x="0" y="48" width="360" height="104" fill="#f1e7c9"/>
+  <text x="352" y="40" text-anchor="end" font-size="12" fill="#555">Exterior</text>
+  <text x="352" y="172" text-anchor="end" font-size="12" fill="#555">Citoplasma</text>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 188 L85 158" stroke="#888" stroke-width="3"/>
+    <path d="M85 50 C 88 14, 122 14, 128 58" stroke="#969620" stroke-width="5"/>
+    <path d="M176 52 C 186 22, 214 20, 219 50" stroke="#888" stroke-width="3"/>
+    <path d="M219 158 L248 188" stroke="#888" stroke-width="3"/>
+    <path d="M85 158 L85 50" stroke="#f0821e" stroke-width="24"/>
+    <path d="M128 58 L160 104" stroke="#e65a8c" stroke-width="20"/>
+    <path d="M160 104 L176 52" stroke="#444" stroke-width="7"/>
+    <path d="M219 50 L219 158" stroke="#8c4bcd" stroke-width="24"/>
+  </g>
+  <text x="32" y="197" font-size="11" fill="#555">N</text>
+  <text x="250" y="196" font-size="11" fill="#555">C</text>
+</svg>
+<figcaption>Topología de una subunidad: <button type="button" class="int-tick" style="--c:#d9730d" data-ver="ext" aria-pressed="false" onclick="alternar(this)">hélice externa</button>, <button type="button" class="int-tick" style="--c:#7a7a00" data-ver="torre" aria-pressed="false" onclick="alternar(this)">torreta</button>, <button type="button" class="int-tick" style="--c:#d6407a" data-ver="hporo" aria-pressed="false" onclick="alternar(this)">hélice del poro</button>, <button type="button" class="int-tick" style="--c:#444444" data-ver="filtro" aria-pressed="false" onclick="alternar(this)">filtro de selectividad</button> e <button type="button" class="int-tick" style="--c:#7b3fc4" data-ver="int" aria-pressed="false" onclick="alternar(this)">hélice interna</button>. Las dos hélices atraviesan la membrana; la hélice del poro y el filtro penetran solo hasta la mitad.</figcaption>
+</figure>
+<p>Cada subunidad tiene una <b style="color:#d9730d">hélice externa</b>, que mira a los lípidos, y una <b style="color:#7b3fc4">hélice interna</b>, que tapiza el poro. Entre ambas, el lazo P contiene la <b style="color:#7a7a00">torreta</b>, en la cara externa, la <b style="color:#d6407a">hélice del poro</b>, corta e inclinada, y el <b style="color:#444444">filtro de selectividad</b>. Con <button type="button" class="int-tick" style="--c:#555555" data-ver="dos" aria-pressed="false" onclick="alternar(this)">dos subunidades opuestas</button> se ven las cadenas <b style="color:#2f5fd0">A</b> y <b style="color:#2a9d3c">C</b> enfrentadas a ambos lados del poro, como en un corte longitudinal. Las cuatro hélices internas se inclinan y se cruzan hacia el citoplasma: el conjunto forma una tienda india invertida, o cono, que sostiene el filtro en su extremo externo (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.280.5360.69">Doyle et al., 1998</a>).</p>
+
+<h2>El filtro de selectividad</h2>
+<p>El <button type="button" class="int-tick" style="--c:#444444" data-ver="filtro" aria-pressed="false" onclick="alternar(this)">filtro de selectividad</button> lo forman los residuos 75–79, TVGYG, la secuencia firma de los canales de K⁺. Mide solo 12 Å de largo; el resto del poro es más ancho y está tapizado por aminoácidos hidrofóbicos (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.280.5360.69">Doyle et al., 1998</a>). Los <button type="button" class="int-tick" style="--c:#d01c1c" data-ver="carb" aria-pressed="false" onclick="alternar(this)">oxígenos de los carbonilos</button> de la cadena principal apuntan hacia el eje y forman cuatro sitios de unión, S1 a S4 desde fuera hacia dentro, junto con el hidroxilo de la cadena lateral de Thr75 en S4. Cada sitio rodea al ion con ocho oxígenos dispuestos en un antiprisma cuadrado, a 2,7–3,1 Å del ion.</p>
+<p>Justo antes de la entrada externa, el <button type="button" class="int-tick" style="--c:#a300b5" data-ver="khid" aria-pressed="false" onclick="alternar(this)">K⁺ hidratado ante la entrada</button> está rodeado por ocho moléculas de agua que apuntan hacia él con su oxígeno, la parte negativa de su dipolo, y forman el mismo antiprisma cuadrado que el <b style="color:#a300b5">K⁺ hidratado de la cavidad</b>. Para entrar en el filtro, el ion tiene que desprenderse de esas aguas. A medida que las pierde, los <b style="color:#d01c1c">oxígenos de los carbonilos</b> ocupan su lugar con la misma geometría: el filtro imita la capa de hidratación, y el K⁺ cambia unos oxígenos por otros sin apenas coste de energía (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">Zhou et al., 2001</a>). El Na⁺ es más pequeño (radio iónico de 0,95 Å, frente a 1,33 Å del K⁺). Como el filtro se mantiene rígido, a la medida del K⁺, sus carbonilos no pueden acercarse lo suficiente al Na⁺ para sustituir a sus aguas, y el Na⁺ no compensa la energía que le cuesta deshidratarse (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.280.5360.69">Doyle et al., 1998</a>).</p>
+<p>Los <button type="button" class="int-tick" style="--c:#a300b5" data-ver="kfil" aria-pressed="false" onclick="alternar(this)">iones K⁺ del filtro</button> ocupan los cuatro sitios en el cristal, pero cada canal lleva en realidad dos iones separados por una molécula de agua, que alternan entre las posiciones 1,3 y 2,4. Cuando entra un tercer ion por un extremo, empuja la fila y sale otro por el extremo opuesto. Las energías de ambas configuraciones son casi iguales, y por eso la conducción se acerca al límite de difusión (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102000">Morais-Cabral et al., 2001</a>). Por encima del filtro, los <button type="button" class="int-tick" style="--c:#a300b5" data-ver="kext" aria-pressed="false" onclick="alternar(this)">iones K⁺ de la entrada externa</button> se encuentran a la entrada del canal, donde el ion empieza a perder su capa de agua (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">Zhou et al., 2001</a>).</p>
+<p>El filtro está sujeto por el entorno. Los anillos de <button type="button" class="int-tick" style="--c:#8c5a1e" data-ver="arom" aria-pressed="false" onclick="alternar(this)">Trp67, Trp68 y Tyr78</button> lo rodean, y el hidroxilo de Tyr78 forma un puente de hidrógeno con el Trp68 de la subunidad vecina. Detrás del filtro, en la hélice del poro, el Glu71 forma un puente de hidrógeno con el Asp80 de la misma subunidad (<button type="button" class="int-tick" style="--c:#c41414" data-ver="acid" aria-pressed="false" onclick="alternar(this)">Glu71 y Asp80</button>). La mutación E71A suprime la inactivación del canal, un proceso que depende del filtro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nsmb1069">Cordero-Morales et al., 2006</a>).</p>
+
+<h2>La cavidad central</h2>
+<p>Debajo del filtro, en el centro de la membrana, hay una cavidad llena de agua. En ella, el <button type="button" class="int-tick" style="--c:#a300b5" data-ver="kcav" aria-pressed="false" onclick="alternar(this)">K⁺ hidratado de la cavidad</button> conserva su capa de hidratación: ocho moléculas de agua forman un antiprisma cuadrado a su alrededor (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">Zhou et al., 2001</a>). Atravesar el interior apolar de la membrana debería costar mucha energía a un ion. La cavidad y las cuatro <b style="color:#d6407a">hélices del poro</b>, que apuntan hacia ella con su extremo C-terminal, la parte negativa de su dipolo, estabilizan el catión en el centro de la bicapa (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.280.5360.69">Doyle et al., 1998</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.285.5424.100">Roux y MacKinnon, 1999</a>).</p>
+<p>La cavidad es también el lugar de unión de bloqueantes que llegan desde el citoplasma, como los iones de amonio cuaternario (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/35079500">Zhou M et al., 2001</a>). El <button type="button" class="int-tick" style="--c:#444444" data-ver="tba" aria-pressed="false" onclick="alternar(this)">tetrabutilamonio (TBA)</button>, con cuatro cadenas de butilo, ocupa el sitio del K⁺ hidratado y tapona el poro. Su unión no cambia la estructura del canal cuando la concentración de K⁺ es alta (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>).</p>
+
+<h2>Explora el poro</h2>
+<p>El <button type="button" class="int-tick" style="--c:#555555" data-ver="vdw" aria-pressed="false" onclick="alternar(this)">volumen atómico</button> dibuja cada átomo con su radio de van der Waals, como en una superficie. Con el <button type="button" class="int-tick" style="--c:#555555" data-ver="corte" aria-pressed="false" onclick="alternar(this)">corte</button> se elimina la mitad delantera de la escena y aparece el perfil del poro: la entrada externa, el filtro estrecho con sus iones, la cavidad ancha y el vestíbulo interno, cerrado en esta estructura por el cruce de las <b style="color:#7b3fc4">hélices internas</b>. Para ver solo dos paredes del poro, marca también <button type="button" class="int-tick" style="--c:#555555" data-ver="dos" aria-pressed="false" onclick="alternar(this)">dos subunidades opuestas</button>.</p>
+
+<div class="como-se-hizo">
+<h3>Cómo se ha hecho el modelo</h3>
+<p>El canal procede de la estructura de KcsA unida a un fragmento Fab a 2,0 Å de resolución, en concentración alta de K⁺ (PDB 1K4C; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">Zhou et al., 2001</a>). El tetrámero es el ensamblaje biológico del fichero depositado; se retiraron el Fab y la molécula de lípido, y se conservaron los siete iones K⁺ del eje y las ocho aguas que rodean al K⁺ de la cavidad. Como los iones y esas aguas están en el eje de simetría, el fichero los repite una vez por subunidad; aquí se conserva una sola copia. Las hélices son las anotadas en el fichero.</p>
+<p>El K⁺ hidratado ante la entrada externa es un modelo: una copia del K⁺ de la cavidad con sus ocho aguas, trasladada a lo largo del eje hasta 7 Å por encima del ion más externo del cristal. Sirve para comparar la capa de hidratación con la jaula de carbonilos del filtro.</p>
+<p>El TBA procede de la estructura del complejo KcsA-Fab-TBA a 1,9 Å (PDB 2HVK; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>), superpuesta sobre 1K4C por los carbonos α (desviación cuadrática media de 0,18 Å). Se muestra solo una de las cuatro orientaciones equivalentes del bloqueante.</p>
+</div>
+
+<h2>Referencias</h2>
+<ol class="gl-refs">
+  <li>Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R. (1998). The structure of the potassium channel: molecular basis of K⁺ conduction and selectivity. <i>Science</i> 280: 69–77. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.280.5360.69">https://doi.org/10.1126/science.280.5360.69</a>.</li>
+  <li>Roux B, MacKinnon R. (1999). The cavity and pore helices in the KcsA K⁺ channel: electrostatic stabilization of monovalent cations. <i>Science</i> 285: 100–102. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.285.5424.100">https://doi.org/10.1126/science.285.5424.100</a>.</li>
+  <li>Zhou M, Morais-Cabral JH, Mann S, MacKinnon R. (2001). Potassium channel receptor site for the inactivation gate and quaternary amine inhibitors. <i>Nature</i> 411: 657–661. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35079500">https://doi.org/10.1038/35079500</a>.</li>
+  <li>Morais-Cabral JH, Zhou Y, MacKinnon R. (2001). Energetic optimization of ion conduction rate by the K⁺ selectivity filter. <i>Nature</i> 414: 37–42. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102000">https://doi.org/10.1038/35102000</a>.</li>
+  <li>Zhou Y, Morais-Cabral JH, Kaufman A, MacKinnon R. (2001). Chemistry of ion coordination and hydration revealed by a K⁺ channel-Fab complex at 2.0 Å resolution. <i>Nature</i> 414: 43–48. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">https://doi.org/10.1038/35102009</a>.</li>
+  <li>Cordero-Morales JF, Cuello LG, Zhao Y, Jogini V, Cortes DM, Roux B, Perozo E. (2006). Molecular determinants of gating at the potassium-channel selectivity filter. <i>Nat Struct Mol Biol</i> 13: 311–318. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nsmb1069">https://doi.org/10.1038/nsmb1069</a>.</li>
+  <li>Yohannan S, Hu Y, Zhou Y. (2007). Crystallographic study of the tetrabutylammonium block to the KcsA K⁺ channel. <i>J Mol Biol</i> 366: 806–814. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">https://doi.org/10.1016/j.jmb.2006.11.081</a>.</li>
+  <li>Modelos atómicos: PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1K4C">1K4C</a> y <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2HVK">2HVK</a>.</li>
+</ol>
+
+</div>
+</div>
+</font>
+</body>
+</html>

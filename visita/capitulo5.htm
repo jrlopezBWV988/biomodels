@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
+<script src="../js/marco.js?v=20261208a"></script>
+
+<title>Visita guiada · Capítulo 5: ácidos nucleicos | Atlas de estructuras</title>
+<meta name="description" content="Sexto capítulo de la visita guiada: los pares de bases A-T y G-C y el efecto del pH ácido, la doble hélice B y las formas A y Z del DNA, los motivos de proteínas que leen el DNA, el plegamiento del tRNA y sus bases modificadas, y las aminoacil-tRNA sintetasas, con modelos JSmol y un test de comprobación.">
+<link rel="canonical" href="https://biomodels.es/visita/capitulo5.htm">
+<meta property="og:title" content="Visita guiada · Capítulo 5: ácidos nucleicos">
+<meta property="og:description" content="Los pares de bases, las formas A, B y Z del DNA, las proteínas que leen el DNA, el tRNA y las aminoacil-tRNA sintetasas, con modelos JSmol y un test de comprobación.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/visita/capitulo5.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="../jsmol/JSmol.min.js?v=20261113"></script>
+<link rel="stylesheet" href="capitulo.css?v=20261128.1">
+<script src="capitulo.js?v=20261125.3"></script>
+<script>
+// ---------------------------------------------------------------
+// Modelos del test: los mismos ficheros y colores de las páginas del índice.
+// Sin etiquetas: las preguntas se refieren a los colores.
+// ---------------------------------------------------------------
+var TEST_ESTILO = 'set antialiasDisplay true; select *; colour cpk; ';
+// Dobles enlaces de las bases (como en «Apareamiento de bases»); el PDB no los indica
+function dobles(ch, lista) {
+  var c = 'set showMultipleBonds true; ';
+  lista.forEach(function (e) { c += 'connect (*:' + ch + '.' + e[0] + ') (*:' + ch + '.' + e[1] + ') double modify; '; });
+  return c;
+}
+var TEST_MODELOS = {
+  // Pregunta 1: la forma A de «Estructura del DNA», en «Esqueleto y bases» y «Vista desde el eje»
+  T1: 'load ../pdb/dna_A.pdb.gz; ' + TEST_ESTILO + 'set bondmode OR; '
+      + "display not hydrogen; select not hydrogen; spacefill 100%; colour [212,42,42]; "
+      + "select (atomName like '*\\'*' or atomName='P' or atomName like 'OP?') and not hydrogen; colour [40,165,70]; "
+      + 'select none; moveto 0 {1 0 0} 90 150 0 0 {0 0 0} 27;',
+  // Pregunta 3: el par G-C de «Apareamiento de bases», en esferas y varillas, sin los puentes
+  T3: 'load ../pdb/par_GC.pdb.gz; ' + TEST_ESTILO + 'set bondmode OR; '
+      + dobles('A', [['C8', 'N7'], ['C5', 'C4'], ['N3', 'C2'], ['C6', 'O6']])
+      + dobles('B', [['C2', 'O2'], ['N3', 'C4'], ['C5', 'C6']])
+      + 'select *; spacefill off; wireframe 0.15; spacefill 0.25; select hydrogen; spacefill 0.15; '
+      + 'select none; moveto 0 {0 0 1} 0 105;',
+  // Pregunta 6: el represor λ de «Ejemplos de Motivo» (1LMB), con sus colores
+  T6: 'load ../pdb/ejemplos/1LMB.pdb.gz; ' + TEST_ESTILO + 'set ambientPercent 30; set cartoonFancy true; '
+      + 'select *; spacefill off; wireframe off; select protein or nucleic; cartoon on; colour cartoon [205,205,205]; '
+      + 'select nucleic; colour cartoon [255,140,0]; '
+      + 'select (33-39:A or 33-39:B); colour cartoon [40,100,230]; select (44-52:A or 44-52:B); colour cartoon [255,0,0]; '
+      + 'select none; reset; zoom 115;',
+  // Pregunta 9: el tRNA de fenilalanina (4TNA) en «Esquema», con los brazos aceptor y T en sus colores
+  T9: 'load ../pdb/tRNA_Phe.pdb.gz; ' + TEST_ESTILO + 'set cartoonFancy true; '
+      + 'select *; spacefill off; wireframe off; cartoon on; colour cartoon [xd2d7dc]; '
+      + 'select (1-7,66-76); colour cartoon [xe8492c]; select (49-65); colour cartoon [xf0a020]; '
+      + 'select none; moveto 0.0 { -0.141 0.849 0.510 138.42} 95 0 0 {29.613 -7.467 27.784} 51.5;',
+  // Pregunta 12: la GlnRS con su tRNA (1GTR), en la vista inicial de «Aminoacil-tRNA sintetasas»
+  T12: 'load ../pdb/1GTR.pdb.gz; ' + TEST_ESTILO
+      + 'set specular true; set specpower 25; set specpercent 40; set ambientpercent 45; set diffusepercent 70; set zShade true; set zShadePower 2; '
+      + 'select *; spacefill off; wireframe off; cartoon off; '
+      + 'select protein; spacefill 1.6; colour [222,75,107]; select protein and oxygen; colour [196,49,80]; select protein and nitrogen; colour [163,82,112]; '
+      + 'select nucleic; cartoon 0.8; colour [141,167,194]; select (34-36:B); colour [235,223,94]; spacefill on; select (74-76:B); colour [61,252,182]; spacefill on; '
+      + 'select ATP; cartoon off; spacefill 0.8; wireframe 0.25; colour white; '
+      + 'select none; reset; center {37.98 13.78 20.55}; zoom 100;'
+};
+// Jmol.getAppletHtml(id) deja el visor en window[id]
+function testVista(id) { Jmol.script(window[id], TEST_MODELOS[id]); }
+
+$(document).ready(function () {
+  for (var id in TEST_MODELOS) $('#JmolDiv_' + id).html(Jmol.getAppletHtml(id, JmolInfo));
+  setTimeout(function () { for (var id in TEST_MODELOS) testVista(id); }, 300);
+});
+</script>
+</head>
+<body>
+<main class="vc">
+  <p class="vc-migas"><a href="./">Visita guiada</a> › Capítulo 5</p>
+  <h1>Capítulo 5. Ácidos nucleicos</h1>
+  <p class="vc-entradilla">En el capítulo 2 viste los nucleótidos por separado. Aquí se unen en cadenas y esas cadenas se emparejan o se pliegan. La información del DNA está en la secuencia de sus bases, pero para guardarla, copiarla y leerla hacen falta las mismas interacciones no covalentes de los capítulos anteriores: los puentes de hidrógeno de los pares de bases, el apilamiento entre bases vecinas y el efecto hidrofóbico, que las esconde del agua en el interior de la doble hélice. Verás que una misma molécula de DNA puede adoptar varias formas sin romper ningún enlace covalente, cómo las proteínas leen la secuencia sin abrir la doble hélice, y cómo una sola cadena de RNA, el tRNA, se pliega hasta formar una L que reconocen unas enzimas muy precisas.</p>
+
+  <section class="vc-objetivos" aria-labelledby="obj-titulo">
+    <h2 id="obj-titulo">Al terminar este capítulo deberías saber</h2>
+    <ul>
+      <li>Reconocer los pares A-T y G-C, sus puentes de hidrógeno y por qué cualquier secuencia cabe en la doble hélice.</li>
+      <li>Explicar por qué el pH ácido desnaturaliza el DNA.</li>
+      <li>Describir la doble hélice B: el apilamiento de las bases, el esqueleto por fuera y los surcos mayor y menor.</li>
+      <li>Distinguir las formas A, B y Z, y explicar que pasar de una a otra es un cambio de conformación.</li>
+      <li>Explicar cómo las proteínas leen la secuencia del DNA por el surco mayor, con ejemplos de motivos de unión al DNA.</li>
+      <li>Describir el plegamiento del tRNA, de la hoja de trébol a la forma de L, y el papel de sus bases modificadas.</li>
+      <li>Explicar cómo una aminoacil-tRNA sintetasa reconoce su tRNA y distinguir las dos clases de sintetasas.</li>
+    </ul>
+  </section>
+
+  <p class="vc-texto">Todas las paradas de este capítulo están en páginas del índice. Al abrirlas verás arriba una barra para volver aquí. Lee primero lo que hay que observar en cada una; después, en la página, usa los botones y las casillas que se citan.</p>
+
+  <!-- Parada 1 -->
+  <section class="vc-parada" id="p1" aria-labelledby="p1-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">1</span><h2 id="p1-titulo">Apareamiento de bases: A-T y G-C</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>En la doble hélice, cada base de una cadena se une a una base de la otra por <b>puentes de hidrógeno</b>: la adenina con la timina, mediante dos, y la guanina con la citosina, mediante tres. En los dos pares, una purina se enfrenta a una pirimidina, y la distancia entre los C1′ de los dos azúcares es la misma, unos 10 Å. Por eso los cuatro pares posibles (A-T, T-A, G-C y C-G) encajan igual y cualquier secuencia cabe en la hélice sin deformarla.</p>
+        <p>Cada puente necesita un dador y un aceptor enfrentados. Si el pH baja, el N3 de la citosina, que es el aceptor del puente central del par G-C, capta un protón y se convierte en dador: el par ya no se forma. A pH 2, casi todas las citosinas están protonadas, y también el N1 de la adenina, el aceptor del par A-T. Las cadenas se separan: el DNA se desnaturaliza.</p>
+        <a class="vc-ir" href="../ParesBases.htm?visita=5.1">Abrir «Apareamiento de bases» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en el par A-T, que las dos bases y los dos puentes están casi en el mismo plano; marca «Distancias» para ver la separación entre dador y aceptor;</li>
+          <li>que el borde entre los dos azúcares mira al surco menor (abajo en el visor) y el opuesto, al surco mayor (arriba): ahí quedan el metilo de la timina y el N7 de la guanina;</li>
+          <li>en «G-C (guanina-citosina), pH 7», la alternancia de los tres puentes: aceptor, dador, dador en la guanina frente a dador, aceptor, aceptor en la citosina;</li>
+          <li>con «Ver el par G-C a pH 2», los hidrógenos añadidos, con halo rojo; cambia a «Esferas de van der Waals» para ver el hueco que queda entre las dos bases.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 2 -->
+  <section class="vc-parada" id="p2" aria-labelledby="p2-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">2</span><h2 id="p2-titulo">La doble hélice B: apilamiento y surcos</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Las dos cadenas, <b>antiparalelas</b>, se enrollan en una hélice dextrorsa. El esqueleto de azúcar-fosfato, con una carga negativa en cada fosfato, queda por fuera, en contacto con el agua; los pares de bases, planos y poco polares, se <b>apilan</b> en el interior, casi perpendiculares al eje, a 3,4 Å uno de otro, la distancia de contacto de van der Waals. El apilamiento, y no solo los puentes de hidrógeno, es lo que más estabiliza la doble hélice.</p>
+        <p>Como los dos enlaces glucosídicos de cada par salen del mismo lado, entre las cadenas quedan dos surcos desiguales: el <b>surco mayor</b>, ancho y profundo, y el <b>surco menor</b>, estrecho. En el fondo del surco mayor quedan expuestos los bordes de las bases, con sus dadores y aceptores: cada par presenta allí un patrón distinto, y por eso las proteínas pueden leer la secuencia sin separar las cadenas (parada 4).</p>
+        <a class="vc-ir" href="../DNA.htm?visita=5.2">Abrir «Estructura del DNA» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Forma B (Watson y Crick)» y «Esferas de van der Waals», los dos surcos, mayor y menor, que se alternan a lo largo de la hélice;</li>
+          <li>con «Esqueleto y bases», el esqueleto (en verde) por fuera y las bases (en rojo) dentro, apiladas como una escalera de caracol;</li>
+          <li>con «Vista desde el eje», que los pares de bases ocupan el centro de la hélice y no queda hueco;</li>
+          <li>con «Varillas» y «Puentes de H», los tres puentes de los pares G·C y los dos de los pares A·T.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 3 -->
+  <section class="vc-parada" id="p3" aria-labelledby="p3-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">3</span><h2 id="p3-titulo">Formas A y Z: el mismo DNA, otra conformación</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>La doble hélice no es rígida. Con poca agua, el DNA pasa a la <b>forma A</b>, dextrorsa como la B pero más ancha y más corta, con los pares inclinados y desplazados del eje, de modo que en el centro queda un hueco. Es también la forma de las dobles hélices de RNA, porque el 2′-OH de la ribosa impide la conformación del azúcar que exige la forma B. En las secuencias que alternan C y G, con sal abundante o con superenrollamiento negativo, aparece la <b>forma Z</b>, una hélice sinistrorsa, delgada, con el esqueleto en zigzag.</p>
+        <p>Para pasar de una forma a otra no se rompe ningún enlace covalente ni se separan las cadenas: cambian los ángulos de giro del esqueleto, el pliegue del anillo del azúcar y, en la forma Z, la orientación de la guanina respecto a su azúcar (syn en lugar de anti). Es un cambio de <b>conformación</b>, la idea del capítulo 1, ahora en un ácido nucleico.</p>
+        <a class="vc-ir" href="../DNA.htm?visita=5.3">Abrir «Estructura del DNA» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Forma A» y «Vista desde el eje», el hueco central, y en la «Vista lateral», que con los mismos 12 pares la hélice A es más corta y más ancha que la B;</li>
+          <li>con «Esqueleto y bases», la inclinación de los pares respecto al eje en la forma A;</li>
+          <li>con «Forma Z», que la hélice gira hacia la izquierda y el esqueleto dibuja un zigzag; en «Varillas», que las guaninas y las citosinas se orientan de forma distinta respecto a su azúcar;</li>
+          <li>en la tabla de abajo, la fila «Conformación del anillo de la desoxirribosa»: C3′-endo en la A, C2′-endo en la B.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 4 -->
+  <section class="vc-parada" id="p4" aria-labelledby="p4-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">4</span><h2 id="p4-titulo">Proteínas que leen el DNA</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Los factores de transcripción reconocen secuencias concretas sin abrir la doble hélice: introducen una <b>hélice α</b> en el surco mayor, y sus cadenas laterales forman puentes de hidrógeno y contactos de van der Waals con los bordes de las bases. Los fosfatos del esqueleto, con carga negativa, atraen además a las lisinas y argininas de la proteína. Unos pocos motivos de estructura secundaria se repiten en cientos de proteínas distintas:</p>
+        <p>en el <b>hélice-giro-hélice</b> (HTH), una hélice coloca a la otra, la hélice de reconocimiento, en el surco mayor; en el <b>dedo de zinc</b>, un Zn<sup>2+</sup> coordinado por dos cisteínas y dos histidinas mantiene el pliegue de un fragmento de unos 30 residuos, y varios dedos seguidos siguen el surco; en la <b>cremallera de leucina</b> y el <b>bHLH-Zip</b>, dos hélices se enrollan una sobre otra y forman un dímero que coloca sus regiones básicas en el DNA. Como el DNA tiene dos cadenas con secuencias complementarias, un dímero simétrico reconoce secuencias palindrómicas.</p>
+        <a class="vc-ir" href="../Motivos.htm?visita=5.4#hth">Abrir «Ejemplos de Motivo» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en «1. Hélice-giro-hélice (HTH)», la «Hélice 3 (reconocimiento)» dentro del surco mayor y la «Hélice 2» apoyada encima; las dos subunidades entran en dos surcos mayores consecutivos, separados por una vuelta;</li>
+          <li>en «2. Dedo de zinc C2H2», con «Cys y His» y «Zn²⁺», las cuatro cadenas laterales que sujetan el ion en cada dedo, y cómo «Dedo 1», «Dedo 2» y «Dedo 3» se enrollan siguiendo el surco;</li>
+          <li>en «3. Cremallera de leucina», con «Leu (posición d)» y «Posición a», cómo encajan las cadenas laterales de una hélice entre las de la otra;</li>
+          <li>en «4. Hélice-lazo-hélice básico (bHLH-Zip)», la «Región básica» de cada subunidad entrando en el surco mayor, como las patas de una pinza.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 5 -->
+  <section class="vc-parada" id="p5" aria-labelledby="p5-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">5</span><h2 id="p5-titulo">Una sola cadena que se pliega: el tRNA</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>El RNA suele ser una sola cadena, pero no queda extendido: sus regiones complementarias se aparean entre sí y forman tallos de doble hélice cerrados por lazos. En el <b>tRNA</b>, de unos 76 nucleótidos, la secuencia puede formar cuatro tallos, que en el plano se dibujan como una <b>hoja de trébol</b>: los brazos aceptor, D, del anticodón y T, y un lazo variable.</p>
+        <p>En el espacio, los brazos se apilan de dos en dos: el aceptor sobre el T y el D sobre el del anticodón, y forman una <b>L</b>. Los lazos D y T se unen en el codo por pares de bases que no son de Watson y Crick. Así quedan en los extremos opuestos, a unos 75 Å, el <b>anticodón</b>, que lee el codón del mRNA, y el extremo <b>CCA</b>, al que se une el aminoácido: las dos partes trabajan en lugares distintos del ribosoma (capítulo 6).</p>
+        <a class="vc-ir" href="../tRNA.htm?visita=5.5">Abrir «El tRNA de fenilalanina» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>pulsa «Brazo aceptor» y luego «Brazo T»: sus dos tallos están en línea, uno a continuación del otro; haz lo mismo con «Brazo D» y «Brazo del anticodón»;</li>
+          <li>pulsa un nucleótido del trébol para ver dónde está en la L;</li>
+          <li>con «Brazo del anticodón», el anticodón Gm34-A35-A36 en la punta de un palo de la L, y con «Brazo aceptor», el extremo CCA en la punta del otro;</li>
+          <li>en la tabla «Pares de bases del plegamiento terciario», los contactos del codo, como G18·Ψ55 y G19·C56.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 6 -->
+  <section class="vc-parada" id="p6" aria-labelledby="p6-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">6</span><h2 id="p6-titulo">Bases modificadas del tRNA</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>Después de la transcripción, unas enzimas modifican algunos nucleótidos del tRNA: catorce de los 76 en el tRNA de fenilalanina de levadura. Los cambios son pequeños, un metilo, un doble enlace reducido o la base unida al azúcar por otro átomo, pero cambian lo que cada base puede hacer.</p>
+        <p>Los del núcleo de la L ayudan al plegamiento: la <b>dihidrouridina</b> (D), que no es plana, da flexibilidad al lazo D; la <b>pseudouridina</b> (Ψ), unida a la ribosa por un C, deja libre un N–H, un dador más; la <b>m<sup>7</sup>G</b> y la <b>m<sup>1</sup>A</b> llevan una carga positiva. Los del lazo del anticodón, como la gran <b>wibutosina</b> (yW37), se apilan junto al par entre codón y anticodón y ayudan a leer el codón sin cambiar de marco.</p>
+        <a class="vc-ir" href="../tRNA.htm?visita=5.6">Abrir «El tRNA de fenilalanina» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con «Todas» en «Bases modificadas (no canónicas)», que la mayoría quedan en el codo de la L y en el lazo del anticodón;</li>
+          <li>con «Ψ», la fórmula de la pseudouridina: el enlace C5–C1′ con la ribosa y el N1–H libre;</li>
+          <li>con «m2G y m22G», que la m²₂G26 no tiene ningún hidrógeno en el N2 y ya no puede formar uno de los tres puentes de un par G-C;</li>
+          <li>con «yW», la wibutosina junto al anticodón, en el lado 3′.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 7 -->
+  <section class="vc-parada" id="p7" aria-labelledby="p7-titulo">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">7</span><h2 id="p7-titulo">Las aminoacil-tRNA sintetasas: leer el tRNA</h2></div>
+    <div class="vc-fila">
+      <div class="vc-texto">
+        <p>El código genético se aplica en este paso. Cada <b>aminoacil-tRNA sintetasa</b> une un aminoácido a los tRNA que leen sus codones: primero lo activa con ATP, como aminoacil-adenilato, y después lo transfiere a la ribosa del A76, en el extremo CCA. El ribosoma no comprueba qué aminoácido lleva el tRNA, de modo que un error aquí es un error en la proteína.</p>
+        <p>Para elegir su tRNA, la sintetasa no lee solo el extremo aceptor: muchas abrazan también el <b>anticodón</b>, en la otra punta de la L, con un dominio propio. Hay dos clases, sin parentesco entre sí. La <b>clase I</b> tiene un dominio catalítico con plegamiento de Rossmann, una hoja β <b>paralela</b>, y los motivos HIGH y KMSKS, que unen el ATP. La <b>clase II</b> tiene una hoja β <b>antiparalela</b> y tres motivos poco conservados.</p>
+        <a class="vc-ir" href="../tRNASintetasas.htm?visita=5.7">Abrir «Aminoacil-tRNA sintetasas» <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vc-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>en los dos visores, el anticodón en amarillo y el extremo aceptor en verde, cada uno en contacto con la proteína, en rojo, en un sitio distinto;</li>
+          <li>con «Dominios», el dominio de unión al anticodón, en azul, lejos del dominio catalítico, y en la GlnRS, la inserción CP1, en naranja, que sujeta el extremo aceptor;</li>
+          <li>con «Motivos», los motivos HIGH y KMSKS de la GlnRS (clase I) junto al ATP, frente a los motivos 1, 2 y 3 de la AspRS (clase II);</li>
+          <li>en el texto de cada clase, que la clase I se acerca al tallo aceptor por el surco menor y la clase II, por el surco mayor.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excursiones opcionales -->
+  <section class="vc-excursiones" id="excursiones" aria-labelledby="exc-titulo">
+    <h2 id="exc-titulo">Excursiones opcionales</h2>
+    <p>Para quien quiera profundizar antes de seguir. No son necesarias para el test.</p>
+    <ul>
+      <li><a href="../nucleotidos.htm?visita=5.e">Bases, nucleósidos y nucleótidos</a>: un repaso del capítulo 2, con las piezas que forman las cadenas de este capítulo.</li>
+      <li><a href="../Dominios.htm?visita=5.e#homeo">El homeodominio</a>, en «Ejemplos de Dominio»: un hélice-giro-hélice con una tercera hélice, el de los factores de transcripción que organizan el cuerpo de los animales.</li>
+      <li><a href="../MSC.htm?visita=5.e">El complejo multisintetasa humano</a>: nueve actividades sintetasa en ocho proteínas y tres proteínas auxiliares, reunidas en una sola partícula.</li>
+      <li><a href="../ProteinasG.htm?visita=5.e">EF-Tu</a>, al final de «Proteínas G»: la proteína G que lleva el aminoacil-tRNA al ribosoma, el comienzo del capítulo 6.</li>
+    </ul>
+  </section>
+
+  <!-- Comprueba -->
+  <section class="vc-test" aria-labelledby="test">
+    <div class="vc-parada-cab"><span class="vc-parada-num" aria-hidden="true">✓</span><h2 id="test">Comprueba lo que has aprendido</h2></div>
+    <p class="vc-texto" style="margin-top:8px">Elige una respuesta en cada pregunta. Si fallas, la explicación te dice dónde está el error. En las preguntas con un modelo, gíralo antes de responder.</p>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T1" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T1')"></div></div>
+      <div>
+        <p>1. Una doble hélice de DNA de 12 pares de bases, en esferas de van der Waals, vista a lo largo de su eje, con el esqueleto de azúcar-fosfato en verde y las bases en rojo. ¿Qué forma es?</p>
+        <div class="vc-opciones">
+          <input type="button" value="Forma B" onclick="responder(this, false, 'En la forma B los pares de bases están casi perpendiculares al eje, que pasa por su centro: vista desde el eje, la hélice está llena. Aquí hay un hueco en el centro, porque los pares están inclinados y desplazados del eje: es la forma A.')">
+          <input type="button" value="Forma A" data-ok="1" onclick="responder(this, true, 'El hueco central es lo que distingue la forma A: sus pares de bases están inclinados unos 20° y desplazados del eje. Es más ancha y más corta que la B, y es la forma de las dobles hélices de RNA.')">
+          <input type="button" value="Forma Z" onclick="responder(this, false, 'La forma Z es sinistrorsa y la más delgada de las tres. Esta hélice es ancha y tiene un hueco central, porque los pares están inclinados y desplazados del eje: es la forma A.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>2. Un factor de transcripción reconoce su secuencia sin separar las dos cadenas del DNA. ¿Qué lee?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Los fosfatos del esqueleto, que cambian con la secuencia" onclick="responder(this, false, 'El esqueleto de azúcar-fosfato es el mismo para cualquier secuencia; los contactos con los fosfatos ayudan a sujetar la proteína, pero no distinguen unas bases de otras. Lo que cambia con la secuencia son los bordes de las bases, expuestos en el fondo del surco mayor.')">
+        <input type="button" value="Las bases desapareadas, que salen de la hélice" onclick="responder(this, false, 'Para leer la secuencia no hace falta sacar las bases: en el surco mayor quedan expuestos sus bordes, con dadores y aceptores de puentes de hidrógeno y el metilo de la timina, en un patrón distinto para cada par.')">
+        <input type="button" value="Los bordes de las bases en el surco mayor" data-ok="1" onclick="responder(this, true, 'En el fondo del surco mayor, cada par (A-T, T-A, G-C o C-G) presenta un patrón distinto de dadores, aceptores y grupos metilo. Las cadenas laterales de una hélice α de la proteína lo leen con puentes de hidrógeno y contactos de van der Waals.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T3" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T3')"></div></div>
+      <div>
+        <p>3. Un par de bases del DNA, con sus hidrógenos y en los colores de los elementos. Cuenta las parejas de dador y aceptor enfrentadas entre las dos bases. ¿Qué par es?</p>
+        <div class="vc-opciones">
+          <input type="button" value="A-T, con dos puentes de hidrógeno" onclick="responder(this, false, 'Entre las dos bases hay tres parejas de dador y aceptor: O, N–H y N–H en la purina, frente a N–H, N y O en la pirimidina. Tres puentes y el grupo amino del C2 de la purina indican un par G-C. En el A-T habría dos, y el metilo de la timina en el borde.')">
+          <input type="button" value="G-C, con tres puentes de hidrógeno" data-ok="1" onclick="responder(this, true, 'La guanina ofrece el O6 (aceptor), el N1–H y el N2–H (dadores) frente al N4–H (dador), el N3 y el O2 (aceptores) de la citosina: tres puentes. La purina, la de dos anillos, tiene además un grupo amino en el C2, que la adenina no tiene.')">
+          <input type="button" value="G-C, con dos puentes de hidrógeno" onclick="responder(this, false, 'Es un par G-C, pero tiene tres puentes, no dos: el del O6 de la guanina con el N4–H de la citosina, el del N1–H con el N3, y el del N2–H con el O2.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>4. A pH 2, ¿por qué deja de formarse el par G-C?</p>
+      <div class="vc-opciones">
+        <input type="button" value="El N3 de la citosina se protona y pasa de aceptor a dador" data-ok="1" onclick="responder(this, true, 'El N3 de la citosina (pKa ≈ 4,5) es el aceptor del puente central. Protonado, se enfrenta a otro dador, el N1–H de la guanina, y los dos hidrógenos se repelen. A pH 2, más de 99 de cada 100 citosinas están así, y el par no se forma.')">
+        <input type="button" value="Los fosfatos se protonan y las dos cadenas dejan de repelerse" onclick="responder(this, false, 'Perder carga en los fosfatos haría más fácil, no más difícil, que las cadenas se acercaran. A pH 2 cada fosfato conserva una carga negativa. Lo que rompe el par es la protonación del N3 de la citosina, que deja de ser aceptor del puente central.')">
+        <input type="button" value="El ácido hidroliza los puentes de hidrógeno" onclick="responder(this, false, 'Los puentes de hidrógeno no se hidrolizan: no son enlaces covalentes. Desaparecen porque el N3 de la citosina capta un protón y deja de ser aceptor; queda enfrentado a otro dador, el N1–H de la guanina.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>5. Para que un DNA pase de la forma B a la forma Z, ¿qué cambia?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Se separan las cadenas y se vuelven a enrollar en sentido contrario" onclick="responder(this, false, 'No hace falta separar las cadenas: los pares de bases se mantienen. Cambian los ángulos de giro del esqueleto, el pliegue del azúcar y la orientación de las guaninas (de anti a syn). Es un cambio de conformación.')">
+        <input type="button" value="Ángulos de giro alrededor de enlaces sencillos, sin romper ningún enlace covalente" data-ok="1" onclick="responder(this, true, 'Es un cambio de conformación: las guaninas giran alrededor del enlace glucosídico hasta la posición syn, su azúcar cambia de pliegue y el esqueleto pasa a un zigzag sinistrorso. Todos los enlaces covalentes y los pares de bases se conservan.')">
+        <input type="button" value="La configuración de los carbonos de la desoxirribosa" onclick="responder(this, false, 'Cambiar la configuración exigiría romper y volver a formar enlaces, y la desoxirribosa sigue siendo D en las tres formas. Lo que cambia es la conformación: el pliegue del anillo del azúcar y los giros alrededor de los enlaces sencillos.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T6" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T6')"></div></div>
+      <div>
+        <p>6. El represor del fago λ unido a su operador, con los colores de «Ejemplos de Motivo»: en cada subunidad, la hélice 2 en azul y la hélice 3 en rojo; el DNA, en naranja. ¿Dónde se coloca la hélice roja?</p>
+        <div class="vc-opciones">
+          <input type="button" value="En el surco menor" onclick="responder(this, false, 'El surco menor es demasiado estrecho para una hélice α y expone poca información sobre la secuencia. Gira el modelo: la hélice roja está dentro del surco ancho, el surco mayor, donde lee los bordes de las bases.')">
+          <input type="button" value="Intercalada entre dos pares de bases" onclick="responder(this, false, 'Una hélice α no cabe entre dos pares de bases apilados a 3,4 Å, y la proteína no necesita abrir la hélice. La hélice roja se apoya en el surco mayor, frente a los bordes de las bases.')">
+          <input type="button" value="En el surco mayor" data-ok="1" onclick="responder(this, true, 'Es la hélice de reconocimiento del motivo hélice-giro-hélice. La hélice azul la coloca dentro del surco mayor, donde sus cadenas laterales leen los pares de bases. Las dos subunidades entran en dos surcos mayores consecutivos, separados por una vuelta.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>7. ¿Qué mantiene el pliegue de un dedo de zinc?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Un núcleo hidrofóbico grande, como en la mioglobina" onclick="responder(this, false, 'Con unos 30 residuos no hay sitio para un núcleo hidrofóbico grande. El pliegue, una horquilla β y una hélice α, lo sujeta un ion Zn²⁺ coordinado por dos cisteínas de la horquilla y dos histidinas de la hélice.')">
+        <input type="button" value="Un Zn²⁺ coordinado por dos cisteínas y dos histidinas" data-ok="1" onclick="responder(this, true, 'El Zn²⁺ une la horquilla β, con sus dos cisteínas, a la hélice α, con sus dos histidinas (C2H2). Así se mantiene un fragmento de unos 30 residuos, que introduce la hélice en el surco mayor y lee unos tres pares de bases.')">
+        <input type="button" value="Puentes disulfuro entre las cisteínas" onclick="responder(this, false, 'Las cisteínas del dedo de zinc no forman puentes disulfuro entre sí: sus azufres coordinan el Zn²⁺, junto con dos histidinas. Por eso el dedo pierde su forma si se retira el zinc.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>8. En la cremallera de leucina, ¿para qué sirven las leucinas que se repiten cada siete residuos?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Para leer la secuencia del DNA en el surco mayor" onclick="responder(this, false, 'La cremallera no toca el DNA. Las leucinas de las posiciones d forman, con los residuos de la posición a, una franja hidrofóbica en cada hélice que encaja con la de la otra: sirven para dimerizar. La que lee el DNA es la región básica.')">
+        <input type="button" value="Para unir dos hélices en un dímero" data-ok="1" onclick="responder(this, true, 'Cada siete residuos la hélice da dos vueltas, y las leucinas quedan en una misma cara. Las franjas hidrofóbicas de dos hélices encajan como los dientes de una cremallera y forman un dímero, que coloca las dos regiones básicas en el DNA.')">
+        <input type="button" value="Para anclar la proteína en la membrana" onclick="responder(this, false, 'Los factores bZIP actúan en el núcleo, unidos al DNA. Las leucinas de la posición d forman una franja hidrofóbica que se esconde contra la de otra hélice: es la superficie de dimerización.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T9" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T9')"></div></div>
+      <div>
+        <p>9. El tRNA de fenilalanina en gris, con los colores de su página: el brazo aceptor, con el extremo CCA, en rojo, y otro brazo en naranja. ¿Qué brazo es el naranja?</p>
+        <div class="vc-opciones">
+          <input type="button" value="El brazo D" onclick="responder(this, false, 'El brazo D se apila sobre el del anticodón y forma el otro palo de la L. El naranja continúa la hélice del brazo aceptor en el mismo palo: es el brazo T.')">
+          <input type="button" value="El brazo del anticodón" onclick="responder(this, false, 'El brazo del anticodón está en la punta del otro palo de la L, a unos 75 Å del extremo CCA. El naranja continúa la hélice del brazo aceptor: es el brazo T.')">
+          <input type="button" value="El brazo T" data-ok="1" onclick="responder(this, true, 'El tallo T se apila sobre el aceptor y forman una hélice continua, uno de los palos de la L. El otro palo lo forman el brazo D y el del anticodón, y los lazos D y T se unen en el codo.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>10. ¿Qué tiene de especial la pseudouridina (Ψ)?</p>
+      <div class="vc-opciones">
+        <input type="button" value="El uracilo se une a la ribosa por un carbono, y queda libre un N–H" data-ok="1" onclick="responder(this, true, 'En la pseudouridina el uracilo se une a la ribosa por el C5 (un enlace C–C) en lugar de por el N1. El N1 queda libre, con su hidrógeno, que puede formar un puente de hidrógeno más. Es un isómero de la uridina, con la misma fórmula.')">
+        <input type="button" value="Tiene un metilo en el C5, como la timina" onclick="responder(this, false, 'Esa es la ribotimidina (T54). La pseudouridina no añade ningún átomo: es un isómero de la uridina en el que el uracilo se une a la ribosa por el C5, con un enlace C–C, y deja libre el N1–H.')">
+        <input type="button" value="Su doble enlace C5=C6 está reducido y la base no es plana" onclick="responder(this, false, 'Esa es la dihidrouridina (D), la del lazo D. En la pseudouridina, el uracilo está unido a la ribosa por el C5, con un enlace C–C, y el N1–H queda libre.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta">
+      <p>11. Una aminoacil-tRNA sintetasa tiene los motivos HIGH y KMSKS junto al ATP, en un dominio con una hoja β paralela. ¿De qué clase es?</p>
+      <div class="vc-opciones">
+        <input type="button" value="Clase II" onclick="responder(this, false, 'Las sintetasas de clase II tienen una hoja β antiparalela y tres motivos poco conservados. HIGH y KMSKS en un plegamiento de Rossmann, con su hoja paralela, son la firma de la clase I.')">
+        <input type="button" value="Clase I" data-ok="1" onclick="responder(this, true, 'El plegamiento de Rossmann, una hoja β paralela con hélices α, y los motivos HIGH y KMSKS, que unen el ATP, definen la clase I, como la GlnRS de la página.')">
+        <input type="button" value="Las dos clases tienen esos motivos" onclick="responder(this, false, 'Las dos clases se definieron precisamente por tener grupos de motivos que se excluyen: HIGH y KMSKS en la clase I, y los motivos 1, 2 y 3 en la clase II. Esta es de clase I.')">
+      </div>
+      <div class="vc-respuesta" hidden></div>
+    </div>
+
+    <div class="vc-pregunta vc-pregunta-modelo">
+      <div><div id="JmolDiv_T12" class="vc-visor-test"></div>
+        <div class="vc-controles"><input type="button" value="Vista inicial" onclick="testVista('T12')"></div></div>
+      <div>
+        <p>12. La GlnRS (en rojo) con su tRNA (en gris azulado) y el ATP (en blanco), en los colores de «Aminoacil-tRNA sintetasas». El extremo CCA, en esferas verdes, entra en el sitio activo. ¿Qué son los tres nucleótidos en esferas amarillas, también sujetos por la proteína?</p>
+        <div class="vc-opciones">
+          <input type="button" value="El anticodón" data-ok="1" onclick="responder(this, true, 'Están en la punta del otro palo de la L, a unos 75 Å del sitio activo. Un dominio de la sintetasa los sujeta y comprueba que el tRNA es el de la glutamina. Así la enzima lee las dos partes del tRNA que trabajan en el ribosoma.')">
+          <input type="button" value="El lazo T, en el codo de la L" onclick="responder(this, false, 'El codo, donde se unen los lazos D y T, está en el vértice de la L. Los nucleótidos amarillos están en la punta del palo opuesto al extremo CCA: son el anticodón, que la sintetasa sujeta con su dominio de unión al anticodón.')">
+          <input type="button" value="Un segundo extremo aceptor" onclick="responder(this, false, 'El tRNA tiene un solo extremo aceptor, el CCA en verde, junto al ATP. Los nucleótidos amarillos están en la otra punta de la L: son el anticodón, que la sintetasa también reconoce.')">
+        </div>
+        <div class="vc-respuesta" hidden></div>
+      </div>
+    </div>
+
+    <p class="vc-marcador" id="marcador" aria-live="polite"></p>
+    <div class="vc-controles"><input type="button" value="Repetir el test" onclick="repetirTest()"></div>
+  </section>
+
+  <nav class="vc-nav" aria-label="Capítulos">
+    <a href="capitulo4.htm">← Capítulo 4 · Estructura y función</a>
+    <a href="./">Mapa de la visita</a>
+    <span>Capítulo 6 · Macroestructuras (en construcción)</span>
+  </nav>
+</main>
+</body>
+</html>

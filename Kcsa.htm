@@ -21,8 +21,8 @@
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
 <script src="js/interruptores.js?v=20261205b"></script>
 <style>
-.kc-topo { margin: 6px auto 12px; max-width: 420px; }
-.kc-topo svg { display: block; width: 100%; height: auto; }
+.kc-topo { margin: 6px auto 12px; max-width: 347px; }
+.kc-topo img { display: block; width: 100%; height: auto; }
 .kc-topo figcaption { font-size: .88em; line-height: 1.6; color: #3a4654; margin-top: 4px; }
 .como-se-hizo { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line, #dbe2e9); font-size: 0.86em; font-style: italic; line-height: 1.45; color: #444; }
 .como-se-hizo h3 { margin: 0 0 6px; font-size: 1.05em; color: #6633CC; }
@@ -39,11 +39,15 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and protein", "r": "cad", "solo"
 	Object.keys(G).concat(PRES).forEach(function (k) { INI[k] = false; });
 	var ver = Object.assign({}, INI);
 	function alguno() { return Object.keys(G).some(function (k) { return ver[k]; }); }
+	function aguas(sel, color) {
+		return "select " + sel + "; wireframe 0.12; spacefill " + (ver.vdw ? "0.6" : "0.45") + "; color " + (color ? "[235,40,40]" : GRIS) +
+			"; select (" + sel + ") and _H; spacefill " + (ver.vdw ? "0.5" : "0.25") + "; color " + (color ? "[250,250,250]" : GRIS) + "; ";
+	}
 	function guion() {
 		var s = "select *; cartoon off; spacefill off; wireframe off; backbone off; ", a = alguno();
 		Object.keys(G).forEach(function (k) {
 			var p = G[k];
-			if (p.solo && !ver[k]) return;
+			if (p.solo && !ver[k] && !(ver.paso && k == "filtro")) return;
 			if (ver.paso && IONES[k]) return;
 			if (k == "tba" || k == "kcav") { if ((k == "kcav") == ver.tba) return; }
 			var col = (!a || ver[k]) ? p.j : GRIS;
@@ -52,9 +56,9 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and protein", "r": "cad", "solo"
 			if (k == "carb" && ver.vdw) rep = "spacefill 0.8";
 			s += "select " + p.s + "; " + (rep ? rep + "; " : "") + "color " + col + "; ";
 			var agua = {kcav: ":W", khid: "11-18:H"}[k];
-			if (agua) s += "select " + agua + "; spacefill " + (ver.vdw ? "0.6" : "0.45") + "; color " + (!a || ver[k] ? "[235,40,40]" : GRIS) + "; ";
+			if (agua) s += aguas(agua, !a || ver[k]);
 		});
-		s += "select :Z; spacefill 1.0; color [190,0,210]; select :Y; spacefill 0.45; color [235,40,40]; ";
+		s += "select :Z; spacefill 1.0; color [190,0,210]; "; s += aguas(":Y", true);
 		if (ver.dos) s += "select :B or :D; cartoon off; spacefill off; wireframe off; ";
 		s += "select *; set hbondsSolid false; hbonds 0.06; color hbonds [30,30,30]; ";
 		if (ver.paso) s += "select 1-5:K or 1:H; hbonds off; ";
@@ -89,7 +93,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and protein", "r": "cad", "solo"
 	<script>
 		jmolInitialize("./jsmol/js");
 		jmolSetParameter("UseCommandThread","true");
-		jmolApplet(["100%","100%"], "load ./pdb/KcsA_paso.pdb.gz; load append ./pdb/KcsA_1K4C_TBA.pdb.gz; background aliceblue; set ambientPercent 30; set cartoonFancy true; set antialiasDisplay true; set zShade false; set bondModeOr true; connect 2.4 3.5 (_K) (oxygen) hbond; set backgroundModel 2.1; frame 2.1; center protein; set rotationRadius 37.5; " + guion() + VISTA);
+		jmolApplet(["100%","100%"], "load ./pdb/KcsA_paso.pdb.gz; load append ./pdb/KcsA_1K4C_TBA.pdb.gz; background aliceblue; set ambientPercent 30; set cartoonFancy true; set antialiasDisplay true; set zShade false; set bondModeOr true; connect (water) (not water) delete; connect 2.4 3.5 (_K) (oxygen) hbond; set backgroundModel 2.1; frame 2.1; center protein; set rotationRadius 37.5; " + guion() + VISTA);
 	</script>
 	</div>
 	<div class="int-controles">
@@ -107,23 +111,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and protein", "r": "cad", "solo"
 
 <h2>Dos hélices y un lazo P</h2>
 <figure class="kc-topo">
-<svg viewBox="0 0 360 200" role="img" aria-label="Topología de una subunidad de KcsA: hélice externa, torreta, hélice del poro, filtro de selectividad y hélice interna">
-  <rect x="0" y="48" width="360" height="104" fill="#f1e7c9"/>
-  <text x="352" y="40" text-anchor="end" font-size="12" fill="#555">Exterior</text>
-  <text x="352" y="172" text-anchor="end" font-size="12" fill="#555">Citoplasma</text>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M42 188 L85 158" stroke="#888" stroke-width="3"/>
-    <path d="M85 50 C 88 14, 122 14, 128 58" stroke="#969620" stroke-width="5"/>
-    <path d="M176 52 C 186 22, 214 20, 219 50" stroke="#888" stroke-width="3"/>
-    <path d="M219 158 L248 188" stroke="#888" stroke-width="3"/>
-    <path d="M85 158 L85 50" stroke="#f0821e" stroke-width="24"/>
-    <path d="M128 58 L160 104" stroke="#e65a8c" stroke-width="20"/>
-    <path d="M160 104 L176 52" stroke="#444" stroke-width="7"/>
-    <path d="M219 50 L219 158" stroke="#8c4bcd" stroke-width="24"/>
-  </g>
-  <text x="32" y="197" font-size="11" fill="#555">N</text>
-  <text x="250" y="196" font-size="11" fill="#555">C</text>
-</svg>
+<img src="images/KcsA_topologia.png" width="347" height="296" alt="Topología de una subunidad de KcsA: hélice externa, torreta, hélice del poro, filtro de selectividad y hélice interna">
 <figcaption>Topología de una subunidad: <button type="button" class="int-tick" style="--c:#d9730d" data-ver="ext" aria-pressed="false" onclick="alternar(this)">hélice externa</button>, <button type="button" class="int-tick" style="--c:#7a7a00" data-ver="torre" aria-pressed="false" onclick="alternar(this)">torreta</button>, <button type="button" class="int-tick" style="--c:#d6407a" data-ver="hporo" aria-pressed="false" onclick="alternar(this)">hélice del poro</button>, <button type="button" class="int-tick" style="--c:#444444" data-ver="filtro" aria-pressed="false" onclick="alternar(this)">filtro de selectividad</button> e <button type="button" class="int-tick" style="--c:#7b3fc4" data-ver="int" aria-pressed="false" onclick="alternar(this)">hélice interna</button>. Las dos hélices atraviesan la membrana; la hélice del poro y el filtro penetran solo hasta la mitad.</figcaption>
 </figure>
 <p>Cada subunidad tiene una <b style="color:#d9730d">hélice externa</b>, que mira a los lípidos, y una <b style="color:#7b3fc4">hélice interna</b>, que tapiza el poro. Entre ambas, el lazo P contiene la <b style="color:#7a7a00">torreta</b>, en la cara externa, la <b style="color:#d6407a">hélice del poro</b>, corta e inclinada, y el <b style="color:#444444">filtro de selectividad</b>. Con <button type="button" class="int-tick" style="--c:#555555" data-ver="dos" aria-pressed="false" onclick="alternar(this)">dos subunidades opuestas</button> se ven las cadenas <b style="color:#2f5fd0">A</b> y <b style="color:#2a9d3c">C</b> enfrentadas a ambos lados del poro, como en un corte longitudinal. Las cuatro hélices internas se inclinan y se cruzan hacia el citoplasma: el conjunto forma una tienda india invertida, o cono, que sostiene el filtro en su extremo externo (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.280.5360.69">Doyle et al., 1998</a>).</p>
@@ -144,7 +132,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and protein", "r": "cad", "solo"
 
 <div class="como-se-hizo">
 <h3>Cómo se ha hecho el modelo</h3>
-<p>El canal procede de la estructura de KcsA unida a un fragmento Fab a 2,0 Å de resolución, en concentración alta de K⁺ (PDB 1K4C; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">Zhou et al., 2001</a>). El tetrámero es el ensamblaje biológico del fichero depositado; se retiraron el Fab y la molécula de lípido, y se conservaron los iones K⁺ del filtro y de la cavidad y las ocho aguas que rodean a este último. Como los iones y esas aguas están en el eje de simetría, el fichero los repite una vez por subunidad; aquí se conserva una sola copia. Las hélices son las anotadas en el fichero.</p>
+<p>El canal procede de la estructura de KcsA unida a un fragmento Fab a 2,0 Å de resolución, en concentración alta de K⁺ (PDB 1K4C; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">Zhou et al., 2001</a>). El tetrámero es el ensamblaje biológico del fichero depositado; se retiraron el Fab y la molécula de lípido, y se conservaron los iones K⁺ del filtro y de la cavidad y las ocho aguas que rodean a este último. Como los iones y esas aguas están en el eje de simetría, el fichero los repite una vez por subunidad; aquí se conserva una sola copia. Las hélices son las anotadas en el fichero. El cristal no resuelve los hidrógenos de las aguas; aquí se añadieron con la geometría del agua (O–H de 0,96 Å y ángulo H–O–H de 104,5°), con el oxígeno orientado hacia los K⁺ cercanos.</p>
 <p>El K⁺ hidratado ante la entrada externa es un modelo: una copia del K⁺ de la cavidad con sus ocho aguas, trasladada a lo largo del eje hasta 11 Å por encima del sitio S1. Sirve para comparar la capa de hidratación con la jaula de carbonilos del filtro.</p>
 <p>La animación es un esquema construido para esta página, no una simulación: los iones y las aguas avanzan en línea recta por el eje entre los sitios S1–S4 del cristal, siguiendo el mecanismo de <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102000">Morais-Cabral et al., 2001</a>, y las capas de hidratación tienen la geometría de la del K⁺ de la cavidad.</p>
 <p>El TBA procede de la estructura del complejo KcsA-Fab-TBA a 1,9 Å (PDB 2HVK; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>), superpuesta sobre 1K4C por los carbonos α (desviación cuadrática media de 0,18 Å). Se muestra solo una de las cuatro orientaciones equivalentes del bloqueante.</p>

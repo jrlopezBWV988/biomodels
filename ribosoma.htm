@@ -4,210 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/moderno.css?v=20261127.1">
+<link rel="stylesheet" href="css/interruptores.css?v=20261206e">
 <script src="js/marco.js?v=20261207b"></script>
-
 <title>Ribosoma 70S en 3D: subunidades 30S y 50S | Atlas de estructuras</title>
-<meta name="description" content="Modelo 3D del ribosoma 70S de Thermus thermophilus: subunidades 30S y 50S, rRNA y proteínas ribosómicas.">
+<meta name="description" content="Modelo 3D del ribosoma 70S de Thermus thermophilus: subunidades 30S y 50S, rRNA y proteínas ribosómicas, mRNA y tRNAs.">
 <link rel="canonical" href="https://biomodels.es/ribosoma.htm">
 <meta property="og:title" content="Ribosoma 70S en 3D: subunidades 30S y 50S">
-<meta property="og:description" content="Modelo 3D del ribosoma 70S de Thermus thermophilus: subunidades 30S y 50S, rRNA y proteínas ribosómicas.">
+<meta property="og:description" content="Modelo 3D del ribosoma 70S de Thermus thermophilus: subunidades 30S y 50S, rRNA y proteínas ribosómicas, mRNA y tRNAs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/ribosoma.htm">
 <meta property="og:locale" content="es_ES">
-<style>
-.ribo { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-start; max-width: 1180px; }
-.ribo .col-visor { flex: 0 1 540px; min-width: 280px; }
-.ribo .tarjeta-visor { margin-top: 10px; }
-.ribo .col-texto { flex: 1 1 380px; min-width: 280px; line-height: 1.55; }
-.ribo h2 { margin: 0 0 10px; font-size: 1.25em; color: var(--title); }
-.referencias { font-size: 0.9em; padding-left: 1.2em; }
-.referencias li { margin-bottom: 4px; }
-.tarjeta { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--accent)); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 16px; margin: 0 0 14px; }
-.tarjeta h3 { margin: 0 0 8px; font-size: 1.1em; color: var(--c, var(--title)); }
-.tarjeta p { margin: 6px 0; }
-.tarjeta ul { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
-.tarjeta li { margin: 0; }
-.tarjeta input[type="button"] { margin: 0 !important; }
-.tarjeta .boton-principal input[type="button"] { background: var(--accent-soft); border-color: var(--accent); }
-.tarjeta .boton-principal { margin: 0 0 4px; }
-.controles-ribo { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 10px 0 4px; align-items: center; }
-.controles-ribo input[type="button"] { margin: 0 !important; }
-.controles-ribo label { margin-left: 4px; white-space: nowrap; }
-.muestra { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: var(--m); border: 1px solid rgba(0,0,0,.25); vertical-align: -.05em; }
-/* El visor solo queda fijo si cabe entero en la ventana (visor, controles y tarjeta). */
-@media (min-width: 961px) and (min-height: 860px) { .ribo .col-visor { position: sticky; top: 16px; } }
-</style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<script src="js/interruptores.js?v=20261205b"></script>
+<style>
+.gl-botones button { margin: 2px 2px !important; }
+.gl-botones button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.gl-refs { font-size: .9em; }
+.gl-refs li { margin-bottom: 4px; }
+</style>
 <script>
-// Orientación fija para las escenas de mRNA y tRNAs: dirección de observación elegida para
-// maximizar la superficie visible de los tRNAs y del mRNA, con la subunidad 50S arriba.
-var VISTA_ARN = "moveto 0.0 { 399 -902 -165 139.41} 110.0 0.0 0.0 {-138.0435 24.96 -103.537994}" +
-  " 157.06401 {0.0 0.0 0.0} 0.0 0.0 0.0;";
-// Todos los botones detienen la rotación; la casilla «Rotación» se desmarca para reflejarlo.
-document.addEventListener("click", function (e) {
-  var t = e.target;
-  if (t && t.type === "button" && t.closest && t.closest(".ribo")) {
-    var r = document.getElementById("rotacion"); if (r) r.checked = false;
-  }
-});
+var DATOS = {"r16": {"j": "[0,150,0]", "s": ":y/1.1", "sub": "30S", "oculta": false}, "p30": {"j": "[150,225,110]", "s": "protein and */1.1", "sub": "30S", "oculta": false}, "r23": {"j": "[200,0,0]", "s": ":w/2.1", "sub": "50S", "oculta": false}, "r5": {"j": "[255,110,175]", "s": ":x/2.1", "sub": "50S", "oculta": false}, "p50": {"j": "[255,165,130]", "s": "protein and */2.1", "sub": "50S", "oculta": false}, "tP": {"j": "[255,140,0]", "s": ":z/1.1", "sub": "", "oculta": true}, "tE": {"j": "[150,80,255]", "s": ":2/1.1", "sub": "", "oculta": true}, "mrna": {"j": "[30,90,255]", "s": "*/3.1", "sub": "", "oculta": false}};
+
+	var G = DATOS, GRIS = "[205,205,205]", modo = "cartoon";
+	var VISTA_INI = "moveto 1 { 465 -752 -468 135.8} 106.12 0.1 0.0 {-138.0435 24.96 -103.537994} 157.06401 {0.0 0.0 0.0} -44.765408 34.166775 0.0; ", VISTA_ARN = "moveto 1 { 399 -902 -165 139.41} 110.0 0.0 0.0 {-138.0435 24.96 -103.537994} 157.06401 {0.0 0.0 0.0} 0.0 0.0 0.0; ";
+	var INI = {"30S": false, "50S": false};
+	Object.keys(G).forEach(function (k) { INI[k] = false; });
+	var ver = Object.assign({}, INI);
+	function alguno() { return Object.keys(ver).some(function (k) { return ver[k]; }); }
+	function guion() {
+		var s = "select *; cartoon off; spacefill off; wireframe off; backbone off; ", a = alguno();
+		var rep = modo == "esferas" ? "spacefill on; " : "cartoon on; ";
+		Object.keys(G).forEach(function (k) {
+			var p = G[k];
+			if (p.oculta && !ver[k]) return;
+			var col = (!a || ver[k] || (p.sub && ver[p.sub])) ? p.j : GRIS;
+			var r = (col == GRIS && modo == "cartoon") ? "backbone on; " : rep;
+			s += "select (" + p.s + ") and not hetero; " + r + "color " + col + "; ";
+		});
+		return s + "select *; ";
+	}
+	function marcar() {
+		document.querySelectorAll("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); });
+		document.querySelectorAll("[data-modo]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-modo") == modo ? "true" : "false"); });
+	}
+	function sinGiro() { var r = document.getElementById("rotacion"); if (r) r.checked = false; }
+	function alternar(b) { var k = b.getAttribute("data-ver"); ver[k] = !ver[k]; Jmol.script(jmolApplet0, guion()); marcar(); }
+	function representar(m) { modo = m; Jmol.script(jmolApplet0, guion()); marcar(); }
+	function vista(v) { Jmol.script(jmolApplet0, "spin off; " + v); sinGiro(); }
+	function vistaInicial() { ver = Object.assign({}, INI); modo = "cartoon"; Jmol.script(jmolApplet0, guion() + "spin off; " + VISTA_INI); marcar(); sinGiro(); }
+	window.addEventListener("load", function () { marcar(); intColocar(); });
+	window.addEventListener("resize", intColocar);
 </script>
 </head>
 <body>
 <h1 class="solo-lectores">Ribosoma 70S en 3D: subunidades 30S y 50S</h1>
-
-<div class="ribo">
-  <div class="col-visor">
-    <h2>Ribosoma 70S de <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Thermus_thermophilus"><i>Thermus thermophilus</i></a></h2>
-    <script>
-      jmolInitialize("./jsmol/js");
-      jmolSetParameter("UseCommandThread", "true");
-      // En pantallas estrechas el visor se ajusta al ancho disponible.
-      var lado = Math.max(280, Math.min(520, document.documentElement.clientWidth - 32));
-      jmolApplet([lado, lado], "load files './pdb/2QNH.pdb.gz'" +
-        "'./pdb/1VSP.pdb.gz';" +
-        "model all; wireframe off; spacefill off;" +
-        "color chain;cartoon on; hide :z/1.1 or :2/1.1; background aliceblue;");
-    </script>
-    <div class="controles-ribo">
-      <script>
-		jmolButton("spin off; model ALL; select all; hide none; wireframe off;" +
-		"spacefill off;color chain;cartoon on; hide :z/1.1 or :2/1.1;" +
-		"moveto 0.0 { 465 -752 -468 135.8} 106.12 0.1 0.0 {-138.0435 24.96 -103.537994}" +
-		"157.06401 {0.0 0.0 0.0} -44.765408 34.166775 0.0",
-		"Vista inicial");
+<font face="Tahoma">
+<div class="int-cuerpo">
+<div class="int-columna int-fija">
+	<div class="int-titulo">Ribosoma 70S de <i>Thermus thermophilus</i></div>
+	<div class="int-visor">
+	<script>
+		jmolInitialize("./jsmol/js");
+		jmolSetParameter("UseCommandThread","true");
+		jmolApplet(["100%","100%"], "load files './pdb/2QNH.pdb.gz' './pdb/1VSP.pdb.gz' './pdb/ribosoma_ARNm_largo.pdb.gz?v=20261208'; model all; set chainCaseSensitive true; background aliceblue; set ambientPercent 30; set cartoonFancy true; " + guion() + VISTA_INI.replace("moveto 1", "moveto 0"));
 	</script>
-      <script>
-        jmolCheckbox("spin on", "spin off", "Rotaci&oacute;n", false, "rotacion");
-      </script>
-    </div>
-    <div class="tarjeta tarjeta-visor">
-      <h3>Las dos subunidades</h3>
-      <div class="boton-principal"><script>
-		jmolButton("spin off; model ALL; select all; hide none; wireframe off;" +
-		"spacefill 100%;color green; select 2.1; color red;hide :z/1.1 or :2/1.1;" +
-		"moveto 0.0 { 465 -752 -468 135.8} 106.12 0.1 0.0 {-138.0435 24.96 -103.537994}" +
-		"157.06401 {0.0 0.0 0.0} -44.765408 34.166775 0.0",
-		"30S en verde y 50S en rojo");
-	</script></div>
-      <p>Si se muestra la subunidad <b>30S</b> en verde
-      <span class="muestra" style="--m:#00a000"></span> y la subunidad <b>50S</b> en rojo
-      <span class="muestra" style="--m:#e00000"></span>, puede apreciarse la hendidura entre ambas subunidades en la que se colocar&aacute;n
-      el <b>mRNA</b> y los <b>tRNAs</b> durante la s&iacute;ntesis prote&iacute;ca.</p>
-    </div>
-  </div>
-
-  <div class="col-texto">
-    <div class="tarjeta" style="--c:#1d7a2e">
-      <h3>Subunidad 30S</h3>
-      <div class="boton-principal"><script>
-		jmolButton("spin off; model all; select 1.1; wireframe off; spacefill off;" +
-		"color chain; cartoon on; select 2.1; spacefill off; wireframe off; cartoon off;" +
-		"backbone on; color cpk; hide :z/1.1 or :2/1.1;" +
-		"moveto 0.0 { 465 -752 -468 135.8} 106.12 0.1 0.0 {-138.0435 24.96 -103.537994}" +
-		"157.06401 {0.0 0.0 0.0} -44.765408 34.166775 0.0;",
-		"Ver la subunidad 30S");
-	</script></div>
-      <p>Si se simplifica la vista de la subunidad <b>50S</b> mostrando solo su esqueleto, puede apreciarse
-      la estructura de todas las mol&eacute;culas que forman la subunidad <b>30S</b>. Con m&aacute;s detalle:</p>
-      <ul>
-        <li><script>
-		jmolButton("spin off; model all; select all; hide none; wireframe off; spacefill off; cartoon off;" +
-		"backbone on; color cpk; select :y/1.1; backbone off; cartoon on; color chain;" +
-		"hide :z/1.1 or :2/1.1 or :3/1.1;" +
-		"moveto 0.0 { -144 975 -170 106.42} 140.02 0.3 -13.53 {-138.0435 24.96 -103.537994}" +
-		"157.06401 {0.0 0.0 0.0} 25.462437 16.030167 0.0;",
-		"16S rRNA");
-	</script></li>
-        <li><script>
-		jmolButton("spin off; model all; select all; hide none; wireframe off; spacefill off; cartoon off;" +
-		"backbone on; color cpk; select */1.1 and protein; backbone off; cartoon on; color chain;" +
-		"hide :z/1.1 or :2/1.1 or :3/1.1",
-		"Prote&iacute;nas");
-	</script></li>
-      </ul>
-      <p>El <b>rRNA 16S</b> forma el n&uacute;cleo central, mientras que las 17 prote&iacute;nas
-      necesarias para formar la subunidad 30S se disponen en la superficie.</p>
-    </div>
-
-    <div class="tarjeta" style="--c:#b3261e">
-      <h3>Subunidad 50S</h3>
-      <div class="boton-principal"><script>
-		jmolButton("spin off; model all; select 2.1; wireframe off; spacefill off;" +
-		"color chain; cartoon on; select 1.1; spacefill off; wireframe off; cartoon off;" +
-		"backbone on; color cpk; hide :z/1.1 or :2/1.1;" +
-		"moveto 0.0 { 465 -752 -468 135.8} 106.12 0.1 0.0 {-138.0435 24.96 -103.537994}" +
-		"157.06401 {0.0 0.0 0.0} -44.765408 34.166775 0.0;",
-		"Ver la subunidad 50S");
-	</script></div>
-      <p>Si ahora simplificamos la vista de la subunidad <b>30S</b> mostrando solo su esqueleto,
-      apreciamos la estructura de todas las mol&eacute;culas que forman la subunidad <b>50S</b>. Con m&aacute;s detalle:</p>
-      <ul>
-        <li><script>
-		jmolButton("spin off; model all; select all; hide none; wireframe off; spacefill off; cartoon off;" +
-		"backbone on; color cpk; select :w/2.1; backbone off; cartoon on; color chain;" +
-		"hide :z/1.1 or :2/1.1 or :3/1.1;" +
-		"moveto 0.0 { 502 -751 -429 156.86} 124.45 0.2 0.0 {-138.0435 24.96 -103.537994}" +
-		"157.06401 {0.0 0.0 0.0} -43.858223 29.745975 0.0;",
-		"23S rRNA");
-	</script></li>
-        <li><script>
-		jmolButton("spin off; model all; select all; hide none; wireframe off; spacefill off; cartoon off;" +
-		"backbone on; color cpk; select :x/2.1; backbone off; cartoon on; color chain;" +
-		"hide :z/1.1 or :2/1.1 or :3/1.1;" +
-		"moveto 0.0 { 502 -751 -429 156.86} 124.45 0.2 0.0 {-138.0435 24.96 -103.537994}" +
-		"157.06401 {0.0 0.0 0.0} -43.858223 29.745975 0.0;",
-		"5S rRNA");
-	</script></li>
-        <li><script>
-		jmolButton("spin off; model all; select all; hide none; wireframe off; spacefill off; cartoon off;" +
-		"backbone on; color cpk; select */2.1 and protein; backbone off; cartoon on; color chain;" +
-		"hide :z/1.1 or :2/1.1 or :3/1.1",
-		"Prote&iacute;nas");
-	</script></li>
-      </ul>
-      <p>El <b>rRNA 23S</b> forma el n&uacute;cleo central, mientras que el <b>rRNA 5S</b> y las 28
-      prote&iacute;nas necesarias para completar la subunidad 50S se disponen en la superficie. Al igual
-      que en la subunidad 30S, las prote&iacute;nas son estructuras globulares con lazos sin estructura
-      secundaria definida que se introducen como &laquo;serpientes&raquo; entre el rRNA.</p>
-    </div>
-
-    <div class="tarjeta" style="--c:#c06000">
-      <h3>mRNA y tRNAs</h3>
-      <div class="boton-principal"><script>
-		jmolButton("spin off; model ALL; select all; hide none; wireframe off;" +
-		"spacefill 100%; color green; select 2.1; color red;" +
-		VISTA_ARN +
-		"select :z/1.1 or :2/1.1; cartoon on; color orange;" +
-		"select :3/1.1; cartoon on; color blue",
-		"mRNA y tRNAs en el ribosoma");
-	</script></div>
-      <p>Los <b>tRNAs</b> que ocupan el <b>sitio P</b> y el <b>sitio E</b> se muestran en naranja
-      <span class="muestra" style="--m:orange"></span>.
-      El fragmento de <b>mRNA</b> contenido en el ribosoma se muestra en azul
-      <span class="muestra" style="--m:#0000ff"></span>.</p>
-      <div class="boton-principal"><script>
-		jmolButton("spin off; model all; hide none; select all; wireframe off;" +
-		"spacefill off; color gainsboro; cartoon off; backbone on;" +
-		"select :z/1.1 or :2/1.1; cartoon on; color orange;" +
-		"select :3/1.1; cartoon on; color blue;" +
-		VISTA_ARN,
-		"Resto de mol&eacute;culas en gris");
-	</script></div>
-      <p>El resto de las mol&eacute;culas se muestran en gris
-      <span class="muestra" style="--m:gainsboro"></span>.</p>
-    </div>
-    <h3>Referencias</h3>
-    <ul class="referencias">
-      <li>Korostelev A, Trakhanov S, Asahara H, Laurberg M, Lancaster L, Noller HF. (2007). Interactions and dynamics of the Shine–Dalgarno helix in the 70S ribosome. <i>Proc Natl Acad Sci USA</i> 104: 16840–16843. <a href="https://doi.org/10.1073/pnas.0707850104">https://doi.org/10.1073/pnas.0707850104</a>. Coordenadas mostradas: entradas PDB 2QNH (30S, tRNAs y mRNA) y 1VSP (50S), consolidadas en la entrada <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/4V4J">4V4J</a>.</li>
-      <li>Yusupov MM, Yusupova GZ, Baucom A, Lieberman K, Earnest TN, Cate JHD, Noller HF. (2001). Crystal structure of the ribosome at 5.5 Å resolution. <i>Science</i> 292: 883–896. <a href="https://doi.org/10.1126/science.1060089">https://doi.org/10.1126/science.1060089</a></li>
-      <li>Selmer M, Dunham CM, Murphy FV, Weixlbaumer A, Petry S, Kelley AC, Weir JR, Ramakrishnan V. (2006). Structure of the 70S ribosome complexed with mRNA and tRNA. <i>Science</i> 313: 1935–1942. <a href="https://doi.org/10.1126/science.1131127">https://doi.org/10.1126/science.1131127</a></li>
-      <li>Schmeing TM, Ramakrishnan V. (2009). What recent ribosome structures have revealed about the mechanism of translation. <i>Nature</i> 461: 1234–1242. <a href="https://doi.org/10.1038/nature08403">https://doi.org/10.1038/nature08403</a></li>
-    </ul>
-  </div>
+	</div>
+	<div class="int-controles">
+		<input type="button" value="Vista inicial" onclick="vistaInicial()">
+		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'spin on' : 'spin off')"> Rotaci&oacute;n</label>
+	</div>
+	<div class="int-leyenda"><span style="color:#007a00">rRNA 16S</span><span style="color:#4f9e2c">Proteínas de la 30S</span><span style="color:#c00000">rRNA 23S</span><span style="color:#d63a7f">rRNA 5S</span><span style="color:#e0603a">Proteínas de la 50S</span><span style="color:#e07000">tRNA del sitio P</span><span style="color:#8a4be8">tRNA del sitio E</span><span style="color:#1f5fd6">mRNA</span></div>
 </div>
+<div class="int-texto">
+
+<p>El visor muestra el ribosoma 70S de la bacteria <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Thermus_thermophilus"><i>Thermus thermophilus</i></a>, formado por dos subunidades: la <button type="button" class="int-tick" style="--c:#00a000" data-ver="30S" aria-pressed="false" onclick="alternar(this)">subunidad 30S</button> y la <button type="button" class="int-tick" style="--c:#e00000" data-ver="50S" aria-pressed="false" onclick="alternar(this)">subunidad 50S</button> (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0707850104">Korostelev et al., 2007</a>). Al marcar una casilla del texto, esa parte conserva su color en el visor y el resto se vuelve gris; al desmarcarla, el visor vuelve a como estaba. Con varias casillas marcadas, se colorean todas sus partes.</p>
+<p class="gl-botones"><b>Representación:</b> <button type="button" data-modo="cartoon" onclick="representar('cartoon')">Cadenas</button> <button type="button" data-modo="esferas" onclick="representar('esferas')">Esferas</button></p>
+<div class="int-fijate"><b>Fíjate.</b> Con «Esferas» y la <b style="color:#00a000">30S</b> y la <b style="color:#e00000">50S</b> marcadas, puede apreciarse la hendidura entre ambas subunidades en la que se colocarán el <b>mRNA</b> y los <b>tRNAs</b> durante la síntesis proteica.</div>
+
+<h2>Subunidad 30S</h2>
+<p>El <button type="button" class="int-tick" style="--c:#007a00" data-ver="r16" aria-pressed="false" onclick="alternar(this)">rRNA 16S</button> forma el núcleo central de la <b style="color:#00a000">30S</b>, mientras que las 20 <button type="button" class="int-tick" style="--c:#4f9e2c" data-ver="p30" aria-pressed="false" onclick="alternar(this)">proteínas de la 30S</button> se disponen en la superficie (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0707850104">Korostelev et al., 2007</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1060089">Yusupov et al., 2001</a>).</p>
+<div class="int-fijate"><b>Fíjate.</b> Marca solo el <b style="color:#007a00">rRNA 16S</b>: él solo ya tiene la forma de la subunidad entera. Las <b style="color:#4f9e2c">proteínas</b> se reparten por fuera, como piezas pegadas al rRNA.</div>
+
+<h2>Subunidad 50S</h2>
+<p>El <button type="button" class="int-tick" style="--c:#c00000" data-ver="r23" aria-pressed="false" onclick="alternar(this)">rRNA 23S</button> forma el núcleo central de la <b style="color:#e00000">50S</b>, mientras que el <button type="button" class="int-tick" style="--c:#d63a7f" data-ver="r5" aria-pressed="false" onclick="alternar(this)">rRNA 5S</button> y las 28 <button type="button" class="int-tick" style="--c:#e0603a" data-ver="p50" aria-pressed="false" onclick="alternar(this)">proteínas de la 50S</button> necesarias para completarla se disponen en la superficie. Al igual que en la subunidad <b style="color:#00a000">30S</b>, las proteínas son estructuras globulares con lazos sin estructura secundaria definida que se introducen como «serpientes» entre el rRNA (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0707850104">Korostelev et al., 2007</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1060089">Yusupov et al., 2001</a>).</p>
+<p>El <b style="color:#c00000">rRNA 23S</b> es además el que cataliza la formación del enlace peptídico: tiene la <b>actividad peptidil transferasa</b>, y por eso el ribosoma es una <b>ribozima</b>. En el centro activo solo hay rRNA: ningún átomo de las cadenas laterales de las proteínas está a menos de unos 18 Å del enlace peptídico que se forma, de modo que las proteínas no tienen actividad catalítica en el ribosoma (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.289.5481.920">Nissen et al., 2000</a>).</p>
+<div class="int-fijate"><b>Fíjate.</b> Marca las <b style="color:#e0603a">proteínas de la 50S</b> y gira el visor: busca los lazos largos que salen de la parte globular y se meten entre el <b style="color:#c00000">rRNA 23S</b>.</div>
+
+<h2>mRNA y tRNAs</h2>
+<p>En el ribosoma hay además un fragmento de <button type="button" class="int-tick" style="--c:#1f5fd6" data-ver="mrna" aria-pressed="false" onclick="alternar(this)">mRNA</button> y dos tRNAs: el <button type="button" class="int-tick" style="--c:#e07000" data-ver="tP" aria-pressed="false" onclick="alternar(this)">tRNA del sitio P</button>, que es el tRNA iniciador (tRNA<sup>fMet</sup>), y el <button type="button" class="int-tick" style="--c:#8a4be8" data-ver="tE" aria-pressed="false" onclick="alternar(this)">tRNA del sitio E</button> (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0707850104">Korostelev et al., 2007</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1131127">Selmer et al., 2006</a>). Los dos tRNAs no aparecen hasta que se marca su casilla. El mRNA del cristal tiene solo 18 nucleótidos; en el visor se ha prolongado artificialmente por los dos extremos, para que se vea cómo el ribosoma recorre una molécula mucho más larga.</p>
+<p class="gl-botones"><button type="button" onclick="vista(VISTA_ARN)">Orientar hacia el mRNA y los tRNAs</button></p>
+<div class="int-fijate"><b>Fíjate.</b> Pulsa «Orientar hacia el mRNA y los tRNAs» y marca el <b style="color:#1f5fd6">mRNA</b> y los dos tRNAs: ocupan la hendidura entre las dos subunidades, con el mRNA en la <b style="color:#00a000">30S</b> (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature08403">Schmeing y Ramakrishnan, 2009</a>).</div>
+
+<h2>Referencias</h2>
+<ol class="gl-refs"><li>Korostelev A, Trakhanov S, Asahara H, Laurberg M, Lancaster L, Noller HF. (2007). Interactions and dynamics of the Shine–Dalgarno helix in the 70S ribosome. <i>Proc Natl Acad Sci USA</i> 104: 16840–16843. Coordenadas mostradas: entradas PDB 2QNH (30S, tRNAs y mRNA) y 1VSP (50S), consolidadas en la entrada <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/4V4J">4V4J</a>. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0707850104">https://doi.org/10.1073/pnas.0707850104</a>.</li><li>Yusupov MM, Yusupova GZ, Baucom A, Lieberman K, Earnest TN, Cate JHD, Noller HF. (2001). Crystal structure of the ribosome at 5.5 Å resolution. <i>Science</i> 292: 883–896. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1060089">https://doi.org/10.1126/science.1060089</a>.</li><li>Selmer M, Dunham CM, Murphy FV, Weixlbaumer A, Petry S, Kelley AC, Weir JR, Ramakrishnan V. (2006). Structure of the 70S ribosome complexed with mRNA and tRNA. <i>Science</i> 313: 1935–1942. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1131127">https://doi.org/10.1126/science.1131127</a>.</li><li>Nissen P, Hansen J, Ban N, Moore PB, Steitz TA. (2000). The structural basis of ribosome activity in peptide bond synthesis. <i>Science</i> 289: 920–930. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.289.5481.920">https://doi.org/10.1126/science.289.5481.920</a>.</li><li>Schmeing TM, Ramakrishnan V. (2009). What recent ribosome structures have revealed about the mechanism of translation. <i>Nature</i> 461: 1234–1242. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature08403">https://doi.org/10.1038/nature08403</a>.</li></ol>
+
+</div>
+</div>
+</font>
 </body>
 </html>

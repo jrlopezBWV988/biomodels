@@ -124,7 +124,7 @@ details.al-desarrollo li { margin:6px 0; line-height:1.55; }
         <ul>
           <li>con \(n = 1\), que la curva es una hipérbola;</li>
           <li>sube \(n\) sin cambiar la P<sub>50</sub>: todas las curvas pasan por el mismo punto, pero se hacen más empinadas alrededor de él;</li>
-          <li>activa «Datos de Bohr (40 mmHg CO₂)», busca los valores de \(n\) y P<sub>50</sub> que mejor los ajustan y compáralos con los de «Mejor ajuste»;</li>
+          <li>activa «Datos de Bohr (40 mmHg CO₂)», busca los valores de \(n\) y P<sub>50</sub> que mejor los ajustan y vuelve a los valores clásicos con «Valores originales»;</li>
           <li>que la pendiente de la curva en la P<sub>50</sub> es \(n/(4P_{50})\): con la misma P<sub>50</sub>, doblar \(n\) dobla la pendiente.</li>
         </ul>
       </div>
@@ -334,7 +334,7 @@ details.al-desarrollo li { margin:6px 0; line-height:1.55; }
 
       <div class="al-botones" id="alComunes">
         <input type="button" class="activo" id="alDatos" value="Datos de Bohr (40 mmHg CO₂)" onclick="alConmutar('datos', this)">
-        <input type="button" value="Mejor ajuste" onclick="alAjuste()">
+        <input type="button" id="alAjusteB" value="Mejor ajuste" onclick="alAjuste()">
       </div>
       <div class="al-lectura" id="alLectura" aria-live="polite"></div>
     </div>
@@ -540,6 +540,7 @@ details.al-desarrollo li { margin:6px 0; line-height:1.55; }
     document.querySelectorAll('[data-tab]').forEach(function (e) { e.hidden = e.getAttribute('data-tab') !== t; });
     ['bohr', 'hill', 'adair', 'mwc', 'knf'].forEach(function (k) { $('tab' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('activo', k === t); });
     $('alComunes').style.display = t === 'bohr' ? 'none' : '';
+    $('alAjusteB').value = t === 'hill' ? 'Valores originales' : 'Mejor ajuste';
     if (history.replaceState) history.replaceState(null, '', '#' + t);
     alDibujar();
   };
@@ -548,12 +549,12 @@ details.al-desarrollo li { margin:6px 0; line-height:1.55; }
     if (clave === 'especies') { $('aEsp').classList.toggle('activo', est.especies); $('kEsp').classList.toggle('activo', est.especies); }
     alDibujar();
   };
-  // Mejor ajuste (mínimos cuadrados) a los datos de Bohr a PCO2 = 40 mmHg, dentro del intervalo de los controles
-  var AJ = { hill: { hN: 2.43, hP: 29.4 }, adair: { aK1: 2.07, aK2: 1.76, aK3: 2.6, aK4: -0.68 }, mwc: { mL: 9, mR: 0.152, mT: 96 }, knf: { kAB: -0.26, kBB: 0.07, kK: 1.57 } };
+  // Hill: valores clásicos de los libros. Resto: mejor ajuste (mínimos cuadrados) a los datos de Bohr a PCO2 = 40 mmHg, dentro del intervalo de los controles
+  var AJ = { hill: { hN: 2.8, hP: 26 }, adair: { aK1: 2.07, aK2: 1.76, aK3: 2.6, aK4: -0.68 }, mwc: { mL: 9, mR: 0.152, mT: 96 }, knf: { kAB: -0.26, kBB: 0.07, kK: 1.57 } };
   window.alAjuste = function () {
     var o = AJ[est.tab]; if (!o) return;
     for (var k in o) $(k).value = o[k];
-    if (!est.datos) { est.datos = true; $('alDatos').classList.add('activo'); }
+    if (est.tab !== 'hill' && !est.datos) { est.datos = true; $('alDatos').classList.add('activo'); }
     alDibujar();
   };
   ['adair', 'mwc', 'knf'].forEach(function (t) { for (var k in AJ[t]) $(k).value = AJ[t][k]; });

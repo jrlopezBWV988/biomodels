@@ -74,6 +74,7 @@
     ]},
     { cat: "Enzimas, Sensores y Efectores", items: [
       { t: "Catálisis", href: "catalisis.htm", sub: "catalisis" },
+      { t: "Alosterismo", href: "proteinas/alosterismo.htm", sub: "alosterismo" },
       { t: "Interruptores moleculares", href: "Interruptores.htm", sub: "interruptores" },
       { t: "Canales Iónicos", href: "Kcsa.htm" },
       { t: "aa-tRNA Sintetasas", href: "tRNASintetasas.htm" },
@@ -155,6 +156,13 @@
         { t: "Ajuste inducido", href: "AjusteInducido.htm" },
         { t: "Inhibición", href: "Inhibicion.htm" },
         { t: "Coenzimas", href: "coenzimas.htm" }
+      ]
+    },
+    alosterismo: {
+      paginas: [],
+      enlaces: [
+        { t: "Alosterismo", href: "proteinas/alosterismo.htm" },
+        { t: "Historia del alosterismo: la hemoglobina y sus modelos", href: "proteinas/HistoriaAlosterismo.htm" }
       ]
     },
     interruptores: {

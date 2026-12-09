@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/moderno.css?v=20261127.1">
+<script src="../js/marco.js?v=20261208a"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+
+<title>Alosterismo: la curva sigmoidea y sus modelos | Atlas de estructuras</title>
+<meta name="description" content="Historia de la curva sigmoidea de la hemoglobina: los datos de Bohr, Hasselbalch y Krogh (1904), la ecuación de Hill (1910), la ecuación de Adair (1925), el modelo concertado de Monod, Wyman y Changeux (1965) y el modelo secuencial de Koshland, Némethy y Filmer (1966), con una curva interactiva y el desarrollo de cada ecuación.">
+<link rel="canonical" href="https://biomodels.es/proteinas/alosterismo.htm">
+<meta property="og:title" content="Alosterismo: la curva sigmoidea y sus modelos">
+<meta property="og:description" content="De los datos de Bohr (1904) a los modelos concertado y secuencial: curva interactiva y desarrollo de cada ecuación.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/proteinas/alosterismo.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.al-titulo { margin:0 0 6px; font-size:1.55rem; color:var(--title); line-height:1.25; }
+.al-lead { max-width:1180px; margin:0 0 12px; line-height:1.55; }
+.al-pestanas { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; max-width:1180px; }
+.al-pestanas input[type="button"] { margin:0 !important; }
+.al-pestanas input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.al-fila { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr); gap:24px; max-width:1180px; margin:0 0 24px; align-items:start; }
+.al-panel-graf { position:sticky; top:12px; }
+.al-grafica { background:#fff; border:1px solid #d5dde5; border-radius:8px; padding:8px; }
+.al-grafica svg { display:block; width:100%; height:auto; font-family:inherit; }
+.al-control { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:4px 10px; margin:8px 4px 2px; }
+.al-control label { white-space:nowrap; }
+.al-control input[type="range"] { width:100%; accent-color:#1f5f7a; }
+.al-control output { font-weight:700; min-width:92px; text-align:right; white-space:nowrap; }
+.al-botones { display:flex; flex-wrap:wrap; gap:6px; margin:8px 4px 4px; }
+.al-botones input[type="button"] { margin:0 !important; }
+.al-botones input[type="button"].activo { background:#f6c48d; border-color:#e08a2c; }
+.al-lectura { margin:8px 4px 2px; padding:8px 10px; background:#f3f6f8; border-radius:6px; line-height:1.5; font-size:.95em; }
+.al-lectura b { white-space:nowrap; }
+.al-texto p { margin:0 0 10px; line-height:1.55; }
+.al-texto h2 { font-size:1.25rem; margin:0 0 8px; color:var(--title); }
+.al-texto h3 { font-size:1.05rem; margin:14px 0 6px; color:var(--title); }
+.al-texto ul { margin:4px 0 10px; padding-left:20px; }
+.al-texto li { margin:3px 0; line-height:1.5; }
+.al-ecuacion { background:#fff; border:1px solid #d5dde5; border-radius:8px; padding:6px 12px; margin:8px 0 12px; overflow-x:auto; }
+.al-cita { border-left:4px solid #c9d6df; margin:8px 0 12px; padding:2px 12px; color:#334; font-style:normal; }
+.al-fijate { background:#fdf8e8; border:1px solid #ecdcae; border-radius:8px; padding:10px 14px; margin:12px 0; }
+.al-fijate ul { margin:6px 0 0; padding-left:20px; }
+.al-fijate li { margin:4px 0; line-height:1.5; }
+details.al-desarrollo { border:1px solid #d5dde5; border-radius:8px; background:#fff; margin:12px 0; }
+details.al-desarrollo > summary { cursor:pointer; padding:9px 14px; font-weight:700; color:var(--title); }
+details.al-desarrollo[open] > summary { border-bottom:1px solid #e3e9ee; }
+details.al-desarrollo > div { padding:6px 14px 10px; overflow-x:auto; }
+details.al-desarrollo ol { padding-left:20px; }
+details.al-desarrollo li { margin:6px 0; line-height:1.55; }
+.al-esquema { margin:4px 0 14px; background:#fff; border:1px solid #d5dde5; border-radius:8px; padding:8px 10px; }
+.al-esquema svg { display:block; width:100%; height:auto; }
+.al-esquema figcaption { font-size:.88em; color:#444; line-height:1.45; margin-top:4px; }
+.al-definicion { background:#eef5fa; border:1px solid #c4dbe9; border-left:5px solid #1f5f7a; border-radius:8px; padding:10px 14px; margin:8px 0 14px; }
+.al-definicion > strong { display:block; color:var(--title); font-size:1.05rem; margin-bottom:4px; }
+.al-definicion p { margin:0 0 8px; }
+.al-definicion p:last-child { margin-bottom:0; }
+.al-nota { font-size:.88em; color:var(--muted); margin:6px 0 12px; line-height:1.5; }
+.al-refs { max-width:1180px; font-size:.92em; line-height:1.5; }
+.al-refs li { margin:4px 0; }
+[data-tab][hidden] { display:none !important; }
+.al-tabla { border-collapse:collapse; font-size:.9em; margin:6px 0 10px; }
+.al-tabla th, .al-tabla td { border:1px solid #d5dde5; padding:3px 7px; text-align:right; }
+.al-tabla th { background:#f3f6f8; }
+@media (max-width:900px) {
+  .al-fila { grid-template-columns:minmax(0,1fr); }
+  .al-panel-graf { position:static; order:-1; }
+}
+</style>
+</head>
+<body>
+<h1 class="al-titulo">Alosterismo: la curva sigmoidea y sus modelos</h1>
+<p class="al-lead">La curva de saturación de la hemoglobina por O<sub>2</sub> tiene forma de S. Se midió en 1904, mucho antes de que se supiera que la hemoglobina tiene cuatro cadenas, y durante sesenta años se buscó una explicación. Recorre la historia con los botones: primero los datos, después las ecuaciones que los describen y, por último, los dos modelos que los explican. En cada paso, la curva cambia con los controles que tiene debajo.</p>
+
+<div class="al-pestanas" role="tablist" aria-label="Etapas de la historia">
+  <input type="button" id="tabBohr" value="Bohr (1904)" onclick="alTab('bohr')">
+  <input type="button" id="tabHill" value="Hill (1910)" onclick="alTab('hill')">
+  <input type="button" id="tabAdair" value="Adair (1925)" onclick="alTab('adair')">
+  <input type="button" id="tabMwc" value="Modelo concertado (1965)" onclick="alTab('mwc')">
+  <input type="button" id="tabKnf" value="Modelo secuencial (1966)" onclick="alTab('knf')">
+</div>
+
+<div class="al-fila">
+  <!-- ===================== TEXTO ===================== -->
+  <div class="al-texto">
+
+    <!-- Bohr -->
+    <section data-tab="bohr">
+      <h2>1904: Bohr, Hasselbalch y Krogh miden la curva</h2>
+      <p>En el laboratorio de fisiología de la Universidad de Copenhague, Christian Bohr, Karl Hasselbalch y August Krogh equilibraron sangre fresca de perro, a 38 °C, con mezclas de O<sub>2</sub> y CO<sub>2</sub> a presiones conocidas y midieron cuánto O<sub>2</sub> tomaba. Tomaron como 100 % el O<sub>2</sub> unido a 150 mmHg de O<sub>2</sub> con muy poco CO<sub>2</sub>, y expresaron las demás medidas como porcentaje de ese valor.</p>
+      <p>Encontraron dos cosas. La primera es la forma de la curva: a presiones bajas, la sangre apenas une O<sub>2</sub>; entre 10 y 40 mmHg, la saturación sube muy deprisa, y a partir de 60 mmHg la curva se aplana. No es la hipérbola que daría una molécula con un solo sitio de unión, sino una <b>curva sigmoidea</b>.</p>
+      <p>La segunda es el efecto del CO<sub>2</sub>: cuanto mayor es la presión de CO<sub>2</sub>, más a la derecha queda la curva. Para unir la mitad del O<sub>2</sub>, la sangre necesita unos 15 mmHg de O<sub>2</sub> con <b style="color:#2c7fb8">5 mmHg</b> de CO<sub>2</sub>, y unos 41 mmHg con <b style="color:#b2182b">80 mmHg</b>. El efecto casi desaparece a presiones altas de O<sub>2</sub>: a 150 mmHg, el CO<sub>2</sub> apenas cambia la saturación. Por eso nadie lo había visto antes; las medidas anteriores se habían hecho con mucho O<sub>2</sub>.</p>
+      <p>Hoy se llama <b>efecto Bohr</b>, y se sabe que lo producen sobre todo los H<sup>+</sup> que libera el CO<sub>2</sub> al disolverse, además del CO<sub>2</sub> que se une a la propia hemoglobina.</p>
+      <h3>Para qué sirve</h3>
+      <p>Los autores vieron enseguida su importancia. En los pulmones, la P<sub>O2</sub> es alta y el CO<sub>2</sub> no impide que la sangre se cargue. En los tejidos, la P<sub>O2</sub> baja y el CO<sub>2</sub> sube a la vez, y los dos efectos se suman para descargar el O<sub>2</sub>. Su ejemplo: con una presión venosa de O<sub>2</sub> de 25 mmHg, si el CO<sub>2</sub> no influyera, la sangre solo cedería un 24 % de su O<sub>2</sub>; si el CO<sub>2</sub> sube a 40 u 80 mmHg, cede un 60 % o un 78 %.</p>
+      <div class="al-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>los puntos, que son los valores de la tabla IV del artículo, y en que las cinco curvas tienen forma de S;</li>
+          <li>con el control de P<sub>O2</sub>, que a 15–30 mmHg las curvas están muy separadas, y a 100 mmHg casi se juntan;</li>
+          <li>pulsa «Ejemplo de Bohr (25 mmHg)»: debajo de la gráfica aparece cuánto O<sub>2</sub> cede la sangre con cada presión de CO<sub>2</sub>;</li>
+          <li>quita y pon cada curva con su botón para compararlas de dos en dos.</li>
+        </ul>
+      </div>
+      <p class="al-nota">Datos: tabla IV de <a href="https://doi.org/10.1111/j.1748-1716.1904.tb01382.x" target="_blank" rel="noopener">Bohr, Hasselbalch y Krogh (1904)</a>, sangre de perro a 38 °C. Las líneas unen los puntos con una interpolación monótona; los autores las trazaron a mano. Las P<sub>50</sub> del texto son interpolaciones de esa tabla.</p>
+    </section>
+
+    <!-- Hill -->
+    <section data-tab="hill" hidden>
+      <h2>1910: Hill describe la curva con una ecuación</h2>
+      <p>En 1910 se creía que la hemoglobina tenía un solo átomo de hierro por molécula, con una masa de unos 16 700 Da. Una molécula así, con un solo sitio, daría una hipérbola. Archibald V. Hill propuso que la forma en S se debía a que las moléculas de hemoglobina se agregaban en grupos de \(n\) y que cada agregado unía \(n\) moléculas de O<sub>2</sub> a la vez. Con esa idea llegó a una ecuación de solo dos parámetros:</p>
+      <div class="al-ecuacion">\[ Y = \frac{K\,x^{n}}{1 + K\,x^{n}} = \frac{x^{n}}{P_{50}^{\,n} + x^{n}} \]</div>
+      <figure class="al-esquema"><svg data-esquema="hill" role="img" aria-label="Esquema del modelo"></svg><figcaption>Esquema de Hill: todo o nada. La molécula sin O<sub>2</sub> une los \(n\) O<sub>2</sub> de una vez (aquí, \(n = 4\)), y las especies con 1, 2 o 3 O<sub>2</sub> no llegan a formarse. Hill pensaba en agregados de \(n\) moléculas; aquí se dibujan como subunidades, con los sitios ocupados en <b style="color:#d81b1b">rojo</b>.</figcaption></figure>
+      <p>donde \(Y\) es la fracción de saturación, \(x\) la P<sub>O2</sub> y \(P_{50}\) la presión a la que \(Y = 0{,}5\). Hill la ajustó a curvas de hemoglobina en distintas soluciones salinas, de Barcroft y Camis, y obtuvo valores de \(n\) entre 1,4 y 3,2, que no eran números enteros. Él mismo advirtió que no buscaba un significado físico para los parámetros:</p>
+      <blockquote class="al-cita">«Mi objetivo era más bien ver si una ecuación de este tipo puede satisfacer todas las observaciones que basar en \(n\) y \(K\) un significado físico directo».</blockquote>
+      <p>Hoy se sabe que la hemoglobina no se agrega, y que tiene cuatro sitios. Pero la ecuación de Hill se sigue usando como descripción empírica: \(n\), el <b>coeficiente de Hill</b> (\(n_H\)), mide la cooperatividad. Con \(n_H = 1\), la curva es una hipérbola; con \(n_H &gt; 1\), una sigmoide, más empinada cuanto mayor es \(n_H\). Para la hemoglobina, \(n_H\) está entre 2,5 y 3, siempre por debajo del número de sitios.</p>
+      <div class="al-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>con \(n = 1\), que la curva es una hipérbola y coincide con la gris;</li>
+          <li>sube \(n\) sin cambiar la P<sub>50</sub>: todas las curvas pasan por el mismo punto, pero se hacen más empinadas alrededor de él;</li>
+          <li>activa «Datos de Bohr (40 mmHg CO₂)» y busca los valores de \(n\) y P<sub>50</sub> que mejor los ajustan;</li>
+          <li>que la pendiente de la curva en la P<sub>50</sub> es \(n/(4P_{50})\): con la misma P<sub>50</sub>, doblar \(n\) dobla la pendiente.</li>
+        </ul>
+      </div>
+      <details class="al-desarrollo">
+        <summary>Desarrollo de la ecuación de Hill</summary>
+        <div>
+          <ol>
+            <li>Hill supone que una proteína P une \(n\) moléculas de ligando a la vez, sin intermedios: \[ \mathrm{P} + n\,\mathrm{O_2} \rightleftharpoons \mathrm{P(O_2)}_n \qquad K_d = \frac{[\mathrm{P}]\,x^{n}}{[\mathrm{P(O_2)}_n]} \] Es una cooperatividad infinita: una vez unido el primer O<sub>2</sub>, los demás se unen de inmediato.</li>
+            <li>La fracción de saturación es la fracción de moléculas que tienen los \(n\) ligandos: \[ Y = \frac{[\mathrm{P(O_2)}_n]}{[\mathrm{P}] + [\mathrm{P(O_2)}_n]} = \frac{[\mathrm{P}]\,x^{n}/K_d}{[\mathrm{P}] + [\mathrm{P}]\,x^{n}/K_d} = \frac{x^{n}}{K_d + x^{n}} \]</li>
+            <li>Cuando \(Y = 1/2\), \(x^n = K_d\); es decir, \(K_d = P_{50}^{\,n}\) y \[ Y = \frac{x^{n}}{P_{50}^{\,n} + x^{n}} \] Hill escribió \(K = 1/K_d\), una constante de asociación.</li>
+            <li>La ecuación tiene dos parámetros con papeles distintos: \(P_{50}\) sitúa la curva a lo largo del eje horizontal y \(n\) fija su forma. Llamando \(u = (x/P_{50})^{n}\), \(Y = u/(1+u)\), y su pendiente es \[ \frac{dY}{dx} = \frac{n}{x}\,\frac{u}{(1+u)^{2}} \qquad\Longrightarrow\qquad \left.\frac{dY}{dx}\right|_{x = P_{50}} = \frac{n}{4P_{50}} \] Con \(n = 1\), la curva es una hipérbola, con su máxima pendiente en el origen. Con \(n &gt; 1\), arranca despacio, porque a presiones bajas \(Y \approx (x/P_{50})^{n}\), y es más empinada cerca de la \(P_{50}\).</li>
+            <li>Con datos reales, la ecuación de Hill solo se ajusta bien en la zona central de la curva. A presiones muy bajas, casi todas las moléculas tienen como mucho un O<sub>2</sub>, y a presiones muy altas les falta como mucho uno; en esos extremos, la curva se comporta como la de sitios independientes. Por eso el valor de \(n\) que mejor ajusta los datos, el coeficiente de Hill \(n_H\), no es el número de sitios: es una medida de la cooperatividad, y solo alcanzaría el número de sitios si la cooperatividad fuera infinita, como supone el paso 1.</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <!-- Adair -->
+    <section data-tab="adair" hidden>
+      <h2>1925: Adair, cuatro sitios y cuatro pasos</h2>
+      <p>Gilbert S. Adair midió la presión osmótica de soluciones de hemoglobina pura y obtuvo una masa molecular de unos 67 000 Da, cuatro veces la que se suponía: cada molécula tiene cuatro hemos y une cuatro O<sub>2</sub>. Propuso que los cuatro se unen uno a uno, en cuatro pasos, cada uno con su propia constante:</p>
+      <div class="al-ecuacion">\[ Y = \frac{\beta_1 x + 2\beta_2 x^{2} + 3\beta_3 x^{3} + 4\beta_4 x^{4}}{4\left(1 + \beta_1 x + \beta_2 x^{2} + \beta_3 x^{3} + \beta_4 x^{4}\right)} \]</div>
+      <figure class="al-esquema"><svg data-esquema="adair" role="img" aria-label="Esquema del modelo"></svg><figcaption>Esquema de Adair: los O<sub>2</sub> se unen de uno en uno, en cuatro pasos con cuatro constantes distintas, y todas las especies intermedias existen. Los sitios ocupados están en <b style="color:#d81b1b">rojo</b>. El esquema no dice nada sobre la forma de la proteína.</figcaption></figure>
+      <p>donde \(\beta_i\) es la constante de formación de la especie con \(i\) moléculas de O<sub>2</sub> a partir de la hemoglobina libre. Es la ecuación que publicó en 1925, con los coeficientes 0,25, 0,5, 0,75 y 1 en el numerador.</p>
+      <p>La ecuación de Adair no supone ningún mecanismo: es la ecuación general de cualquier proteína con cuatro sitios. Si los cuatro sitios tuvieran la misma afinidad y fueran independientes, la curva sería una hipérbola. La forma en S aparece cuando la afinidad intrínseca <b>aumenta</b> a medida que se ocupan sitios. Pero no dice por qué aumenta. Para eso hacían falta los modelos de las dos pestañas siguientes, que son casos particulares de la ecuación de Adair.</p>
+      <div class="al-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>pulsa «Sitios iguales»: con las cuatro constantes iguales, la curva es una hipérbola;</li>
+          <li>los valores iniciales, que son los que resultan del modelo concertado de la pestaña siguiente: los tres primeros O<sub>2</sub> se unen con baja afinidad y el cuarto, con una afinidad unas 170 veces mayor;</li>
+          <li>activa «Especies» para ver qué fracción de las moléculas lleva 0, 1, 2, 3 o 4 O<sub>2</sub>: las especies intermedias apenas se acumulan;</li>
+          <li>sube \(K_4\) por encima de \(K_1\): la afinidad disminuye a medida que se ocupan sitios y la curva se aplana, con \(n_H &lt; 1\) (cooperatividad negativa).</li>
+        </ul>
+      </div>
+      <details class="al-desarrollo">
+        <summary>Desarrollo de la ecuación de Adair</summary>
+        <div>
+          <ol>
+            <li>Los cuatro pasos de unión, con constantes de asociación macroscópicas \(K'_1\) a \(K'_4\): \[ \mathrm{Hb(O_2)}_{i-1} + \mathrm{O_2} \rightleftharpoons \mathrm{Hb(O_2)}_{i} \qquad K'_i = \frac{[\mathrm{Hb(O_2)}_{i}]}{[\mathrm{Hb(O_2)}_{i-1}]\,x} \]</li>
+            <li>Encadenando los pasos, cada especie se expresa en función de la hemoglobina libre: \[ [\mathrm{Hb(O_2)}_{i}] = [\mathrm{Hb}]\,\beta_i\,x^{i}, \qquad \beta_i = K'_1 K'_2 \cdots K'_i, \quad \beta_0 = 1 \]</li>
+            <li>La saturación es el número medio de O<sub>2</sub> por molécula, dividido por 4. \([\mathrm{Hb}]\) se cancela: \[ Y = \frac{\sum_{i} i\,[\mathrm{Hb(O_2)}_{i}]}{4\sum_{i}[\mathrm{Hb(O_2)}_{i}]} = \frac{\sum_{i=1}^{4} i\,\beta_i x^{i}}{4\sum_{i=0}^{4}\beta_i x^{i}} \] El denominador, \(P(x) = \sum \beta_i x^i\), es el <b>polinomio de unión</b>. Cada especie es una fracción \(\beta_i x^i / P(x)\) del total; son las curvas de «Especies».</li>
+            <li>Las constantes macroscópicas incluyen un factor estadístico. Una molécula con \(i-1\) O<sub>2</sub> tiene \(4-i+1\) sitios libres donde unir el siguiente, y la que tiene \(i\) puede perder cualquiera de sus \(i\). Si \(k_i\) es la constante de asociación <b>intrínseca</b> de un sitio, \[ K'_i = \frac{4-i+1}{i}\,k_i: \qquad K'_1 = 4k_1,\quad K'_2 = \tfrac{3}{2}k_2,\quad K'_3 = \tfrac{2}{3}k_3,\quad K'_4 = \tfrac{1}{4}k_4 \] Los controles usan las constantes de disociación intrínsecas, \(K_i = 1/k_i\), en mmHg.</li>
+            <li>Si los cuatro sitios son iguales e independientes (\(k_i = k\)), \(\beta_i = \binom{4}{i}k^{i}\) y \(P(x) = (1+kx)^4\). Como \(\sum i\binom{4}{i}(kx)^i = 4kx(1+kx)^3\), \[ Y = \frac{4kx(1+kx)^{3}}{4(1+kx)^{4}} = \frac{kx}{1+kx} \] una hipérbola. La cooperatividad positiva exige que \(k_i\) aumente con \(i\); es decir, que \(K_i\) disminuya.</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <!-- MWC -->
+    <section data-tab="mwc" hidden>
+      <h2>1965: el modelo concertado</h2>
+      <div class="al-definicion"><strong>Alosterismo</strong>
+        <p>Del griego <i>allos</i>, otro, y <i>stereos</i>, sólido: la unión de un ligando a un sitio de una proteína cambia la unión o la actividad en <b>otro sitio</b>, distinto y a menudo lejano, a través de un cambio de conformación de la proteína.</p>
+        <p>Jacques Monod y François Jacob acuñaron la palabra en 1961 para un fenómeno de las enzimas bacterianas: el producto final de una vía inhibe la primera enzima de la vía, aunque no se parece al sustrato. Jean-Pierre Changeux lo había estudiado en la treonina desaminasa, que se inhibe por isoleucina. En 1963, Monod, Changeux y Jacob propusieron que el inhibidor se une a un sitio propio y cambia la forma de la enzima.</p>
+        <p>En 1965, Monod, Wyman y Changeux dieron el paso decisivo: el mismo mecanismo explica la unión cooperativa. Distinguieron los efectos <b>homotrópicos</b>, entre moléculas del mismo ligando (el O<sub>2</sub> sobre el O<sub>2</sub>: la curva sigmoidea), de los <b>heterotrópicos</b>, entre ligandos distintos (los H<sup>+</sup>, el CO<sub>2</sub> o el 2,3-BPG sobre el O<sub>2</sub>: el efecto Bohr). La hemoglobina, que no es una enzima, pasó a ser el modelo de proteína alostérica.</p>
+      </div>
+      <p>El modelo concertado explica a la vez la curva sigmoidea y el efecto de los reguladores con muy pocos supuestos:</p>
+      <ul>
+        <li>la proteína es un oligómero simétrico que existe en dos conformaciones en equilibrio, <b style="color:#33389b">T</b> (tensa, de baja afinidad) y <b style="color:#0b7a12">R</b> (relajada, de alta afinidad);</li>
+        <li>el cambio es <b>concertado</b>: todas las subunidades están en T o todas en R, y no hay moléculas mixtas;</li>
+        <li>en cada conformación, los sitios son iguales e independientes, con constantes de disociación \(K_T\) y \(K_R\);</li>
+        <li>sin ligando, predomina T: \(L = [T_0]/[R_0] \gg 1\).</li>
+      </ul>
+      <div class="al-ecuacion">\[ Y = \frac{\alpha(1+\alpha)^{3} + L\,c\,\alpha\,(1+c\alpha)^{3}}{(1+\alpha)^{4} + L\,(1+c\alpha)^{4}}, \qquad \alpha = \frac{x}{K_R},\quad c = \frac{K_R}{K_T} \]</div>
+      <figure class="al-esquema"><svg data-esquema="mwc" role="img" aria-label="Esquema del modelo"></svg><figcaption>Esquema del modelo concertado. Arriba, la forma <b style="color:#33389b">T</b> (cuadrados; en azul, los sitios con O<sub>2</sub>); abajo, la forma <b style="color:#0b7a12">R</b> (círculos; en verde, los sitios con O<sub>2</sub>). En cada fila, todos los sitios tienen la misma constante, \(K_T\) o \(K_R\). Entre las filas, el equilibrio T ⇄ R se desplaza hacia R con cada O<sub>2</sub> unido: \(L\), \(Lc\), \(Lc^2\)… No hay moléculas con cuadrados y círculos a la vez.</figcaption></figure>
+      <p>Ningún sitio «avisa» a otro. La cooperatividad sale del desplazamiento del equilibrio: como R une mejor el O<sub>2</sub>, cada O<sub>2</sub> unido estabiliza R, y la población de moléculas pasa de T a R. Los efectores encajan sin más supuestos: el 2,3-BPG y los H<sup>+</sup> del efecto Bohr se unen mejor a T, aumentan \(L\) y desplazan la curva a la derecha.</p>
+      <div class="al-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>que a P<sub>O2</sub> bajas la curva roja sigue a la azul (T) y a P<sub>O2</sub> altas se acerca a la verde (R); la línea de puntos es la fracción de moléculas en R;</li>
+          <li>sube \(L\), como harían el 2,3-BPG o el CO<sub>2</sub>: la curva se desplaza a la derecha, como en los datos de Bohr;</li>
+          <li>con \(L = 1\) (\(\log L = 0\)), la cooperatividad casi desaparece; con \(K_T = K_R\), desaparece del todo;</li>
+          <li>que \(n_H\) se queda siempre por debajo de 4.</li>
+        </ul>
+      </div>
+      <details class="al-desarrollo">
+        <summary>Desarrollo del modelo concertado</summary>
+        <div>
+          <ol>
+            <li>Sea \(x\) la P<sub>O2</sub>, \(\alpha = x/K_R\) y \(c = K_R/K_T &lt; 1\); entonces \(x/K_T = c\alpha\).</li>
+            <li>Dentro de la forma R, los cuatro sitios son independientes. Al pasar de \(R_{i-1}\) a \(R_i\), hay \(4-i+1\) sitios libres donde unir y \(i\) ocupados desde donde soltar: \[ [R_i] = [R_{i-1}]\,\frac{4-i+1}{i}\,\alpha \;\Longrightarrow\; [R_i] = [R_0]\binom{4}{i}\alpha^{i} \]</li>
+            <li>Lo mismo en la forma T, con \(K_T\) y con \([T_0] = L[R_0]\): \[ [T_i] = L[R_0]\binom{4}{i}(c\alpha)^{i} \]</li>
+            <li>La saturación es el número de sitios ocupados entre el total: \[ Y = \frac{\sum_i i\left([R_i]+[T_i]\right)}{4\sum_i\left([R_i]+[T_i]\right)} \]</li>
+            <li>Con las sumas binomiales \(\sum_i\binom{4}{i}\alpha^{i} = (1+\alpha)^{4}\) y \(\sum_i i\binom{4}{i}\alpha^{i} = 4\alpha(1+\alpha)^{3}\), se cancelan \([R_0]\) y el 4: \[ Y = \frac{\alpha(1+\alpha)^{3} + L\,c\,\alpha\,(1+c\alpha)^{3}}{(1+\alpha)^{4} + L\,(1+c\alpha)^{4}} \] La fracción de moléculas en R es \[ f_R = \frac{(1+\alpha)^{4}}{(1+\alpha)^{4} + L\,(1+c\alpha)^{4}} \]</li>
+            <li>La clave es el cociente T/R de las moléculas que llevan \(i\) O<sub>2</sub>: \[ \frac{[T_i]}{[R_i]} = L\,c^{\,i} \] Como \(c &lt; 1\), cada O<sub>2</sub> unido divide ese cociente por \(1/c\). Con los valores iniciales (\(c = 1/240\), \(L \approx 5{,}4\times10^{6}\)), el cociente vale unos 5 millones sin O<sub>2</sub>, 22 000 con uno, 93 con dos, 0,39 con tres y 0,0016 con cuatro: el cambio se produce entre el segundo y el tercer O<sub>2</sub>.</li>
+            <li>Los extremos: con poco O<sub>2</sub>, \(Y \approx c\alpha = x/K_T\), la afinidad de T; con mucho, la curva se acerca a \(x/(K_R+x)\), la de R. La S es el paso de una hipérbola a la otra.</li>
+            <li>Dos comprobaciones. Con \(L = 0\) o con \(c = 1\), \(Y = \alpha/(1+\alpha)\), una hipérbola: sin dos conformaciones de distinta afinidad, no hay cooperatividad. Y el modelo solo da cooperatividad positiva: no puede producir curvas con \(n_H &lt; 1\).</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <!-- KNF -->
+    <section data-tab="knf" hidden>
+      <h2>1966: el modelo secuencial</h2>
+      <p>Un año después, Daniel Koshland, George Némethy y David Filmer propusieron otro modelo, basado en el <b>ajuste inducido</b> que Koshland había propuesto para las enzimas. Sus supuestos son distintos:</p>
+      <ul>
+        <li>cada subunidad cambia de forma, de A a B, <b>solo cuando une el ligando</b>; las subunidades libres siguen en A;</li>
+        <li>por tanto, sí hay moléculas mixtas, y el cambio se propaga subunidad a subunidad, de forma <b>secuencial</b>;</li>
+        <li>la cooperatividad viene de las <b>interacciones entre subunidades vecinas</b>: un contacto entre una subunidad A y una B tiene una estabilidad \(K_{AB}\), y uno entre dos B, \(K_{BB}\), ambas relativas a un contacto entre dos A (\(K_{AA} = 1\)).</li>
+      </ul>
+      <p>En la geometría más sencilla para cuatro subunidades, la tetraédrica, cada subunidad toca a las otras tres:</p>
+      <div class="al-ecuacion">\[ Y = \frac{\sum_{i=1}^{4} i\binom{4}{i}\left(\frac{x}{K}\right)^{i} K_{AB}^{\,i(4-i)}\,K_{BB}^{\,i(i-1)/2}}{4\sum_{i=0}^{4}\binom{4}{i}\left(\frac{x}{K}\right)^{i} K_{AB}^{\,i(4-i)}\,K_{BB}^{\,i(i-1)/2}} \]</div>
+      <figure class="al-esquema"><svg data-esquema="knf" role="img" aria-label="Esquema del modelo"></svg><figcaption>Esquema del modelo secuencial. Cada subunidad pasa de la forma A (cuadrado) a la forma B (círculo, en <b style="color:#0b7a12">verde</b>) solo cuando une O<sub>2</sub>, así que las especies intermedias son mixtas. Debajo de cada especie, los contactos AB y BB (en un tetraedro, cada subunidad toca a las otras tres) y el factor con que contribuyen.</figcaption></figure>
+      <p>donde \(K\) reúne la unión del O<sub>2</sub> y el cambio de A a B de una subunidad aislada. Si los contactos AB son poco estables (\(K_{AB} &lt; 1\)), la primera unión es difícil, porque crea tres contactos AB; las siguientes son más fáciles, porque convierten contactos AB en contactos BB. La afinidad crece paso a paso, en un factor \(K_{BB}/K_{AB}^{\,2}\).</p>
+      <p>La gran diferencia con el modelo concertado es que el secuencial también explica la <b>cooperatividad negativa</b>, que se observa en algunas enzimas: basta con que \(K_{BB} &lt; K_{AB}^{\,2}\). Para la hemoglobina, el modelo concertado describe bien los datos con pocos parámetros, y las estructuras de las formas T y R lo apoyan; pero ninguno de los dos modelos sencillos explica todos los detalles.</p>
+      <div class="al-fijate"><strong>Fíjate en…</strong>
+        <ul>
+          <li>que con los valores iniciales (\(K_{AB} = 0{,}47\), \(K_{BB} = 1\)) la curva se parece mucho a la del modelo concertado, con \(n_H \approx 2{,}8\);</li>
+          <li>con \(K_{AB} = 1\) y \(K_{BB} = 1\), que las subunidades no se influyen y la curva es una hipérbola;</li>
+          <li>baja \(K_{BB}\) por debajo de \(K_{AB}^{\,2}\): la curva se aplana y \(n_H &lt; 1\), algo imposible en el modelo concertado;</li>
+          <li>activa «Especies»: aquí sí se acumulan especies intermedias cuando la cooperatividad es débil.</li>
+        </ul>
+      </div>
+      <details class="al-desarrollo">
+        <summary>Desarrollo del modelo secuencial</summary>
+        <div>
+          <ol>
+            <li>Para una subunidad aislada, el cambio de forma y la unión: \[ A \rightleftharpoons B \quad K_t = \frac{[B]}{[A]} \ll 1, \qquad B + \mathrm{O_2} \rightleftharpoons B\mathrm{O_2} \quad K_s = \frac{[B\mathrm{O_2}]}{[B]\,x} \] Como solo B une O<sub>2</sub> y la unión lleva a B, cada O<sub>2</sub> unido aporta un factor \(K_sK_t\,x = x/K\), con \(K = 1/(K_sK_t)\).</li>
+            <li>Cada contacto entre subunidades aporta su estabilidad relativa: \(K_{AA} = 1\), \(K_{AB}\) o \(K_{BB}\).</li>
+            <li>En un tetraedro hay 6 contactos. Una molécula con \(i\) subunidades en B tiene \(i(4-i)\) contactos AB y \(i(i-1)/2\) contactos BB, y hay \(\binom{4}{i}\) formas de elegir esas subunidades. La concentración relativa de cada especie es \[ \frac{[\mathrm{Hb(O_2)}_i]}{[\mathrm{Hb}]} = \binom{4}{i}\left(\frac{x}{K}\right)^{i} K_{AB}^{\,i(4-i)}\,K_{BB}^{\,i(i-1)/2} \] Por ejemplo, con un O<sub>2</sub>: \(4\,(x/K)\,K_{AB}^{3}\); con dos: \(6\,(x/K)^2K_{AB}^{4}K_{BB}\); con cuatro: \((x/K)^4K_{BB}^{6}\).</li>
+            <li>La saturación se calcula como en la ecuación de Adair: número medio de O<sub>2</sub> por molécula, dividido por 4. El modelo secuencial es otro caso particular de la ecuación de Adair, con \(\beta_i = \binom{4}{i}K^{-i}K_{AB}^{\,i(4-i)}K_{BB}^{\,i(i-1)/2}\).</li>
+            <li>Las constantes intrínsecas de cada paso salen del cociente entre especies consecutivas, sin los factores estadísticos: \[ k_i = \frac{1}{K}\,K_{AB}^{\,5-2i}\,K_{BB}^{\,i-1} \qquad\Longrightarrow\qquad \frac{k_{i+1}}{k_i} = \frac{K_{BB}}{K_{AB}^{\,2}} \] Si \(K_{BB} &gt; K_{AB}^{2}\), cada paso es más fácil que el anterior: cooperatividad positiva. Si \(K_{BB} &lt; K_{AB}^{2}\), cooperatividad negativa. Si \(K_{BB} = K_{AB}^{2}\), los sitios se comportan como independientes, y la curva es una hipérbola.</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <!-- ===================== GRÁFICA ===================== -->
+  <div class="al-panel-graf">
+    <div class="al-grafica">
+      <svg id="alSvg" viewBox="0 0 640 450" role="img" aria-labelledby="alSvgT"><title id="alSvgT">Curva de saturación de la hemoglobina por O2</title></svg>
+
+      <div class="al-control">
+        <label for="alP"><b>P<sub>O2</sub></b></label>
+        <input type="range" id="alP" min="0" max="100" step="0.5" value="25" oninput="alDibujar()">
+        <output id="alPv">25 mmHg</output>
+      </div>
+
+      <!-- Controles de Bohr -->
+      <div data-tab="bohr">
+        <div class="al-botones" role="group" aria-label="Curvas visibles">
+          <input type="button" class="activo" id="bc5" value="CO₂ 5 mmHg" onclick="alBohrVer(5)">
+          <input type="button" class="activo" id="bc10" value="CO₂ 10 mmHg" onclick="alBohrVer(10)">
+          <input type="button" class="activo" id="bc20" value="CO₂ 20 mmHg" onclick="alBohrVer(20)">
+          <input type="button" class="activo" id="bc40" value="CO₂ 40 mmHg" onclick="alBohrVer(40)">
+          <input type="button" class="activo" id="bc80" value="CO₂ 80 mmHg" onclick="alBohrVer(80)">
+        </div>
+        <div class="al-botones">
+          <input type="button" value="Ejemplo de Bohr (25 mmHg)" onclick="alIr(25)">
+          <input type="button" value="Pulmones (100 mmHg)" onclick="alIr(100)">
+        </div>
+      </div>
+
+      <!-- Controles de Hill -->
+      <div data-tab="hill" hidden>
+        <div class="al-control">
+          <label for="hN">\(n\)</label>
+          <input type="range" id="hN" min="0.5" max="4" step="0.05" value="2.8" oninput="alDibujar()">
+          <output id="hNv"></output>
+          <label for="hP">P<sub>50</sub></label>
+          <input type="range" id="hP" min="2" max="60" step="0.5" value="26" oninput="alDibujar()">
+          <output id="hPv"></output>
+        </div>
+        <div class="al-botones">
+          <input type="button" id="hDatos" value="Datos de Bohr (40 mmHg CO₂)" onclick="alConmutar('datos', this)">
+          <input type="button" value="n = 1" onclick="alPon({hN:1})">
+        </div>
+      </div>
+
+      <!-- Controles de Adair -->
+      <div data-tab="adair" hidden>
+        <div class="al-control">
+          <label for="aK1">\(K_1\)</label><input type="range" id="aK1" min="-1" max="2.6" step="0.01" oninput="alDibujar()"><output id="aK1v"></output>
+          <label for="aK2">\(K_2\)</label><input type="range" id="aK2" min="-1" max="2.6" step="0.01" oninput="alDibujar()"><output id="aK2v"></output>
+          <label for="aK3">\(K_3\)</label><input type="range" id="aK3" min="-1" max="2.6" step="0.01" oninput="alDibujar()"><output id="aK3v"></output>
+          <label for="aK4">\(K_4\)</label><input type="range" id="aK4" min="-1" max="2.6" step="0.01" oninput="alDibujar()"><output id="aK4v"></output>
+        </div>
+        <div class="al-botones">
+          <input type="button" id="aEsp" value="Especies" onclick="alConmutar('especies', this)">
+          <input type="button" value="Sitios iguales" onclick="alAdairIguales()">
+          <input type="button" value="Valores del modelo concertado" onclick="alAdairMwc()">
+        </div>
+      </div>
+
+      <!-- Controles del modelo concertado -->
+      <div data-tab="mwc" hidden>
+        <div class="al-control">
+          <label for="mL">\(\log L\)</label><input type="range" id="mL" min="0" max="9" step="0.01" oninput="alDibujar()"><output id="mLv"></output>
+          <label for="mR">\(K_R\)</label><input type="range" id="mR" min="0.1" max="5" step="0.05" value="0.5" oninput="alDibujar()"><output id="mRv"></output>
+          <label for="mT">\(K_T\)</label><input type="range" id="mT" min="1" max="300" step="1" value="120" oninput="alDibujar()"><output id="mTv"></output>
+        </div>
+        <div class="al-botones">
+          <input type="button" class="activo" id="mVerTR" value="Formas T y R" onclick="alConmutar('verTR', this)">
+          <input type="button" value="Valores iniciales" onclick="alMwcIniciales()">
+        </div>
+      </div>
+
+      <!-- Controles del modelo secuencial -->
+      <div data-tab="knf" hidden>
+        <div class="al-control">
+          <label for="kAB">\(K_{AB}\)</label><input type="range" id="kAB" min="-1.5" max="0.5" step="0.01" oninput="alDibujar()"><output id="kABv"></output>
+          <label for="kBB">\(K_{BB}\)</label><input type="range" id="kBB" min="-2" max="1" step="0.01" value="0" oninput="alDibujar()"><output id="kBBv"></output>
+          <label for="kK">\(K\)</label><input type="range" id="kK" min="0" max="2.5" step="0.01" oninput="alDibujar()"><output id="kKv"></output>
+        </div>
+        <div class="al-botones">
+          <input type="button" id="kEsp" value="Especies" onclick="alConmutar('especies', this)">
+          <input type="button" value="Valores iniciales" onclick="alKnfIniciales()">
+        </div>
+      </div>
+
+      <div class="al-botones">
+        <input type="button" class="activo" id="alHip" value="Hipérbola de referencia" onclick="alConmutar('hiperbola', this)">
+      </div>
+      <div class="al-lectura" id="alLectura" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<div class="al-texto al-refs">
+  <h2>Referencias</h2>
+  <ul>
+    <li>Bohr C, Hasselbalch K, Krogh A (1904). Ueber einen in biologischer Beziehung wichtigen Einfluss, den die Kohlensäurespannung des Blutes auf dessen Sauerstoffbindung übt. <i>Skand. Arch. Physiol.</i> 16: 402–412. <a href="https://doi.org/10.1111/j.1748-1716.1904.tb01382.x" target="_blank" rel="noopener">doi:10.1111/j.1748-1716.1904.tb01382.x</a></li>
+    <li>Hill AV (1910). The possible effects of the aggregation of the molecules of hæmoglobin on its dissociation curves. <i>J. Physiol.</i> 40 (supl.): iv–vii. <a href="https://doi.org/10.1113/jphysiol.1910.sp001386" target="_blank" rel="noopener">doi:10.1113/jphysiol.1910.sp001386</a></li>
+    <li>Adair GS (1925). The hemoglobin system. VI. The oxygen dissociation curve of hemoglobin. <i>J. Biol. Chem.</i> 63: 529–545. <a href="https://doi.org/10.1016/S0021-9258(18)85018-9" target="_blank" rel="noopener">doi:10.1016/S0021-9258(18)85018-9</a></li>
+    <li>Monod J, Jacob F (1961). General conclusions: teleonomic mechanisms in cellular metabolism, growth, and differentiation. <i>Cold Spring Harb. Symp. Quant. Biol.</i> 26: 389–401. <a href="https://doi.org/10.1101/sqb.1961.026.01.048" target="_blank" rel="noopener">doi:10.1101/sqb.1961.026.01.048</a></li>
+    <li>Monod J, Changeux JP, Jacob F (1963). Allosteric proteins and cellular control systems. <i>J. Mol. Biol.</i> 6: 306–329. <a href="https://doi.org/10.1016/S0022-2836(63)80091-1" target="_blank" rel="noopener">doi:10.1016/S0022-2836(63)80091-1</a></li>
+    <li>Monod J, Wyman J, Changeux JP (1965). On the nature of allosteric transitions: a plausible model. <i>J. Mol. Biol.</i> 12: 88–118. <a href="https://doi.org/10.1016/S0022-2836(65)80285-6" target="_blank" rel="noopener">doi:10.1016/S0022-2836(65)80285-6</a></li>
+    <li>Koshland DE Jr, Némethy G, Filmer D (1966). Comparison of experimental binding data and theoretical models in proteins containing subunits. <i>Biochemistry</i> 5: 365–385. <a href="https://doi.org/10.1021/bi00865a047" target="_blank" rel="noopener">doi:10.1021/bi00865a047</a></li>
+  </ul>
+  <p class="al-nota">Los valores iniciales de los modelos son ilustrativos y están elegidos para que la curva tenga una P<sub>50</sub> de 26 mmHg y un coeficiente de Hill cercano a 2,8, como en la página <a href="cooperatividad.htm">Unión cooperativa del O₂</a>.</p>
+</div>
+
+<script>
+(function () {
+  // ---------- Datos de Bohr, Hasselbalch y Krogh (1904), tabla IV ----------
+  var BP = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100];
+  var BD = {
+    5:  [0, 11, 28.5, 51, 67.5, 76, 82, 86, 89, 91, 92.5, 95, 97, 98, 98.5, 99],
+    10: [0, 7.5, 20.5, 36, 54, 67, 74.5, 79.5, 84, 87.5, 90, 93.5, 95.5, 97, 98, 98.5],
+    20: [0, 5, 14, 27, 41, 54, 63.5, 71, 77, 82, 86, 90.5, 94, 96, 97, 98],
+    40: [0, 3, 9, 18.5, 29.5, 40, 50, 58, 66.5, 73, 78.5, 86, 91, 94.5, 96, 97],
+    80: [0, 1.5, 4, 8, 14, 22, 31, 40, 49, 56, 62.5, 73, 80.5, 87, 91.5, 95]
+  };
+  var BC = { 5: '#2c7fb8', 10: '#41ab5d', 20: '#e6a100', 40: '#d95f02', 80: '#b2182b' };
+  var bVer = { 5: true, 10: true, 20: true, 40: true, 80: true };
+  // Interpolación cúbica monótona (Fritsch-Carlson)
+  function monotona(xs, ys) {
+    var n = xs.length, d = [], m = [], i;
+    for (i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (i = 1; i < n - 1; i++) m[i] = (d[i - 1] * d[i] <= 0) ? 0 : 3 * (xs[i + 1] - xs[i - 1]) / ((2 * xs[i + 1] - xs[i] - xs[i - 1]) / d[i - 1] + (xs[i + 1] + xs[i] - 2 * xs[i - 1]) / d[i]);
+    return function (x) {
+      if (x <= xs[0]) return ys[0]; if (x >= xs[n - 1]) return ys[n - 1];
+      var k = 0; while (xs[k + 1] < x) k++;
+      var h = xs[k + 1] - xs[k], t = (x - xs[k]) / h, t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * ys[k] + (t3 - 2 * t2 + t) * h * m[k] + (-2 * t3 + 3 * t2) * ys[k + 1] + (t3 - t2) * h * m[k + 1];
+    };
+  }
+  var bF = {}; Object.keys(BD).forEach(function (k) { var f = monotona(BP, BD[k]); bF[k] = function (p) { return f(p) / 100; }; });
+
+  // ---------- Modelos ----------
+  function binom(n, k) { return [1, 4, 6, 4, 1][k]; }
+  function hill(p, n, p50) { return p <= 0 ? 0 : 1 / (1 + Math.pow(p50 / p, n)); }
+  function adairBetas(Kd) { // Kd: constantes de disociación intrínsecas (mmHg)
+    var b = [1], f = [4, 3 / 2, 2 / 3, 1 / 4];
+    for (var i = 0; i < 4; i++) b.push(b[i] * f[i] / Kd[i]);
+    return b;
+  }
+  function knfBetas(K, KAB, KBB) {
+    var b = [];
+    for (var i = 0; i <= 4; i++) b.push(binom(4, i) * Math.pow(1 / K, i) * Math.pow(KAB, i * (4 - i)) * Math.pow(KBB, i * (i - 1) / 2));
+    return b;
+  }
+  function especies(b, p) { // fracciones de Hb(O2)i
+    var t = [], s = 0, i;
+    for (i = 0; i <= 4; i++) { t.push(b[i] * Math.pow(p, i)); s += t[i]; }
+    return t.map(function (v) { return v / s; });
+  }
+  function satBetas(b, p) { var e = especies(b, p), y = 0; for (var i = 1; i <= 4; i++) y += i * e[i]; return y / 4; }
+  function mwc(p, L, KR, KT) {
+    var a = p / KR, c = KR / KT, r = Math.pow(1 + a, 3), t = Math.pow(1 + c * a, 3);
+    var den = (1 + a) * r + L * (1 + c * a) * t;
+    return { y: (a * r + L * c * a * t) / den, fR: (1 + a) * r / den };
+  }
+
+  // ---------- Estado ----------
+  var est = { tab: 'bohr', datos: false, especies: false, hiperbola: true, verTR: true };
+  var $ = function (id) { return document.getElementById(id); };
+  function val(id) { return parseFloat($(id).value); }
+  // Valores iniciales: P50 = 26 mmHg
+  var MWC0 = { KR: 0.5, KT: 120 };
+  function ajustarL(KR, KT) { var lo = 0, hi = 12; for (var i = 0; i < 80; i++) { var m = (lo + hi) / 2; if (mwc(26, Math.pow(10, m), KR, KT).y > 0.5) lo = m; else hi = m; } return (lo + hi) / 2; }
+  var LOG_L0 = ajustarL(MWC0.KR, MWC0.KT);
+  function adairDeMwc(L, KR, KT) { // constantes intrínsecas de disociación equivalentes al modelo concertado
+    var c = KR / KT, a = [], Kd = [];
+    for (var i = 0; i <= 4; i++) a.push(binom(4, i) * (1 + L * Math.pow(c, i)) / (Math.pow(KR, i) * (1 + L)));
+    for (i = 1; i <= 4; i++) Kd.push(1 / (a[i] / a[i - 1] * i / (4 - i + 1)));
+    return Kd;
+  }
+  window.alMwcIniciales = function () { $('mL').value = LOG_L0.toFixed(2); $('mR').value = MWC0.KR; $('mT').value = MWC0.KT; alDibujar(); };
+  window.alAdairMwc = function () { var Kd = adairDeMwc(Math.pow(10, LOG_L0), MWC0.KR, MWC0.KT); for (var i = 0; i < 4; i++) $('aK' + (i + 1)).value = Math.log10(Kd[i]).toFixed(2); alDibujar(); };
+  window.alAdairIguales = function () { for (var i = 1; i <= 4; i++) $('aK' + i).value = Math.log10(26).toFixed(2); alDibujar(); };
+  window.alKnfIniciales = function () { $('kAB').value = Math.log10(0.47).toFixed(2); $('kBB').value = 0; $('kK').value = Math.log10(26).toFixed(2); alDibujar(); };
+  $('mL').value = LOG_L0.toFixed(2);
+  (function () { var Kd = adairDeMwc(Math.pow(10, LOG_L0), MWC0.KR, MWC0.KT); for (var i = 0; i < 4; i++) $('aK' + (i + 1)).value = Math.log10(Kd[i]).toFixed(2); })();
+  $('kAB').value = Math.log10(0.47).toFixed(2); $('kK').value = Math.log10(26).toFixed(2);
+
+  // Curva del modelo activo
+  function modelo() {
+    var t = est.tab;
+    if (t === 'hill') { var n = val('hN'), p50 = val('hP'); return { f: function (p) { return hill(p, n, p50); } }; }
+    if (t === 'adair') { var Kd = [1, 2, 3, 4].map(function (i) { return Math.pow(10, val('aK' + i)); }), b = adairBetas(Kd); return { f: function (p) { return satBetas(b, p); }, b: b, Kd: Kd }; }
+    if (t === 'mwc') { var L = Math.pow(10, val('mL')), KR = val('mR'), KT = val('mT'); return { f: function (p) { return mwc(p, L, KR, KT).y; }, fR: function (p) { return mwc(p, L, KR, KT).fR; }, L: L, KR: KR, KT: KT }; }
+    if (t === 'knf') { var KAB = Math.pow(10, val('kAB')), KBB = Math.pow(10, val('kBB')), K = Math.pow(10, val('kK')), bk = knfBetas(K, KAB, KBB); return { f: function (p) { return satBetas(bk, p); }, b: bk, KAB: KAB, KBB: KBB, K: K }; }
+    return null;
+  }
+  function p50de(f) { var lo = -3, hi = 4; for (var i = 0; i < 70; i++) { var m = (lo + hi) / 2; if (f(Math.pow(10, m)) < 0.5) lo = m; else hi = m; } return Math.pow(10, (lo + hi) / 2); }
+  function nHen(f, p) { var h = 1e-3, g = function (q) { var y = f(q); return Math.log(y / (1 - y)); }; return (g(p * (1 + h)) - g(p * (1 - h))) / (Math.log(1 + h) - Math.log(1 - h)); }
+
+  // ---------- Dibujo ----------
+  var NS = 'http://www.w3.org/2000/svg', svg = $('alSvg');
+  var X0 = 70, X1 = 610, Y0 = 380, Y1 = 40;
+  function el(n, at, txt, padre) {
+    var e = document.createElementNS(NS, n);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt != null) e.textContent = txt;
+    (padre || svg).appendChild(e); return e;
+  }
+  function fmt(v, n) { return v.toFixed(n).replace('.', ','); }
+  function fmtK(v) { return v >= 100 ? fmt(v, 0) : v >= 10 ? fmt(v, 1) : v >= 1 ? fmt(v, 2) : fmt(v, 3); }
+  function linea(f, sx, sy, xmin, xmax, N) {
+    var d = '', i, xv, yv, ok = false;
+    for (i = 0; i <= N; i++) {
+      xv = xmin + (xmax - xmin) * Math.pow(i / N, 1.5); yv = f(xv);
+      if (!isFinite(yv)) { ok = false; continue; }
+      d += (ok ? 'L' : 'M') + sx(xv).toFixed(1) + ',' + sy(yv).toFixed(1); ok = true;
+    }
+    return d;
+  }
+
+  window.alDibujar = function () {
+    while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild);
+    var p = val('alP'), t = est.tab, m = modelo(), lect = '';
+    $('alPv').textContent = fmt(p, p % 1 ? 1 : 0) + ' mmHg';
+    var sx, sy;
+      sx = function (q) { return X0 + (X1 - X0) * q / 100; };
+      sy = function (y) { return Y0 - (Y0 - Y1) * y; };
+      el('line', { x1: X0, y1: Y0, x2: X1, y2: Y0, stroke: '#222', 'stroke-width': 1.5 });
+      el('line', { x1: X0, y1: Y0, x2: X0, y2: Y1, stroke: '#222', 'stroke-width': 1.5 });
+      [0, 20, 40, 60, 80, 100].forEach(function (q) { el('line', { x1: sx(q), y1: Y0, x2: sx(q), y2: Y0 + 6, stroke: '#222' }); el('text', { x: sx(q), y: Y0 + 22, 'text-anchor': 'middle', 'font-size': 14, fill: '#222' }, q); });
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (y) {
+        el('line', { x1: X0 - 6, y1: sy(y), x2: X0, y2: sy(y), stroke: '#222' });
+        if (y > 0) el('line', { x1: X0, y1: sy(y), x2: X1, y2: sy(y), stroke: '#000', 'stroke-opacity': .07 });
+        el('text', { x: X0 - 10, y: sy(y) + 5, 'text-anchor': 'end', 'font-size': 14, fill: '#222' }, fmt(y, 2));
+      });
+      el('text', { x: (X0 + X1) / 2, y: Y0 + 50, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#222' }, 'PO₂ (mmHg)');
+      el('text', { x: 20, y: sy(0.5) + 6, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#222' }, 'Y');
+    var xmin = 0, xmax = 100;
+    var clip = 'al-clip';
+    var defs = el('defs', {}); var cp = el('clipPath', { id: clip }, null, defs); el('rect', { x: X0, y: Y1 - 2, width: X1 - X0, height: Y0 - Y1 + 4 }, null, cp);
+    var g = el('g', { 'clip-path': 'url(#' + clip + ')' });
+    // Cursor
+    el('line', { x1: sx(Math.max(p, xmin)), y1: Y0, x2: sx(Math.max(p, xmin)), y2: Y1, stroke: '#555', 'stroke-dasharray': '4 4', 'stroke-width': 1.2 }, null, g);
+
+    if (t === 'bohr') {
+      var filas = [];
+      [5, 10, 20, 40, 80].forEach(function (k) {
+        if (!bVer[k]) return;
+        el('path', { d: linea(bF[k], sx, sy, 0, 100, 300), fill: 'none', stroke: BC[k], 'stroke-width': 3 }, null, g);
+        BP.forEach(function (q, i) { if (i) el('circle', { cx: sx(q), cy: sy(BD[k][i] / 100), r: 4.5, fill: '#fff', stroke: BC[k], 'stroke-width': 2 }, null, g); });
+        var y = bF[k](p);
+        el('circle', { cx: sx(p), cy: sy(y), r: 7, fill: BC[k], stroke: '#fff', 'stroke-width': 2 }, null, g);
+        filas.push('<span style="color:' + BC[k] + '"><b>CO₂ ' + k + ' mmHg</b></span>: ' + Math.round(100 * y) + ' % de saturación' + (p > 0 ? '; cede el ' + Math.round(100 * (1 - y)) + ' % de su O₂' : ''));
+      });
+      // Etiquetas de las curvas
+      var lab = { 5: [10, 0.62], 10: [17, 0.48], 20: [26, 0.52], 40: [37, 0.55], 80: [52, 0.55] };
+      [5, 10, 20, 40, 80].forEach(function (k) { if (bVer[k]) el('text', { x: sx(lab[k][0]) + (k === 5 ? -30 : 6), y: sy(bF[k](lab[k][0])) + (k === 5 ? -8 : 14), 'font-size': 14, 'font-weight': 700, fill: BC[k] }, k); });
+      el('text', { x: X1 - 4, y: Y0 - 12, 'text-anchor': 'end', 'font-size': 14, fill: '#444' }, 'PCO₂ (mmHg) junto a cada curva');
+      lect = 'Con P<sub>O2</sub> = ' + fmt(p, p % 1 ? 1 : 0) + ' mmHg:<br>' + (filas.length ? filas.join('<br>') : 'No hay curvas visibles.');
+    } else {
+      // Hipérbola de referencia con la misma P50
+      var P50 = p50de(m.f);
+      if (est.hiperbola) el('path', { d: linea(function (q) { return q / (q + P50); }, sx, sy, xmin, xmax, 300), fill: 'none', stroke: '#888', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, null, g);
+      if (t === 'mwc' && est.verTR) {
+        el('path', { d: linea(function (q) { return q / (q + m.KR); }, sx, sy, xmin, xmax, 300), fill: 'none', stroke: '#0b7a12', 'stroke-width': 2.2, 'stroke-opacity': .8 }, null, g);
+        el('path', { d: linea(function (q) { return q / (q + m.KT); }, sx, sy, xmin, xmax, 300), fill: 'none', stroke: '#33389b', 'stroke-width': 2.2, 'stroke-opacity': .8 }, null, g);
+        el('path', { d: linea(m.fR, sx, function (y) { return Y0 - (Y0 - Y1) * y; }, xmin, xmax, 300), fill: 'none', stroke: '#0b7a12', 'stroke-width': 2, 'stroke-dasharray': '2 4' }, null, g);
+        el('text', { x: sx(4), y: sy(0.97) + 2, 'font-size': 14, 'font-weight': 700, fill: '#0b7a12' }, 'R');
+        el('text', { x: sx(90), y: sy(90 / (90 + m.KT)) - 8, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 700, fill: '#33389b' }, 'T');
+      }
+      if ((t === 'adair' || t === 'knf') && est.especies) {
+        var ec = ['#9e9e9e', '#f4a582', '#e7298a', '#7570b3', '#1b7837'];
+        for (var i = 0; i <= 4; i++) (function (i) {
+          el('path', { d: linea(function (q) { return especies(m.b, q)[i]; }, sx, sy, xmin, xmax, 300), fill: 'none', stroke: ec[i], 'stroke-width': 2, 'stroke-dasharray': '5 3' }, null, g);
+        })(i);
+      }
+      if (t === 'hill' && est.datos) {
+        BP.forEach(function (q, i) { var y = BD[40][i] / 100; if (i) el('circle', { cx: sx(q), cy: sy(y), r: 4.5, fill: '#fff', stroke: BC[40], 'stroke-width': 2 }, null, g); });
+      }
+      el('path', { d: linea(m.f, sx, sy, xmin, xmax, 400), fill: 'none', stroke: '#d81b1b', 'stroke-width': 3.5 }, null, g);
+      var yp = m.f(p);
+      el('circle', { cx: sx(Math.max(p, xmin)), cy: sy(yp), r: 7.5, fill: '#d81b1b', stroke: '#fff', 'stroke-width': 2 }, null, g);
+      var nH = nHen(m.f, P50);
+      lect = 'Con P<sub>O2</sub> = ' + fmt(p, p % 1 ? 1 : 0) + ' mmHg, <b style="color:#d81b1b">Y = ' + fmt(yp, 2) + '</b>. P<sub>50</sub> = <b>' + fmt(P50, 1) + ' mmHg</b>; coeficiente de Hill en la P<sub>50</sub>: <b>n<sub>H</sub> = ' + fmt(nH, 2) + '</b>.';
+      if (est.hiperbola) lect += '<br><span style="color:#666">Línea gris discontinua: hipérbola (n<sub>H</sub> = 1) con la misma P<sub>50</sub>.</span>';
+      if (t === 'mwc') {
+        var fR = m.fR(p);
+        lect += '<br>Moléculas en <b style="color:#0b7a12">R</b>: ' + Math.round(100 * fR) + ' %; en <b style="color:#33389b">T</b>: ' + (100 - Math.round(100 * fR)) + ' %' + (est.verTR ? ' (línea de puntos verde: fracción en R).' : '.');
+        lect += '<br>c = K<sub>R</sub>/K<sub>T</sub> = ' + fmtK(m.KR / m.KT) + '; L = ' + (m.L >= 1000 ? (function(e){var q=e.split('e+');return q[0].replace('.',',')+' × 10<sup>'+q[1]+'</sup>';})(m.L.toExponential(1)) : fmtK(m.L)) + '.';
+      }
+      if (t === 'adair' && est.especies) lect += '<br>Especies (discontinuas): <b style="color:#9e9e9e">Hb</b>, <b style="color:#f4a582">HbO₂</b>, <b style="color:#e7298a">Hb(O₂)₂</b>, <b style="color:#7570b3">Hb(O₂)₃</b>, <b style="color:#1b7837">Hb(O₂)₄</b>.';
+      if (t === 'knf') {
+        var r = m.KBB / (m.KAB * m.KAB);
+        lect += '<br>k<sub>i+1</sub>/k<sub>i</sub> = K<sub>BB</sub>/K<sub>AB</sub>² = <b>' + fmtK(r) + '</b>: ' + (Math.abs(Math.log10(r)) < 0.01 ? 'sitios independientes.' : r > 1 ? 'cooperatividad positiva.' : '<b>cooperatividad negativa</b>.');
+        if (est.especies) lect += '<br>Especies (discontinuas): <b style="color:#9e9e9e">Hb</b>, <b style="color:#f4a582">HbO₂</b>, <b style="color:#e7298a">Hb(O₂)₂</b>, <b style="color:#7570b3">Hb(O₂)₃</b>, <b style="color:#1b7837">Hb(O₂)₄</b>.';
+      }
+    }
+    $('alLectura').innerHTML = lect;
+    // Valores de los controles
+    if (t === 'hill') { $('hNv').textContent = fmt(val('hN'), 2); $('hPv').textContent = fmt(val('hP'), 1) + ' mmHg'; }
+    if (t === 'adair') for (var j = 1; j <= 4; j++) $('aK' + j + 'v').textContent = fmtK(Math.pow(10, val('aK' + j))) + ' mmHg';
+    if (t === 'mwc') { $('mLv').textContent = fmt(val('mL'), 2); $('mRv').textContent = fmt(val('mR'), 2) + ' mmHg'; $('mTv').textContent = fmt(val('mT'), 0) + ' mmHg'; }
+    if (t === 'knf') { $('kABv').textContent = fmtK(Math.pow(10, val('kAB'))); $('kBBv').textContent = fmtK(Math.pow(10, val('kBB'))); $('kKv').textContent = fmtK(Math.pow(10, val('kK'))) + ' mmHg'; }
+  };
+
+  window.alTab = function (t) {
+    est.tab = t;
+    document.querySelectorAll('[data-tab]').forEach(function (e) { e.hidden = e.getAttribute('data-tab') !== t; });
+    ['bohr', 'hill', 'adair', 'mwc', 'knf'].forEach(function (k) { $('tab' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('activo', k === t); });
+    $('alHip').style.display = t === 'bohr' ? 'none' : '';
+    if (history.replaceState) history.replaceState(null, '', '#' + t);
+    alDibujar();
+  };
+  window.alConmutar = function (clave, b) {
+    est[clave] = !est[clave]; b.classList.toggle('activo', est[clave]);
+    if (clave === 'especies') { $('aEsp').classList.toggle('activo', est.especies); $('kEsp').classList.toggle('activo', est.especies); }
+    alDibujar();
+  };
+  window.alPon = function (o) { for (var k in o) $(k).value = o[k]; alDibujar(); };
+  window.alBohrVer = function (k) { bVer[k] = !bVer[k]; $('bc' + k).classList.toggle('activo', bVer[k]); alDibujar(); };
+  var anim = null;
+  window.alIr = function (dest) {
+    var s = $('alP'), p0 = parseFloat(s.value), t0 = null, dur = 300 + 20 * Math.abs(dest - p0);
+    if (anim) cancelAnimationFrame(anim);
+    function paso(ts) { if (t0 === null) t0 = ts; var f = Math.min(1, (ts - t0) / dur); s.value = p0 + (dest - p0) * f; alDibujar(); if (f < 1) anim = requestAnimationFrame(paso); else anim = null; }
+    anim = requestAnimationFrame(paso);
+  };
+  var h = (location.hash || '').slice(1);
+  alTab(['bohr', 'hill', 'adair', 'mwc', 'knf'].indexOf(h) >= 0 ? h : 'bohr');
+})();
+
+// ---------- Esquemas de los modelos ----------
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', AZ = '#1f5f7a';
+  function mk(p, n, at, txt) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
+  // Texto con subíndices y superíndices: partes [texto, '' | 'sub' | 'sup']
+  function tx(p, x, y, partes, at) {
+    var o = { x: x, y: y, 'font-size': 15, fill: '#222', 'text-anchor': 'middle' }; for (var k in at || {}) o[k] = at[k];
+    var t = mk(p, 'text', o), dy = 0;
+    partes.forEach(function (q) {
+      var d = q[1] === 'sub' ? 4 : q[1] === 'sup' ? -6 : 0, ts = mk(t, 'tspan', { dy: d - dy }, q[0]);
+      if (q[1]) ts.setAttribute('font-size', 11); dy = d;
+    });
+    return t;
+  }
+  var EST = { n: { st: '#555', f: '#d81b1b' }, T: { st: '#33389b', f: '#4a50b8' }, R: { st: '#0b7a12', f: '#0b7a12' } };
+  // Tetrámero 2×2: formas ('c' cuadrado, 'o' círculo), ocupados (booleanos), estilo
+  function tet(p, x, y, forma, ocup, est, op) {
+    var g = mk(p, 'g', { opacity: op || 1 }), s = 24;
+    for (var i = 0; i < 4; i++) {
+      var cx = x + (i % 2) * (s + 2), cy = y + Math.floor(i / 2) * (s + 2), e = EST[typeof est === 'string' ? est : est[i]];
+      var at = { fill: ocup[i] ? e.f : '#fff', stroke: e.st, 'stroke-width': 1.6 };
+      if (forma[i] === 'o') { at.cx = cx + s / 2; at.cy = cy + s / 2; at.r = s / 2; mk(g, 'circle', at); }
+      else { at.x = cx; at.y = cy; at.width = s; at.height = s; at.rx = est === 'n' ? 4 : 0; mk(g, 'rect', at); }
+      if (ocup[i]) tx(g, cx + s / 2, cy + s / 2 + 3.5, [['O', ''], ['2', 'sub']], { 'font-size': 10, fill: '#fff', 'font-weight': 700 });
+    }
+    return g;
+  }
+  function ocu(k) { return [0, 1, 2, 3].map(function (i) { return i < k; }); }
+  // Doble flecha de equilibrio horizontal o vertical
+  function eq(p, x1, y1, x2, y2) {
+    var v = x1 === x2, d = 3.5, h = 7, g = mk(p, 'g', { stroke: AZ, 'stroke-width': 1.8, fill: 'none' });
+    if (!v) {
+      mk(g, 'path', { d: 'M' + x1 + ',' + (y1 - d) + 'H' + x2 + 'l-' + h + ',-' + (h - 2) });
+      mk(g, 'path', { d: 'M' + x2 + ',' + (y1 + d) + 'H' + x1 + 'l' + h + ',' + (h - 2) });
+    } else {
+      mk(g, 'path', { d: 'M' + (x1 - d) + ',' + y1 + 'V' + y2 + 'l-' + (h - 2) + ',-' + h });
+      mk(g, 'path', { d: 'M' + (x1 + d) + ',' + y2 + 'V' + y1 + 'l' + (h - 2) + ',' + h });
+    }
+  }
+  var dib = {
+    hill: function (p) {
+      p.setAttribute('viewBox', '0 0 540 180');
+      tet(p, 60, 20, 'cccc', ocu(0), 'n');
+      tx(p, 160, 51, [['+ 4 O', ''], ['2', 'sub']]);
+      eq(p, 205, 46, 315, 46); tx(p, 260, 34, [['K', '']], { 'font-style': 'italic', fill: AZ, 'font-weight': 700 });
+      tet(p, 340, 20, 'cccc', ocu(4), 'n');
+      for (var i = 1; i <= 3; i++) tet(p, 60 + (i - 1) * 80, 112, 'cccc', ocu(i), 'n', 0.3);
+      mk(p, 'line', { x1: 48, y1: 170, x2: 282, y2: 106, stroke: '#d81b1b', 'stroke-width': 2.5 });
+      tx(p, 300, 135, [['no se forman especies', '']], { 'text-anchor': 'start', 'font-size': 14, fill: '#555' });
+      tx(p, 300, 153, [['con 1, 2 o 3 O', ''], ['2', 'sub']], { 'text-anchor': 'start', 'font-size': 14, fill: '#555' });
+    },
+    adair: function (p) {
+      p.setAttribute('viewBox', '0 0 540 120');
+      for (var i = 0; i <= 4; i++) {
+        var x = 12 + i * 110; tet(p, x, 20, 'cccc', ocu(i), 'n');
+        tx(p, x + 25, 100, [['Hb(O', ''], ['2', 'sub'], [')', ''], [String(i), 'sub']], { 'font-size': 13 });
+        if (i < 4) { eq(p, x + 58, 45, x + 104, 45); tx(p, x + 81, 33, [['+O', ''], ['2', 'sub']], { 'font-size': 12, fill: '#555' }); tx(p, x + 81, 70, [['K′', ''], [String(i + 1), 'sub']], { 'font-style': 'italic', fill: AZ, 'font-weight': 700, 'font-size': 14 }); }
+      }
+    },
+    mwc: function (p) {
+      p.setAttribute('viewBox', '0 0 560 250');
+      tx(p, 18, 52, [['T', '']], { 'font-size': 22, 'font-weight': 700, fill: '#33389b' });
+      tx(p, 18, 196, [['R', '']], { 'font-size': 22, 'font-weight': 700, fill: '#0b7a12' });
+      var sup = ['', '', '2', '3', '4'];
+      for (var i = 0; i <= 4; i++) {
+        var x = 42 + i * 106;
+        tet(p, x, 20, 'cccc', ocu(i), 'T'); tet(p, x, 164, 'oooo', ocu(i), 'R');
+        eq(p, x + 25, 78, x + 25, 154);
+        var lb = [['L', '']]; if (i) { lb.push(['c', '']); if (sup[i]) lb.push([sup[i], 'sup']); }
+        tx(p, x + 33, 121, lb, { 'text-anchor': 'start', 'font-style': 'italic', fill: AZ, 'font-weight': 700, 'font-size': 14 });
+        if (i < 4) {
+          eq(p, x + 58, 45, x + 100, 45); eq(p, x + 58, 189, x + 100, 189);
+          tx(p, x + 79, 33, [['K', ''], ['T', 'sub']], { 'font-style': 'italic', fill: '#33389b', 'font-weight': 700, 'font-size': 14 });
+          tx(p, x + 79, 214, [['K', ''], ['R', 'sub']], { 'font-style': 'italic', fill: '#0b7a12', 'font-weight': 700, 'font-size': 14 });
+        }
+      }
+    },
+    knf: function (p) {
+      p.setAttribute('viewBox', '0 0 540 150');
+      var ab = [0, 3, 4, 3, 0], bb = [0, 0, 1, 3, 6];
+      for (var i = 0; i <= 4; i++) {
+        var x = 12 + i * 110, f = '', est = [];
+        for (var j = 0; j < 4; j++) { f += j < i ? 'o' : 'c'; est.push(j < i ? 'R' : 'T'); }
+        tet(p, x, 20, f, ocu(i), est);
+        tx(p, x + 25, 98, [[ab[i] + ' AB · ' + bb[i] + ' BB', '']], { 'font-size': 12, fill: '#444' });
+        var w = [];
+        if (ab[i]) { w.push(['K', ''], ['AB', 'sub']); if (ab[i] > 1) w.push([String(ab[i]), 'sup']); }
+        if (bb[i]) { w.push([(ab[i] ? ' ' : '') + 'K', ''], ['BB', 'sub']); if (bb[i] > 1) w.push([String(bb[i]), 'sup']); }
+        if (!w.length) w = [['1', '']];
+        tx(p, x + 25, 124, w, { 'font-style': 'italic', 'font-size': 14, fill: AZ, 'font-weight': 700 });
+        if (i < 4) { eq(p, x + 58, 45, x + 104, 45); tx(p, x + 81, 33, [['+O', ''], ['2', 'sub']], { 'font-size': 12, fill: '#555' }); }
+      }
+    }
+  };
+  document.querySelectorAll('svg[data-esquema]').forEach(function (s) { dib[s.getAttribute('data-esquema')](s); });
+})();
+</script>
+
+<p class="descripcion-pagina">Historia de la curva sigmoidea de la hemoglobina, con una curva interactiva: los datos de Bohr, Hasselbalch y Krogh (1904) con su dependencia del CO2, la ecuación de Hill (1910), la ecuación de Adair (1925), el modelo concertado de Monod, Wyman y Changeux (1965) y el modelo secuencial de Koshland, Némethy y Filmer (1966), cada uno con el desarrollo de su ecuación.</p>
+</body>
+</html>

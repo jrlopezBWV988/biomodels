@@ -294,8 +294,8 @@
       boton.setAttribute("aria-expanded", abierto ? "true" : "false");
     });
 
-    // Barra superior del móvil: botón «Índice» a la izquierda; la visita guiada
-    // y el ratón se colocan después, a la derecha.
+    // Barra superior del móvil: los tres botones juntos a la izquierda
+    // («Índice», visita guiada y, si procede, ratón).
     var barraMovil = document.createElement("div");
     barraMovil.className = "marco-barra";
     barraMovil.appendChild(boton);

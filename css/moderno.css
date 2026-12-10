@@ -382,7 +382,7 @@ html.con-marco body { padding-left: 228px !important; }
     background: var(--nav-bg);
   }
   .marco-barra .marco-boton { order: 0; }
-  .marco-barra .visita-boton { order: 1; margin-left: auto; }
+  .marco-barra .visita-boton { order: 1; }
   .marco-barra .raton-boton { order: 2; }
   .marco-lateral {
     display: none;

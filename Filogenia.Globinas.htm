@@ -118,7 +118,7 @@ var DATOS = {"prot": {"Mb": {"ch": "M", "j": "[255,0,0]"}, "HbA": {"ch": "A", "j
 	<script>
 		jmolInitialize("./jsmol/js");
 		jmolSetParameter("UseCommandThread","true");
-		jmolApplet(["100%","100%"], "load ./pdb/globinas_filogenia.pdb.gz?v=20261206d; background aliceblue; set ambientPercent 30; set cartoonFancy true; " + guion() + "reset; zoom 95; ");
+		jmolApplet(["100%","100%"], "load ./pdb/globinas_filogenia.pdb.gz?v=20261206d; background aliceblue; set ambientPercent 30; set cartoonFancy true; connect (:M) (not :M) delete; connect (:A) (not :A) delete; connect (:B) (not :B) delete; connect (:G) (not :G) delete; connect (:N) (not :N) delete; connect (:C) (not :C) delete; connect (:L) (not :L) delete; connect 0.8 1.95 (:M) (:M) single create; connect 0.8 1.95 (:A) (:A) single create; connect 0.8 1.95 (:B) (:B) single create; connect 0.8 1.95 (:G) (:G) single create; connect 0.8 1.95 (:N) (:N) single create; connect 0.8 1.95 (:C) (:C) single create; connect 0.8 1.95 (:L) (:L) single create; connect 0.8 1.95 (:P) (:P) single create; connect 1.8 2.3 (:M and _Fe) (:M and HEM and _N) single create; connect 1.8 2.3 (:A and _Fe) (:A and HEM and _N) single create; connect 1.8 2.3 (:B and _Fe) (:B and HEM and _N) single create; connect 1.8 2.3 (:G and _Fe) (:G and HEM and _N) single create; connect 1.8 2.3 (:N and _Fe) (:N and HEM and _N) single create; connect 1.8 2.3 (:C and _Fe) (:C and HEM and _N) single create; connect 1.8 2.3 (:L and _Fe) (:L and HEM and _N) single create; connect 1.8 2.3 (:P and _Fe) (:P and HEM and _N) single create; " + guion() + "reset; zoom 95; ");
 	</script>
 	</div>
 	<div class="int-controles">

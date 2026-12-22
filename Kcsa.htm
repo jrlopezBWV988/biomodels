@@ -147,7 +147,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 	<script>
 		jmolInitialize("./jsmol/js");
 		jmolSetParameter("UseCommandThread","true");
-		jmolApplet(["100%","100%"], "load ./pdb/KcsA_paso.pdb.gz; load append ./pdb/KcsA_1K4C_TBA.pdb.gz; background aliceblue; set ambientPercent 30; set cartoonFancy true; set antialiasDisplay true; set zShade false; set chainCaseSensitive true; set bondModeOr true; connect (water) (not water) delete; connect 2.4 3.5 (_K) (oxygen) hbond; set backgroundModel 2.1; frame 2.1; center (protein and (:A or :B or :C or :D)); set rotationRadius 37.5; " + guion() + VISTA);
+		jmolApplet(["100%","100%"], "load ./pdb/KcsA_paso.pdb.gz; load append ./pdb/KcsA_1K4C_TBA.pdb.gz; background aliceblue; set ambientPercent 30; set cartoonFancy true; set antialiasDisplay true; set zShade false; set chainCaseSensitive true; set bondModeOr true; connect (water) (not water) delete; connect (protein and (:A or :B or :C or :D)) (protein and not (protein and (:A or :B or :C or :D))) delete; connect (protein and (:a or :b or :c or :d)) (protein and (:E or :F or :G or :I)) delete; connect 2.4 3.5 (_K) (oxygen) hbond; set backgroundModel 2.1; frame 2.1; center (protein and (:A or :B or :C or :D)); set rotationRadius 37.5; " + guion() + VISTA);
 	</script>
 	</div>
 	<div class="int-controles">

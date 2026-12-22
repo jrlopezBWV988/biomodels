@@ -76,7 +76,7 @@
       { t: "Catálisis", href: "catalisis.htm", sub: "catalisis" },
       { t: "Alosterismo", href: "proteinas/alosterismo.htm", sub: "alosterismo" },
       { t: "Interruptores moleculares", href: "Interruptores.htm", sub: "interruptores" },
-      { t: "Canales Iónicos", href: "Kcsa.htm" },
+      { t: "Canales Iónicos", href: "Kcsa.htm", sub: "canales" },
       { t: "aa-tRNA Sintetasas", href: "tRNASintetasas.htm" },
       { t: "Acido Graso Sintasa", href: "proteinas/FAS.htm" }
     ]},
@@ -163,6 +163,13 @@
       enlaces: [
         { t: "Alosterismo", href: "proteinas/alosterismo.htm" },
         { t: "Historia del alosterismo: la hemoglobina y sus modelos", href: "proteinas/HistoriaAlosterismo.htm" }
+      ]
+    },
+    canales: {
+      paginas: [],
+      enlaces: [
+        { t: "Canal de K⁺ KcsA", href: "Kcsa.htm" },
+        { t: "Canal de Na⁺ dependiente de voltaje", href: "CanalSodio.htm" }
       ]
     },
     interruptores: {

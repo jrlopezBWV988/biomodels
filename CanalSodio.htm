@@ -165,15 +165,15 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 	}
 	// bucle comun de las animaciones de estado (cerrado <--> abierto)
 	function bucle() { estado = (estado == "a") ? "c" : "a"; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
-	var ANIMAS = ["anima", "agiro", "apuerta", "palB", "palL", "nexo"];
+	var ANIMAS = ["anima", "agiro", "apuerta", "palB", "palL"];
 	function alternar(b) {
 		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
 		cortarRetirada();
-		ANIMAS.forEach(function (t) { if (t != k && ver[t]) { ver[t] = false; if (t == "nexo") { beta.b1 = true; beta.b2 = true; } } }); // solo una animacion a la vez
-		if (ANIMAS.indexOf(k) >= 0 && ver[k]) { ver.pal = false; ver.s4 = false; ver.s6 = false; ver.puerta = false; ver.ifm = false; ver.hueco = false; } // cada animacion resalta solo lo suyo
+		ANIMAS.forEach(function (t) { if (t != k && ver[t]) ver[t] = false; }); // solo una animacion a la vez
+		if (ANIMAS.indexOf(k) >= 0 && ver[k]) { ver.pal = false; ver.s4 = false; ver.s6 = false; ver.puerta = false; ver.ifm = false; ver.hueco = false; if (ver.nexo) { ver.nexo = false; beta.b1 = true; beta.b2 = true; } } // cada animacion resalta solo lo suyo
 		var fuera = "";
 		// marcar los S4 o una animacion tras «solo el poro»: antes se restaura la vista inicial
-		if (ver[k] && ver.poro && (k == "s4" || ANIMAS.indexOf(k) >= 0)) { ver.poro = false; if (estadoPoro != null) { estado = estadoPoro; estadoPoro = null; } fuera = "spin off; " + VISTA; sinGiro(); }
+		if (ver[k] && ver.poro && (k == "s4" || k == "nexo" || ANIMAS.indexOf(k) >= 0)) { ver.poro = false; if (estadoPoro != null) { estado = estadoPoro; estadoPoro = null; } fuera = "spin off; " + VISTA; sinGiro(); }
 		if (k == "anima" && ver.anima) { // S4 cerrado-abierto
 			ver.s4 = true;
 			estado = "c";
@@ -197,7 +197,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 			else { ver.pal = false; fuera = "spin off; " + VISTA; }
 		}
 		if (k == "nexo") { // animacion del conector III-IV: de la vista inicial al primer plano, canal abierto y sin betas
-			if (ver.nexo) { estado = "a"; beta.b1 = false; beta.b2 = false; sinGiro(); fuera = "spin off; " + VISTA; poroTimers.push(setTimeout(function () { giro([0, 0.843391, 0, 0.5373], 140); }, 500)); }
+			if (ver.nexo) { ver.pal = false; ver.s4 = false; ver.s6 = false; ver.puerta = false; ver.ifm = false; ver.hueco = false; estado = "a"; beta.b1 = false; beta.b2 = false; sinGiro(); fuera = "spin off; " + VISTA; poroTimers.push(setTimeout(function () { giro([0, 0.843391, 0, 0.5373], 140); }, 500)); }
 			else { beta.b1 = true; beta.b2 = true; fuera = "spin off; " + VISTA; }
 		}
 		if (k == "hueco") { // el bolsillo: al marcarlo, el canal pasa al estado inactivado
@@ -213,7 +213,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 		if (k == "arriba") { s += ver.arriba ? "spin off; moveto 0 {1 0 0} 90; zoom " + (ver.poro ? 190 : 100) + "; " : "spin off; " + VISTA + (ver.poro ? "zoom 190; " : ""); sinGiro(); }
 		Jmol.script(jmolApplet0, marco(s + fuera)); marcar();
 	}
-	function poner(b) { cortarRetirada(); ANIMAS.forEach(function (t) { if (ver[t]) { ver[t] = false; if (t == "nexo") { beta.b1 = true; beta.b2 = true; } } }); estadoHueco = null; estado = b.getAttribute("data-estado"); if (estado != "a") ver.prop = false; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
+	function poner(b) { cortarRetirada(); ANIMAS.forEach(function (t) { if (ver[t]) ver[t] = false; }); estadoHueco = null; estado = b.getAttribute("data-estado"); if (estado != "a") ver.prop = false; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
 	function alternaBeta(b) { cortarRetirada(); ANIMAS.forEach(function (t) { if (ver[t]) ver[t] = false; }); var k = b.getAttribute("data-beta"); beta[k] = !beta[k]; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
 	function vistaInicial() { cortarRetirada(); estado = "c"; ver = Object.assign({}, INI); beta = { b1: true, b2: true }; estadoPoro = null; estadoHueco = null; Jmol.script(jmolApplet0, marco(guion() + "spin off; " + VISTA)); marcar(); sinGiro(); }
 	window.addEventListener("load", function () { marcar(); intColocar(); });

@@ -70,10 +70,10 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 	var G = DATOS, GRIS = "[228,228,228]", VISTA = "moveto 0 {0 1 0} 180; zoom 100; ";
 	var DOMINIOS = {361: "DI", 930: "DII", 1406: "DIII", 1698: "DIV"};
 	// las partes pequeñas quedan ocultas dentro de la proteína: al marcarlas, el gris se hace translúcido
-	var GRANDES = /^(D[IV]+|b[12]|nexo|s13)$/;
+	var GRANDES = /^(D[IV]+|b[12]|s13)$/;
 	// S5, lazo P y S6 de los cuatro dominios
 	var PORO = "((resno>=236 and resno<=410) or (resno>=860 and resno<=971) or (resno>=1312 and resno<=1463) or (resno>=1636 and resno<=1764))";
-	var estado = "c", ver = {}, INI = {}, beta = { b1: true, b2: true }, estadoPoro = null;
+	var estado = "c", ver = {}, INI = {}, beta = { b1: true, b2: true }, estadoPoro = null, estadoHueco = null;
 	Object.keys(G).concat(["dos", "poro", "vdw", "corte", "arriba", "anima", "agiro", "apuerta", "palB", "palL", "pal"]).forEach(function (k) { INI[k] = false; });
 	ver = Object.assign({}, INI);
 	function alguno() { return Object.keys(G).some(function (k) { return ver[G[k].g || k]; }); }
@@ -151,25 +151,26 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 		var th = Math.acos(Math.min(1, d)), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s;
 		return [a[0] * wa + q[0] * wb, a[1] * wa + q[1] * wb, a[2] * wa + q[2] * wb, a[3] * wa + q[3] * wb];
 	}
-	function giro() {
-		var q0 = deMatriz(leerMatriz()), q1 = [-Math.SQRT1_2, 0, 0, Math.SQRT1_2], n = 20, i = 0;
+	function giro(q1, zf) {
+		q1 = q1 || [-Math.SQRT1_2, 0, 0, Math.SQRT1_2]; zf = zf || 190;
+		var q0 = deMatriz(leerMatriz()), n = 20, i = 0;
 		var id = setInterval(function () {
 			i++;
 			var t = i / n; t = t * t * (3 - 2 * t); // arranque y parada suaves
 			var q = slerp(q0, q1, t);
-			Jmol.script(jmolApplet0, "moveto 0 quaternion " + q.map(function (v) { return v.toFixed(6); }).join(" ") + "; zoom " + Math.round(100 + 90 * t) + ";");
+			Jmol.script(jmolApplet0, "moveto 0 quaternion " + q.map(function (v) { return v.toFixed(6); }).join(" ") + "; zoom " + Math.round(100 + (zf - 100) * t) + ";");
 			if (i >= n) clearInterval(id);
 		}, 100);
 		poroTimers.push(id);
 	}
 	// bucle comun de las animaciones de estado (cerrado <--> abierto)
 	function bucle() { estado = (estado == "a") ? "c" : "a"; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
-	var ANIMAS = ["anima", "agiro", "apuerta", "palB", "palL"];
+	var ANIMAS = ["anima", "agiro", "apuerta", "palB", "palL", "nexo"];
 	function alternar(b) {
 		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
 		cortarRetirada();
-		ANIMAS.forEach(function (t) { if (t != k && ver[t]) ver[t] = false; }); // solo una animacion a la vez
-		if (ANIMAS.indexOf(k) >= 0 && ver[k]) { ver.pal = false; ver.s4 = false; ver.s6 = false; ver.puerta = false; } // cada animacion resalta solo lo suyo
+		ANIMAS.forEach(function (t) { if (t != k && ver[t]) { ver[t] = false; if (t == "nexo") { beta.b1 = true; beta.b2 = true; } } }); // solo una animacion a la vez
+		if (ANIMAS.indexOf(k) >= 0 && ver[k]) { ver.pal = false; ver.s4 = false; ver.s6 = false; ver.puerta = false; ver.ifm = false; ver.hueco = false; } // cada animacion resalta solo lo suyo
 		var fuera = "";
 		// marcar los S4 o una animacion tras «solo el poro»: antes se restaura la vista inicial
 		if (ver[k] && ver.poro && (k == "s4" || ANIMAS.indexOf(k) >= 0)) { ver.poro = false; if (estadoPoro != null) { estado = estadoPoro; estadoPoro = null; } fuera = "spin off; " + VISTA; sinGiro(); }
@@ -195,6 +196,14 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 			if (ver[k]) { ver.pal = true; estado = "c"; sinGiro(); fuera = "spin off; " + (k == "palB" ? "moveto 0 quaternion -0.70710678 0 0 0.70710678; zoom 150; " : "moveto 0 {0 1 0} 180; zoom 120; "); poroTimers.push(setInterval(bucle, 1500)); }
 			else { ver.pal = false; fuera = "spin off; " + VISTA; }
 		}
+		if (k == "nexo") { // animacion del conector III-IV: de la vista inicial al primer plano, canal abierto y sin betas
+			if (ver.nexo) { estado = "a"; beta.b1 = false; beta.b2 = false; sinGiro(); fuera = "spin off; " + VISTA; poroTimers.push(setTimeout(function () { giro([0, 0.843391, 0, 0.5373], 140); }, 500)); }
+			else { beta.b1 = true; beta.b2 = true; fuera = "spin off; " + VISTA; }
+		}
+		if (k == "hueco") { // el bolsillo: al marcarlo, el canal pasa al estado inactivado
+			if (ver.hueco) { estadoHueco = estado; estado = "i"; }
+			else if (estadoHueco != null) { estado = estadoHueco; estadoHueco = null; }
+		}
 		var s = (k == "poro" && ver.poro) ? guion(true) : guion();
 		if (k == "poro") {
 			if (ver.poro) { estadoPoro = estado; estado = "a"; s += "spin off; "; retirada(); }
@@ -204,9 +213,9 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 		if (k == "arriba") { s += ver.arriba ? "spin off; moveto 0 {1 0 0} 90; zoom " + (ver.poro ? 190 : 100) + "; " : "spin off; " + VISTA + (ver.poro ? "zoom 190; " : ""); sinGiro(); }
 		Jmol.script(jmolApplet0, marco(s + fuera)); marcar();
 	}
-	function poner(b) { cortarRetirada(); ANIMAS.forEach(function (t) { if (ver[t]) ver[t] = false; }); estado = b.getAttribute("data-estado"); if (estado != "a") ver.prop = false; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
+	function poner(b) { cortarRetirada(); ANIMAS.forEach(function (t) { if (ver[t]) { ver[t] = false; if (t == "nexo") { beta.b1 = true; beta.b2 = true; } } }); estadoHueco = null; estado = b.getAttribute("data-estado"); if (estado != "a") ver.prop = false; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
 	function alternaBeta(b) { cortarRetirada(); ANIMAS.forEach(function (t) { if (ver[t]) ver[t] = false; }); var k = b.getAttribute("data-beta"); beta[k] = !beta[k]; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
-	function vistaInicial() { cortarRetirada(); estado = "c"; ver = Object.assign({}, INI); beta = { b1: true, b2: true }; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion() + "spin off; " + VISTA)); marcar(); sinGiro(); }
+	function vistaInicial() { cortarRetirada(); estado = "c"; ver = Object.assign({}, INI); beta = { b1: true, b2: true }; estadoPoro = null; estadoHueco = null; Jmol.script(jmolApplet0, marco(guion() + "spin off; " + VISTA)); marcar(); sinGiro(); }
 	window.addEventListener("load", function () { marcar(); intColocar(); });
 	window.addEventListener("resize", intColocar);
 </script>
@@ -274,8 +283,8 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 <p>El movimiento de S4 llega al S6 a través de los <button type="button" class="int-tick" style="--c:#7a7a00" data-ver="s45" aria-pressed="false" onclick="alternar(this)">conectores S4–S5</button>, que rodean como un collar los extremos internos de los <b style="color:#7b3fc4">segmentos S6</b>. Con los sensores abajo, el collar se estrecha e impide que la puerta se abra (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2019.06.031">Wisedchaisri et al., 2019</a>); al subirlos, se afloja y el S6 queda libre de doblarse y abrirse: el conector transmite el movimiento del sensor como un juego de palancas. Para verlo en el dominio <b style="color:#a88600">IV</b>, cuyo S6 es el que más se abre, marca la <button type="button" class="int-tick" style="--c:#555555" data-ver="palB" aria-pressed="false" onclick="alternar(this)">animación desde abajo</button>; la <button type="button" class="int-tick" style="--c:#555555" data-ver="palL" aria-pressed="false" onclick="alternar(this)">animación lateral</button> muestra también el dominio <b style="color:#0f93b3">II</b>, el que tiene enfrente.</p>
 
 <h2>Compuerta: la inactivación rápida</h2>
-<p>El <button type="button" class="int-tick" style="--c:#8b4513" data-ver="nexo" aria-pressed="false" onclick="alternar(this)">conector III–IV</button>, en el citoplasma, contiene tres aminoácidos hidrofóbicos seguidos, <button type="button" class="int-tick" style="--c:#4a8a00" data-ver="ifm" aria-pressed="false" onclick="alternar(this)">Ile1472, Phe1473 y Met1474</button>, el motivo IFM. Si los tres se cambian por glutamina, la inactivación rápida desaparece; con solo cambiar la fenilalanina, desaparece casi por completo (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.89.22.10910">West et al., 1992</a>).</p>
-<p>Durante años se pensó que el motivo IFM tapaba el poro como una tapa con bisagra. Las estructuras muestran otra cosa. En el canal <b>inactivado</b>, el IFM no está en el poro, sino a un lado, encajado en un <button type="button" class="int-tick" style="--c:#bf360c" data-ver="hueco" aria-pressed="false" onclick="alternar(this)">bolsillo</button> entre los extremos de los <b style="color:#7b3fc4">S6</b> de los dominios <b style="color:#2a9d3c">III</b> y <b style="color:#a88600">IV</b>, el <b style="color:#7a7a00">conector S4–S5</b> del <b style="color:#2a9d3c">III</b> y el comienzo del <b style="color:#d9730d">S5</b> del <b style="color:#a88600">IV</b>. Desde ahí empuja los S6 y estrecha la puerta: es un bloqueo alostérico, no un tapón (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.aau2486">Pan et al., 2018</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2021.08.021">Jiang et al., 2021</a>). En los estados <b>cerrado</b> y <b>abierto</b> del modelo, el motivo se ha apartado de su bolsillo hacia el citoplasma: la posición exacta que ocupa un canal que no se ha inactivado no se conoce, porque ese tramo del conector es tan móvil que no se resuelve en las estructuras (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2021.08.021">Jiang et al., 2021</a>).</p>
+<p>El <button type="button" class="int-tick" style="--c:#8b4513" data-ver="nexo" aria-pressed="false" onclick="alternar(this)">conector III–IV</button>, en el citoplasma, contiene tres aminoácidos hidrofóbicos seguidos, <button type="button" class="int-tick" style="--c:#4a8a00" data-ver="ifm" aria-pressed="false" onclick="alternar(this)">Ile1472, Phe1473 y Met1474</button>, el motivo <b>IFM</b>. Si los tres se cambian por glutamina, la inactivación rápida desaparece; con solo cambiar la fenilalanina, desaparece casi por completo (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.89.22.10910">West et al., 1992</a>).</p>
+<p>Durante años se pensó que el motivo IFM tapaba el poro como una tapa con bisagra. Las estructuras muestran otra cosa. En el canal <b>inactivado</b>, el <b>IFM</b> no está en el poro, sino a un lado, encajado en un <button type="button" class="int-tick" style="--c:#bf360c" data-ver="hueco" aria-pressed="false" onclick="alternar(this)">bolsillo</button> entre los extremos de los <b style="color:#7b3fc4">S6</b> de los dominios <b style="color:#2a9d3c">III</b> y <b style="color:#a88600">IV</b>, el <b style="color:#7a7a00">conector S4–S5</b> del <b style="color:#2a9d3c">III</b> y el comienzo del <b style="color:#d9730d">S5</b> del <b style="color:#a88600">IV</b>. Desde ahí empuja los S6 y estrecha la puerta: es un bloqueo alostérico, no un tapón (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.aau2486">Pan et al., 2018</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2021.08.021">Jiang et al., 2021</a>). En los estados <b>cerrado</b> y <b>abierto</b> del modelo, el motivo se ha apartado de su bolsillo hacia el citoplasma: la posición exacta que ocupa un canal que no se ha inactivado no se conoce, porque ese tramo del conector es tan móvil que no se resuelve en las estructuras (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2021.08.021">Jiang et al., 2021</a>).</p>
 <p>La inactivación depende también del voltaje. El sensor del dominio <b style="color:#a88600">IV</b> es el último en moverse, y su activación basta para que el canal se inactive (<a target="_blank" rel="noopener" href="https://doi.org/10.1085/jgp.201310998">Capes et al., 2013</a>). Ese retraso deja al canal un tiempo breve para conducir. Hasta que la membrana se repolariza y el canal se recupera, no puede volver a abrirse: es la base del periodo refractario, que limita la frecuencia de los potenciales de acción.</p>
 
 <h2>Bloqueantes: por fuera y por dentro</h2>

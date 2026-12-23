@@ -72,7 +72,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 	var GRANDES = /^(D[IV]+|b[12]|nexo|s13)$/;
 	// S5, lazo P y S6 de los cuatro dominios
 	var PORO = "((resno>=236 and resno<=410) or (resno>=860 and resno<=971) or (resno>=1312 and resno<=1463) or (resno>=1636 and resno<=1764))";
-	var estado = "c", ver = {}, INI = {};
+	var estado = "c", ver = {}, INI = {}, beta = { b1: true, b2: true };
 	Object.keys(G).concat(["dos", "poro", "vdw", "corte", "arriba"]).forEach(function (k) { INI[k] = false; });
 	ver = Object.assign({}, INI);
 	function alguno() { return Object.keys(G).some(function (k) { return ver[k]; }); }
@@ -86,6 +86,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 		Object.keys(G).forEach(function (k) {
 			var p = G[k];
 			if (p.solo && !ver[k]) return;
+			if ((k == "b1" || k == "b2") && !beta[k]) return;
 			if (k == "na" && ver.ttx) return;
 			var col = (!a || ver[k]) ? p.j : GRIS;
 			var rep = p.r == "cad" ? (ver.vdw ? "spacefill on" : "cartoon on") : p.r;
@@ -101,6 +102,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 	}
 	function marcar() {
 		document.querySelectorAll("[data-ver]").forEach(function (b) { b.setAttribute("aria-pressed", ver[b.getAttribute("data-ver")] ? "true" : "false"); });
+		document.querySelectorAll("[data-beta]").forEach(function (b) { b.setAttribute("aria-pressed", beta[b.getAttribute("data-beta")] ? "true" : "false"); });
 		document.querySelectorAll("[data-estado]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-estado") == est() ? "true" : "false"); });
 	}
 	function sinGiro() { var r = document.getElementById("rotacion"); if (r) r.checked = false; }
@@ -112,7 +114,8 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 		Jmol.script(jmolApplet0, marco(s)); marcar();
 	}
 	function poner(b) { estado = b.getAttribute("data-estado"); if (estado != "a") ver.prop = false; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
-	function vistaInicial() { estado = "c"; ver = Object.assign({}, INI); Jmol.script(jmolApplet0, marco(guion() + "spin off; " + VISTA)); marcar(); sinGiro(); }
+	function alternaBeta(b) { var k = b.getAttribute("data-beta"); beta[k] = !beta[k]; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
+	function vistaInicial() { estado = "c"; ver = Object.assign({}, INI); beta = { b1: true, b2: true }; Jmol.script(jmolApplet0, marco(guion() + "spin off; " + VISTA)); marcar(); sinGiro(); }
 	window.addEventListener("load", function () { marcar(); intColocar(); });
 	window.addEventListener("resize", intColocar);
 </script>
@@ -135,10 +138,10 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 		<input type="button" value="Abierto" data-estado="a" aria-pressed="false" onclick="poner(this)">
 		<input type="button" value="Inactivado" data-estado="i" aria-pressed="false" onclick="poner(this)">
 		<input type="button" value="Dos dominios" data-ver="dos" aria-pressed="false" onclick="alternar(this)">
-		<input type="button" value="β1" data-ver="b1" aria-pressed="false" onclick="alternar(this)">
-		<input type="button" value="β2" data-ver="b2" aria-pressed="false" onclick="alternar(this)">
 		<input type="button" value="Vista inicial" onclick="vistaInicial()">
-		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'set spinY 15; spin on' : 'spin off')"> Rotaci&oacute;n</label>
+		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'set spinY 15; spin on' : 'spin off')"> Rotaci&oacute;n</label>		<input type="button" value="β1" data-beta="b1" aria-pressed="true" onclick="alternaBeta(this)">
+		<input type="button" value="β2" data-beta="b2" aria-pressed="true" onclick="alternaBeta(this)">
+
 	</div>
 	<div class="int-leyenda"><span style="color:#2f5fd0">Dominio <b>I</b></span><span style="color:#0f93b3"><b>II</b></span><span style="color:#2a9d3c"><b>III</b></span><span style="color:#a88600"><b>IV</b></span><span style="color:#8b4513">Conector III–IV</span><span style="color:#8a6a2a">β1</span><span style="color:#7d6f8f">β2</span><span style="color:#a300b5">Ion Na⁺</span></div>
 </div>
@@ -147,7 +150,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 <h2>Un canal de Na⁺ que siente el voltaje</h2>
 <p>Los canales de sodio dependientes de voltaje (Na<sub>v</sub>) generan la fase de subida del potencial de acción en las neuronas y en las células musculares. Se abren cuando la membrana se despolariza y, uno o dos milisegundos después, dejan de conducir aunque la despolarización continúe. Esta página usa como modelo Na<sub>v</sub>1.7, uno de los nueve canales Na<sub>v</sub> humanos. Abunda en las neuronas que detectan el dolor: las personas que carecen de él por mutaciones en el gen <i>SCN9A</i> no sienten dolor (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature05413">Cox et al., 2006</a>).</p>
 <p>A diferencia de <a href="Kcsa.htm">KcsA</a>, formado por cuatro subunidades idénticas, el canal de Na⁺ es una sola cadena de casi 2000 aminoácidos, la subunidad α. En ella se repite cuatro veces el mismo patrón (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/312121a0">Noda et al., 1984</a>): son los dominios <button type="button" class="int-tick" style="--c:#2f5fd0" data-ver="DI" aria-pressed="false" onclick="alternar(this)">I</button>, <button type="button" class="int-tick" style="--c:#0f93b3" data-ver="DII" aria-pressed="false" onclick="alternar(this)">II</button>, <button type="button" class="int-tick" style="--c:#2a9d3c" data-ver="DIII" aria-pressed="false" onclick="alternar(this)">III</button> y <button type="button" class="int-tick" style="--c:#a88600" data-ver="DIV" aria-pressed="false" onclick="alternar(this)">IV</button>, dispuestos alrededor del poro como las cuatro subunidades de KcsA. La acompañan las subunidades auxiliares <b style="color:#8a6a2a">β1</b> y <b style="color:#7d6f8f">β2</b>, con un dominio extracelular de tipo inmunoglobulina; β2 está unida al dominio <b style="color:#0f93b3">II</b> por un puente disulfuro (Cys895 de α con Cys55 de β2) (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.celrep.2022.110735">Huang et al., 2022a</a>). En el visor, el exterior de la célula queda arriba y el citoplasma, abajo. La <button type="button" class="int-tick" style="--c:#555555" data-ver="arriba" aria-pressed="false" onclick="alternar(this)">vista desde el exterior</button> permite mirar el canal a lo largo del poro.</p>
-<p>Al marcar una casilla de color, esa parte conserva su color en el visor y el resto se vuelve gris, translúcido si la parte marcada queda dentro de la proteína; al desmarcarla, el visor vuelve a como estaba. Las casillas grises solo cambian la presentación. Los botones <b>Cerrado</b>, <b>Abierto</b> e <b>Inactivado</b>, bajo el visor, cambian el estado del canal sin quitar las casillas marcadas ni mover la vista, para comparar una misma parte en los tres estados: el inactivado es la estructura experimental, y el cerrado y el abierto, modelos construidos a partir de ella (al final, «Cómo se ha hecho el modelo»). <b>Dos dominios</b> deja solo los dominios <b style="color:#0f93b3">II</b> y <b style="color:#a88600">IV</b>, a derecha e izquierda del poro. Los botones <b>β1</b> y <b>β2</b> resaltan cada subunidad auxiliar.</p>
+<p>Al marcar una casilla de color, esa parte conserva su color en el visor y el resto se vuelve gris, translúcido si la parte marcada queda dentro de la proteína; al desmarcarla, el visor vuelve a como estaba. Las casillas grises solo cambian la presentación. Los botones <b>Cerrado</b>, <b>Abierto</b> e <b>Inactivado</b>, bajo el visor, cambian el estado del canal sin quitar las casillas marcadas ni mover la vista, para comparar una misma parte en los tres estados: el inactivado es la estructura experimental, y el cerrado y el abierto, modelos construidos a partir de ella (al final, «Cómo se ha hecho el modelo»). <b>Dos dominios</b> deja solo los dominios <b style="color:#0f93b3">II</b> y <b style="color:#a88600">IV</b>, a derecha e izquierda del poro. Los botones <b>β1</b> y <b>β2</b> muestran u ocultan las subunidades auxiliares.</p>
 
 <h2>Cuatro dominios de seis segmentos</h2>
 <figure class="kc-fig">

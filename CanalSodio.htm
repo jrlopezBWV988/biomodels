@@ -74,7 +74,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 	// S5, lazo P y S6 de los cuatro dominios
 	var PORO = "((resno>=236 and resno<=410) or (resno>=860 and resno<=971) or (resno>=1312 and resno<=1463) or (resno>=1636 and resno<=1764))";
 	var estado = "c", ver = {}, INI = {}, beta = { b1: true, b2: true }, estadoPoro = null;
-	Object.keys(G).concat(["dos", "poro", "vdw", "corte", "arriba"]).forEach(function (k) { INI[k] = false; });
+	Object.keys(G).concat(["dos", "poro", "vdw", "corte", "arriba", "anima"]).forEach(function (k) { INI[k] = false; });
 	ver = Object.assign({}, INI);
 	function alguno() { return Object.keys(G).some(function (k) { return ver[k]; }); }
 	// un solo canal en tres modelos: 1 cerrado, 2 abierto, 3 inactivado. La propafenona se ve en el abierto
@@ -165,6 +165,15 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 	function alternar(b) {
 		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
 		cortarRetirada();
+		if (k != "anima" && ver.anima) ver.anima = false; // cualquier otra casilla detiene la animacion
+		var fuera = "";
+		// marcar los S4 tras «solo el poro»: antes se restaura la vista inicial
+		if ((k == "s4" || k == "anima") && ver[k] && ver.poro) { ver.poro = false; if (estadoPoro != null) { estado = estadoPoro; estadoPoro = null; } fuera = "spin off; " + VISTA + "zoom 100; "; sinGiro(); }
+		if (k == "anima" && ver.anima) { // animacion cerrado-abierto con los S4 marcados
+			ver.s4 = true;
+			estado = "c";
+			poroTimers.push(setInterval(function () { estado = (estado == "a") ? "c" : "a"; Jmol.script(jmolApplet0, marco(guion())); marcar(); }, 1500));
+		}
 		var s = (k == "poro" && ver.poro) ? guion(true) : guion();
 		if (k == "poro") {
 			if (ver.poro) { estadoPoro = estado; estado = "a"; s += "spin off; "; retirada(); }
@@ -172,10 +181,10 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 			sinGiro();
 		}
 		if (k == "arriba") { s += ver.arriba ? "spin off; moveto 0 {1 0 0} 90; zoom " + (ver.poro ? 190 : 100) + "; " : "spin off; " + VISTA + (ver.poro ? "zoom 190; " : ""); sinGiro(); }
-		Jmol.script(jmolApplet0, marco(s)); marcar();
+		Jmol.script(jmolApplet0, marco(s + fuera)); marcar();
 	}
-	function poner(b) { cortarRetirada(); estado = b.getAttribute("data-estado"); if (estado != "a") ver.prop = false; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
-	function alternaBeta(b) { var k = b.getAttribute("data-beta"); beta[k] = !beta[k]; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
+	function poner(b) { cortarRetirada(); if (ver.anima) ver.anima = false; estado = b.getAttribute("data-estado"); if (estado != "a") ver.prop = false; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
+	function alternaBeta(b) { cortarRetirada(); if (ver.anima) ver.anima = false; var k = b.getAttribute("data-beta"); beta[k] = !beta[k]; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
 	function vistaInicial() { cortarRetirada(); estado = "c"; ver = Object.assign({}, INI); beta = { b1: true, b2: true }; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion() + "spin off; " + VISTA)); marcar(); sinGiro(); }
 	window.addEventListener("load", function () { marcar(); intColocar(); });
 	window.addEventListener("resize", intColocar);
@@ -237,7 +246,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 
 <h2>Compuerta: el sensor de voltaje</h2>
 <p>Los <button type="button" class="int-tick" style="--c:#c62828" data-ver="s4" aria-pressed="false" onclick="alternar(this)">segmentos S4</button> llevan una arginina o una lisina cada tres residuos. Estas <button type="button" class="int-tick" style="--c:#1a35d8" data-ver="cargas" aria-pressed="false" onclick="alternar(this)">cargas positivas</button> sienten el campo eléctrico de la membrana: al neutralizarlas por mutagénesis, cambia la dependencia de voltaje de la activación (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/339597a0">Stühmer et al., 1989</a>). En reposo, el interior negativo atrae a S4 hacia el citoplasma; con la despolarización, S4 se desplaza hacia el exterior.</p>
-<p>Para verlo, marca los <b style="color:#c62828">segmentos S4</b> y alterna entre <b>Cerrado</b> y <b>Abierto</b>. En el estado cerrado, los cuatro S4 están deslizados hacia el citoplasma: unos 11 Å el del dominio <b style="color:#2f5fd0">I</b>, de 4 a 5 Å el del <b style="color:#0f93b3">II</b> y algo más los de los dominios <b style="color:#2a9d3c">III</b> y <b style="color:#a88600">IV</b>; en el del dominio <b style="color:#2f5fd0">I</b>, tres de sus argininas pasan al lado citoplásmico del sensor. El descenso de los sensores de los dominios <b style="color:#2f5fd0">I</b> y <b style="color:#0f93b3">II</b> procede de la estructura de un Na<sub>v</sub>1.7 con once cambios que dificultan la activación (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2209164119">Huang et al., 2022b</a>); el de los dominios <b style="color:#2a9d3c">III</b> y <b style="color:#a88600">IV</b> no se ha capturado en ningún canal de Na⁺ animal en reposo, y en el modelo se han deslizado como el del dominio <b style="color:#2f5fd0">I</b>. En el canal bacteriano Na<sub>v</sub>Ab, que sí se ha capturado en reposo, los cuatro S4 están abajo y tres cargas cruzan el campo eléctrico (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2019.06.031">Wisedchaisri et al., 2019</a>).</p>
+<p>Para verlo, marca la <button type="button" class="int-tick" style="--c:#555555" data-ver="anima" aria-pressed="false" onclick="alternar(this)">animación cerrado–abierto</button>: resalta los <b style="color:#c62828">segmentos S4</b> y alterna el canal entre <b>Cerrado</b> y <b>Abierto</b>. En el estado cerrado, los cuatro S4 están deslizados hacia el citoplasma: unos 11 Å el del dominio <b style="color:#2f5fd0">I</b>, de 4 a 5 Å el del <b style="color:#0f93b3">II</b> y algo más los de los dominios <b style="color:#2a9d3c">III</b> y <b style="color:#a88600">IV</b>; en el del dominio <b style="color:#2f5fd0">I</b>, tres de sus argininas pasan al lado citoplásmico del sensor. El descenso de los sensores de los dominios <b style="color:#2f5fd0">I</b> y <b style="color:#0f93b3">II</b> procede de la estructura de un Na<sub>v</sub>1.7 con once cambios que dificultan la activación (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2209164119">Huang et al., 2022b</a>); el de los dominios <b style="color:#2a9d3c">III</b> y <b style="color:#a88600">IV</b> no se ha capturado en ningún canal de Na⁺ animal en reposo, y en el modelo se han deslizado como el del dominio <b style="color:#2f5fd0">I</b>. En el canal bacteriano Na<sub>v</sub>Ab, que sí se ha capturado en reposo, los cuatro S4 están abajo y tres cargas cruzan el campo eléctrico (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2019.06.031">Wisedchaisri et al., 2019</a>).</p>
 <p>El movimiento de S4 llega al poro a través de los <button type="button" class="int-tick" style="--c:#7a7a00" data-ver="s45" aria-pressed="false" onclick="alternar(this)">conectores S4–S5</button>, que rodean como un collar los extremos internos de los <b style="color:#7b3fc4">segmentos S6</b>. Con los sensores abajo, el collar se estrecha e impide que la puerta se abra (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2019.06.031">Wisedchaisri et al., 2019</a>).</p>
 
 <h2>Compuerta: la puerta de activación</h2>

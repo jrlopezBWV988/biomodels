@@ -114,14 +114,17 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 	function cortarRetirada() { poroTimers.forEach(function (id) { clearTimeout(id); clearInterval(id); }); poroTimers = []; }
 	function retirada() {
 		var oculta = "cartoon off; spacefill off; wireframe off; backbone off; ";
-		var etapas = ["BETA1", "BETA2"];
+		var etapas = [["BETA1", "b1"], ["BETA2", "b2"]];
 		["DI", "DII", "DIII", "DIV"].forEach(function (d) {
 			var sel = "(" + G[d].s + ") and not " + PORO;
 			if (d == "DIII" && !ver.ifm && !ver.nexo) sel += " or (" + G.nexo.s + ")";
-			etapas.push(sel);
+			etapas.push([sel, null]);
 		});
-		etapas.forEach(function (sel, i) {
-			poroTimers.push(setTimeout(function () { Jmol.script(jmolApplet0, marco("select " + S(sel) + "; " + oculta + "select none;")); }, 300 + i * 280));
+		etapas.forEach(function (e, i) {
+			poroTimers.push(setTimeout(function () {
+				if (e[1]) { beta[e[1]] = false; marcar(); } // su boton se apaga al retirarse
+				Jmol.script(jmolApplet0, marco("select " + S(e[0]) + "; " + oculta + "select none;"));
+			}, 300 + i * 280));
 		});
 		poroTimers.push(setTimeout(giro, 300 + etapas.length * 280));
 	}

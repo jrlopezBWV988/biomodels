@@ -73,7 +73,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 	var GRANDES = /^(D[IV]+|b[12]|nexo|s13)$/;
 	// S5, lazo P y S6 de los cuatro dominios
 	var PORO = "((resno>=236 and resno<=410) or (resno>=860 and resno<=971) or (resno>=1312 and resno<=1463) or (resno>=1636 and resno<=1764))";
-	var estado = "c", ver = {}, INI = {}, beta = { b1: true, b2: true };
+	var estado = "c", ver = {}, INI = {}, beta = { b1: true, b2: true }, estadoPoro = null;
 	Object.keys(G).concat(["dos", "poro", "vdw", "corte", "arriba"]).forEach(function (k) { INI[k] = false; });
 	ver = Object.assign({}, INI);
 	function alguno() { return Object.keys(G).some(function (k) { return ver[k]; }); }
@@ -110,13 +110,17 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 	function alternar(b) {
 		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
 		var s = guion();
-		if (k == "poro") s += ver.poro ? "zoom 190; " : "zoom 100; ";
+		if (k == "poro") {
+			if (ver.poro) { estadoPoro = estado; estado = "a"; s += "spin off; moveto 0 {1 0 0} -90; zoom 190; "; }
+			else { if (estadoPoro != null) { estado = estadoPoro; estadoPoro = null; } s += "spin off; " + VISTA + "zoom 100; "; }
+			sinGiro();
+		}
 		if (k == "arriba") { s += ver.arriba ? "spin off; moveto 0 {1 0 0} 90; zoom " + (ver.poro ? 190 : 100) + "; " : "spin off; " + VISTA + (ver.poro ? "zoom 190; " : ""); sinGiro(); }
 		Jmol.script(jmolApplet0, marco(s)); marcar();
 	}
-	function poner(b) { estado = b.getAttribute("data-estado"); if (estado != "a") ver.prop = false; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
+	function poner(b) { estado = b.getAttribute("data-estado"); if (estado != "a") ver.prop = false; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
 	function alternaBeta(b) { var k = b.getAttribute("data-beta"); beta[k] = !beta[k]; Jmol.script(jmolApplet0, marco(guion())); marcar(); }
-	function vistaInicial() { estado = "c"; ver = Object.assign({}, INI); beta = { b1: true, b2: true }; Jmol.script(jmolApplet0, marco(guion() + "spin off; " + VISTA)); marcar(); sinGiro(); }
+	function vistaInicial() { estado = "c"; ver = Object.assign({}, INI); beta = { b1: true, b2: true }; estadoPoro = null; Jmol.script(jmolApplet0, marco(guion() + "spin off; " + VISTA)); marcar(); sinGiro(); }
 	window.addEventListener("load", function () { marcar(); intColocar(); });
 	window.addEventListener("resize", intColocar);
 </script>
@@ -172,7 +176,7 @@ var DATOS = {"DI": {"j": "[50,95,215]", "s": "(resno>=110 and resno<=500) and AL
 <h2>Permeación: el filtro DEKA</h2>
 <p>El <button type="button" class="int-tick" style="--c:#444444" data-ver="deka" aria-pressed="false" onclick="alternar(this)">filtro de selectividad</button> lo forman las cadenas laterales de cuatro aminoácidos distintos, uno de cada dominio: <b style="color:#2f5fd0">Asp361</b>, <b style="color:#0f93b3">Glu930</b>, <b style="color:#2a9d3c">Lys1406</b> y <b style="color:#a88600">Ala1698</b>, el motivo DEKA. En KcsA, en cambio, el filtro lo forman los carbonilos de la cadena principal, iguales en las cuatro subunidades. En los canales de Ca²⁺, las cuatro posiciones las ocupa el glutamato (EEEE): basta cambiar por glutamato la lisina o la alanina de un canal de Na⁺ para que su selectividad se parezca a la de un canal de Ca²⁺ (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/356441a0">Heinemann et al., 1992</a>).</p>
 <p>Este filtro es más corto y más ancho que el de KcsA. A partir de los cationes orgánicos que lo atraviesan, se le calculó una sección de unos 3 × 5 Å (<a target="_blank" rel="noopener" href="https://doi.org/10.1085/jgp.58.6.599">Hille, 1971</a>). El Na⁺ no necesita desprenderse de todas sus aguas para pasar: en un canal de Na⁺ bacteriano, las cadenas laterales ácidas del filtro lo atraen y sustituyen solo a una parte de ellas (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature10238">Payandeh et al., 2011</a>). En el canal cardiaco, el Asp y la Ala tapizan la pared, mientras que el Glu y la Lys quedan en posición de captar y ceder el ion (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cell.2019.11.041">Jiang et al., 2020</a>). El <button type="button" class="int-tick" style="--c:#a300b5" data-ver="na" aria-pressed="false" onclick="alternar(this)">ion Na⁺</button> del visor está justo a la entrada del filtro, a unos 3 Å de los carboxilatos de <b style="color:#2f5fd0">Asp361</b> y <b style="color:#0f93b3">Glu930</b>. Las <button type="button" class="int-tick" style="--c:#d6407a" data-ver="hporo" aria-pressed="false" onclick="alternar(this)">hélices del poro</button> sostienen el filtro, como en KcsA.</p>
-<p>La casilla <button type="button" class="int-tick" style="--c:#555555" data-ver="poro" aria-pressed="false" onclick="alternar(this)">solo el poro</button> oculta los sensores de voltaje y las subunidades β y acerca la vista, para ver mejor el filtro. Debajo de él hay una cavidad central llena de agua, tapizada por los cuatro <b style="color:#7b3fc4">segmentos S6</b>. Cuando la puerta está abierta, el Na⁺ entra en la célula a favor de su gradiente electroquímico: su concentración es mayor fuera, y el interior es negativo.</p>
+<p>La casilla <button type="button" class="int-tick" style="--c:#555555" data-ver="poro" aria-pressed="false" onclick="alternar(this)">solo el poro</button> oculta los sensores de voltaje y las subunidades β, selecciona la forma abierta, gira la molécula para verla desde abajo y acerca la vista, para ver mejor el filtro. Debajo de él hay una cavidad central llena de agua, tapizada por los cuatro <b style="color:#7b3fc4">segmentos S6</b>. Cuando la puerta está abierta, el Na⁺ entra en la célula a favor de su gradiente electroquímico: su concentración es mayor fuera, y el interior es negativo.</p>
 
 <h2>Compuerta: el sensor de voltaje</h2>
 <p>Los <button type="button" class="int-tick" style="--c:#c62828" data-ver="s4" aria-pressed="false" onclick="alternar(this)">segmentos S4</button> llevan una arginina o una lisina cada tres residuos. Estas <button type="button" class="int-tick" style="--c:#1a35d8" data-ver="cargas" aria-pressed="false" onclick="alternar(this)">cargas positivas</button> sienten el campo eléctrico de la membrana: al neutralizarlas por mutagénesis, cambia la dependencia de voltaje de la activación (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/339597a0">Stühmer et al., 1989</a>). En reposo, el interior negativo atrae a S4 hacia el citoplasma; con la despolarización, S4 se desplaza hacia el exterior.</p>

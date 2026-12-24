@@ -52,15 +52,19 @@
 .gl-refs { font-size: .9em; }
 .gl-refs li { margin-bottom: 4px; }
 @media (max-width: 640px) {
-  .tr-visores { grid-template-columns: 1fr; gap: 8px; }
-  .tr-visores .int-titulo { font-size: 1em; }
+  .tr-visores { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tr-visores .int-titulo { font-size: .92em; }
+  .tr-corte { margin: 10px 0 2px; }
+  .tr-corte .tr-extremos { flex-direction: column; gap: 2px; }
   .tr-corte label { font-size: .95em; }
+  .tr-controles { gap: 6px; }
+  .tr-texto { font-size: .95em; }
 }
 </style>
 <script>
 var TRVISTA = "moveto 0 {1 0 0} 90; zoom 100; ";
-var TR0 = "load ./pdb/KcsA_1K4C_TBA.pdb.gz; background aliceblue; set ambientPercent 30; set antialiasDisplay true; set chainCaseSensitive true; set bondModeOr true; connect (water) (not water) delete; set slabByAtom false; slab on; slab 100; depth 0; select *; cartoon off; wireframe off; spacefill off; select (protein and (:a or :b or :c or :d)); spacefill on; color [50,95,215]; select (:b and protein); color [40,180,210]; select (:c and protein); color [50,170,70]; select (:d and protein); color [235,195,20]; center (protein and (:a or :b or :c or :d)); set rotationRadius 38; " + TRVISTA;
-var TR1 = "load ./pdb/GLUT3_ocluido.pdb.gz?v=20261224a; background aliceblue; set ambientPercent 30; set antialiasDisplay true; set bondModeOr true; set slabByAtom false; slab on; slab 100; depth 0; select *; cartoon off; wireframe off; spacefill off; select protein; spacefill on; color [211,84,0]; select :B; spacefill on; color cpk; center {0 0 0}; set rotationRadius 43; " + TRVISTA;
+var TR0 = "load ./pdb/KcsA_1K4C_TBA.pdb.gz; background aliceblue; set ambientPercent 40; set antialiasDisplay true; set chainCaseSensitive true; set bondModeOr true; connect (water) (not water) delete; set slabByAtom false; slab on; slab 100; depth 0; select *; cartoon off; wireframe off; spacefill off; select (protein and (:a or :b or :c or :d)); isosurface ./pdb/KcsA_superficie.jvxl; color isosurface [50,95,215]; isosurface translucent 0.85; center (protein and (:a or :b or :c or :d)); set rotationRadius 38; " + TRVISTA;
+var TR1 = "load ./pdb/GLUT3_ocluido.pdb.gz?v=20261224a; background aliceblue; set ambientPercent 40; set antialiasDisplay true; set bondModeOr true; set slabByAtom false; slab on; slab 100; depth 0; select *; cartoon off; wireframe off; spacefill off; select protein; isosurface ./pdb/GLUT3_superficie.jvxl; color isosurface [211,84,0]; isosurface translucent 0.85; select :B; spacefill on; color cpk; center {0 0 0}; set rotationRadius 43; " + TRVISTA;
 function trCorte() {
 	var v = +document.getElementById("trCorte").value;
 	var s = "slab on; slab " + (100 - v) + "; depth 0; ";
@@ -72,14 +76,17 @@ function trVista() {
 	var s = "slab on; slab 100; depth 0; " + TRVISTA;
 	Jmol.script(jmolApplet0, s);
 	Jmol.script(jmolApplet1, s);
-	sinGiro();
+	var b = document.getElementById("btnLado");
+	if (b) { lado = false; b.value = "Vista de lado"; }
 }
-function trGiro(caja) {
-	var s = caja.checked ? "set spinY 15; spin on; " : "spin off; ";
+var lado = false;
+function trLado(boton) {
+	lado = !lado;
+	var s = lado ? "moveto 0.5 {1 0 0} 0; zoom 100; " : TRVISTA;
 	Jmol.script(jmolApplet0, s);
 	Jmol.script(jmolApplet1, s);
+	boton.value = lado ? "Vista desde arriba" : "Vista de lado";
 }
-function sinGiro() { var r = document.getElementById("rotacion"); if (r) r.checked = false; }
 </script>
 </head>
 <body>
@@ -113,9 +120,9 @@ function sinGiro() { var r = document.getElementById("rotacion"); if (r) r.check
 	</div>
 	<div class="tr-controles">
 		<input type="button" value="Vista inicial" onclick="trVista()">
-		<label><input type="checkbox" id="rotacion" onclick="trGiro(this)"> Rotación</label>
+		<input type="button" id="btnLado" value="Vista de lado" onclick="trLado(this)">
 	</div>
-	<div class="int-leyenda"><span style="color:#2f5fd0">subunidad <b>A</b></span><span style="color:#0f93b3"><b>B</b></span><span style="color:#2a9d3c"><b>C</b></span><span style="color:#a88600"><b>D</b></span><span style="color:#d35400">GLUT3</span><span style="color:#c0392b">maltosa</span></div>
+	<div class="int-leyenda"><span style="color:#2f5fd0">canal KcsA</span><span style="color:#d35400">transportador GLUT3</span><span style="color:#c0392b">maltosa</span></div>
 </div>
 <div class="tr-texto">
 
@@ -208,13 +215,14 @@ function sinGiro() { var r = document.getElementById("rotacion"); if (r) r.check
 
 <h2>Canal o transportador: poro o compuertas alternas</h2>
 <p>La diferencia entre ambos es estructural, y se ve en los visores. Un <b>canal</b> abierto atraviesa la membrana con un poro acuoso que une el exterior y el citoplasma a la vez: cuando la compuerta está abierta, un ion puede unirse a la vez a ambos lados, y por eso conduce tan rápido —un canal de K⁺ abierto pasa del orden de cien millones de iones por segundo (<a href="Kcsa.htm">lección del canal KcsA</a>)—. Un <b>transportador</b> nunca expone su sitio de unión a los dos lados a la vez: el sitio se abre a un lado o al otro, mediante el <b>acceso alternado</b> que propuso Jardetzky para las bombas de membrana (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/211969a0">Jardetzky, 1966</a>). Cada ciclo —unir el sustrato por un lado, cambiar de conformación, soltarlo por el otro— mueve una molécula: el GLUT1 transporta unas 1.200 por segundo (<a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">Carruthers et al., 2009</a>).</p>
-<p>Los dos visores están vistos desde arriba, desde el exterior de la célula, y dibujados con las esferas de van der Waals de todos sus átomos. A la izquierda, el <b>canal de K⁺ KcsA abierto</b> (5VK6; <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>). A la derecha, el <b>GLUT3 humano ocluido</b>, con la maltosa unida en el sitio central (4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Desliza el <b>corte</b> para seccionar las dos proteínas de fuera a dentro, y gira los visores para mirarlas como quieras. En el canal, el poro central permanece abierto a lo largo de todo el corte: se ve el fondo a través de él, porque los dos lados de la membrana quedan unidos. En el transportador, la maltosa aparece encerrada en el centro, sellada por las dos compuertas: en ningún punto del corte hay un poro continuo. En otros estados de su ciclo, el GLUT se abre al exterior o al citoplasma, pero nunca a los dos a la vez (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>).</p>
+<p>Los dos visores están vistos desde arriba, desde el exterior de la célula, y dibujados con su superficie molecular semitransparente —la frontera del volumen al que no llega el disolvente: una sonda de 1,2 Å recorre la proteína y dibuja el relieve al que no puede acceder— para que se vea la maltosa encerrada dentro. A la izquierda, el <b>canal de K⁺ KcsA abierto</b> (5VK6; <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>). A la derecha, el <b>GLUT3 humano ocluido</b>, con la maltosa unida en el sitio central (4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Desliza el <b>corte</b> para seccionar las dos proteínas de fuera a dentro, y usa el botón <b>Vista de lado</b> para girarlas de perfil y ver dónde ha llegado el corte; con el ratón puedes mirarlas como quieras. En el canal, el poro central permanece abierto a lo largo de todo el corte: se ve el fondo a través de él, porque los dos lados de la membrana quedan unidos. En el transportador, la maltosa aparece encerrada en el centro, sellada por las dos compuertas: en ningún punto del corte hay un poro continuo. En otros estados de su ciclo, el GLUT se abre al exterior o al citoplasma, pero nunca a los dos a la vez (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>).</p>
 
 <div class="como-se-hizo">
 <h3>Cómo se ha hecho el modelo</h3>
-<p>El canal es el mismo modelo abierto de la <a href="Kcsa.htm">lección del canal KcsA</a> (PDB 5VK6; <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>), sin iones ni aguas, con las cuatro subunidades en color.</p>
+<p>El canal es el mismo modelo abierto de la <a href="Kcsa.htm">lección del canal KcsA</a> (PDB 5VK6; <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>), sin iones ni aguas.</p>
 <p>El transportador es la estructura del GLUT3 humano con la maltosa unida, en el estado ocluido hacia fuera, a 2,4 Å (PDB 4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Se conservaron la proteína y la maltosa. El eje de la membrana se calculó a partir de la dirección de sus hélices transmembrana, y los extremos amino y carboxilo terminales, citoplásmicos, marcan el lado inferior; la molécula se centró en su centro de masa.</p>
-<p>El corte de ambos visores usa la orden slab de Jmol, que oculta los átomos más próximos al espectador: con la vista desde arriba, corta la proteína desde el exterior hacia el citoplasma.</p>
+<p>Ambas proteínas se representan con su superficie molecular (orden isosurface molecular de JSmol), calculada con una sonda de 1,2 Å sobre todos sus átomos y en un solo color por proteína; la maltosa del GLUT3 sigue dibujada con sus esferas. Para que la página cargue rápido, las superficies están ya calculadas y guardadas como archivos jvxl que los visores leen directamente.</p>
+<p>El corte de ambos visores usa la orden slab de Jmol, que oculta lo más próximo al espectador: con la vista desde arriba, corta la proteína desde el exterior hacia el citoplasma, y con la vista de lado oculta la mitad delantera y deja ver la sección a lo largo de la membrana.</p>
 </div>
 
 <h2>Referencias</h2>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/moderno.css?v=20261210a">
+<link rel="stylesheet" href="css/interruptores.css?v=20261206e">
+<script src="js/marco.js?v=20261224a"></script>
+<title>Transportadores: difusión simple y difusión facilitada | Atlas de estructuras</title>
+<meta name="description" content="Difusión simple y difusión facilitada: la ley de Fick, la saturación del transporte mediado y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, un canal de K⁺ abierto y el transportador de glucosa GLUT3, seccionados de fuera a dentro para comparar el poro con las compuertas alternas.">
+<link rel="canonical" href="https://biomodels.es/Transportadores.htm">
+<meta property="og:title" content="Transportadores: difusión simple y difusión facilitada">
+<meta property="og:description" content="Difusión simple y difusión facilitada: la ley de Fick, la saturación del transporte mediado y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, un canal de K⁺ abierto y el transportador de glucosa GLUT3, seccionados de fuera a dentro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biomodels.es/Transportadores.htm">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="./jsmol/JSmol.min.js?v=20261113"></script>
+<script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<style>
+.tr-cuerpo { max-width: 980px; margin: 0 auto; }
+.tr-visores { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tr-visores .int-titulo { margin: 0 0 6px; }
+.tr-visor.int-visor { margin: 0 auto; }
+.tr-corte { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 2px; }
+.tr-corte label { font-weight: 700; white-space: nowrap; }
+.tr-corte input[type="range"] { flex: 1 1 220px; accent-color: #a04000; }
+.tr-corte .tr-extremos { flex-basis: 100%; display: flex; justify-content: space-between; font-size: .85em; color: #5b6773; margin-top: -6px; }
+.tr-controles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; }
+.tr-controles label { white-space: nowrap; }
+.tr-texto { max-width: 880px; margin: 26px auto 0; line-height: 1.55; }
+.tr-texto h2 { color: #6633CC; font-size: 1.25em; margin: 22px 0 6px; }
+.tr-texto p { margin: 8px 0; }
+.tr-texto .kc-fig { margin: 12px 0 14px; }
+.tr-texto .kc-fig figcaption { font-size: .86em; line-height: 1.4; color: #3a4654; margin-top: 4px; }
+.tr-graf { display: block; width: 100%; max-width: 700px; height: auto; }
+.tr-graf text { font-family: Tahoma, sans-serif; font-size: 12px; text-anchor: middle; fill: #333; }
+.tr-graf .t { font-weight: bold; font-size: 13px; text-anchor: start; }
+.tr-graf .f { font-weight: bold; font-size: 13px; }
+.tr-graf .eje { font-weight: bold; font-size: 13px; }
+.tr-graf .nota { font-size: 12px; font-weight: bold; }
+.tr-graf .m { font-size: 11px; fill: #5b6773; text-anchor: start; }
+.tr-tabla { border-collapse: collapse; margin: 8px 0 4px; font-size: .95em; }
+.tr-tabla th, .tr-tabla td { border: 1px solid var(--line, #9aa7b2); padding: 4px 10px; text-align: left; }
+.tr-tabla th { background: var(--surface-soft, #eef2f6); }
+.tr-tabla caption { caption-side: bottom; font-size: .86em; color: #3a4654; padding-top: 5px; text-align: left; }
+.como-se-hizo { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line, #dbe2e9); font-size: 0.86em; font-style: italic; line-height: 1.45; color: #444; }
+.como-se-hizo h3 { margin: 0 0 6px; font-size: 1.05em; color: #6633CC; }
+.como-se-hizo p { margin: 0 0 7px; }
+.gl-refs { font-size: .9em; }
+.gl-refs li { margin-bottom: 4px; }
+@media (max-width: 640px) {
+  .tr-visores { grid-template-columns: 1fr; gap: 8px; }
+  .tr-visores .int-titulo { font-size: 1em; }
+  .tr-corte label { font-size: .95em; }
+}
+</style>
+<script>
+var TRVISTA = "moveto 0 {1 0 0} 90; zoom 100; ";
+var TR0 = "load ./pdb/KcsA_1K4C_TBA.pdb.gz; background aliceblue; set ambientPercent 30; set antialiasDisplay true; set chainCaseSensitive true; set bondModeOr true; connect (water) (not water) delete; set slabByAtom false; slab on; slab 100; depth 0; select *; cartoon off; wireframe off; spacefill off; select (protein and (:a or :b or :c or :d)); spacefill on; color [50,95,215]; select (:b and protein); color [40,180,210]; select (:c and protein); color [50,170,70]; select (:d and protein); color [235,195,20]; center (protein and (:a or :b or :c or :d)); set rotationRadius 38; " + TRVISTA;
+var TR1 = "load ./pdb/GLUT3_ocluido.pdb.gz?v=20261224a; background aliceblue; set ambientPercent 30; set antialiasDisplay true; set bondModeOr true; set slabByAtom false; slab on; slab 100; depth 0; select *; cartoon off; wireframe off; spacefill off; select protein; spacefill on; color [211,84,0]; select :B; spacefill on; color cpk; center {0 0 0}; set rotationRadius 43; " + TRVISTA;
+function trCorte() {
+	var v = +document.getElementById("trCorte").value;
+	var s = "slab on; slab " + (100 - v) + "; depth 0; ";
+	Jmol.script(jmolApplet0, s);
+	Jmol.script(jmolApplet1, s);
+}
+function trVista() {
+	document.getElementById("trCorte").value = 0;
+	var s = "slab on; slab 100; depth 0; " + TRVISTA;
+	Jmol.script(jmolApplet0, s);
+	Jmol.script(jmolApplet1, s);
+	sinGiro();
+}
+function trGiro(caja) {
+	var s = caja.checked ? "set spinY 15; spin on; " : "spin off; ";
+	Jmol.script(jmolApplet0, s);
+	Jmol.script(jmolApplet1, s);
+}
+function sinGiro() { var r = document.getElementById("rotacion"); if (r) r.checked = false; }
+</script>
+</head>
+<body>
+<h1 class="solo-lectores">Transportadores: la difusión simple y la difusión facilitada</h1>
+<font face="Tahoma">
+<div class="tr-cuerpo">
+	<div class="tr-visores">
+		<div>
+			<div class="int-titulo">Canal de K⁺ KcsA, abierto</div>
+			<div class="tr-visor int-visor">
+			<script>
+				jmolInitialize("./jsmol/js");
+				jmolSetParameter("UseCommandThread","true");
+				jmolApplet(["100%","100%"], TR0);
+			</script>
+			</div>
+		</div>
+		<div>
+			<div class="int-titulo">Transportador de glucosa GLUT3, ocluido</div>
+			<div class="tr-visor int-visor">
+			<script>
+				jmolApplet(["100%","100%"], TR1);
+			</script>
+			</div>
+		</div>
+	</div>
+	<div class="tr-corte">
+		<label for="trCorte">Corte</label>
+		<input type="range" id="trCorte" min="0" max="90" step="1" value="0" oninput="trCorte()">
+		<span class="tr-extremos"><span>proteína intacta</span><span>sección de fuera a dentro, del exterior al citoplasma</span></span>
+	</div>
+	<div class="tr-controles">
+		<input type="button" value="Vista inicial" onclick="trVista()">
+		<label><input type="checkbox" id="rotacion" onclick="trGiro(this)"> Rotación</label>
+	</div>
+	<div class="int-leyenda"><span style="color:#2f5fd0">subunidad <b>A</b></span><span style="color:#0f93b3"><b>B</b></span><span style="color:#2a9d3c"><b>C</b></span><span style="color:#a88600"><b>D</b></span><span style="color:#d35400">GLUT3</span><span style="color:#c0392b">maltosa</span></div>
+</div>
+<div class="tr-texto">
+
+<h2>Cómo cruzan los solutos la membrana</h2>
+<p>El interior apolar de la bicapa lipídica la hace prácticamente impermeable a los iones y a los solutos polares. Solo los solutos pequeños y apolares —el O₂, el N₂, el CO₂, los esteroides, el etanol— la cruzan con facilidad, disolviéndose en ella: es la <b>difusión simple</b>. Todos los demás necesitan la ayuda de una proteína de membrana, un canal o un transportador: es el <b>transporte mediado</b>, o <b>difusión facilitada</b>.</p>
+<p>Los dos caminos de esta página son pasivos: el soluto desciende su gradiente electroquímico y la energía libre del transporte es negativa. El transporte mediado puede además ser <b>activo</b>: llevar el soluto cuesta arriba acoplado a una reacción exergónica, como la hidrólisis de ATP en las bombas ABC o la entrada de Na⁺ en los cotransportadores de glucosa del epitelio intestinal. Un canal, en cambio, siempre deja pasar el soluto cuesta abajo.</p>
+
+<h2>Difusión simple: la ley de Fick</h2>
+<p>En la difusión simple el flujo J —los moles que cruzan cada segundo un centímetro cuadrado de membrana— es proporcional al gradiente de concentración, J = P·(C₂ − C₁). La constante de proporcionalidad, P, es el <b>coeficiente de permeabilidad</b> (cm/s): mide la facilidad con que el soluto se reparte entre el agua y el interior de la bicapa, y con la que la atraviesa una vez dentro.</p>
+<figure class="kc-fig">
+
+<svg class="tr-graf" viewBox="0 0 720 290" role="img" aria-label="Gráfica de la ley de Fick, una recta, y esquema de un soluto apolar cruzando la bicapa">
+<rect x="92" y="52" width="338" height="192" fill="#fafbfd" stroke="#dbe2e9"/>
+<line x1="100" y1="240" x2="432" y2="240" stroke="#888" stroke-width="1.4"/>
+<line x1="100" y1="240" x2="100" y2="48" stroke="#888" stroke-width="1.4"/>
+<text x="452" y="252" class="eje">ΔC</text>
+<text transform="translate(58,146) rotate(-90)" class="eje">J (mol·s⁻¹·cm⁻²)</text>
+<polyline points="100.0,240.0 108.0,235.5 116.0,231.0 124.0,226.5 132.0,222.0 140.0,217.5 148.0,213.0 156.0,208.5 164.0,204.0 172.0,199.5 180.0,195.0 188.0,190.5 196.0,186.0 204.0,181.5 212.0,177.0 220.0,172.5 228.0,168.0 236.0,163.5 244.0,159.0 252.0,154.5 260.0,150.0 268.0,145.5 276.0,141.0 284.0,136.5 292.0,132.0 300.0,127.5 308.0,123.0 316.0,118.5 324.0,114.0 332.0,109.5 340.0,105.0 348.0,100.5 356.0,96.0 364.0,91.5 372.0,87.0 380.0,82.5 388.0,78.0 396.0,73.5 404.0,69.0 412.0,64.5 420.0,60.0" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M 100 203 L 165 203" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<path d="M 165 203 L 165 240" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<path d="M 100 166 L 230 166" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<path d="M 230 166 L 230 240" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
+<circle cx="165" cy="203" r="4" fill="#c0392b"/>
+<circle cx="230" cy="166" r="4" fill="#c0392b"/>
+<text x="106" y="198" class="nota" style="text-anchor:start">J</text>
+<text x="106" y="161" class="nota" style="text-anchor:start">2J</text>
+<text x="165" y="256" class="nota">ΔC</text>
+<text x="230" y="256" class="nota">2ΔC</text>
+<text x="180" y="78" class="t">Ley de Fick</text>
+<text x="180" y="100" class="f">J = P · (C₂ − C₁) = P · ΔC</text>
+<text x="104" y="122" class="m" style="text-anchor:start">P: coeficiente de permeabilidad</text>
+<text x="118" y="26" class="t">Difusión simple</text>
+<rect x="470" y="131" width="220" height="70" fill="#f6e7a8" opacity="0.85"/><path d="M 474 131 C 471 164, 477 168, 474 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 483 131 C 480 164, 486 168, 483 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 492 131 C 489 164, 495 168, 492 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 501 131 C 498 164, 504 168, 501 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 510 131 C 507 164, 513 168, 510 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 519 131 C 516 164, 522 168, 519 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 528 131 C 525 164, 531 168, 528 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 537 131 C 534 164, 540 168, 537 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 546 131 C 543 164, 549 168, 546 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 555 131 C 552 164, 558 168, 555 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 564 131 C 561 164, 567 168, 564 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 573 131 C 570 164, 576 168, 573 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 582 131 C 579 164, 585 168, 582 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 591 131 C 588 164, 594 168, 591 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 600 131 C 597 164, 603 168, 600 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 609 131 C 606 164, 612 168, 609 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 618 131 C 615 164, 621 168, 618 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 627 131 C 624 164, 630 168, 627 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 636 131 C 633 164, 639 168, 636 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 645 131 C 642 164, 648 168, 645 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 654 131 C 651 164, 657 168, 654 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 663 131 C 660 164, 666 168, 663 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 672 131 C 669 164, 675 168, 672 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 681 131 C 678 164, 684 168, 681 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><circle cx="478" cy="126" r="7" fill="#5b8fd4"/><circle cx="478" cy="206" r="7" fill="#5b8fd4"/><circle cx="494" cy="126" r="7" fill="#5b8fd4"/><circle cx="494" cy="206" r="7" fill="#5b8fd4"/><circle cx="510" cy="126" r="7" fill="#5b8fd4"/><circle cx="510" cy="206" r="7" fill="#5b8fd4"/><circle cx="526" cy="126" r="7" fill="#5b8fd4"/><circle cx="526" cy="206" r="7" fill="#5b8fd4"/><circle cx="542" cy="126" r="7" fill="#5b8fd4"/><circle cx="542" cy="206" r="7" fill="#5b8fd4"/><circle cx="558" cy="126" r="7" fill="#5b8fd4"/><circle cx="558" cy="206" r="7" fill="#5b8fd4"/><circle cx="574" cy="126" r="7" fill="#5b8fd4"/><circle cx="574" cy="206" r="7" fill="#5b8fd4"/><circle cx="590" cy="126" r="7" fill="#5b8fd4"/><circle cx="590" cy="206" r="7" fill="#5b8fd4"/><circle cx="606" cy="126" r="7" fill="#5b8fd4"/><circle cx="606" cy="206" r="7" fill="#5b8fd4"/><circle cx="622" cy="126" r="7" fill="#5b8fd4"/><circle cx="622" cy="206" r="7" fill="#5b8fd4"/><circle cx="638" cy="126" r="7" fill="#5b8fd4"/><circle cx="638" cy="206" r="7" fill="#5b8fd4"/><circle cx="654" cy="126" r="7" fill="#5b8fd4"/><circle cx="654" cy="206" r="7" fill="#5b8fd4"/><circle cx="670" cy="126" r="7" fill="#5b8fd4"/><circle cx="670" cy="206" r="7" fill="#5b8fd4"/><circle cx="686" cy="126" r="7" fill="#5b8fd4"/><circle cx="686" cy="206" r="7" fill="#5b8fd4"/>
+<circle cx="560" cy="98" r="11" fill="#c0392b"/>
+<text x="576" y="103" class="nota">soluto apolar</text>
+<line x1="536" y1="131" x2="536" y2="159" stroke="#7d3c98" stroke-width="2"/><polygon points="536,125 532,133 540,133" fill="#7d3c98"/><polygon points="536,165 532,157 540,157" fill="#7d3c98"/><line x1="584" y1="131" x2="584" y2="159" stroke="#7d3c98" stroke-width="2"/><polygon points="584,125 580,133 588,133" fill="#7d3c98"/><polygon points="584,165 580,157 588,157" fill="#7d3c98"/>
+<circle cx="560" cy="145" r="12" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>
+<line x1="536" y1="219" x2="536" y2="247" stroke="#7d3c98" stroke-width="2"/><polygon points="536,213 532,221 540,221" fill="#7d3c98"/><polygon points="536,253 532,245 540,245" fill="#7d3c98"/><line x1="584" y1="219" x2="584" y2="247" stroke="#7d3c98" stroke-width="2"/><polygon points="584,213 580,221 588,221" fill="#7d3c98"/><polygon points="584,253 580,245 588,245" fill="#7d3c98"/>
+<circle cx="560" cy="233" r="12" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>
+<text x="468" y="272" class="eje">las flechas dobles marcan el paso en ambos sentidos</text>
+</svg>
+<figcaption><b>Difusión simple.</b> A la izquierda, la ley de Fick: el flujo crece en línea recta con el gradiente; si el gradiente se dobla, el flujo se dobla. A la derecha, un soluto apolar cruza la bicapa disolviéndose en su interior, en ambos sentidos.</figcaption>
+</figure>
+<p>La gráfica es una recta que pasa por el origen: la difusión simple <b>no se satura</b>, por grande que sea el gradiente, porque no hay sitios de unión que llenarse. Tampoco muestra especificidad —la bicapa no distingue la D-glucosa de la L-glucosa— ni es inhibible. Su límite es otro: para un soluto polar como la glucosa, P es tan pequeño que la difusión simple no alcanza para alimentar a una célula.</p>
+
+<h2>Difusión facilitada: el transporte mediado</h2>
+<p>A través de una bicapa artificial, la glucosa apenas fluye: 2,4×10⁻¹⁰ moles por segundo y centímetro cuadrado (<a target="_blank" rel="noopener" href="https://doi.org/10.1007/BF02107724">Jung, 1971</a>). A través de la membrana del hematíe humano fluye casi un millón de veces más rápido, unos 2×10⁻⁴ moles·s⁻¹·cm⁻² (<a target="_blank" rel="noopener" href="https://doi.org/10.1007/BF02107724">Jung, 1971</a>). La diferencia es el <b>GLUT1</b>, el transportador de glucosa más abundante de la membrana del hematíe (<a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">Carruthers et al., 2009</a>).</p>
+<table class="tr-tabla">
+<caption>Flujo de la D-glucosa a 25 °C a favor de un gradiente pequeño, en moles·s⁻¹·cm⁻² de membrana (<a target="_blank" rel="noopener" href="https://doi.org/10.1007/BF02107724">Jung, 1971</a>).</caption>
+<tr><th>Membrana</th><th>J de D-glucosa</th></tr>
+<tr><td>Bicapa lipídica sintética</td><td>2,4×10⁻¹⁰</td></tr>
+<tr><td>Hematíe humano (con GLUT1)</td><td>≈2×10⁻⁴</td></tr>
+</table>
+<p>El transporte mediado se comporta como una reacción enzimática y por eso <b>se satura</b>: hay un número finito de transportadores y cada uno tiene un sitio de unión. A concentraciones bajas el flujo crece casi en línea recta; a concentraciones altas todos los sitios están ocupados y el flujo tiende a un máximo, V<sub>máx</sub>. La ecuación es la de Michaelis y Menten, con la constante K<sub>t</sub> en el papel de la K<sub>m</sub>: v₀ = V<sub>máx</sub>·[S]ₑₓₜ/(K<sub>t</sub> + [S]ₑₓₜ).</p>
+<figure class="kc-fig">
+
+<svg class="tr-graf" viewBox="0 0 720 300" role="img" aria-label="Curva de saturación del transporte mediado y esquema de un transportador en la membrana">
+<rect x="92" y="52" width="338" height="192" fill="#fafbfd" stroke="#dbe2e9"/>
+<line x1="100" y1="240" x2="432" y2="240" stroke="#888" stroke-width="1.4"/>
+<line x1="100" y1="240" x2="100" y2="48" stroke="#888" stroke-width="1.4"/>
+<text x="436" y="252" class="eje">[S]ₑₓₜ</text>
+<text transform="translate(60,158) rotate(-90)" class="eje">v₀</text>
+<polyline points="100.0,240.0 102.0,235.4 104.0,231.0 106.0,226.9 108.0,222.9 110.0,219.1 112.0,215.5 114.0,212.1 116.0,208.8 118.0,205.6 120.0,202.6 122.0,199.7 124.0,196.9 126.0,194.2 128.0,191.6 130.0,189.1 132.0,186.8 134.0,184.5 136.0,182.2 138.0,180.1 140.0,178.0 142.0,176.0 144.0,174.1 146.0,172.2 148.0,170.4 150.0,168.7 152.0,167.0 154.0,165.3 156.0,163.7 158.0,162.2 160.0,160.7 162.0,159.2 164.0,157.8 166.0,156.5 168.0,155.1 170.0,153.8 172.0,152.5 174.0,151.3 176.0,150.1 178.0,148.9 180.0,147.8 182.0,146.7 184.0,145.6 186.0,144.6 188.0,143.5 190.0,142.5 192.0,141.5 194.0,140.6 196.0,139.6 198.0,138.7 200.0,137.8 202.0,137.0 204.0,136.1 206.0,135.3 208.0,134.5 210.0,133.7 212.0,132.9 214.0,132.1 216.0,131.4 218.0,130.6 220.0,129.9 222.0,129.2 224.0,128.5 226.0,127.8 228.0,127.2 230.0,126.5 232.0,125.9 234.0,125.2 236.0,124.6 238.0,124.0 240.0,123.4 242.0,122.9 244.0,122.3 246.0,121.7 248.0,121.2 250.0,120.6 252.0,120.1 254.0,119.6 256.0,119.1 258.0,118.6 260.0,118.1 262.0,117.6 264.0,117.1 266.0,116.6 268.0,116.2 270.0,115.7 272.0,115.3 274.0,114.8 276.0,114.4 278.0,114.0 280.0,113.5 282.0,113.1 284.0,112.7 286.0,112.3 288.0,111.9 290.0,111.5 292.0,111.1 294.0,110.8 296.0,110.4 298.0,110.0 300.0,109.7 302.0,109.3 304.0,108.9 306.0,108.6 308.0,108.3 310.0,107.9 312.0,107.6 314.0,107.3 316.0,106.9 318.0,106.6 320.0,106.3 322.0,106.0 324.0,105.7 326.0,105.4 328.0,105.1 330.0,104.8 332.0,104.5 334.0,104.2 336.0,103.9 338.0,103.6 340.0,103.4 342.0,103.1 344.0,102.8 346.0,102.6 348.0,102.3 350.0,102.0 352.0,101.8 354.0,101.5 356.0,101.3 358.0,101.0 360.0,100.8 362.0,100.6 364.0,100.3 366.0,100.1 368.0,99.8 370.0,99.6 372.0,99.4 374.0,99.2 376.0,98.9 378.0,98.7 380.0,98.5 382.0,98.3 384.0,98.1 386.0,97.9 388.0,97.7 390.0,97.5 392.0,97.2 394.0,97.0 396.0,96.8 398.0,96.7 400.0,96.5 402.0,96.3 404.0,96.1 406.0,95.9 408.0,95.7 410.0,95.5 412.0,95.3 414.0,95.1 416.0,95.0 418.0,94.8 420.0,94.6" fill="none" stroke="#1e7d4f" stroke-width="3"/>
+<line x1="100" y1="60" x2="426" y2="60" stroke="#1e7d4f" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="360" y="52" class="nota" style="fill:#1e7d4f">V<tspan dy="3" font-size="10">máx</tspan></text>
+<line x1="100" y1="150" x2="290" y2="150" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="290" y1="150" x2="290" y2="240" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="284" y="256" class="nota" style="fill:#1e7d4f">K<tspan dy="3" font-size="10">t</tspan></text>
+<text x="106" y="146" class="nota" style="fill:#1e7d4f">½V<tspan dy="3" font-size="10">máx</tspan></text>
+<text x="200" y="26" class="t">Difusión facilitada</text>
+<text x="150" y="98" class="f">v₀ = V<tspan dy="3" font-size="10">máx</tspan><tspan dy="-3"> · [S]ₑₓₜ / (K</tspan><tspan dy="3" font-size="10">t</tspan><tspan dy="-3"> + [S]ₑₓₜ)</tspan></text>
+<rect x="470" y="127" width="220" height="78" fill="#f6e7a8" opacity="0.85"/><path d="M 474 127 C 471 164, 477 168, 474 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 483 127 C 480 164, 486 168, 483 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 492 127 C 489 164, 495 168, 492 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 501 127 C 498 164, 504 168, 501 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 510 127 C 507 164, 513 168, 510 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 519 127 C 516 164, 522 168, 519 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 528 127 C 525 164, 531 168, 528 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 537 127 C 534 164, 540 168, 537 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 546 127 C 543 164, 549 168, 546 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 555 127 C 552 164, 558 168, 555 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 564 127 C 561 164, 567 168, 564 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 573 127 C 570 164, 576 168, 573 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 582 127 C 579 164, 585 168, 582 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 591 127 C 588 164, 594 168, 591 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 600 127 C 597 164, 603 168, 600 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 609 127 C 606 164, 612 168, 609 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 618 127 C 615 164, 621 168, 618 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 627 127 C 624 164, 630 168, 627 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 636 127 C 633 164, 639 168, 636 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 645 127 C 642 164, 648 168, 645 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 654 127 C 651 164, 657 168, 654 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 663 127 C 660 164, 666 168, 663 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 672 127 C 669 164, 675 168, 672 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 681 127 C 678 164, 684 168, 681 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><circle cx="478" cy="122" r="7" fill="#5b8fd4"/><circle cx="478" cy="210" r="7" fill="#5b8fd4"/><circle cx="494" cy="122" r="7" fill="#5b8fd4"/><circle cx="494" cy="210" r="7" fill="#5b8fd4"/><circle cx="510" cy="122" r="7" fill="#5b8fd4"/><circle cx="510" cy="210" r="7" fill="#5b8fd4"/><circle cx="526" cy="122" r="7" fill="#5b8fd4"/><circle cx="526" cy="210" r="7" fill="#5b8fd4"/><circle cx="542" cy="122" r="7" fill="#5b8fd4"/><circle cx="542" cy="210" r="7" fill="#5b8fd4"/><circle cx="558" cy="122" r="7" fill="#5b8fd4"/><circle cx="558" cy="210" r="7" fill="#5b8fd4"/><circle cx="574" cy="122" r="7" fill="#5b8fd4"/><circle cx="574" cy="210" r="7" fill="#5b8fd4"/><circle cx="590" cy="122" r="7" fill="#5b8fd4"/><circle cx="590" cy="210" r="7" fill="#5b8fd4"/><circle cx="606" cy="122" r="7" fill="#5b8fd4"/><circle cx="606" cy="210" r="7" fill="#5b8fd4"/><circle cx="622" cy="122" r="7" fill="#5b8fd4"/><circle cx="622" cy="210" r="7" fill="#5b8fd4"/><circle cx="638" cy="122" r="7" fill="#5b8fd4"/><circle cx="638" cy="210" r="7" fill="#5b8fd4"/><circle cx="654" cy="122" r="7" fill="#5b8fd4"/><circle cx="654" cy="210" r="7" fill="#5b8fd4"/><circle cx="670" cy="122" r="7" fill="#5b8fd4"/><circle cx="670" cy="210" r="7" fill="#5b8fd4"/><circle cx="686" cy="122" r="7" fill="#5b8fd4"/><circle cx="686" cy="210" r="7" fill="#5b8fd4"/>
+<path d="M 520 118 C 486 128, 484 158, 492 172 L 492 210 C 486 216, 486 232, 494 232 L 640 232 C 648 232, 648 216, 642 210 L 642 172 C 650 158, 648 128, 614 118 C 590 110, 544 110, 520 118 Z" fill="#d35400" stroke="#a04000" stroke-width="1.5"/>
+<path d="M 540 118 C 528 126, 526 146, 534 154 L 600 154 C 608 146, 606 126, 594 118" fill="#fdebd0" stroke="#a04000" stroke-width="1"/>
+<text x="440" y="104" class="nota" style="fill:#a04000;text-anchor:start">transportador (translocasa)</text>
+<text x="560" y="252" class="nota" style="fill:#a04000">sitio de unión</text>
+<circle cx="567" cy="139" r="10" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="510" cy="78" r="9" fill="#c0392b"/>
+<circle cx="618" cy="78" r="9" fill="#c0392b"/>
+<circle cx="536" cy="68" r="4" fill="#9fc6e8"/><circle cx="548" cy="62" r="4" fill="#9fc6e8"/><circle cx="522" cy="62" r="4" fill="#9fc6e8"/>
+<circle cx="610" cy="64" r="4" fill="#9fc6e8"/><circle cx="622" cy="68" r="4" fill="#9fc6e8"/><circle cx="602" cy="56" r="4" fill="#9fc6e8"/>
+<text x="634" y="66" class="m">glucosa hidratada</text>
+</svg>
+<figcaption><b>Difusión facilitada.</b> A la izquierda, la curva de saturación del transporte mediado, con la misma forma que la de una reacción enzimática. A la derecha, el soluto hidratado se une a un sitio específico del transportador, que lo entrega al otro lado de la membrana.</figcaption>
+</figure>
+<p>Como las enzimas, el transporte mediado es <b>específico</b> —el GLUT1 transporta la D-glucosa y sus análogos, apenas la L-glucosa—, <b>inhibible</b> —la citocalasina B bloquea al GLUT1 desde la cara interna (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1603735113">Kapoor et al., 2016</a>)— y <b>regulable</b> —la insulina hace que el GLUT4 se traslade desde vesículas internas a la membrana del músculo y del tejido adiposo—.</p>
+
+<h2>Los transportadores son enzimas</h2>
+<p>Saturación, K<sub>t</sub>, V<sub>máx</sub>, inhibición competitiva y no competitiva: la cinética del transporte mediado es, ecuación a ecuación, la de las enzimas. Un transportador es, en efecto, una enzima, cuyo producto es el sustrato mismo al otro lado de la membrana. El comité de nomenclatura de la IUBMB lo reconoció así en 2018 al crear la clase EC 7, las <b>translocasas</b>: enzimas que catalizan el movimiento de iones y moléculas a través de membranas, con reacciones escritas como transferencias del lado 1 al lado 2 (<a target="_blank" rel="noopener" href="https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf">IUBMB, 2018</a>). Las que mueven glúcidos forman la subclase EC 7.5 (<a target="_blank" rel="noopener" href="https://iubmb.qmul.ac.uk/enzyme/EC7/">IUBMB</a>). La propia IUBMB precisa el alcance de la clase: las translocasas son los transportes acoplados a una reacción química; los poros cuya apertura es una respuesta regulada se clasifican aparte, como isomerasas de conformación macromolecular (EC 5.6).</p>
+
+<h2>Canal o transportador: poro o compuertas alternas</h2>
+<p>La diferencia entre ambos es estructural, y se ve en los visores. Un <b>canal</b> abierto atraviesa la membrana con un poro acuoso que une el exterior y el citoplasma a la vez: cuando la compuerta está abierta, un ion puede unirse a la vez a ambos lados, y por eso conduce tan rápido —un canal de K⁺ abierto pasa del orden de cien millones de iones por segundo (<a href="Kcsa.htm">lección del canal KcsA</a>)—. Un <b>transportador</b> nunca expone su sitio de unión a los dos lados a la vez: el sitio se abre a un lado o al otro, mediante el <b>acceso alternado</b> que propuso Jardetzky para las bombas de membrana (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/211969a0">Jardetzky, 1966</a>). Cada ciclo —unir el sustrato por un lado, cambiar de conformación, soltarlo por el otro— mueve una molécula: el GLUT1 transporta unas 1.200 por segundo (<a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">Carruthers et al., 2009</a>).</p>
+<p>Los dos visores están vistos desde arriba, desde el exterior de la célula, y dibujados con las esferas de van der Waals de todos sus átomos. A la izquierda, el <b>canal de K⁺ KcsA abierto</b> (5VK6; <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>). A la derecha, el <b>GLUT3 humano ocluido</b>, con la maltosa unida en el sitio central (4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Desliza el <b>corte</b> para seccionar las dos proteínas de fuera a dentro, y gira los visores para mirarlas como quieras. En el canal, el poro central permanece abierto a lo largo de todo el corte: se ve el fondo a través de él, porque los dos lados de la membrana quedan unidos. En el transportador, la maltosa aparece encerrada en el centro, sellada por las dos compuertas: en ningún punto del corte hay un poro continuo. En otros estados de su ciclo, el GLUT se abre al exterior o al citoplasma, pero nunca a los dos a la vez (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>).</p>
+
+<div class="como-se-hizo">
+<h3>Cómo se ha hecho el modelo</h3>
+<p>El canal es el mismo modelo abierto de la <a href="Kcsa.htm">lección del canal KcsA</a> (PDB 5VK6; <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>), sin iones ni aguas, con las cuatro subunidades en color.</p>
+<p>El transportador es la estructura del GLUT3 humano con la maltosa unida, en el estado ocluido hacia fuera, a 2,4 Å (PDB 4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Se conservaron la proteína y la maltosa. El eje de la membrana se calculó a partir de la dirección de sus hélices transmembrana, y los extremos amino y carboxilo terminales, citoplásmicos, marcan el lado inferior; la molécula se centró en su centro de masa.</p>
+<p>El corte de ambos visores usa la orden slab de Jmol, que oculta los átomos más próximos al espectador: con la vista desde arriba, corta la proteína desde el exterior hacia el citoplasma.</p>
+</div>
+
+<h2>Referencias</h2>
+<ol class="gl-refs">
+<li>Jung CY. (1971). Permeability of bimolecular membranes made from lipid extracts of human red cell ghosts to sugars. <i>J Membrane Biol</i> 5: 200–214. <a target="_blank" rel="noopener" href="https://doi.org/10.1007/BF02107724">https://doi.org/10.1007/BF02107724</a>.</li>
+<li>Jardetzky O. (1966). Simple allosteric model for membrane pumps. <i>Nature</i> 211: 969–970. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/211969a0">https://doi.org/10.1038/211969a0</a>.</li>
+<li>Carruthers A, DeZutter J, Ganguly A, Devaskar SU. (2009). Will the original glucose transporter isoform please stand up! <i>Am J Physiol Endocrinol Metab</i> 297: E836–E848. <a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">https://doi.org/10.1152/ajpendo.00496.2009</a>.</li>
+<li>Deng D, Sun P, Yan C, Ke M, Jiang X, Xiong L, Ren W, Hirata K, Yamamoto M, Fan S, Yan N. (2015). Molecular basis of ligand recognition and transport by glucose transporters. <i>Nature</i> 526: 391–396. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">https://doi.org/10.1038/nature14655</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/4ZWB">4ZWB</a>.</li>
+<li>Cuello LG, Cortes DM, Perozo E. (2017). The gating cycle of a K⁺ channel at atomic resolution. <i>eLife</i> 6: e28032. <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">https://doi.org/10.7554/eLife.28032</a>.</li>
+<li>Kapoor K, Finer-Moore JS, Pedersen BP, Caboni L, Waight A, Hillig RC, Bringmann P, Heisler I, Müller T, Siebeneicher S, Stroud RM. (2016). Mechanism of inhibition of human glucose transporter GLUT1 is conserved between cytochalasin B and phenylalanine amides. <i>Proc Natl Acad Sci USA</i> 113: 4711–4716. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1603735113">https://doi.org/10.1073/pnas.1603735113</a>.</li>
+<li>IUBMB. (2018). Translocases (EC 7): a new EC class. <a target="_blank" rel="noopener" href="https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf">https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf</a>; <a target="_blank" rel="noopener" href="https://iubmb.qmul.ac.uk/enzyme/EC7/">https://iubmb.qmul.ac.uk/enzyme/EC7/</a>.</li>
+</ol>
+
+</div>
+</font>
+</body>
+</html>

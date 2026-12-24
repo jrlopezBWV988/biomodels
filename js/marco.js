@@ -76,7 +76,7 @@
       { t: "Catálisis", href: "catalisis.htm", sub: "catalisis" },
       { t: "Alosterismo", href: "proteinas/alosterismo.htm", sub: "alosterismo" },
       { t: "Interruptores moleculares", href: "Interruptores.htm", sub: "interruptores" },
-      { t: "Canales Iónicos", href: "Kcsa.htm", sub: "canales" },
+      { t: "Transportadores", href: "Transportadores.htm", sub: "canales" },
       { t: "aa-tRNA Sintetasas", href: "tRNASintetasas.htm" },
       { t: "Acido Graso Sintasa", href: "proteinas/FAS.htm" }
     ]},
@@ -168,8 +168,10 @@
     canales: {
       paginas: [],
       enlaces: [
+        { t: "Transportadores", href: "Transportadores.htm" },
         { t: "Canal de K⁺ KcsA", href: "Kcsa.htm" },
-        { t: "Canal de Na⁺ dependiente de voltaje", href: "CanalSodio.htm" }
+        { t: "Canal de Na⁺ dependiente de voltaje", href: "CanalSodio.htm" },
+        { t: "Transportadores de glucosa (GLUT)", href: "GLUT.htm" }
       ]
     },
     interruptores: {

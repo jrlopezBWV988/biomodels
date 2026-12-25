@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="css/interruptores.css?v=20261206e">
 <script src="js/marco.js?v=20261224a"></script>
 <title>Transportadores: difusión simple y difusión facilitada | Atlas de estructuras</title>
-<meta name="description" content="Difusión simple y difusión facilitada: la ley de Fick, la saturación del transporte mediado y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, el poro siempre abierto de la α-hemolisina y el transportador de glucosa GLUT3, seccionados de fuera a dentro y de lado a lado para comparar el conducto con las compuertas alternas.">
+<meta name="description" content="Difusión simple y difusión facilitada: la ley de Fick, la saturación del transporte mediado y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, el poro siempre abierto de la porina mitocondrial VDAC1 y el transportador de glucosa GLUT3, seccionados de fuera a dentro y de lado a lado para comparar el conducto con las compuertas alternas.">
 <link rel="canonical" href="https://biomodels.es/Transportadores.htm">
 <meta property="og:title" content="Transportadores: difusión simple y difusión facilitada">
-<meta property="og:description" content="Difusión simple y difusión facilitada: la ley de Fick, la saturación del transporte mediado y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, un canal de K⁺ abierto y el transportador de glucosa GLUT3, seccionados de fuera a dentro.">
+<meta property="og:description" content="Difusión simple y difusión facilitada: la ley de Fick, la saturación del transporte mediado y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, el poro siempre abierto de la porina mitocondrial VDAC1 y el transportador de glucosa GLUT3, seccionados de fuera a dentro.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/Transportadores.htm">
 <meta property="og:locale" content="es_ES">
@@ -24,9 +24,10 @@
 .tr-visores { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .tr-visores .int-titulo { margin: 0 0 6px; }
 .tr-visor.int-visor { margin: 0 auto; }
+.tr-cortes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .tr-corte { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 2px; }
 .tr-corte label { font-weight: 700; white-space: nowrap; }
-.tr-corte input[type="range"] { flex: 1 1 220px; accent-color: #a04000; }
+.tr-corte input[type="range"] { flex: 1 1 120px; accent-color: #a04000; }
 .tr-corte .tr-extremos { flex-basis: 100%; display: flex; justify-content: space-between; font-size: .85em; color: #5b6773; margin-top: -6px; }
 .tr-controles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; }
 .tr-controles label { white-space: nowrap; }
@@ -53,8 +54,9 @@
 .gl-refs li { margin-bottom: 4px; }
 @media (max-width: 640px) {
   .tr-visores { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .tr-visores .int-titulo { font-size: .92em; }
-  .tr-corte { margin: 10px 0 2px; }
+  .tr-visores .int-titulo { font-size: .92em; min-height: 2.9em; }
+  .tr-cortes { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tr-corte { margin: 10px 0 2px; gap: 6px; }
   .tr-corte .tr-extremos { flex-direction: column; gap: 2px; }
   .tr-corte label { font-size: .95em; }
   .tr-controles { gap: 6px; }
@@ -63,51 +65,51 @@
 </style>
 <script>
 var TRVISTA = "moveto 0 {1 0 0} 90; zoom 100; ";
-var TR0 = "load ./pdb/AlfaHemolisina_7AHL.pdb.gz; background aliceblue; set ambientPercent 40; set antialiasDisplay true; set bondModeOr true; select *; cartoon off; wireframe off; spacefill off; select protein; isosurface superficie select(protein) ignore(not protein) color [50,95,215] vdw; center {0 0 0}; set rotationRadius 65; " + TRVISTA;
-var TR1 = "load ./pdb/GLUT3_ocluido.pdb.gz?v=20261224a; background aliceblue; set ambientPercent 40; set antialiasDisplay true; set bondModeOr true; select *; cartoon off; wireframe off; spacefill off; select protein; isosurface superficie select(protein) ignore(not protein) color [211,84,0] vdw; select :B; spacefill on; color cpk; center {0 0 0}; set rotationRadius 43; " + TRVISTA;
+var TR0 = "load ./pdb/Porina_VDAC1_3EMN.pdb.gz; background aliceblue; set ambientPercent 40; set antialiasDisplay true; set bondModeOr true; select *; cartoon off; wireframe off; spacefill off; select protein; isosurface superficie select(protein) ignore(not protein) color [50,95,215] vdw; center {0 0 0}; set rotationRadius 34; " + TRVISTA + "isosurface superficie cap {0 1 0 0.5}; ";
+var TR1 = "load ./pdb/GLUT3_ocluido.pdb.gz?v=20261224a; background aliceblue; set ambientPercent 40; set antialiasDisplay true; set bondModeOr true; select *; cartoon off; wireframe off; spacefill off; select protein; isosurface superficie select(protein) ignore(not protein) color [211,84,0] vdw; select :B; spacefill on; color cpk; center {0 0 0}; set rotationRadius 43; " + TRVISTA + "isosurface superficie cap {0 1 0 -6.3}; ";
 // El corte se recalcula entero en cada paso (isosurface vdw cap): siempre parte
-// de la superficie intacta, y el deslizador funciona igual hacia delante y hacia atrás.
-// Desde arriba, el plano es horizontal (eje y: exterior arriba): α-hemolisina
-// de -62,4 a 39,8; GLUT3 de -35,3 a 34,7. De lado, el plano es longitudinal
-// (normal x): entra desde el borde del perfil hasta el eje del heptámero o,
-// en el GLUT3, hasta la maltosa.
+// de la superficie intacta, y cada deslizador funciona igual hacia delante y
+// hacia atrás. Cada visor tiene su propio deslizador y arranca a mitad de
+// camino, con el corte ya a la altura del poro y de la maltosa.
+// Desde arriba, el plano es horizontal (eje y: exterior arriba): porina de
+// 26 a -27, GLUT3 de 50,6 a -38 (a mitad de camino, en la maltosa). De lado,
+// el plano es longitudinal (normal x): entra desde el borde del perfil,
+// pasa por el conducto de la porina —la hélice N lo desplaza del eje— o por
+// la maltosa del GLUT3 a mitad de camino y llega al otro borde.
 function trPlano(v, arriba, abajo) { return arriba - (v / 90) * (arriba - abajo); }
 var lado = false;
-var trPend = 0, trTimer = null;
-function trCorte() {
-	trPend = +document.getElementById("trCorte").value;
-	if (trTimer) clearTimeout(trTimer);
-	trTimer = setTimeout(trSeccion, 250);
+var trPend = [45, 45], trTimer = [null, null];
+function trCorte(i) {
+	trPend[i] = +document.getElementById("trCorte" + i).value;
+	if (trTimer[i]) clearTimeout(trTimer[i]);
+	trTimer[i] = setTimeout(function () { trTimer[i] = null; trSeccion(i); }, 250);
 }
-function trSeccion() {
-	trTimer = null;
-	var v = trPend, c0, c1;
-	if (lado) {
-		c0 = "cap {1 0 0 " + (-(56 * (1 - v / 90))).toFixed(2) + "};";
-		c1 = "cap {1 0 0 " + (-(27 - v / 90 * 28)).toFixed(2) + "};";
-	} else {
-		c0 = "cap {0 1 0 " + (-trPlano(v, 43, -66)).toFixed(2) + "};";
-		c1 = "cap {0 1 0 " + (-trPlano(v, 38, -38)).toFixed(2) + "};";
-	}
-	Jmol.script(jmolApplet0, "isosurface superficie delete; isosurface superficie select(protein) ignore(not protein) color [50,95,215] vdw " + c0);
-	Jmol.script(jmolApplet1, "isosurface superficie delete; isosurface superficie select(protein) ignore(not protein) color [211,84,0] vdw " + c1);
+function trSeccion(i) {
+	var v = trPend[i], c;
+	if (lado) c = "cap {1 0 0 " + (-(i ? 26 * (1 - 2 * v / 90) : 5 + 32 * (1 - 2 * v / 90))).toFixed(2) + "};";
+	else if (i) c = "cap {0 1 0 " + (-trPlano(v, 50.6, -38)).toFixed(2) + "};";
+	else c = "cap {0 1 0 " + (-trPlano(v, 26, -27)).toFixed(2) + "};";
+	if (i) Jmol.script(jmolApplet1, "isosurface superficie delete; isosurface superficie select(protein) ignore(not protein) color [211,84,0] vdw " + c);
+	else Jmol.script(jmolApplet0, "isosurface superficie delete; isosurface superficie select(protein) ignore(not protein) color [50,95,215] vdw " + c);
 }
 function trVista() {
-	document.getElementById("trCorte").value = 0;
 	lado = false;
-	var b = document.getElementById("btnLado");
-	if (b) b.value = "Vista de lado";
-	trCorte();
+	for (var i = 0; i < 2; i++) {
+		var s = document.getElementById("trCorte" + i);
+		s.value = 45; trPend[i] = 45;
+		if (trTimer[i]) { clearTimeout(trTimer[i]); trTimer[i] = null; }
+		trSeccion(i);
+	}
 	Jmol.script(jmolApplet0, TRVISTA);
 	Jmol.script(jmolApplet1, TRVISTA);
 }
-function trLado(boton) {
-	lado = !lado;
-	var s = lado ? "moveto 0 {0 1 0} -90; zoom 100; " : TRVISTA;
+function trLado() {
+	lado = true;
+	var s = "moveto 0 {0 1 0} -90; zoom 100; ";
 	Jmol.script(jmolApplet0, s);
 	Jmol.script(jmolApplet1, s);
-	boton.value = lado ? "Vista desde arriba" : "Vista de lado";
-	trCorte();
+	trSeccion(0);
+	trSeccion(1);
 }
 </script>
 </head>
@@ -117,7 +119,7 @@ function trLado(boton) {
 <div class="tr-cuerpo">
 	<div class="tr-visores">
 		<div>
-			<div class="int-titulo">α-Hemolisina de S. aureus</div>
+			<div class="int-titulo">Porina mitocondrial VDAC1</div>
 			<div class="tr-visor int-visor">
 			<script>
 				jmolInitialize("./jsmol/js");
@@ -135,16 +137,23 @@ function trLado(boton) {
 			</div>
 		</div>
 	</div>
-	<div class="tr-corte">
-		<label for="trCorte">Corte</label>
-		<input type="range" id="trCorte" min="0" max="90" step="1" value="0" oninput="trCorte()">
-		<span class="tr-extremos"><span>proteína intacta</span><span>sección de fuera a dentro</span></span>
+	<div class="tr-cortes">
+		<div class="tr-corte">
+			<label for="trCorte0">Corte del canal</label>
+			<input type="range" id="trCorte0" min="0" max="90" step="1" value="45" oninput="trCorte(0)">
+			<span class="tr-extremos"><span>proteína intacta</span><span>sección de fuera a dentro</span></span>
+		</div>
+		<div class="tr-corte">
+			<label for="trCorte1">Corte del GLUT3</label>
+			<input type="range" id="trCorte1" min="0" max="90" step="1" value="45" oninput="trCorte(1)">
+			<span class="tr-extremos"><span>proteína intacta</span><span>sección de fuera a dentro</span></span>
+		</div>
 	</div>
 	<div class="tr-controles">
-		<input type="button" value="Vista inicial" onclick="trVista()">
-		<input type="button" id="btnLado" value="Vista de lado" onclick="trLado(this)">
+		<input type="button" value="Vista desde arriba" onclick="trVista()">
+		<input type="button" value="Vista de lado" onclick="trLado()">
 	</div>
-	<div class="int-leyenda"><span style="color:#2f5fd0">canal α-hemolisina</span><span style="color:#d35400">transportador GLUT3</span><span style="color:#c0392b">maltosa</span></div>
+	<div class="int-leyenda"><span style="color:#2f5fd0">porina VDAC1</span><span style="color:#d35400">transportador GLUT3</span><span style="color:#c0392b">maltosa</span></div>
 </div>
 <div class="tr-texto">
 
@@ -237,14 +246,14 @@ function trLado(boton) {
 
 <h2>Canal o transportador: poro o compuertas alternas</h2>
 <p>La diferencia entre ambos es estructural, y se ve en los visores. Un <b>canal</b> abierto atraviesa la membrana con un poro acuoso que une el exterior y el citoplasma a la vez: cuando la compuerta está abierta, un ion puede unirse a la vez a ambos lados, y por eso conduce tan rápido —un canal de K⁺ abierto pasa del orden de cien millones de iones por segundo (<a href="Kcsa.htm">lección del canal KcsA</a>)—. Un <b>transportador</b> nunca expone su sitio de unión a los dos lados a la vez: el sitio se abre a un lado o al otro, mediante el <b>acceso alternado</b> que propuso Jardetzky para las bombas de membrana (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/211969a0">Jardetzky, 1966</a>). Cada ciclo —unir el sustrato por un lado, cambiar de conformación, soltarlo por el otro— mueve una molécula: el GLUT1 transporta unas 1.200 por segundo (<a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">Carruthers et al., 2009</a>).</p>
-<p>Los dos visores están vistos desde arriba, desde el exterior de la célula, y envueltos en una superficie de van der Waals opaca que esconde el interior; el corte la secciona con una cara sólida y plana, como la de un sólido cortado. A la izquierda, la <b>α-hemolisina de Staphylococcus aureus</b>, una toxina que perfora las membranas que ataca: su heptámero atraviesa la bicapa con un conducto único, ancho y sin compuerta, por el que difunden a favor de gradiente iones y solutos hidrófilos pequeños (7AHL; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.274.5294.1859">Song et al., 1996</a>). A la derecha, el <b>GLUT3 humano ocluido</b>, con la maltosa unida en el sitio central (4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Desliza el <b>corte</b> para seccionar las dos proteínas de fuera a dentro, del exterior al citoplasma; con el botón <b>Vista de lado</b> las giras de perfil y el corte pasa a ser longitudinal, como el cuchillo que parte un pan a lo largo: entra desde el borde y llega hasta el eje. En el canal, en cuanto el corte pasa el estrechamiento, el conducto queda abierto de lado a lado —se ve el fondo a través de él, porque los dos lados de la membrana quedan unidos— y en la vista de lado el poro se ve cruzando la membrana de parte a parte, con el ratón puedes mirarlo como quieras. En el transportador, la maltosa aparece encerrada en el centro, sellada por las dos compuertas: en ningún punto del corte hay un poro continuo. En otros estados de su ciclo, el GLUT se abre al exterior o al citoplasma, pero nunca a los dos a la vez (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>).</p>
+<p>Los dos visores están vistos desde arriba y envueltos en una superficie de van der Waals opaca que esconde el interior; el corte la secciona con una cara sólida y plana, como la de un sólido cortado. A la izquierda, la <b>porina VDAC1</b> de la membrana externa de la mitocondria, el canal de los eucariotas: un barril β de 19 hebras con un único <b>poro acuoso</b> en el eje, de ~27 Å de boca y ~14 en la cintura, por el que difunden a favor de gradiente los metabolitos —ATP, ADP, piruvato— y otros aniones (3EMN; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0809634105">Ujwal et al., 2008</a>). Una hélice del extremo amino se asoma al poro y lo estrecha, pero no lo cierra: el conducto está abierto a los dos lados de la membrana, sin compuerta. A la derecha, el <b>GLUT3 humano ocluido</b>, con la maltosa unida en el sitio central (4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Cada visor tiene su propio deslizador de <b>corte</b>, y ambos arrancan a mitad de camino, seccionados ya a la altura del poro y de la maltosa: así se ve bien el conducto en las dos vistas. El botón <b>Vista de lado</b> gira los visores de perfil y el corte pasa a ser longitudinal, como el cuchillo que parte un pan a lo largo: entra desde el borde, pasa por el conducto y llega al otro lado. En el canal, el conducto cruza la membrana de parte a parte, con el ratón puedes mirarlo como quieras. En el transportador, la maltosa aparece encerrada en el centro, sellada por las dos compuertas: en ningún punto del corte hay un poro continuo. En otros estados de su ciclo, el GLUT se abre al exterior o al citoplasma, pero nunca a los dos a la vez (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>); y el botón <b>Vista desde arriba</b> devuelve los visores a su estado inicial.</p>
 
 <div class="como-se-hizo">
 <h3>Cómo se ha hecho el modelo</h3>
-<p>El canal es la α-hemolisina de Staphylococcus aureus, un heptámero con un conducto único en el eje, sin compuerta (PDB 7AHL; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.274.5294.1859">Song et al., 1996</a>). Se conservaron las siete cadenas, sin aguas ni el lípido unido; el eje del heptámero —la normal de la membrana— se alineó con el eje Y, con la caperuza (el lado externo) hacia arriba, y la molécula se centró en su centro de masa.</p>
+<p>El canal es la porina VDAC1 de ratón, el barril β de 19 hebras de la membrana externa mitocondrial, resuelto por cristalografía de rayos X a 2,3 Å (PDB 3EMN; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0809634105">Ujwal et al., 2008</a>). Se conservó la única cadena, sin las aguas ni el detergente del cristal; el eje del barril —la normal de la membrana— se calculó ajustando un cilindro a las hebras β, se alineó con el eje Y y la molécula se centró en el eje del poro.</p>
 <p>El transportador es la estructura del GLUT3 humano con la maltosa unida, en el estado ocluido hacia fuera, a 2,4 Å (PDB 4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Se conservaron la proteína y la maltosa. El eje de la membrana se calculó a partir de la dirección de sus hélices transmembrana, y los extremos amino y carboxilo terminales, citoplásmicos, marcan el lado inferior; la molécula se centró en su centro de masa.</p>
 <p>Ambas proteínas se representan con su superficie de van der Waals (orden isosurface vdw de JSmol, la misma de la lección del Src), opaca y en un solo color por proteína; la maltosa del GLUT3 sigue dibujada con sus esferas.</p>
-<p>El corte usa la orden isosurface cap de JSmol, que secciona la superficie con un plano y tapa la sección con una cara sólida; la superficie se recalcula entera en cada posición del deslizador, que así funciona igual hacia delante y hacia atrás. Vistos desde arriba, el plano del corte es horizontal y baja del exterior al citoplasma; en la vista de lado, el plano es longitudinal y avanza desde el borde del perfil hasta el eje del poro —o, en el GLUT3, hasta la maltosa.</p>
+<p>El corte usa la orden isosurface cap de JSmol, que secciona la superficie con un plano y tapa la sección con una cara sólida; la superficie se recalcula entera en cada posición de cada deslizador, que así funciona igual hacia delante y hacia atrás. Cada visor tiene su deslizador y ambos arrancan a mitad de camino, con el corte ya a la altura del poro y de la maltosa. Vistos desde arriba, el plano del corte es horizontal y baja del exterior al citoplasma; en la vista de lado, el plano es longitudinal y avanza desde el borde del perfil, pasa por el conducto del canal —la hélice N lo desplaza del eje; la maltosa del GLUT3 lo ocupa— y llega al otro borde.</p>
 </div>
 
 <h2>Referencias</h2>
@@ -253,7 +262,7 @@ function trLado(boton) {
 <li>Jardetzky O. (1966). Simple allosteric model for membrane pumps. <i>Nature</i> 211: 969–970. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/211969a0">https://doi.org/10.1038/211969a0</a>.</li>
 <li>Carruthers A, DeZutter J, Ganguly A, Devaskar SU. (2009). Will the original glucose transporter isoform please stand up! <i>Am J Physiol Endocrinol Metab</i> 297: E836–E848. <a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">https://doi.org/10.1152/ajpendo.00496.2009</a>.</li>
 <li>Deng D, Sun P, Yan C, Ke M, Jiang X, Xiong L, Ren W, Hirata K, Yamamoto M, Fan S, Yan N. (2015). Molecular basis of ligand recognition and transport by glucose transporters. <i>Nature</i> 526: 391–396. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">https://doi.org/10.1038/nature14655</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/4ZWB">4ZWB</a>.</li>
-<li>Song L, Hobaugh MR, Shustak C, Cheley S, Bayley H, Gouaux JE. (1996). Structure of staphylococcal α-hemolysin, a heptameric transmembrane pore. <i>Science</i> 274: 1859–1865. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.274.5294.1859">https://doi.org/10.1126/science.274.5294.1859</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/7AHL">7AHL</a>.</li>
+<li>Ujwal R, Cascio D, Colletier J-P, Faham S, Zhang J, Toro L, Ping P, Abramson J. (2008). The crystal structure of mouse VDAC1 at 2.3 Å resolution reveals mechanistic insights into metabolite gating. <i>Proc Natl Acad Sci USA</i> 105: 17742–17747. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0809634105">https://doi.org/10.1073/pnas.0809634105</a>. Coordenadas: entrada PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/3EMN">3EMN</a>.</li>
 <li>Kapoor K, Finer-Moore JS, Pedersen BP, Caboni L, Waight A, Hillig RC, Bringmann P, Heisler I, Müller T, Siebeneicher S, Stroud RM. (2016). Mechanism of inhibition of human glucose transporter GLUT1 is conserved between cytochalasin B and phenylalanine amides. <i>Proc Natl Acad Sci USA</i> 113: 4711–4716. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1603735113">https://doi.org/10.1073/pnas.1603735113</a>.</li>
 <li>IUBMB. (2018). Translocases (EC 7): a new EC class. <a target="_blank" rel="noopener" href="https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf">https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf</a>; <a target="_blank" rel="noopener" href="https://iubmb.qmul.ac.uk/enzyme/EC7/">https://iubmb.qmul.ac.uk/enzyme/EC7/</a>.</li>
 </ol>

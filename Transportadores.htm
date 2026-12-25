@@ -19,8 +19,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="./jsmol/JSmol.min.js?v=20261113"></script>
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
 <style>
-.tr-cuerpo { max-width: 980px; margin: 0 auto; }
+.tr-cuerpo { max-width: 980px; margin: 0; }
 .tr-visores { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .tr-visores .int-titulo { margin: 0 0 6px; text-align: center; min-height: 3.15em; }
 .tr-visor.int-visor { margin: 0 auto; width: 80%; }
@@ -33,7 +36,7 @@
 .tr-controles label { white-space: nowrap; }
 .tr-controles input[type="button"].tr-sel { background: #2c3e50; color: #fff; border-color: #1a2530; }
 .tr-controles input[type="button"].tr-sel:hover { background: #22303f; border-color: #1a2530; }
-.tr-texto { max-width: 880px; margin: 26px auto 0; line-height: 1.55; }
+.tr-texto { max-width: 880px; margin: 26px 0 0; line-height: 1.55; }
 .tr-texto h2 { color: #6633CC; font-size: 1.25em; margin: 22px 0 6px; }
 .tr-texto p { margin: 8px 0; }
 .tr-texto .kc-fig { margin: 12px 0 14px; }
@@ -62,6 +65,8 @@
 .tr-detalle > div { padding: 0 16px 10px; }
 .tr-detalle .kc-fig { margin: 10px 0 12px; }
 .tr-ec { font-size: 1.05em; text-align: center; margin: 10px 0; font-variant-numeric: tabular-nums; }
+.tr-ecuacion { background: #fff; border: 1px solid #d5dde5; border-radius: 8px; padding: 6px 12px; margin: 8px 0 12px; overflow-x: auto; }
+.tr-detalle .katex { font-size: 1.05em; }
 .tr-gctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 2px; }
 .tr-gctl label { font-weight: 700; white-space: nowrap; }
 .tr-gctl input[type="range"] { flex: 1 1 140px; accent-color: #6633CC; }
@@ -157,6 +162,115 @@ function trLado() {
 <body>
 <h1 class="solo-lectores">Transportadores: la difusión simple y la difusión facilitada</h1>
 <font face="Tahoma">
+<div class="tr-texto">
+
+<h2>Cómo cruzan los solutos la membrana</h2>
+<p>El interior apolar de la bicapa lipídica la hace prácticamente impermeable a los iones y a los solutos polares. Solo los solutos pequeños y apolares (el O₂, el N₂, el CO₂, el NO, los esteroides o el etanol) la cruzan con facilidad, disolviéndose en ella. Este proceso se conoce como <b>difusión simple</b>. Todos los demás necesitan la ayuda de una proteína de membrana, un canal o un transportador: es el <b>transporte mediado</b>, o <b>difusión facilitada</b>.</p>
+<p>Tanto en la difusión simple como en la difusión facilitada, iones y solutos atraviesan la membrana a favor de su gradiente electroquímico (ΔG &lt; 0). Sin embargo, el transporte mediado puede además ser <b>activo</b>, de forma que un transportador puede mover los solutos (o los iones) en contra de gradiente acoplando una reacción exergónica, como la hidrólisis de ATP en las bombas ABC (transporte activo <b>primario</b>) o la entrada de Na⁺ en los cotransportadores de glucosa del epitelio intestinal (transporte activo <b>secundario</b>). Los canales, en cambio, solo pueden mover los solutos (o los iones) a favor de gradiente.</p>
+<details class="tr-detalle">
+<summary>Termodinámica del transporte</summary>
+<div>
+<p>El transporte es, antes de nada, un problema termodinámico. La energía libre del paso de una molécula del compartimento 1 al 2 es la diferencia entre su potencial electroquímico a ambos lados, \( \mu = \mu^{\circ} + RT\,\ln c + z F V \):</p>
+<div class="tr-ecuacion">\[ \Delta G_{1\to 2} = \mu_2 - \mu_1 = RT\,\ln\frac{c_2}{c_1} + z F\,\Delta V \]</div>
+<p>donde \( \Delta V = V_2 - V_1 \) y \( F = 96\,485\ \mathrm{C\,mol^{-1}} \) es la constante de Faraday. El término estándar \( \mu^{\circ} \) es el mismo a ambos lados —es la misma molécula— y se cancela. El paso del compartimento 1 al 2 será termodinámicamente posible si \( \Delta G_{1\to 2} < 0 \), es decir, a favor de gradiente.</p>
+<p>Si la molécula no tiene carga, \( z = 0 \) y el término eléctrico desaparece: \( \Delta G_{1\to 2} = RT\,\ln(c_2/c_1) \). El equilibrio (\( \Delta G = 0 \)) se alcanza cuando \( c_2 = c_1 \): solo el gradiente de concentración mueve al soluto.</p>
+<p>Si la molécula tiene carga, el equilibrio exige que ambos términos se compensen:</p>
+<div class="tr-ecuacion">\[ 0 = RT\,\ln\frac{c_2}{c_1} + z F\,\Delta V \qquad\Longrightarrow\qquad \Delta V = -\frac{RT}{z F}\,\ln\frac{c_2}{c_1} \]</div>
+<p>Es la <b>ecuación de Nernst</b>. Define el <b>potencial de equilibrio</b> de un ion: el potencial de membrana capaz de equilibrar su gradiente de concentración. Cuando \( \Delta V \) lo alcanza, el flujo neto del ion se detiene aunque las concentraciones a ambos lados sigan siendo distintas. A 37 °C, \( RT/F = 26{,}7\ \mathrm{mV} \), de modo que \( \Delta V = -(61{,}5/z)\,\log(c_2/c_1)\ \mathrm{mV} \): para el K⁺ del ejemplo del desplegable de cinética (155 mM dentro, 4,5 fuera), el potencial de equilibrio es \( 26{,}7\,\ln(4{,}5/155) \approx -95\ \mathrm{mV} \).</p>
+</div>
+</details>
+
+<h2>Difusión simple: la ley de Fick</h2>
+<p>En la <b>difusión simple</b>, el flujo de un soluto no cargado J (los moles que cruzan cada segundo un centímetro cuadrado de membrana, mol·s⁻¹·cm⁻²) es proporcional al gradiente de concentración (ley de Fick):</p>
+<p class="tr-ec">J = P·ΔC = P·(C<sub>2</sub> − C<sub>1</sub>)</p>
+<p>La constante de proporcionalidad, P, es el <b>coeficiente de permeabilidad</b> (cm/s), y mide la facilidad con que el soluto se reparte entre el agua y el interior de la bicapa, y con la que la atraviesa una vez dentro.</p>
+<p>El flujo crece en línea recta con el gradiente; si el gradiente se dobla, el flujo se dobla. <b>No hay ni saturación ni especificidad</b> porque no hay sitios de unión que llenar, <b>ni es inhibible</b>. Su límite es otro: para un soluto polar como la glucosa, P es tan pequeño que la difusión simple no alcanza para alimentar a una célula.</p>
+
+<h2>Difusión facilitada: el transporte mediado</h2>
+<p>El <b>transporte mediado</b> se comporta como una reacción enzimática y por eso <b>satura</b>: hay un número finito de transportadores y de sitios de unión. A concentraciones bajas el flujo crece casi en línea recta; a concentraciones altas todos los sitios están ocupados y el flujo tiende a un máximo, J<sub>máx</sub>. En este caso el flujo se describe con una ecuación análoga a la de Michaelis y Menten, con la constante K<sub>t</sub> en el papel de la K<sub>m</sub>:</p>
+<p class="tr-ec">J₀ = J<sub>máx</sub>·[S]ₑₓₜ/(K<sub>t</sub> + [S]ₑₓₜ)</p>
+<p>Como corresponde a un enzima, el transporte mediado es <b>específico</b>, <b>inhibible</b> y <b>regulable</b>.</p>
+<p>A través de una bicapa artificial, la glucosa apenas fluye: 2,4×10⁻¹⁰ mol·s⁻¹·cm⁻². A través de la membrana del hematíe humano fluye casi un millón de veces más rápido, unos 2×10⁻⁴ moles·s⁻¹·cm⁻² (<a target="_blank" rel="noopener" href="https://doi.org/10.1007/BF02107724">Jung, 1971</a>). La diferencia es el <b>GLUT1</b>, el transportador de glucosa más abundante de la membrana del hematíe (<a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">Carruthers et al., 2009</a>).</p>
+<details class="tr-detalle">
+<summary>Cinética del transporte</summary>
+<div>
+<p><b>De la ecuación de Teorell a la de Nernst-Planck.</b> El flujo es el producto de tres factores: la movilidad del soluto, su concentración y la fuerza motriz, el gradiente de potencial electroquímico (<b>ecuación de Teorell</b>):</p>
+<div class="tr-ecuacion">\[ J = -u\,c\,\frac{d\mu}{dx} \]</div>
+<p>con \( J \) en \( \mathrm{mol\,s^{-1}\,cm^{-2}} \) y \( \mu = \mu^{\circ} + RT\,\ln c + z F V \), el potencial electroquímico de la página de termodinámica. Al derivar \( \mu \) aparece el gradiente de concentración junto al de potencial, y agrupando la movilidad con la energía térmica, \( D = u\,RT \) (cm²/s), queda la <b>ecuación de Nernst-Planck</b>:</p>
+<div class="tr-ecuacion">\[ J = -D\left(\frac{dc}{dx} + \frac{z F}{RT}\,c\,\frac{dV}{dx}\right) \]</div>
+<p><b>La ley de Fick sin campo eléctrico.</b> Si el potencial es el mismo a ambos lados (\( dV/dx = 0 \)) —soluto sin carga o sin diferencia de potencial—, el segundo término desaparece: \( J = -D\,dc/dx \). En estado estacionario \( J \) no depende de \( x \), así que la concentración cae en línea recta dentro de la membrana, de \( c_0 \) a \( c_\delta \), y el flujo es</p>
+<div class="tr-ecuacion">\[ J = \frac{D}{\delta}\,(c_0 - c_\delta) = P\,(c_1 - c_2) \]</div>
+<p>donde \( \delta \) es el grosor de la membrana. Con las concentraciones de las caras en equilibrio de reparto con las de los compartimentos (\( c_0 = \beta c_1 \), \( c_\delta = \beta c_2 \)), todo queda en \( P = D\beta/\delta \), el coeficiente de permeabilidad. La ley de Fick es la ecuación de Nernst-Planck sin término eléctrico.</p>
+<p><b>La ecuación de Goldman-Hodgkin-Katz.</b> Para un ion, el término eléctrico hay que conservarlo. GHK resuelve la ecuación de Nernst-Planck con tres asunciones:</p>
+<ul>
+<li><b>1ª</b> V varía de forma lineal en el interior de la membrana: dV/dx es constante.</li>
+<li><b>2ª</b> Hay situación de estado estacionario: J es constante, sin acumulación ni depleción de iones en la membrana.</li>
+<li><b>3ª</b> Las concentraciones de las caras están en equilibrio de reparto con las de los compartimentos (\( c_0 = \beta c_1 \), \( c_\delta = \beta c_2 \), con \( \beta \) el coeficiente de partición) y el potencial se mantiene entero: \( V_1 - V_2 = V_0 - V_\delta \).</li>
+</ul>
+<p>Con la primera y la segunda, la ecuación de Nernst-Planck se convierte en una ecuación diferencial lineal de primer orden para c(x),</p>
+<div class="tr-ecuacion">\[ \frac{dc}{dx} + \frac{z F V}{RT\,\delta}\,c = -\frac{J}{D} \]</div>
+<p>que integrada entre las dos caras (0 y δ) da el flujo en función de las concentraciones y el potencial a ambos lados de la membrana:</p>
+<div class="tr-ecuacion">\[ J = \frac{D}{\delta}\cdot\frac{z F V}{RT}\cdot\frac{c_0 - c_\delta\,e^{-z F V/RT}}{1 - e^{-z F V/RT}} \]</div>
+<p>y con la tercera, absorbiendo \( \beta \) en la permeabilidad, queda la <b>ecuación de GHK para el flujo</b> (multiplicando arriba y abajo por \( e^{z F V/RT} \)):</p>
+<div class="tr-ecuacion">\[ J = P\,\frac{z F V}{RT}\cdot\frac{c_1\,e^{z F V/RT} - c_2}{e^{z F V/RT} - 1} \]</div>
+<p>La densidad de corriente que transporta el flujo es \( I = z F J \):</p>
+<div class="tr-ecuacion">\[ I = P\,\frac{z^2 F^2 V}{RT}\cdot\frac{c_1\,e^{z F V/RT} - c_2}{e^{z F V/RT} - 1} \]</div>
+<p>En las gráficas de abajo el lado 1 es el interior de la célula y el 2 el exterior: V es el potencial de membrana (interior menos exterior) y la corriente positiva sale de la célula. Con cₒ = cᵢ la corriente cambia de signo exactamente en V = 0; en general lo hace en el potencial de inversión \( V_{\mathrm{rev}} = (RT/z F)\,\ln(c_o/c_i) \), el potencial de equilibrio de Nernst.</p>
+<figure class="kc-fig">
+<svg class="tr-graf" id="trGrafICO" viewBox="0 0 700 340" role="img" aria-label="Corriente de Goldman-Hodgkin-Katz frente al potencial de membrana, con un deslizador que varía el cociente entre las concentraciones exterior e interior"></svg>
+<div class="tr-gctl">
+<label for="trIcoR">cₒ/cᵢ</label>
+<input type="range" id="trIcoR" min="0" max="100" step="1" value="4" oninput="trIcoRato()">
+<span class="tr-gval" id="trIcoVal"></span>
+</div>
+<div class="tr-gbot">
+<input type="button" id="trIcoK" value="canal de K⁺" onclick="trIcoPreset(0.029032)">
+<input type="button" id="trIcoNa" value="canal de Na⁺" onclick="trIcoPreset(12.083333)">
+<span class="tr-gnota">cᵢ = 100 mM · K⁺: 4,5 fuera / 155 dentro · Na⁺: 145 fuera / 12 dentro</span>
+</div>
+<figcaption><b>Corriente de GHK.</b> Corriente de un catión (z = +1) a 37 °C en una membrana de permeabilidad constante; la corriente positiva sale de la célula. El deslizador cambia el cociente cₒ/cᵢ: la curva roja es la corriente de GHK, la línea gris la ley de Ohm que se vería si cₒ = cᵢ, y el punto marca el potencial de inversión, \( V_{\mathrm{rev}} = (RT/F)\,\ln(c_o/c_i) \). Con cₒ ≪ cᵢ, como en un canal de K⁺, las corrientes de salida son grandes y las de entrada quedan aplanadas; con cₒ ≫ cᵢ, como en un canal de Na⁺, al revés: es la <b>rectificación de Goldman</b> (concentraciones celulares de Boron y Boulpaep, 2012).</figcaption>
+</figure>
+<p>Cuando cₒ = cᵢ = c, la corriente de GHK se simplifica a una recta que pasa por el origen, la ley de Ohm, cuya pendiente es la <b>conductancia</b>:</p>
+<div class="tr-ecuacion">\[ I = P\,\frac{z^2 F^2}{RT}\,c\,V \qquad\Longrightarrow\qquad g = P\,c\,\frac{z^2 F^2}{RT} \]</div>
+<p>La <b>permeabilidad</b> P (cm/s) es una propiedad del par ion-membrana y no depende de las concentraciones; la conductancia (S·cm⁻²) sí lo hace: mide la corriente por unidad de potencial y crece con la concentración del ion. Por eso un canal con concentraciones muy distintas a los dos lados no tiene una sola conductancia: su curva I-V se curva, con la rama empinada gobernada por el lado de mayor concentración.</p>
+<p><b>La ecuación de GHK para el potencial.</b> Si varios iones cruzan a la vez la misma membrana, en el estado estacionario la densidad de corriente total ha de ser nula. Escribiendo cada corriente de GHK con \( U = F V/RT \), todas comparten el factor \( F\,U/(e^{U} - 1) \), que numéricamente nunca es cero; ha de anularse, pues, el corchete:</p>
+<div class="tr-ecuacion">\[ \left(P_{\mathrm{Na}}[\mathrm{Na}]_1 + P_{\mathrm{K}}[\mathrm{K}]_1 + P_{\mathrm{Cl}}[\mathrm{Cl}]_2\right)e^{U} = P_{\mathrm{Na}}[\mathrm{Na}]_2 + P_{\mathrm{K}}[\mathrm{K}]_2 + P_{\mathrm{Cl}}[\mathrm{Cl}]_1 \]</div>
+<p>Tomando logaritmos, con el lado 1 en el interior, queda la <b>ecuación de GHK para el potencial de membrana</b>:</p>
+<div class="tr-ecuacion">\[ V_m = \frac{RT}{F}\,\ln\frac{P_{\mathrm{Na}}[\mathrm{Na}]_o + P_{\mathrm{K}}[\mathrm{K}]_o + P_{\mathrm{Cl}}[\mathrm{Cl}]_i}{P_{\mathrm{Na}}[\mathrm{Na}]_i + P_{\mathrm{K}}[\mathrm{K}]_i + P_{\mathrm{Cl}}[\mathrm{Cl}]_o} \]</div>
+<p>El cloruro aparece cruzado —dentro en el numerador, fuera en el denominador— porque su carga es negativa: para el anión los lados se intercambian. Si solo un ion es permeable, la ecuación se reduce a la de Nernst para ese ion.</p>
+<p><b>Canales: enzimas de la permeabilidad.</b> Estas ecuaciones describen la difusión simple y la difusión facilitada cuando las concentraciones están muy por debajo de la \( K_t \). Es el caso de la mayoría de los canales: funcionan en un rango de concentraciones muy por debajo de su \( K_t \), de modo que no saturan y su cinética sigue las ecuaciones de GHK. Los canales se comportan así como enzimas que aumentan la permeabilidad —el equivalente de una disminución de la energía de activación del paso a través de la bicapa— pero sin llegar nunca al régimen saturable.</p>
+<figure class="kc-fig">
+<svg class="tr-graf" id="trGrafDIF" viewBox="0 0 700 340" role="img" aria-label="Flujo de Goldman-Hodgkin-Katz frente al gradiente de concentración a potencial constante, una recta como la ley de Fick"></svg>
+<div class="tr-gctl">
+<label for="trDifV">potencial V</label>
+<input type="range" id="trDifV" min="-100" max="100" step="5" value="60" oninput="trGrafDIF()">
+<span class="tr-gval" id="trDifVal"></span>
+</div>
+<figcaption><b>Flujo de GHK frente al gradiente.</b> A potencial constante, el flujo de un catión sigue siendo proporcional a Δc, con el lado 2 vacío (Δc = c₁): una recta como la de Fick, que es exactamente la línea gris de V = 0. Solo cambia la pendiente, la permeabilidad aparente: a potencial positivo el campo eléctrico expulsa al catión y la membrana conduce más; a negativo lo retiene y conduce menos.</figcaption>
+</figure>
+<p><b>Transportadores: la \( K_t \) está en el rango.</b> En los transportadores, \( K_t \) está en el rango de las concentraciones de soluto, y en ese caso la cinética del transporte se describe con la ecuación de Michaelis y Menten: el flujo deja de ser proporcional al gradiente y se satura.</p>
+<figure class="kc-fig">
+<svg class="tr-graf" id="trGrafMM" viewBox="0 0 700 340" role="img" aria-label="Curva de saturación de Michaelis y Menten del transporte mediado, con deslizadores para Kt y Jmáx"></svg>
+<div class="tr-gctl">
+<label for="trMMK">K<sub>t</sub> (mM)</label>
+<input type="range" id="trMMK" min="1" max="25" step="0.5" value="5" oninput="trGrafMM()">
+<span class="tr-gval" id="trMMKVal"></span>
+</div>
+<div class="tr-gctl">
+<label for="trMMJ">J<sub>máx</sub></label>
+<input type="range" id="trMMJ" min="2" max="10" step="0.5" value="6" oninput="trGrafMM()">
+<span class="tr-gval" id="trMMJVal"></span>
+</div>
+<figcaption><b>Saturación del transporte mediado.</b> J₀ frente a Δc, con el interior inicialmente vacío (\( \Delta c \approx [S]_{\mathrm{ext}} \)): \( J_0 = J_{\mathrm{m\acute{a}x}}\,\Delta c/(K_t + \Delta c) \). Los deslizadores cambian K<sub>t</sub> y J<sub>máx</sub>. La línea gris es la pendiente inicial: a concentraciones bajas, muy por debajo de K<sub>t</sub>, el transporte parece una difusión simple, una recta; a Δc = K<sub>t</sub> el flujo alcanza la mitad del máximo, y a concentraciones altas se satura en J<sub>máx</sub>.</figcaption>
+</figure>
+</div>
+</details>
+
+<h2>Los transportadores y los canales son enzimas</h2>
+<p>Saturación, K<sub>t</sub>, J<sub>máx</sub>, inhibición competitiva y no competitiva son características típicas de las enzimas. Un transportador es, en efecto, una enzima, cuyo producto es el sustrato mismo al otro lado de la membrana. El comité de nomenclatura de la IUBMB lo reconoció así en 2018 al crear la clase EC 7, las <b>translocasas</b>: enzimas que catalizan el movimiento de iones y moléculas a través de membranas, con reacciones escritas como transferencias del lado 1 al lado 2 (<a target="_blank" rel="noopener" href="https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf">IUBMB, 2018</a>). Sin embargo, la IUBMB limita el concepto de translocasa a los transportes acoplados a una reacción química (la clasificación EC utiliza como categoría de clasificación el tipo de reacción química catalizada por el enzima), de forma que los canales o poros cuya apertura es una respuesta regulada se clasifican aparte, como isomerasas de conformación macromolecular (EC 5.6).</p>
+<p>La clasificación de transportadores y canales actualmente sigue dos estándares principales que se complementan según el enfoque: el <a target="_blank" rel="noopener" href="https://www.tcdb.org/">sistema TC (TCDB)</a>, aprobado por la IUBMB para biología comparada y genómica (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkt1097">Saier et al., 2013</a>), y la clasificación NC-IUPHAR / BPS (<a target="_blank" rel="noopener" href="https://www.guidetopharmacology.org/"><i>Guide to PHARMACOLOGY</i></a>), centrada en dianas farmacológicas humanas.</p>
+
+<h2>Canal o transportador: poro o compuertas alternas</h2>
 <div class="tr-cuerpo">
 	<div class="tr-visores">
 		<div>
@@ -196,186 +310,6 @@ function trLado() {
 	</div>
 	<div class="int-leyenda"><span style="color:#2f5fd0">porina VDAC1</span><span style="color:#d35400">transportador GLUT3</span><span style="color:#787878">sección</span></div>
 </div>
-<div class="tr-texto">
-
-<h2>Cómo cruzan los solutos la membrana</h2>
-<p>El interior apolar de la bicapa lipídica la hace prácticamente impermeable a los iones y a los solutos polares. Solo los solutos pequeños y apolares (el O₂, el N₂, el CO₂, el NO, los esteroides o el etanol) la cruzan con facilidad, disolviéndose en ella. Este proceso se conoce como <b>difusión simple</b>. Todos los demás necesitan la ayuda de una proteína de membrana, un canal o un transportador: es el <b>transporte mediado</b>, o <b>difusión facilitada</b>.</p>
-<p>Tanto en la difusión simple como en la difusión facilitada, iones y solutos atraviesan la membrana a favor de su gradiente electroquímico (ΔG &lt; 0). Sin embargo, el transporte mediado puede además ser <b>activo</b>, de forma que un transportador puede mover los solutos (o los iones) en contra de gradiente acoplando una reacción exergónica, como la hidrólisis de ATP en las bombas ABC (transporte activo <b>primario</b>) o la entrada de Na⁺ en los cotransportadores de glucosa del epitelio intestinal (transporte activo <b>secundario</b>). Los canales, en cambio, solo pueden mover los solutos (o los iones) a favor de gradiente.</p>
-<details class="tr-detalle">
-<summary>Termodinámica del transporte</summary>
-<div>
-<p>El transporte es, antes de nada, un problema termodinámico. La energía libre del paso de una molécula del compartimento 1 al 2 es la diferencia entre su potencial electroquímico a ambos lados, μ = μ⁰ + RT·ln c + z·F·V:</p>
-<p class="tr-ec">ΔG<sub>1→2</sub> = μ<sub>2</sub> − μ<sub>1</sub> = RT·ln(c<sub>2</sub>/c<sub>1</sub>) + z·F·ΔV</p>
-<p>donde ΔV = V<sub>2</sub> − V<sub>1</sub> y F = 96 485 C·mol⁻¹ es la constante de Faraday. El término estándar μ⁰ es el mismo a ambos lados —es la misma molécula— y se cancela. El paso del compartimento 1 al 2 será termodinámicamente posible si ΔG<sub>1→2</sub> &lt; 0, es decir, a favor de gradiente.</p>
-<p>Si la molécula no tiene carga, z = 0 y el término eléctrico desaparece: ΔG<sub>1→2</sub> = RT·ln(c<sub>2</sub>/c<sub>1</sub>). El equilibrio (ΔG = 0) se alcanza cuando c<sub>2</sub> = c<sub>1</sub>: solo el gradiente de concentración mueve al soluto.</p>
-<p>Si la molécula tiene carga, el equilibrio exige que ambos términos se compensen:</p>
-<p class="tr-ec">0 = RT·ln(c<sub>2</sub>/c<sub>1</sub>) + z·F·ΔV &nbsp;→&nbsp; ΔV = −(RT/z·F)·ln(c<sub>2</sub>/c<sub>1</sub>)</p>
-<p>Es la <b>ecuación de Nernst</b>. Define el <b>potencial de equilibrio</b> de un ion: el potencial de membrana capaz de equilibrar su gradiente de concentración. Cuando ΔV lo alcanza, el flujo neto del ion se detiene aunque las concentraciones a ambos lados sigan siendo distintas. A 37 °C, RT/F = 26,7 mV, de modo que ΔV = −(61,5/z)·log(c<sub>2</sub>/c<sub>1</sub>) mV: para el K⁺ del ejemplo del desplegable de cinética (155 mM dentro, 4,5 fuera), el potencial de equilibrio es 26,7·ln(4,5/155) ≈ −95 mV.</p>
-</div>
-</details>
-
-<h2>Difusión simple: la ley de Fick</h2>
-<p>En la <b>difusión simple</b>, el flujo de un soluto no cargado J (los moles que cruzan cada segundo un centímetro cuadrado de membrana, mol·s⁻¹·cm⁻²) es proporcional al gradiente de concentración (ley de Fick):</p>
-<p class="tr-ec">J = P·ΔC = P·(C<sub>2</sub> − C<sub>1</sub>)</p>
-<p>La constante de proporcionalidad, P, es el <b>coeficiente de permeabilidad</b> (cm/s), y mide la facilidad con que el soluto se reparte entre el agua y el interior de la bicapa, y con la que la atraviesa una vez dentro.</p>
-<figure class="kc-fig">
-
-<svg class="tr-graf" viewBox="0 0 720 290" role="img" aria-label="Gráfica de la ley de Fick, una recta, y esquema de un soluto apolar cruzando la bicapa">
-<rect x="92" y="52" width="338" height="192" fill="#fafbfd" stroke="#dbe2e9"/>
-<line x1="100" y1="240" x2="432" y2="240" stroke="#888" stroke-width="1.4"/>
-<line x1="100" y1="240" x2="100" y2="48" stroke="#888" stroke-width="1.4"/>
-<text x="452" y="252" class="eje">ΔC</text>
-<text transform="translate(58,146) rotate(-90)" class="eje">J (mol·s⁻¹·cm⁻²)</text>
-<polyline points="100.0,240.0 108.0,235.5 116.0,231.0 124.0,226.5 132.0,222.0 140.0,217.5 148.0,213.0 156.0,208.5 164.0,204.0 172.0,199.5 180.0,195.0 188.0,190.5 196.0,186.0 204.0,181.5 212.0,177.0 220.0,172.5 228.0,168.0 236.0,163.5 244.0,159.0 252.0,154.5 260.0,150.0 268.0,145.5 276.0,141.0 284.0,136.5 292.0,132.0 300.0,127.5 308.0,123.0 316.0,118.5 324.0,114.0 332.0,109.5 340.0,105.0 348.0,100.5 356.0,96.0 364.0,91.5 372.0,87.0 380.0,82.5 388.0,78.0 396.0,73.5 404.0,69.0 412.0,64.5 420.0,60.0" fill="none" stroke="#c0392b" stroke-width="3"/>
-<path d="M 100 203 L 165 203" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
-<path d="M 165 203 L 165 240" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
-<path d="M 100 166 L 230 166" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
-<path d="M 230 166 L 230 240" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>
-<circle cx="165" cy="203" r="4" fill="#c0392b"/>
-<circle cx="230" cy="166" r="4" fill="#c0392b"/>
-<text x="106" y="198" class="nota" style="text-anchor:start">J</text>
-<text x="106" y="161" class="nota" style="text-anchor:start">2J</text>
-<text x="165" y="256" class="nota">ΔC</text>
-<text x="230" y="256" class="nota">2ΔC</text>
-<text x="180" y="78" class="t">Ley de Fick</text>
-<text x="180" y="100" class="f">J = P · (C₂ − C₁) = P · ΔC</text>
-<text x="104" y="122" class="m" style="text-anchor:start">P: coeficiente de permeabilidad</text>
-<text x="118" y="26" class="t">Difusión simple</text>
-<rect x="470" y="131" width="220" height="70" fill="#f6e7a8" opacity="0.85"/><path d="M 474 131 C 471 164, 477 168, 474 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 483 131 C 480 164, 486 168, 483 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 492 131 C 489 164, 495 168, 492 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 501 131 C 498 164, 504 168, 501 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 510 131 C 507 164, 513 168, 510 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 519 131 C 516 164, 522 168, 519 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 528 131 C 525 164, 531 168, 528 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 537 131 C 534 164, 540 168, 537 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 546 131 C 543 164, 549 168, 546 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 555 131 C 552 164, 558 168, 555 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 564 131 C 561 164, 567 168, 564 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 573 131 C 570 164, 576 168, 573 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 582 131 C 579 164, 585 168, 582 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 591 131 C 588 164, 594 168, 591 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 600 131 C 597 164, 603 168, 600 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 609 131 C 606 164, 612 168, 609 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 618 131 C 615 164, 621 168, 618 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 627 131 C 624 164, 630 168, 627 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 636 131 C 633 164, 639 168, 636 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 645 131 C 642 164, 648 168, 645 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 654 131 C 651 164, 657 168, 654 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 663 131 C 660 164, 666 168, 663 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 672 131 C 669 164, 675 168, 672 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 681 131 C 678 164, 684 168, 681 201" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><circle cx="478" cy="126" r="7" fill="#5b8fd4"/><circle cx="478" cy="206" r="7" fill="#5b8fd4"/><circle cx="494" cy="126" r="7" fill="#5b8fd4"/><circle cx="494" cy="206" r="7" fill="#5b8fd4"/><circle cx="510" cy="126" r="7" fill="#5b8fd4"/><circle cx="510" cy="206" r="7" fill="#5b8fd4"/><circle cx="526" cy="126" r="7" fill="#5b8fd4"/><circle cx="526" cy="206" r="7" fill="#5b8fd4"/><circle cx="542" cy="126" r="7" fill="#5b8fd4"/><circle cx="542" cy="206" r="7" fill="#5b8fd4"/><circle cx="558" cy="126" r="7" fill="#5b8fd4"/><circle cx="558" cy="206" r="7" fill="#5b8fd4"/><circle cx="574" cy="126" r="7" fill="#5b8fd4"/><circle cx="574" cy="206" r="7" fill="#5b8fd4"/><circle cx="590" cy="126" r="7" fill="#5b8fd4"/><circle cx="590" cy="206" r="7" fill="#5b8fd4"/><circle cx="606" cy="126" r="7" fill="#5b8fd4"/><circle cx="606" cy="206" r="7" fill="#5b8fd4"/><circle cx="622" cy="126" r="7" fill="#5b8fd4"/><circle cx="622" cy="206" r="7" fill="#5b8fd4"/><circle cx="638" cy="126" r="7" fill="#5b8fd4"/><circle cx="638" cy="206" r="7" fill="#5b8fd4"/><circle cx="654" cy="126" r="7" fill="#5b8fd4"/><circle cx="654" cy="206" r="7" fill="#5b8fd4"/><circle cx="670" cy="126" r="7" fill="#5b8fd4"/><circle cx="670" cy="206" r="7" fill="#5b8fd4"/><circle cx="686" cy="126" r="7" fill="#5b8fd4"/><circle cx="686" cy="206" r="7" fill="#5b8fd4"/>
-<circle cx="560" cy="98" r="11" fill="#c0392b"/>
-<text x="576" y="103" class="nota">soluto apolar</text>
-<line x1="536" y1="131" x2="536" y2="159" stroke="#7d3c98" stroke-width="2"/><polygon points="536,125 532,133 540,133" fill="#7d3c98"/><polygon points="536,165 532,157 540,157" fill="#7d3c98"/><line x1="584" y1="131" x2="584" y2="159" stroke="#7d3c98" stroke-width="2"/><polygon points="584,125 580,133 588,133" fill="#7d3c98"/><polygon points="584,165 580,157 588,157" fill="#7d3c98"/>
-<circle cx="560" cy="145" r="12" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>
-<line x1="536" y1="219" x2="536" y2="247" stroke="#7d3c98" stroke-width="2"/><polygon points="536,213 532,221 540,221" fill="#7d3c98"/><polygon points="536,253 532,245 540,245" fill="#7d3c98"/><line x1="584" y1="219" x2="584" y2="247" stroke="#7d3c98" stroke-width="2"/><polygon points="584,213 580,221 588,221" fill="#7d3c98"/><polygon points="584,253 580,245 588,245" fill="#7d3c98"/>
-<circle cx="560" cy="233" r="12" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>
-<text x="468" y="272" class="eje">las flechas dobles marcan el paso en ambos sentidos</text>
-</svg>
-<figcaption><b>Difusión simple.</b> A la izquierda, la ley de Fick: el flujo crece en línea recta con el gradiente; si el gradiente se dobla, el flujo se dobla. A la derecha, un soluto apolar cruza la bicapa disolviéndose en su interior, en ambos sentidos.</figcaption>
-</figure>
-<p>El flujo crece en línea recta con el gradiente; si el gradiente se dobla, el flujo se dobla. <b>No hay ni saturación ni especificidad</b> porque no hay sitios de unión que llenar, <b>ni es inhibible</b>. Su límite es otro: para un soluto polar como la glucosa, P es tan pequeño que la difusión simple no alcanza para alimentar a una célula.</p>
-
-<h2>Difusión facilitada: el transporte mediado</h2>
-<p>El <b>transporte mediado</b> se comporta como una reacción enzimática y por eso <b>satura</b>: hay un número finito de transportadores y de sitios de unión. A concentraciones bajas el flujo crece casi en línea recta; a concentraciones altas todos los sitios están ocupados y el flujo tiende a un máximo, J<sub>máx</sub>. En este caso el flujo se describe con una ecuación análoga a la de Michaelis y Menten, con la constante K<sub>t</sub> en el papel de la K<sub>m</sub>:</p>
-<p class="tr-ec">J₀ = J<sub>máx</sub>·[S]ₑₓₜ/(K<sub>t</sub> + [S]ₑₓₜ)</p>
-<figure class="kc-fig">
-
-<svg class="tr-graf" viewBox="0 0 720 300" role="img" aria-label="Curva de saturación del transporte mediado y esquema de un transportador en la membrana">
-<rect x="92" y="52" width="338" height="192" fill="#fafbfd" stroke="#dbe2e9"/>
-<line x1="100" y1="240" x2="432" y2="240" stroke="#888" stroke-width="1.4"/>
-<line x1="100" y1="240" x2="100" y2="48" stroke="#888" stroke-width="1.4"/>
-<text x="436" y="252" class="eje">[S]ₑₓₜ</text>
-<text transform="translate(60,158) rotate(-90)" class="eje">J₀</text>
-<polyline points="100.0,240.0 102.0,235.4 104.0,231.0 106.0,226.9 108.0,222.9 110.0,219.1 112.0,215.5 114.0,212.1 116.0,208.8 118.0,205.6 120.0,202.6 122.0,199.7 124.0,196.9 126.0,194.2 128.0,191.6 130.0,189.1 132.0,186.8 134.0,184.5 136.0,182.2 138.0,180.1 140.0,178.0 142.0,176.0 144.0,174.1 146.0,172.2 148.0,170.4 150.0,168.7 152.0,167.0 154.0,165.3 156.0,163.7 158.0,162.2 160.0,160.7 162.0,159.2 164.0,157.8 166.0,156.5 168.0,155.1 170.0,153.8 172.0,152.5 174.0,151.3 176.0,150.1 178.0,148.9 180.0,147.8 182.0,146.7 184.0,145.6 186.0,144.6 188.0,143.5 190.0,142.5 192.0,141.5 194.0,140.6 196.0,139.6 198.0,138.7 200.0,137.8 202.0,137.0 204.0,136.1 206.0,135.3 208.0,134.5 210.0,133.7 212.0,132.9 214.0,132.1 216.0,131.4 218.0,130.6 220.0,129.9 222.0,129.2 224.0,128.5 226.0,127.8 228.0,127.2 230.0,126.5 232.0,125.9 234.0,125.2 236.0,124.6 238.0,124.0 240.0,123.4 242.0,122.9 244.0,122.3 246.0,121.7 248.0,121.2 250.0,120.6 252.0,120.1 254.0,119.6 256.0,119.1 258.0,118.6 260.0,118.1 262.0,117.6 264.0,117.1 266.0,116.6 268.0,116.2 270.0,115.7 272.0,115.3 274.0,114.8 276.0,114.4 278.0,114.0 280.0,113.5 282.0,113.1 284.0,112.7 286.0,112.3 288.0,111.9 290.0,111.5 292.0,111.1 294.0,110.8 296.0,110.4 298.0,110.0 300.0,109.7 302.0,109.3 304.0,108.9 306.0,108.6 308.0,108.3 310.0,107.9 312.0,107.6 314.0,107.3 316.0,106.9 318.0,106.6 320.0,106.3 322.0,106.0 324.0,105.7 326.0,105.4 328.0,105.1 330.0,104.8 332.0,104.5 334.0,104.2 336.0,103.9 338.0,103.6 340.0,103.4 342.0,103.1 344.0,102.8 346.0,102.6 348.0,102.3 350.0,102.0 352.0,101.8 354.0,101.5 356.0,101.3 358.0,101.0 360.0,100.8 362.0,100.6 364.0,100.3 366.0,100.1 368.0,99.8 370.0,99.6 372.0,99.4 374.0,99.2 376.0,98.9 378.0,98.7 380.0,98.5 382.0,98.3 384.0,98.1 386.0,97.9 388.0,97.7 390.0,97.5 392.0,97.2 394.0,97.0 396.0,96.8 398.0,96.7 400.0,96.5 402.0,96.3 404.0,96.1 406.0,95.9 408.0,95.7 410.0,95.5 412.0,95.3 414.0,95.1 416.0,95.0 418.0,94.8 420.0,94.6" fill="none" stroke="#1e7d4f" stroke-width="3"/>
-<line x1="100" y1="60" x2="426" y2="60" stroke="#1e7d4f" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="360" y="52" class="nota" style="fill:#1e7d4f">J<tspan dy="3" font-size="10">máx</tspan></text>
-<line x1="100" y1="150" x2="290" y2="150" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
-<line x1="290" y1="150" x2="290" y2="240" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="284" y="256" class="nota" style="fill:#1e7d4f">K<tspan dy="3" font-size="10">t</tspan></text>
-<text x="106" y="146" class="nota" style="fill:#1e7d4f">½J<tspan dy="3" font-size="10">máx</tspan></text>
-<text x="200" y="26" class="t">Difusión facilitada</text>
-<text x="150" y="98" class="f">J₀ = J<tspan dy="3" font-size="10">máx</tspan><tspan dy="-3"> · [S]ₑₓₜ / (K</tspan><tspan dy="3" font-size="10">t</tspan><tspan dy="-3"> + [S]ₑₓₜ)</tspan></text>
-<rect x="470" y="127" width="220" height="78" fill="#f6e7a8" opacity="0.85"/><path d="M 474 127 C 471 164, 477 168, 474 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 483 127 C 480 164, 486 168, 483 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 492 127 C 489 164, 495 168, 492 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 501 127 C 498 164, 504 168, 501 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 510 127 C 507 164, 513 168, 510 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 519 127 C 516 164, 522 168, 519 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 528 127 C 525 164, 531 168, 528 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 537 127 C 534 164, 540 168, 537 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 546 127 C 543 164, 549 168, 546 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 555 127 C 552 164, 558 168, 555 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 564 127 C 561 164, 567 168, 564 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 573 127 C 570 164, 576 168, 573 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 582 127 C 579 164, 585 168, 582 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 591 127 C 588 164, 594 168, 591 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 600 127 C 597 164, 603 168, 600 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 609 127 C 606 164, 612 168, 609 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 618 127 C 615 164, 621 168, 618 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 627 127 C 624 164, 630 168, 627 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 636 127 C 633 164, 639 168, 636 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 645 127 C 642 164, 648 168, 645 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 654 127 C 651 164, 657 168, 654 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 663 127 C 660 164, 666 168, 663 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 672 127 C 669 164, 675 168, 672 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><path d="M 681 127 C 678 164, 684 168, 681 205" stroke="#c9a227" stroke-width="2.2" fill="none" opacity="0.75"/><circle cx="478" cy="122" r="7" fill="#5b8fd4"/><circle cx="478" cy="210" r="7" fill="#5b8fd4"/><circle cx="494" cy="122" r="7" fill="#5b8fd4"/><circle cx="494" cy="210" r="7" fill="#5b8fd4"/><circle cx="510" cy="122" r="7" fill="#5b8fd4"/><circle cx="510" cy="210" r="7" fill="#5b8fd4"/><circle cx="526" cy="122" r="7" fill="#5b8fd4"/><circle cx="526" cy="210" r="7" fill="#5b8fd4"/><circle cx="542" cy="122" r="7" fill="#5b8fd4"/><circle cx="542" cy="210" r="7" fill="#5b8fd4"/><circle cx="558" cy="122" r="7" fill="#5b8fd4"/><circle cx="558" cy="210" r="7" fill="#5b8fd4"/><circle cx="574" cy="122" r="7" fill="#5b8fd4"/><circle cx="574" cy="210" r="7" fill="#5b8fd4"/><circle cx="590" cy="122" r="7" fill="#5b8fd4"/><circle cx="590" cy="210" r="7" fill="#5b8fd4"/><circle cx="606" cy="122" r="7" fill="#5b8fd4"/><circle cx="606" cy="210" r="7" fill="#5b8fd4"/><circle cx="622" cy="122" r="7" fill="#5b8fd4"/><circle cx="622" cy="210" r="7" fill="#5b8fd4"/><circle cx="638" cy="122" r="7" fill="#5b8fd4"/><circle cx="638" cy="210" r="7" fill="#5b8fd4"/><circle cx="654" cy="122" r="7" fill="#5b8fd4"/><circle cx="654" cy="210" r="7" fill="#5b8fd4"/><circle cx="670" cy="122" r="7" fill="#5b8fd4"/><circle cx="670" cy="210" r="7" fill="#5b8fd4"/><circle cx="686" cy="122" r="7" fill="#5b8fd4"/><circle cx="686" cy="210" r="7" fill="#5b8fd4"/>
-<path d="M 520 118 C 486 128, 484 158, 492 172 L 492 210 C 486 216, 486 232, 494 232 L 640 232 C 648 232, 648 216, 642 210 L 642 172 C 650 158, 648 128, 614 118 C 590 110, 544 110, 520 118 Z" fill="#d35400" stroke="#a04000" stroke-width="1.5"/>
-<path d="M 540 118 C 528 126, 526 146, 534 154 L 600 154 C 608 146, 606 126, 594 118" fill="#fdebd0" stroke="#a04000" stroke-width="1"/>
-<text x="440" y="104" class="nota" style="fill:#a04000;text-anchor:start">transportador (translocasa)</text>
-<text x="560" y="252" class="nota" style="fill:#a04000">sitio de unión</text>
-<circle cx="567" cy="139" r="10" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>
-<circle cx="510" cy="78" r="9" fill="#c0392b"/>
-<circle cx="618" cy="78" r="9" fill="#c0392b"/>
-<circle cx="536" cy="68" r="4" fill="#9fc6e8"/><circle cx="548" cy="62" r="4" fill="#9fc6e8"/><circle cx="522" cy="62" r="4" fill="#9fc6e8"/>
-<circle cx="610" cy="64" r="4" fill="#9fc6e8"/><circle cx="622" cy="68" r="4" fill="#9fc6e8"/><circle cx="602" cy="56" r="4" fill="#9fc6e8"/>
-<text x="634" y="66" class="m">glucosa hidratada</text>
-</svg>
-<figcaption><b>Difusión facilitada.</b> A la izquierda, la curva de saturación del transporte mediado, con la misma forma que la de una reacción enzimática. A la derecha, el soluto hidratado se une a un sitio específico del transportador, que lo entrega al otro lado de la membrana.</figcaption>
-</figure>
-<p>Como corresponde a un enzima, el transporte mediado es <b>específico</b>, <b>inhibible</b> y <b>regulable</b>.</p>
-<p>A través de una bicapa artificial, la glucosa apenas fluye: 2,4×10⁻¹⁰ mol·s⁻¹·cm⁻². A través de la membrana del hematíe humano fluye casi un millón de veces más rápido, unos 2×10⁻⁴ moles·s⁻¹·cm⁻² (<a target="_blank" rel="noopener" href="https://doi.org/10.1007/BF02107724">Jung, 1971</a>). La diferencia es el <b>GLUT1</b>, el transportador de glucosa más abundante de la membrana del hematíe (<a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">Carruthers et al., 2009</a>).</p>
-<table class="tr-tabla">
-<caption>Flujo de la D-glucosa a 25 °C a favor de un gradiente pequeño, en moles·s⁻¹·cm⁻² de membrana (<a target="_blank" rel="noopener" href="https://doi.org/10.1007/BF02107724">Jung, 1971</a>).</caption>
-<tr><th>Membrana</th><th>J de D-glucosa</th></tr>
-<tr><td>Bicapa lipídica sintética</td><td>2,4×10⁻¹⁰</td></tr>
-<tr><td>Hematíe humano (con GLUT1)</td><td>≈2×10⁻⁴</td></tr>
-</table>
-<details class="tr-detalle">
-<summary>Cinética del transporte</summary>
-<div>
-<p><b>De la ecuación de Teorell a la de Nernst-Planck.</b> El flujo es el producto de tres factores: la movilidad del soluto, su concentración y la fuerza motriz, el gradiente de potencial electroquímico (<b>ecuación de Teorell</b>):</p>
-<p class="tr-ec">J = −u·c·(dμ/dx)</p>
-<p>con J en mol·s⁻¹·cm⁻² y μ = μ⁰ + RT·ln c + z·F·V, el potencial electroquímico de la página de termodinámica. Al derivar μ aparece el gradiente de concentración junto al de potencial, y agrupando la movilidad con la energía térmica, D = u·RT (cm²/s), queda la <b>ecuación de Nernst-Planck</b>:</p>
-<p class="tr-ec">J = −D·(dc/dx + (z·F/RT)·c·dV/dx)</p>
-<p><b>La ley de Fick sin campo eléctrico.</b> Si el potencial es el mismo a ambos lados (dV/dx = 0) —soluto sin carga o sin diferencia de potencial—, el segundo término desaparece: J = −D·dc/dx. En estado estacionario J no depende de x, así que la concentración cae en línea recta dentro de la membrana, de c₀ a c<sub>δ</sub>, y el flujo es</p>
-<p class="tr-ec">J = (D/δ)·(c₀ − c<sub>δ</sub>) = P·(c₁ − c₂)</p>
-<p>donde δ es el grosor de la membrana. Con las concentraciones de las caras en equilibrio de reparto con las de los compartimentos (c₀ = β·c₁, c<sub>δ</sub> = β·c₂), todo queda en P = D·β/δ, el coeficiente de permeabilidad. La ley de Fick es la ecuación de Nernst-Planck sin término eléctrico.</p>
-<p><b>La ecuación de Goldman-Hodgkin-Katz.</b> Para un ion, el término eléctrico hay que conservarlo. GHK resuelve la ecuación de Nernst-Planck con tres asunciones:</p>
-<ul>
-<li><b>1ª</b> V varía de forma lineal en el interior de la membrana: dV/dx es constante.</li>
-<li><b>2ª</b> Hay situación de estado estacionario: J es constante, sin acumulación ni depleción de iones en la membrana.</li>
-<li><b>3ª</b> Las concentraciones de las caras están en equilibrio de reparto con las de los compartimentos (c₀ = β·c₁, c<sub>δ</sub> = β·c₂, con β el coeficiente de partición) y el potencial se mantiene entero: V₁ − V₂ = V₀ − V<sub>δ</sub>.</li>
-</ul>
-<p>Con la primera y la segunda, la ecuación de Nernst-Planck se convierte en una ecuación diferencial lineal de primer orden para c(x),</p>
-<p class="tr-ec">dc/dx + (z·F·V/RT·δ)·c = −J/D</p>
-<p>que integrada entre las dos caras (0 y δ) da el flujo en función de las concentraciones y el potencial a ambos lados de la membrana:</p>
-<p class="tr-ec">J = (D/δ)·(z·F·V/RT)·(c₀ − c<sub>δ</sub>·e<sup>−z·F·V/RT</sup>)/(1 − e<sup>−z·F·V/RT</sup>)</p>
-<p>y con la tercera, absorbiendo β en la permeabilidad, queda la <b>ecuación de GHK para el flujo</b> (multiplicando arriba y abajo por e<sup>z·F·V/RT</sup>):</p>
-<p class="tr-ec">J = P·(z·F·V/RT)·(c₁·e<sup>z·F·V/RT</sup> − c₂)/(e<sup>z·F·V/RT</sup> − 1)</p>
-<p>La densidad de corriente que transporta el flujo es I = z·F·J:</p>
-<p class="tr-ec">I = P·(z²·F²·V/RT)·(c₁·e<sup>z·F·V/RT</sup> − c₂)/(e<sup>z·F·V/RT</sup> − 1)</p>
-<p>En las gráficas de abajo el lado 1 es el interior de la célula y el 2 el exterior: V es el potencial de membrana (interior menos exterior) y la corriente positiva sale de la célula. Con cₒ = cᵢ la corriente cambia de signo exactamente en V = 0; en general lo hace en el potencial de inversión V<sub>rev</sub> = (RT/z·F)·ln(cₒ/cᵢ), el potencial de equilibrio de Nernst.</p>
-<figure class="kc-fig">
-<svg class="tr-graf" id="trGrafICO" viewBox="0 0 700 340" role="img" aria-label="Corriente de Goldman-Hodgkin-Katz frente al potencial de membrana, con un deslizador que varía el cociente entre las concentraciones exterior e interior"></svg>
-<div class="tr-gctl">
-<label for="trIcoR">cₒ/cᵢ</label>
-<input type="range" id="trIcoR" min="0" max="100" step="1" value="4" oninput="trIcoRato()">
-<span class="tr-gval" id="trIcoVal"></span>
-</div>
-<div class="tr-gbot">
-<input type="button" id="trIcoK" value="canal de K⁺" onclick="trIcoPreset(0.029032)">
-<input type="button" id="trIcoNa" value="canal de Na⁺" onclick="trIcoPreset(12.083333)">
-<span class="tr-gnota">cᵢ = 100 mM · K⁺: 4,5 fuera / 155 dentro · Na⁺: 145 fuera / 12 dentro</span>
-</div>
-<figcaption><b>Corriente de GHK.</b> Corriente de un catión (z = +1) a 37 °C en una membrana de permeabilidad constante; la corriente positiva sale de la célula. El deslizador cambia el cociente cₒ/cᵢ: la curva roja es la corriente de GHK, la línea gris la ley de Ohm que se vería si cₒ = cᵢ, y el punto marca el potencial de inversión, V<sub>rev</sub> = (RT/F)·ln(cₒ/cᵢ). Con cₒ ≪ cᵢ, como en un canal de K⁺, las corrientes de salida son grandes y las de entrada quedan aplanadas; con cₒ ≫ cᵢ, como en un canal de Na⁺, al revés: es la <b>rectificación de Goldman</b> (concentraciones celulares de Boron y Boulpaep, 2012).</figcaption>
-</figure>
-<p>Cuando cₒ = cᵢ = c, la corriente de GHK se simplifica a una recta que pasa por el origen, la ley de Ohm, cuya pendiente es la <b>conductancia</b>:</p>
-<p class="tr-ec">I = P·(z²·F²/RT)·c·V &nbsp;&nbsp;→&nbsp;&nbsp; g = P·c·z²·F²/RT</p>
-<p>La <b>permeabilidad</b> P (cm/s) es una propiedad del par ion-membrana y no depende de las concentraciones; la conductancia (S·cm⁻²) sí lo hace: mide la corriente por unidad de potencial y crece con la concentración del ion. Por eso un canal con concentraciones muy distintas a los dos lados no tiene una sola conductancia: su curva I-V se curva, con la rama empinada gobernada por el lado de mayor concentración.</p>
-<p><b>La ecuación de GHK para el potencial.</b> Si varios iones cruzan a la vez la misma membrana, en el estado estacionario la densidad de corriente total ha de ser nula. Escribiendo cada corriente de GHK con U = F·V/RT, todas comparten el factor F·U/(e<sup>U</sup> − 1), que numéricamente nunca es cero; ha de anularse, pues, el corchete:</p>
-<p class="tr-ec">(P<sub>Na</sub>·[Na]₁ + P<sub>K</sub>·[K]₁ + P<sub>Cl</sub>·[Cl]₂)·e<sup>U</sup> = P<sub>Na</sub>·[Na]₂ + P<sub>K</sub>·[K]₂ + P<sub>Cl</sub>·[Cl]₁</p>
-<p>Tomando logaritmos, con el lado 1 en el interior, queda la <b>ecuación de GHK para el potencial de membrana</b>:</p>
-<p class="tr-ec">V<sub>m</sub> = (RT/F)·ln((P<sub>Na</sub>·[Na]ₒ + P<sub>K</sub>·[K]ₒ + P<sub>Cl</sub>·[Cl]ᵢ)/(P<sub>Na</sub>·[Na]ᵢ + P<sub>K</sub>·[K]ᵢ + P<sub>Cl</sub>·[Cl]ₒ))</p>
-<p>El cloruro aparece cruzado —dentro en el numerador, fuera en el denominador— porque su carga es negativa: para el anión los lados se intercambian. Si solo un ion es permeable, la ecuación se reduce a la de Nernst para ese ion.</p>
-<p><b>Canales: enzimas de la permeabilidad.</b> Estas ecuaciones describen la difusión simple y la difusión facilitada cuando las concentraciones están muy por debajo de la K<sub>t</sub>. Es el caso de la mayoría de los canales: funcionan en un rango de concentraciones muy por debajo de su K<sub>t</sub>, de modo que no saturan y su cinética sigue las ecuaciones de GHK. Los canales se comportan así como enzimas que aumentan la permeabilidad —el equivalente de una disminución de la energía de activación del paso a través de la bicapa— pero sin llegar nunca al régimen saturable.</p>
-<figure class="kc-fig">
-<svg class="tr-graf" id="trGrafDIF" viewBox="0 0 700 340" role="img" aria-label="Flujo de Goldman-Hodgkin-Katz frente al gradiente de concentración a potencial constante, una recta como la ley de Fick"></svg>
-<div class="tr-gctl">
-<label for="trDifV">potencial V</label>
-<input type="range" id="trDifV" min="-100" max="100" step="5" value="60" oninput="trGrafDIF()">
-<span class="tr-gval" id="trDifVal"></span>
-</div>
-<figcaption><b>Flujo de GHK frente al gradiente.</b> A potencial constante, el flujo de un catión sigue siendo proporcional a Δc, con el lado 2 vacío (Δc = c₁): una recta como la de Fick, que es exactamente la línea gris de V = 0. Solo cambia la pendiente, la permeabilidad aparente: a potencial positivo el campo eléctrico expulsa al catión y la membrana conduce más; a negativo lo retiene y conduce menos.</figcaption>
-</figure>
-<p><b>Transportadores: la K<sub>t</sub> está en el rango.</b> En los transportadores, K<sub>t</sub> está en el rango de las concentraciones de soluto, y en ese caso la cinética del transporte se describe con la ecuación de Michaelis y Menten: el flujo deja de ser proporcional al gradiente y se satura.</p>
-<figure class="kc-fig">
-<svg class="tr-graf" id="trGrafMM" viewBox="0 0 700 340" role="img" aria-label="Curva de saturación de Michaelis y Menten del transporte mediado, con deslizadores para Kt y Jmáx"></svg>
-<div class="tr-gctl">
-<label for="trMMK">K<sub>t</sub> (mM)</label>
-<input type="range" id="trMMK" min="1" max="25" step="0.5" value="5" oninput="trGrafMM()">
-<span class="tr-gval" id="trMMKVal"></span>
-</div>
-<div class="tr-gctl">
-<label for="trMMJ">J<sub>máx</sub></label>
-<input type="range" id="trMMJ" min="2" max="10" step="0.5" value="6" oninput="trGrafMM()">
-<span class="tr-gval" id="trMMJVal"></span>
-</div>
-<figcaption><b>Saturación del transporte mediado.</b> J₀ frente a Δc, con el interior inicialmente vacío (Δc ≈ [S]ₑₓₜ): J₀ = J<sub>máx</sub>·Δc/(K<sub>t</sub> + Δc). Los deslizadores cambian K<sub>t</sub> y J<sub>máx</sub>. La línea gris es la pendiente inicial: a concentraciones bajas, muy por debajo de K<sub>t</sub>, el transporte parece una difusión simple, una recta; a Δc = K<sub>t</sub> el flujo alcanza la mitad del máximo, y a concentraciones altas se satura en J<sub>máx</sub>.</figcaption>
-</figure>
-</div>
-</details>
-
-<h2>Los transportadores y los canales son enzimas</h2>
-<p>Saturación, K<sub>t</sub>, J<sub>máx</sub>, inhibición competitiva y no competitiva son características típicas de las enzimas. Un transportador es, en efecto, una enzima, cuyo producto es el sustrato mismo al otro lado de la membrana. El comité de nomenclatura de la IUBMB lo reconoció así en 2018 al crear la clase EC 7, las <b>translocasas</b>: enzimas que catalizan el movimiento de iones y moléculas a través de membranas, con reacciones escritas como transferencias del lado 1 al lado 2 (<a target="_blank" rel="noopener" href="https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf">IUBMB, 2018</a>). Sin embargo, la IUBMB limita el concepto de translocasa a los transportes acoplados a una reacción química (la clasificación EC utiliza como categoría de clasificación el tipo de reacción química catalizada por el enzima), de forma que los canales o poros cuya apertura es una respuesta regulada se clasifican aparte, como isomerasas de conformación macromolecular (EC 5.6).</p>
-<p>La clasificación de transportadores y canales actualmente sigue dos estándares principales que se complementan según el enfoque: el <a target="_blank" rel="noopener" href="https://www.tcdb.org/">sistema TC (TCDB)</a>, aprobado por la IUBMB para biología comparada y genómica (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkt1097">Saier et al., 2013</a>), y la clasificación NC-IUPHAR / BPS (<a target="_blank" rel="noopener" href="https://www.guidetopharmacology.org/"><i>Guide to PHARMACOLOGY</i></a>), centrada en dianas farmacológicas humanas.</p>
-
-<h2>Canal o transportador: poro o compuertas alternas</h2>
 <p>La diferencia entre ambos es esencialmente estructural. Un <b>canal</b> abierto atraviesa la membrana con un poro acuoso que une el exterior y el citoplasma a la vez: cuando la compuerta está abierta, un ion puede unirse a la vez a ambos lados, y por eso conduce tan rápido. Un <b>transportador</b> nunca expone su sitio de unión a los dos lados a la vez: el sitio se abre a un lado o al otro, mediante el <b>acceso alternado</b> que propuso Jardetzky para las bombas de membrana (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/211969a0">Jardetzky, 1966</a>).</p>
 <p>Los dos visores están vistos desde arriba y envueltos en una superficie de van der Waals opaca que esconde el interior; el corte la secciona con una cara gris, sólida y plana, como la de un sólido cortado. A la izquierda, la <b>porina VDAC1</b> de la membrana externa de la mitocondria, el canal de los eucariotas: un barril β de 19 hebras con un único <b>poro acuoso</b> en el eje, de ~27 Å de boca y ~14 en la cintura, por el que difunden a favor de gradiente los metabolitos —ATP, ADP, piruvato— y otros aniones (3EMN; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0809634105">Ujwal et al., 2008</a>). Una hélice del extremo amino se asoma al poro y lo estrecha, pero no lo cierra: el conducto está abierto a los dos lados de la membrana, sin compuerta. A la derecha, el <b>GLUT3 humano ocluido</b>, con la maltosa unida en el sitio central (4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Cada visor tiene su propio deslizador de <b>corte</b>, y ambos arrancan a mitad de camino, seccionados ya a la altura del poro y de la maltosa: así se ve bien el conducto en las dos vistas. El botón <b>Vista de lado</b> gira los visores de perfil y el corte pasa a ser longitudinal, como el cuchillo que parte un pan a lo largo: entra desde el borde, pasa por el conducto y llega al otro lado. En el canal, el conducto cruza la membrana de parte a parte, con el ratón puedes mirarlo como quieras. En el transportador, la maltosa aparece encerrada en el centro, sellada por las dos compuertas: en ningún punto del corte hay un poro continuo. En otros estados de su ciclo, el GLUT se abre al exterior o al citoplasma, pero nunca a los dos a la vez (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>); y el botón <b>Vista desde arriba</b> devuelve los visores a su estado inicial.</p>
 

@@ -166,7 +166,7 @@ function trLado() {
 
 <h2>Cómo cruzan los solutos la membrana</h2>
 <p>El interior apolar de la bicapa lipídica la hace prácticamente impermeable a los iones y a los solutos polares. Solo los solutos pequeños y apolares (el O₂, el N₂, el CO₂, el NO, los esteroides o el etanol) la cruzan con facilidad, disolviéndose en ella. Este proceso se conoce como <b>difusión simple</b>. Todos los demás necesitan la ayuda de una proteína de membrana, un canal o un transportador: es el <b>transporte mediado</b>, o <b>difusión facilitada</b>.</p>
-<p>Tanto en la difusión simple como en la difusión facilitada, iones y solutos atraviesan la membrana a favor de su gradiente electroquímico (ΔG &lt; 0). Sin embargo, el transporte mediado puede además ser <b>activo</b>, de forma que un transportador puede mover los solutos (o los iones) en contra de gradiente acoplando una reacción exergónica, como la hidrólisis de ATP en las bombas ABC (transporte activo <b>primario</b>) o la entrada de Na⁺ en los cotransportadores de glucosa del epitelio intestinal (transporte activo <b>secundario</b>). Los canales, en cambio, solo pueden mover los solutos (o los iones) a favor de gradiente.</p>
+<p>Tanto en la difusión simple como en la difusión facilitada, iones y solutos atraviesan la membrana a favor de su gradiente electroquímico (\( \Delta G < 0 \)). Sin embargo, el transporte mediado puede además ser <b>activo</b>, de forma que un transportador puede mover los solutos (o los iones) en contra de gradiente acoplando una reacción exergónica, como la hidrólisis de ATP en las bombas ABC (transporte activo <b>primario</b>) o la entrada de Na⁺ en los cotransportadores de glucosa del epitelio intestinal (transporte activo <b>secundario</b>). Los canales, en cambio, solo pueden mover los solutos (o los iones) a favor de gradiente.</p>
 <details class="tr-detalle">
 <summary>Termodinámica del transporte</summary>
 <div>
@@ -181,16 +181,16 @@ function trLado() {
 </details>
 
 <h2>Difusión simple: la ley de Fick</h2>
-<p>En la <b>difusión simple</b>, el flujo de un soluto no cargado J (los moles que cruzan cada segundo un centímetro cuadrado de membrana, mol·s⁻¹·cm⁻²) es proporcional al gradiente de concentración (ley de Fick):</p>
-<p class="tr-ec">J = P·ΔC = P·(C<sub>2</sub> − C<sub>1</sub>)</p>
-<p>La constante de proporcionalidad, P, es el <b>coeficiente de permeabilidad</b> (cm/s), y mide la facilidad con que el soluto se reparte entre el agua y el interior de la bicapa, y con la que la atraviesa una vez dentro.</p>
-<p>El flujo crece en línea recta con el gradiente; si el gradiente se dobla, el flujo se dobla. <b>No hay ni saturación ni especificidad</b> porque no hay sitios de unión que llenar, <b>ni es inhibible</b>. Su límite es otro: para un soluto polar como la glucosa, P es tan pequeño que la difusión simple no alcanza para alimentar a una célula.</p>
+<p>En la <b>difusión simple</b>, el flujo de un soluto no cargado \( J \) (los moles que cruzan cada segundo un centímetro cuadrado de membrana, \( \mathrm{mol\,s^{-1}\,cm^{-2}} \)) es proporcional al gradiente de concentración (ley de Fick):</p>
+<div class="tr-ecuacion">\[ J = P\,\Delta C = P\,(C_2 - C_1) \]</div>
+<p>La constante de proporcionalidad, \( P \), es el <b>coeficiente de permeabilidad</b> (\( \mathrm{cm/s} \)), y mide la facilidad con que el soluto se reparte entre el agua y el interior de la bicapa, y con la que la atraviesa una vez dentro.</p>
+<p>El flujo crece en línea recta con el gradiente; si el gradiente se dobla, el flujo se dobla. <b>No hay ni saturación ni especificidad</b> porque no hay sitios de unión que llenar, <b>ni es inhibible</b>. Su límite es otro: para un soluto polar como la glucosa, \( P \) es tan pequeño que la difusión simple no alcanza para alimentar a una célula.</p>
 
 <h2>Difusión facilitada: el transporte mediado</h2>
-<p>El <b>transporte mediado</b> se comporta como una reacción enzimática y por eso <b>satura</b>: hay un número finito de transportadores y de sitios de unión. A concentraciones bajas el flujo crece casi en línea recta; a concentraciones altas todos los sitios están ocupados y el flujo tiende a un máximo, J<sub>máx</sub>. En este caso el flujo se describe con una ecuación análoga a la de Michaelis y Menten, con la constante K<sub>t</sub> en el papel de la K<sub>m</sub>:</p>
-<p class="tr-ec">J₀ = J<sub>máx</sub>·[S]ₑₓₜ/(K<sub>t</sub> + [S]ₑₓₜ)</p>
+<p>El <b>transporte mediado</b> se comporta como una reacción enzimática y por eso <b>satura</b>: hay un número finito de transportadores y de sitios de unión. A concentraciones bajas el flujo crece casi en línea recta; a concentraciones altas todos los sitios están ocupados y el flujo tiende a un máximo, \( J_{\text{máx}} \). En este caso el flujo se describe con una ecuación análoga a la de Michaelis y Menten, con la constante \( K_t \) en el papel de la \( K_m \):</p>
+<div class="tr-ecuacion">\[ J_0 = J_{\text{máx}}\,\frac{[S]_{\mathrm{ext}}}{K_t + [S]_{\mathrm{ext}}} \]</div>
 <p>Como corresponde a un enzima, el transporte mediado es <b>específico</b>, <b>inhibible</b> y <b>regulable</b>.</p>
-<p>A través de una bicapa artificial, la glucosa apenas fluye: 2,4×10⁻¹⁰ mol·s⁻¹·cm⁻². A través de la membrana del hematíe humano fluye casi un millón de veces más rápido, unos 2×10⁻⁴ moles·s⁻¹·cm⁻² (<a target="_blank" rel="noopener" href="https://doi.org/10.1007/BF02107724">Jung, 1971</a>). La diferencia es el <b>GLUT1</b>, el transportador de glucosa más abundante de la membrana del hematíe (<a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">Carruthers et al., 2009</a>).</p>
+<p>A través de una bicapa artificial, la glucosa apenas fluye: \( 2{,}4\times10^{-10}\ \mathrm{mol\,s^{-1}\,cm^{-2}} \). A través de la membrana del hematíe humano fluye casi un millón de veces más rápido, unos \( 2\times10^{-4}\ \mathrm{mol\,s^{-1}\,cm^{-2}} \) (<a target="_blank" rel="noopener" href="https://doi.org/10.1007/BF02107724">Jung, 1971</a>). La diferencia es el <b>GLUT1</b>, el transportador de glucosa más abundante de la membrana del hematíe (<a target="_blank" rel="noopener" href="https://doi.org/10.1152/ajpendo.00496.2009">Carruthers et al., 2009</a>).</p>
 <details class="tr-detalle">
 <summary>Cinética del transporte</summary>
 <div>
@@ -203,19 +203,19 @@ function trLado() {
 <p>donde \( \delta \) es el grosor de la membrana. Con las concentraciones de las caras en equilibrio de reparto con las de los compartimentos (\( c_0 = \beta c_1 \), \( c_\delta = \beta c_2 \)), todo queda en \( P = D\beta/\delta \), el coeficiente de permeabilidad. La ley de Fick es la ecuación de Nernst-Planck sin término eléctrico.</p>
 <p><b>La ecuación de Goldman-Hodgkin-Katz.</b> Para un ion, el término eléctrico hay que conservarlo. GHK resuelve la ecuación de Nernst-Planck con tres asunciones:</p>
 <ul>
-<li><b>1ª</b> V varía de forma lineal en el interior de la membrana: dV/dx es constante.</li>
-<li><b>2ª</b> Hay situación de estado estacionario: J es constante, sin acumulación ni depleción de iones en la membrana.</li>
+<li><b>1ª</b> \( V \) varía de forma lineal en el interior de la membrana: \( dV/dx \) es constante.</li>
+<li><b>2ª</b> Hay situación de estado estacionario: \( J \) es constante, sin acumulación ni depleción de iones en la membrana.</li>
 <li><b>3ª</b> Las concentraciones de las caras están en equilibrio de reparto con las de los compartimentos (\( c_0 = \beta c_1 \), \( c_\delta = \beta c_2 \), con \( \beta \) el coeficiente de partición) y el potencial se mantiene entero: \( V_1 - V_2 = V_0 - V_\delta \).</li>
 </ul>
-<p>Con la primera y la segunda, la ecuación de Nernst-Planck se convierte en una ecuación diferencial lineal de primer orden para c(x),</p>
+<p>Con la primera y la segunda, la ecuación de Nernst-Planck se convierte en una ecuación diferencial lineal de primer orden para \( c(x) \),</p>
 <div class="tr-ecuacion">\[ \frac{dc}{dx} + \frac{z F V}{RT\,\delta}\,c = -\frac{J}{D} \]</div>
-<p>que integrada entre las dos caras (0 y δ) da el flujo en función de las concentraciones y el potencial a ambos lados de la membrana:</p>
+<p>que integrada entre las dos caras (\( 0 \) y \( \delta \)) da el flujo en función de las concentraciones y el potencial a ambos lados de la membrana:</p>
 <div class="tr-ecuacion">\[ J = \frac{D}{\delta}\cdot\frac{z F V}{RT}\cdot\frac{c_0 - c_\delta\,e^{-z F V/RT}}{1 - e^{-z F V/RT}} \]</div>
 <p>y con la tercera, absorbiendo \( \beta \) en la permeabilidad, queda la <b>ecuación de GHK para el flujo</b> (multiplicando arriba y abajo por \( e^{z F V/RT} \)):</p>
 <div class="tr-ecuacion">\[ J = P\,\frac{z F V}{RT}\cdot\frac{c_1\,e^{z F V/RT} - c_2}{e^{z F V/RT} - 1} \]</div>
 <p>La densidad de corriente que transporta el flujo es \( I = z F J \):</p>
 <div class="tr-ecuacion">\[ I = P\,\frac{z^2 F^2 V}{RT}\cdot\frac{c_1\,e^{z F V/RT} - c_2}{e^{z F V/RT} - 1} \]</div>
-<p>En las gráficas de abajo el lado 1 es el interior de la célula y el 2 el exterior: V es el potencial de membrana (interior menos exterior) y la corriente positiva sale de la célula. Con cₒ = cᵢ la corriente cambia de signo exactamente en V = 0; en general lo hace en el potencial de inversión \( V_{\mathrm{rev}} = (RT/z F)\,\ln(c_o/c_i) \), el potencial de equilibrio de Nernst.</p>
+<p>En las gráficas de abajo el lado 1 es el interior de la célula y el 2 el exterior: V es el potencial de membrana (interior menos exterior) y la corriente positiva sale de la célula. Con \( c_o = c_i \) la corriente cambia de signo exactamente en \( V = 0 \); en general lo hace en el potencial de inversión \( V_{\mathrm{rev}} = (RT/z F)\,\ln(c_o/c_i) \), el potencial de equilibrio de Nernst.</p>
 <figure class="kc-fig">
 <svg class="tr-graf" id="trGrafICO" viewBox="0 0 700 340" role="img" aria-label="Corriente de Goldman-Hodgkin-Katz frente al potencial de membrana, con un deslizador que varía el cociente entre las concentraciones exterior e interior"></svg>
 <div class="tr-gctl">
@@ -228,7 +228,7 @@ function trLado() {
 <input type="button" id="trIcoNa" value="canal de Na⁺" onclick="trIcoPreset(12.083333)">
 <span class="tr-gnota">cᵢ = 100 mM · K⁺: 4,5 fuera / 155 dentro · Na⁺: 145 fuera / 12 dentro</span>
 </div>
-<figcaption><b>Corriente de GHK.</b> Corriente de un catión (z = +1) a 37 °C en una membrana de permeabilidad constante; la corriente positiva sale de la célula. El deslizador cambia el cociente cₒ/cᵢ: la curva roja es la corriente de GHK, la línea gris la ley de Ohm que se vería si cₒ = cᵢ, y el punto marca el potencial de inversión, \( V_{\mathrm{rev}} = (RT/F)\,\ln(c_o/c_i) \). Con cₒ ≪ cᵢ, como en un canal de K⁺, las corrientes de salida son grandes y las de entrada quedan aplanadas; con cₒ ≫ cᵢ, como en un canal de Na⁺, al revés: es la <b>rectificación de Goldman</b> (concentraciones celulares de Boron y Boulpaep, 2012).</figcaption>
+<figcaption><b>Corriente de GHK.</b> Corriente de un catión (z = +1) a 37 °C en una membrana de permeabilidad constante; la corriente positiva sale de la célula. El deslizador cambia el cociente cₒ/cᵢ: la curva roja es la corriente de GHK, la línea gris la ley de Ohm que se vería si \( c_o = c_i \), y el punto marca el potencial de inversión, \( V_{\mathrm{rev}} = (RT/F)\,\ln(c_o/c_i) \). Con cₒ ≪ cᵢ, como en un canal de K⁺, las corrientes de salida son grandes y las de entrada quedan aplanadas; con cₒ ≫ cᵢ, como en un canal de Na⁺, al revés: es la <b>rectificación de Goldman</b> (concentraciones celulares de Boron y Boulpaep, 2012).</figcaption>
 </figure>
 <p>Cuando cₒ = cᵢ = c, la corriente de GHK se simplifica a una recta que pasa por el origen, la ley de Ohm, cuya pendiente es la <b>conductancia</b>:</p>
 <div class="tr-ecuacion">\[ I = P\,\frac{z^2 F^2}{RT}\,c\,V \qquad\Longrightarrow\qquad g = P\,c\,\frac{z^2 F^2}{RT} \]</div>
@@ -252,22 +252,22 @@ function trLado() {
 <figure class="kc-fig">
 <svg class="tr-graf" id="trGrafMM" viewBox="0 0 700 340" role="img" aria-label="Curva de saturación de Michaelis y Menten del transporte mediado, con deslizadores para Kt y Jmáx"></svg>
 <div class="tr-gctl">
-<label for="trMMK">K<sub>t</sub> (mM)</label>
+<label for="trMMK">\( K_t \) (mM)</label>
 <input type="range" id="trMMK" min="1" max="25" step="0.5" value="5" oninput="trGrafMM()">
 <span class="tr-gval" id="trMMKVal"></span>
 </div>
 <div class="tr-gctl">
-<label for="trMMJ">J<sub>máx</sub></label>
+<label for="trMMJ">\( J_{\text{máx}} \)</label>
 <input type="range" id="trMMJ" min="2" max="10" step="0.5" value="6" oninput="trGrafMM()">
 <span class="tr-gval" id="trMMJVal"></span>
 </div>
-<figcaption><b>Saturación del transporte mediado.</b> J₀ frente a Δc, con el interior inicialmente vacío (\( \Delta c \approx [S]_{\mathrm{ext}} \)): \( J_0 = J_{\mathrm{m\acute{a}x}}\,\Delta c/(K_t + \Delta c) \). Los deslizadores cambian K<sub>t</sub> y J<sub>máx</sub>. La línea gris es la pendiente inicial: a concentraciones bajas, muy por debajo de K<sub>t</sub>, el transporte parece una difusión simple, una recta; a Δc = K<sub>t</sub> el flujo alcanza la mitad del máximo, y a concentraciones altas se satura en J<sub>máx</sub>.</figcaption>
+<figcaption><b>Saturación del transporte mediado.</b> J₀ frente a Δc, con el interior inicialmente vacío (\( \Delta c \approx [S]_{\mathrm{ext}} \)): \( J_0 = J_{\text{máx}}\,\Delta c/(K_t + \Delta c) \). Los deslizadores cambian \( K_t \) y \( J_{\text{máx}} \). La línea gris es la pendiente inicial: a concentraciones bajas, muy por debajo de \( K_t \), el transporte parece una difusión simple, una recta; a \( \Delta c = K_t \) el flujo alcanza la mitad del máximo, y a concentraciones altas se satura en \( J_{\text{máx}} \).</figcaption>
 </figure>
 </div>
 </details>
 
 <h2>Los transportadores y los canales son enzimas</h2>
-<p>Saturación, K<sub>t</sub>, J<sub>máx</sub>, inhibición competitiva y no competitiva son características típicas de las enzimas. Un transportador es, en efecto, una enzima, cuyo producto es el sustrato mismo al otro lado de la membrana. El comité de nomenclatura de la IUBMB lo reconoció así en 2018 al crear la clase EC 7, las <b>translocasas</b>: enzimas que catalizan el movimiento de iones y moléculas a través de membranas, con reacciones escritas como transferencias del lado 1 al lado 2 (<a target="_blank" rel="noopener" href="https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf">IUBMB, 2018</a>). Sin embargo, la IUBMB limita el concepto de translocasa a los transportes acoplados a una reacción química (la clasificación EC utiliza como categoría de clasificación el tipo de reacción química catalizada por el enzima), de forma que los canales o poros cuya apertura es una respuesta regulada se clasifican aparte, como isomerasas de conformación macromolecular (EC 5.6).</p>
+<p>Saturación, \( K_t \), \( J_{\text{máx}} \), inhibición competitiva y no competitiva son características típicas de las enzimas. Un transportador es, en efecto, una enzima, cuyo producto es el sustrato mismo al otro lado de la membrana. El comité de nomenclatura de la IUBMB lo reconoció así en 2018 al crear la clase EC 7, las <b>translocasas</b>: enzimas que catalizan el movimiento de iones y moléculas a través de membranas, con reacciones escritas como transferencias del lado 1 al lado 2 (<a target="_blank" rel="noopener" href="https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf">IUBMB, 2018</a>). Sin embargo, la IUBMB limita el concepto de translocasa a los transportes acoplados a una reacción química (la clasificación EC utiliza como categoría de clasificación el tipo de reacción química catalizada por el enzima), de forma que los canales o poros cuya apertura es una respuesta regulada se clasifican aparte, como isomerasas de conformación macromolecular (EC 5.6).</p>
 <p>La clasificación de transportadores y canales actualmente sigue dos estándares principales que se complementan según el enfoque: el <a target="_blank" rel="noopener" href="https://www.tcdb.org/">sistema TC (TCDB)</a>, aprobado por la IUBMB para biología comparada y genómica (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkt1097">Saier et al., 2013</a>), y la clasificación NC-IUPHAR / BPS (<a target="_blank" rel="noopener" href="https://www.guidetopharmacology.org/"><i>Guide to PHARMACOLOGY</i></a>), centrada en dianas farmacológicas humanas.</p>
 
 <h2>Canal o transportador: poro o compuertas alternas</h2>

@@ -65,7 +65,10 @@
 .tr-detalle > div { padding: 0 16px 10px; }
 .tr-detalle .kc-fig { margin: 10px 0 12px; }
 .tr-ec { font-size: 1.05em; text-align: center; margin: 10px 0; font-variant-numeric: tabular-nums; }
-.tr-ecuacion { background: #fff; border: 1px solid #d5dde5; border-radius: 8px; padding: 6px 12px; margin: 8px 0 12px; overflow-x: auto; }
+.tr-ecuacion { padding: 2px 0; margin: 6px 0 12px; overflow-x: auto; }
+.tr-asun { display: flex; align-items: stretch; gap: 18px; margin: 10px 0; }
+.tr-asun img { align-self: stretch; width: auto; flex: 0 0 auto; }
+.tr-asun ul { margin: 4px 0; flex: 1 1 auto; }
 .tr-detalle .katex { font-size: 1.05em; }
 .tr-gctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 2px; }
 .tr-gctl label { font-weight: 700; white-space: nowrap; }
@@ -87,6 +90,8 @@
   .tr-gctl { gap: 6px; }
   .tr-gctl label { font-size: .95em; }
   .tr-detalle > div { padding: 0 10px 8px; }
+  .tr-asun { flex-direction: column; align-items: center; gap: 10px; }
+  .tr-asun img { max-height: 200px; }
   .tr-texto { font-size: .95em; }
 }
 </style>
@@ -202,11 +207,14 @@ function trLado() {
 <div class="tr-ecuacion">\[ J = \frac{D}{\delta}\,(c_0 - c_\delta) = P\,(c_1 - c_2) \]</div>
 <p>donde \( \delta \) es el grosor de la membrana. Con las concentraciones de las caras en equilibrio de reparto con las de los compartimentos (\( c_0 = \beta c_1 \), \( c_\delta = \beta c_2 \)), todo queda en \( P = D\beta/\delta \), el coeficiente de permeabilidad. La ley de Fick es la ecuación de Nernst-Planck sin término eléctrico.</p>
 <p><b>La ecuación de Goldman-Hodgkin-Katz.</b> Para un ion, el término eléctrico hay que conservarlo. GHK resuelve la ecuación de Nernst-Planck con tres asunciones:</p>
+<div class="tr-asun">
+<img src="images/Transportadores_perfiles.png" alt="Perfiles de concentración y de potencial a través de la membrana: la concentración salta en las dos caras (c₁ a c₀ y cδ a c₂) y dentro cae en línea recta; el potencial baja de forma lineal de 0 a δ">
 <ul>
 <li><b>1ª</b> \( V \) varía de forma lineal en el interior de la membrana: \( dV/dx \) es constante.</li>
 <li><b>2ª</b> Hay situación de estado estacionario: \( J \) es constante, sin acumulación ni depleción de iones en la membrana.</li>
 <li><b>3ª</b> Las concentraciones de las caras están en equilibrio de reparto con las de los compartimentos (\( c_0 = \beta c_1 \), \( c_\delta = \beta c_2 \), con \( \beta \) el coeficiente de partición) y el potencial se mantiene entero: \( V_1 - V_2 = V_0 - V_\delta \).</li>
 </ul>
+</div>
 <p>Con la primera y la segunda, la ecuación de Nernst-Planck se convierte en una ecuación diferencial lineal de primer orden para \( c(x) \),</p>
 <div class="tr-ecuacion">\[ \frac{dc}{dx} + \frac{z F V}{RT\,\delta}\,c = -\frac{J}{D} \]</div>
 <p>que integrada entre las dos caras (\( 0 \) y \( \delta \)) da el flujo en función de las concentraciones y el potencial a ambos lados de la membrana:</p>
@@ -223,17 +231,22 @@ function trLado() {
 <input type="range" id="trIcoR" min="0" max="100" step="1" value="4" oninput="trIcoRato()">
 <span class="tr-gval" id="trIcoVal"></span>
 </div>
+<figcaption><b>Corriente de GHK.</b> Corriente de un catión (z = +1) a 37 °C en una membrana de permeabilidad constante; la corriente positiva sale de la célula. El deslizador cambia el cociente cₒ/cᵢ: la curva roja es la corriente de GHK, la línea gris la ley de Ohm que se vería si \( c_o = c_i \), y el punto marca el potencial de inversión, \( V_{\mathrm{rev}} = (RT/F)\,\ln(c_o/c_i) \). Con cₒ ≪ cᵢ, como en un canal de K⁺, las corrientes de salida son grandes y las de entrada quedan aplanadas; con cₒ ≫ cᵢ, como en un canal de Na⁺, al revés: es la <b>rectificación de Goldman</b> (concentraciones celulares de Boron y Boulpaep, 2012). La corriente se dibuja con una concentración interna fija \( c_i = 100\ \mathrm{mM} \) —el deslizador solo cambia el cociente cₒ/cᵢ—: 4,5 mM fuera y 155 dentro en el canal de K⁺, 145 fuera y 12 dentro en el de Na⁺.</figcaption>
 <div class="tr-gbot">
 <input type="button" id="trIcoK" value="canal de K⁺" onclick="trIcoPreset(0.029032)">
 <input type="button" id="trIcoNa" value="canal de Na⁺" onclick="trIcoPreset(12.083333)">
-<span class="tr-gnota">corriente dibujada con cᵢ = 100 mM · K⁺: 4,5 fuera / 155 dentro · Na⁺: 145 fuera / 12 dentro</span>
 </div>
-<figcaption><b>Corriente de GHK.</b> Corriente de un catión (z = +1) a 37 °C en una membrana de permeabilidad constante; la corriente positiva sale de la célula. El deslizador cambia el cociente cₒ/cᵢ: la curva roja es la corriente de GHK, la línea gris la ley de Ohm que se vería si \( c_o = c_i \), y el punto marca el potencial de inversión, \( V_{\mathrm{rev}} = (RT/F)\,\ln(c_o/c_i) \). Con cₒ ≪ cᵢ, como en un canal de K⁺, las corrientes de salida son grandes y las de entrada quedan aplanadas; con cₒ ≫ cᵢ, como en un canal de Na⁺, al revés: es la <b>rectificación de Goldman</b> (concentraciones celulares de Boron y Boulpaep, 2012).</figcaption>
 </figure>
 <p>Cuando cₒ = cᵢ = c, la corriente de GHK se simplifica a una recta que pasa por el origen, la ley de Ohm, cuya pendiente es la <b>conductancia</b>:</p>
 <div class="tr-ecuacion">\[ I = P\,\frac{z^2 F^2}{RT}\,c\,V \qquad\Longrightarrow\qquad g = P\,c\,\frac{z^2 F^2}{RT} \]</div>
 <p>La <b>permeabilidad</b> P (cm/s) es una propiedad del par ion-membrana y no depende de las concentraciones; la conductancia (S·cm⁻²) sí lo hace: mide la corriente por unidad de potencial y crece con la concentración del ion. Por eso un canal con concentraciones muy distintas a los dos lados no tiene una sola conductancia: su curva I-V se curva, con la rama empinada gobernada por el lado de mayor concentración.</p>
-<p><b>La ecuación de GHK para el potencial.</b> Si varios iones cruzan a la vez la misma membrana, en el estado estacionario la densidad de corriente total ha de ser nula. Escribiendo cada corriente de GHK con \( U = F V/RT \), todas comparten el factor \( F\,U/(e^{U} - 1) \), que numéricamente nunca es cero; ha de anularse, pues, el corchete:</p>
+<p><b>La ecuación de GHK para el potencial.</b> Si varios iones cruzan a la vez la misma membrana, en el estado estacionario no puede acumularse carga a ningún lado: la densidad de corriente total ha de ser nula,</p>
+<div class="tr-ecuacion">\[ I_{\mathrm{Na}} + I_{\mathrm{K}} + I_{\mathrm{Cl}} = 0 \]</div>
+<p>Con \( U = F V/RT \), la corriente de GHK de cada catión (z = +1) —la ecuación de arriba con \( z = 1 \)— se escribe</p>
+<div class="tr-ecuacion">\[ I = P\,F\,\frac{U}{e^{U} - 1}\,\left(c_1\,e^{U} - c_2\right) \]</div>
+<p>Para el cloruro (z = −1) el exponente lleva el signo cambiado, \( e^{-U} \); multiplicando arriba y abajo por \( e^{U} \) queda la misma forma con los lados intercambiados —la carga negativa invierte la corriente—:</p>
+<div class="tr-ecuacion">\[ I_{\mathrm{Cl}} = P_{\mathrm{Cl}}\,F\,\frac{U}{e^{U} - 1}\,\left([\mathrm{Cl}]_2\,e^{U} - [\mathrm{Cl}]_1\right) \]</div>
+<p>Al sumar las tres corrientes, todas comparten el factor \( F\,U/(e^{U} - 1) \), que nunca se anula —en \( V = 0 \) tiende a \( F \)—; para que la suma sea cero han de compensarse los paréntesis:</p>
 <div class="tr-ecuacion">\[ \left(P_{\mathrm{Na}}[\mathrm{Na}]_1 + P_{\mathrm{K}}[\mathrm{K}]_1 + P_{\mathrm{Cl}}[\mathrm{Cl}]_2\right)e^{U} = P_{\mathrm{Na}}[\mathrm{Na}]_2 + P_{\mathrm{K}}[\mathrm{K}]_2 + P_{\mathrm{Cl}}[\mathrm{Cl}]_1 \]</div>
 <p>Tomando logaritmos, con el lado 1 en el interior, queda la <b>ecuación de GHK para el potencial de membrana</b>:</p>
 <div class="tr-ecuacion">\[ V_m = \frac{RT}{F}\,\ln\frac{P_{\mathrm{Na}}[\mathrm{Na}]_o + P_{\mathrm{K}}[\mathrm{K}]_o + P_{\mathrm{Cl}}[\mathrm{Cl}]_i}{P_{\mathrm{Na}}[\mathrm{Na}]_i + P_{\mathrm{K}}[\mathrm{K}]_i + P_{\mathrm{Cl}}[\mathrm{Cl}]_o} \]</div>

@@ -226,7 +226,7 @@ function trLado() {
 <div class="tr-gbot">
 <input type="button" id="trIcoK" value="canal de K⁺" onclick="trIcoPreset(0.029032)">
 <input type="button" id="trIcoNa" value="canal de Na⁺" onclick="trIcoPreset(12.083333)">
-<span class="tr-gnota">cᵢ = 100 mM · K⁺: 4,5 fuera / 155 dentro · Na⁺: 145 fuera / 12 dentro</span>
+<span class="tr-gnota">corriente dibujada con cᵢ = 100 mM · K⁺: 4,5 fuera / 155 dentro · Na⁺: 145 fuera / 12 dentro</span>
 </div>
 <figcaption><b>Corriente de GHK.</b> Corriente de un catión (z = +1) a 37 °C en una membrana de permeabilidad constante; la corriente positiva sale de la célula. El deslizador cambia el cociente cₒ/cᵢ: la curva roja es la corriente de GHK, la línea gris la ley de Ohm que se vería si \( c_o = c_i \), y el punto marca el potencial de inversión, \( V_{\mathrm{rev}} = (RT/F)\,\ln(c_o/c_i) \). Con cₒ ≪ cᵢ, como en un canal de K⁺, las corrientes de salida son grandes y las de entrada quedan aplanadas; con cₒ ≫ cᵢ, como en un canal de Na⁺, al revés: es la <b>rectificación de Goldman</b> (concentraciones celulares de Boron y Boulpaep, 2012).</figcaption>
 </figure>
@@ -250,18 +250,13 @@ function trLado() {
 </figure>
 <p><b>Transportadores: la \( K_t \) está en el rango.</b> En los transportadores, \( K_t \) está en el rango de las concentraciones de soluto, y en ese caso la cinética del transporte se describe con la ecuación de Michaelis y Menten: el flujo deja de ser proporcional al gradiente y se satura.</p>
 <figure class="kc-fig">
-<svg class="tr-graf" id="trGrafMM" viewBox="0 0 700 340" role="img" aria-label="Curva de saturación de Michaelis y Menten del transporte mediado, con deslizadores para Kt y Jmáx"></svg>
+<svg class="tr-graf" id="trGrafMM" viewBox="0 0 700 340" role="img" aria-label="Curva de saturación de Michaelis y Menten del transporte mediado, con deslizador para Kt, y el eje Y en porcentaje de Jmáx"></svg>
 <div class="tr-gctl">
 <label for="trMMK">\( K_t \) (mM)</label>
 <input type="range" id="trMMK" min="1" max="25" step="0.5" value="5" oninput="trGrafMM()">
 <span class="tr-gval" id="trMMKVal"></span>
 </div>
-<div class="tr-gctl">
-<label for="trMMJ">\( J_{\text{máx}} \)</label>
-<input type="range" id="trMMJ" min="2" max="10" step="0.5" value="6" oninput="trGrafMM()">
-<span class="tr-gval" id="trMMJVal"></span>
-</div>
-<figcaption><b>Saturación del transporte mediado.</b> J₀ frente a Δc, con el interior inicialmente vacío (\( \Delta c \approx [S]_{\mathrm{ext}} \)): \( J_0 = J_{\text{máx}}\,\Delta c/(K_t + \Delta c) \). Los deslizadores cambian \( K_t \) y \( J_{\text{máx}} \). La línea gris es la pendiente inicial: a concentraciones bajas, muy por debajo de \( K_t \), el transporte parece una difusión simple, una recta; a \( \Delta c = K_t \) el flujo alcanza la mitad del máximo, y a concentraciones altas se satura en \( J_{\text{máx}} \).</figcaption>
+<figcaption><b>Saturación del transporte mediado.</b> J₀ frente a Δc, con el interior inicialmente vacío (\( \Delta c \approx [S]_{\mathrm{ext}} \)): \( J_0 = J_{\text{máx}}\,\Delta c/(K_t + \Delta c) \). El deslizador cambia \( K_t \). La línea gris es la pendiente inicial: a concentraciones bajas, muy por debajo de \( K_t \), el transporte parece una difusión simple, una recta; a \( \Delta c = K_t \) el flujo alcanza la mitad del máximo, y a concentraciones altas se satura en \( J_{\text{máx}} \), el 100 % del eje.</figcaption>
 </figure>
 </div>
 </details>
@@ -359,7 +354,7 @@ function trNum(y, paso) {
 function trTexto(svg, x, y, cls, partes, fill, anchor) {
 	var t = trEl("text", { x: x, y: y, class: cls });
 	if (fill) t.setAttribute("fill", fill);
-	if (anchor) t.setAttribute("text-anchor", anchor);
+	if (anchor) t.setAttribute("style", "text-anchor:" + anchor);
 	for (var i = 0; i < partes.length; i++) {
 		var p = partes[i];
 		if (p.length === 1) t.appendChild(trEl("tspan", null, p[0]));
@@ -367,35 +362,50 @@ function trTexto(svg, x, y, cls, partes, fill, anchor) {
 	}
 	svg.appendChild(t);
 }
-function trMarco(id, x0, x1, y0, y1, xt, xlab, ylab, titulo, formula, nota) {
+function trMarco(id, x0, x1, y0, y1, xt, xlab, ylab, titulo, formula, nota, ejeCero, yt) {
 	var svg = document.getElementById(id);
 	while (svg.firstChild) svg.removeChild(svg.firstChild);
-	var L = 64, R = 672, T = 64, B = 288;
+	var L = 64, R = 672, T = (titulo || formula || nota) ? 64 : 28, B = 288;
 	var X = function (v) { return L + (v - x0) / (x1 - x0) * (R - L); };
 	var Y = function (v) { return B - (v - y0) / (y1 - y0) * (B - T); };
+	var defs = trEl("defs", null);
+	var clip = trEl("clipPath", { id: id + "_recorte" });
+	clip.appendChild(trEl("rect", { x: L, y: T, width: R - L, height: B - T }));
+	defs.appendChild(clip);
+	svg.appendChild(defs);
 	svg.appendChild(trEl("rect", { x: L, y: T, width: R - L, height: B - T, fill: "#fafbfd", stroke: "#dbe2e9" }));
-	svg.appendChild(trEl("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#888", "stroke-width": 1.4 }));
+	var Y0 = Math.max(T, Math.min(B, Y(0)));
+	var yEje = ejeCero ? Y0 : B;
+	var halo = "paint-order:stroke;stroke:#fafbfd;stroke-width:3;stroke-linejoin:round";
+	svg.appendChild(trEl("line", { x1: L, y1: yEje, x2: R, y2: yEje, stroke: "#888", "stroke-width": 1.4 }));
 	svg.appendChild(trEl("line", { x1: L, y1: B, x2: L, y2: T, stroke: "#888", "stroke-width": 1.4 }));
 	var i, t, paso = trPaso((y1 - y0) / 5);
+	var numX = [];
 	for (i = 0; i < xt.length; i++) {
 		t = xt[i];
-		svg.appendChild(trEl("line", { x1: X(t), y1: B, x2: X(t), y2: B + 5, stroke: "#888" }));
-		svg.appendChild(trEl("text", { x: X(t), y: B + 19, class: "nota" }, "" + t));
+		svg.appendChild(trEl("line", { x1: X(t), y1: yEje, x2: X(t), y2: yEje + 5, stroke: "#888" }));
+		numX.push(trEl("text", { x: X(t), y: yEje + 19, class: "nota", style: halo }, "" + t));
+		svg.appendChild(numX[i]);
 	}
-	for (var k = Math.ceil(y0 / paso - 1e-9); k * paso <= y1 + 1e-9; k++) {
-		t = +(k * paso).toFixed(6);
+	var lista = yt;
+	if (!lista) {
+		lista = [];
+		for (var k = Math.ceil(y0 / paso - 1e-9); k * paso <= y1 + 1e-9; k++) lista.push(+(k * paso).toFixed(6));
+	}
+	for (i = 0; i < lista.length; i++) {
+		t = lista[i];
 		svg.appendChild(trEl("line", { x1: L - 5, y1: Y(t), x2: L, y2: Y(t), stroke: "#888" }));
-		svg.appendChild(trEl("text", { x: L - 8, y: Y(t) + 4, class: "nota", "text-anchor": "end" }, trNum(t, paso)));
+		svg.appendChild(trEl("text", { x: L - 9, y: Y(t) + 4, class: "nota", style: "text-anchor:end;" + halo }, trNum(t, lista.length > 1 ? (lista[1] - lista[0]) : paso)));
 	}
 	svg.appendChild(trEl("text", { x: (L + R) / 2, y: B + 38, class: "eje" }, xlab));
 	svg.appendChild(trEl("text", { transform: "translate(20," + ((T + B) / 2) + ") rotate(-90)", class: "eje" }, ylab));
 	if (titulo) svg.appendChild(trEl("text", { x: L + 8, y: 20, class: "t" }, titulo));
 	if (formula) trTexto(svg, L + 10, 38, "f", formula);
 	if (nota) svg.appendChild(trEl("text", { x: L + 10, y: 55, class: "m" }, nota));
-	return { svg: svg, X: X, Y: Y, B: B, T: T, L: L, R: R };
+	return { svg: svg, X: X, Y: Y, B: B, T: T, L: L, R: R, clip: "url(#" + id + "_recorte)", numX: numX };
 }
 function trLinea(m, x0, y0, x1, y1, color, ancho, dash) {
-	m.svg.appendChild(trEl("line", { x1: m.X(x0), y1: m.Y(y0), x2: m.X(x1), y2: m.Y(y1), stroke: color, "stroke-width": ancho, "stroke-dasharray": dash || "none" }));
+	m.svg.appendChild(trEl("line", { x1: m.X(x0), y1: m.Y(y0), x2: m.X(x1), y2: m.Y(y1), stroke: color, "stroke-width": ancho, "stroke-dasharray": dash || "none", "clip-path": m.clip }));
 }
 function trCurva(m, f, x0, x1, color, ancho) {
 	var s = "", n = 150;
@@ -403,7 +413,7 @@ function trCurva(m, f, x0, x1, color, ancho) {
 		var x = x0 + (x1 - x0) * i / n;
 		s += (i ? " " : "") + m.X(x).toFixed(1) + "," + m.Y(f(x)).toFixed(1);
 	}
-	m.svg.appendChild(trEl("polyline", { points: s, fill: "none", stroke: color, "stroke-width": ancho }));
+	m.svg.appendChild(trEl("polyline", { points: s, fill: "none", stroke: color, "stroke-width": ancho, "clip-path": m.clip }));
 }
 
 // Corriente de GHK: I-V con el deslizador co/ci (rectificación de Goldman).
@@ -420,14 +430,14 @@ function trGrafICO() {
 	var m = (ymax - ymin) * 0.08 || 1; ymin -= m; ymax += m;
 	var paso = trPaso((ymax - ymin) / 5);
 	ymin = Math.floor(ymin / paso) * paso; ymax = Math.ceil(ymax / paso) * paso;
-	var mar = trMarco("trGrafICO", -150, 150, ymin, ymax, [-150, -100, -50, 0, 50, 100, 150], "V (mV)", "I (relativa)", "Corriente de GHK",
-		[["I = P·(z²F²V/RT)·(c"], ["i", 3, 10], ["·e", -3, 13], ["u", -5, 10], [" − c", 5, 13], ["o", 3, 10], [")/(e", -3, 13], ["u", -5, 10], [" − 1)", 5, 13]],
-		"u = z·F·V/RT · línea gris: co = ci (ley de Ohm) · punto: potencial de inversión");
+	var mar = trMarco("trGrafICO", -150, 150, ymin, ymax, [-150, -100, -50, 0, 50, 100, 150], "V (mV)", "I (relativa)", null, null, null, true);
 	trLinea(mar, -150, -150 / TRRTF * 100, 150, 150 / TRRTF * 100, "#999", 1.4, "5 4");
 	trCurva(mar, trIcoF, -150, 150, "#c0392b", 3);
 	var vr = TRRTF * Math.log(trRatio);
 	mar.svg.appendChild(trEl("circle", { cx: mar.X(vr), cy: mar.Y(0), r: 5, fill: "#c0392b", stroke: "#fff", "stroke-width": 1.5 }));
 	trTexto(mar.svg, mar.X(vr) + (vr > 20 ? -10 : 10), mar.Y(0) - 12, "nota", [["V", 0], ["rev", 3, 10]], "#c0392b", vr > 20 ? "end" : "start");
+	// los números del eje X, con su halo, por encima de las líneas:
+	for (var nx = 0; nx < mar.numX.length; nx++) mar.svg.appendChild(mar.numX[nx]);
 	document.getElementById("trIcoVal").textContent = "cₒ/cᵢ = " + (trRatio >= 1 ? trRatio.toFixed(1) : trRatio.toFixed(3)).replace(".", ",") + " · Vrev = " + Math.round(vr) + " mV";
 }
 function trIcoBotones() {
@@ -455,41 +465,35 @@ function trGrafDIF() {
 	var ymax = Math.max(s, 1) * 150 * 1.06;
 	var paso = trPaso(ymax / 5);
 	ymax = Math.ceil(ymax / paso) * paso;
-	var mar = trMarco("trGrafDIF", 0, 150, 0, ymax, [0, 30, 60, 90, 120, 150], "Δc (mM)", "J (relativa)", "Flujo de GHK a potencial constante",
-		[["J = P·(u/(1 − e"], ["−u", -6, 10], ["))·Δc", 6, 13]],
-		"catión (z = +1) · lado 2 vacío: Δc = c₁");
+	var mar = trMarco("trGrafDIF", 0, 150, 0, ymax, [0, 30, 60, 90, 120, 150], "Δc (mM)", "J (relativa)", null, null, null);
 	trLinea(mar, 0, 0, 150, 150, "#999", 1.4, "5 4");
 	trTexto(mar.svg, mar.X(80), mar.Y(80) + 22, "nota", [["Fick: V = 0"]], "#777");
 	trLinea(mar, 0, 0, 150, s * 150, "#c0392b", 3);
-	trTexto(mar.svg, mar.X(80), mar.Y(s * 80) - 12, "nota", [["GHK: V = " + (trDifV > 0 ? "+" : "") + trDifV + " mV"]], "#c0392b");
+	trTexto(mar.svg, mar.X(58), mar.Y(s * 58) - 14, "nota", [["GHK: V = " + (trDifV > 0 ? "+" : "") + trDifV + " mV"]], "#c0392b", "end");
 	document.getElementById("trDifVal").textContent = "V = " + (trDifV > 0 ? "+" : "") + trDifV + " mV · pendiente = " + (s < 0.1 ? s.toFixed(2) : s.toFixed(1)).replace(".", ",") + "·P";
 }
 
-// Saturación del transporte mediado: J₀ = Jmáx·Δc/(Kt + Δc) con deslizadores.
+// Saturación del transporte mediado: J₀ = Jmáx·Δc/(Kt + Δc), con el eje Y en % de Jmáx.
 function trGrafMM() {
-	var kt = +document.getElementById("trMMK").value, jm = +document.getElementById("trMMJ").value;
-	var f = function (d) { return jm * d / (kt + d); };
-	var ymax = jm * 1.14;
-	var paso = trPaso(ymax / 5);
-	ymax = Math.ceil(ymax / paso) * paso;
-	var mar = trMarco("trGrafMM", 0, 50, 0, ymax, [0, 10, 20, 30, 40, 50], "Δc (mM)", "J₀", "Saturación del transporte mediado",
-		[["J₀ = J"], ["máx", 3, 10], ["·Δc/(K", -3, 13], ["t", 3, 10], [" + Δc)", -3, 13]]);
+	var kt = +document.getElementById("trMMK").value;
+	var f = function (d) { return 100 * d / (kt + d); };
+	var ymax = 108;
+	var mar = trMarco("trGrafMM", 0, 50, 0, ymax, [0, 10, 20, 30, 40, 50], "Δc (mM)", "J₀ (% de Jmáx)", "Saturación del transporte mediado",
+		[["J₀ = J"], ["máx", 3, 10], ["·Δc/(K", -3, 13], ["t", 3, 10], [" + Δc)", -3, 13]], null, null, [0, 20, 40, 60, 80, 100]);
 	// pendiente inicial, recortada al alto del gráfico:
-	var xf = Math.min(50, ymax * kt / jm * 0.99);
-	trLinea(mar, 0, 0, xf, xf * jm / kt, "#999", 1.4, "5 4");
-	var yl = Math.min(xf * 0.75 * jm / kt, jm * 0.6);
-	trTexto(mar.svg, mar.X(yl * kt / jm), mar.Y(yl) + 20, "nota", [["pendiente inicial"]], "#777");
+	var xf = Math.min(50, ymax * kt / 100 * 0.99);
+	trLinea(mar, 0, 0, xf, 100 * xf / kt, "#999", 1.4, "5 4");
+	trTexto(mar.svg, mar.X(xf) + 8, mar.Y(100) + 14, "nota", [["pendiente inicial"]], "#777", "start");
 	// asíntota Jmáx y guías de Kt:
-	trLinea(mar, 0, jm, 50, jm, "#1e7d4f", 1.2, "5 4");
-	trTexto(mar.svg, mar.X(49), mar.Y(jm) - 7, "nota", [["J", 0], ["máx", 3, 10]], "#1e7d4f", "end");
-	trLinea(mar, 0, jm / 2, kt, jm / 2, "#888", 1, "4 3");
-	trLinea(mar, kt, 0, kt, jm / 2, "#888", 1, "4 3");
-	mar.svg.appendChild(trEl("circle", { cx: mar.X(kt), cy: mar.Y(jm / 2), r: 4.5, fill: "#1e7d4f" }));
-	trTexto(mar.svg, mar.X(2), mar.Y(jm / 2) - 7, "nota", [["½J", 0], ["máx", 3, 10]], "#1e7d4f");
-	trTexto(mar.svg, mar.X(kt) + 9, mar.Y(jm / 2) + 16, "nota", [["K", 0], ["t", 3, 10]], "#1e7d4f", "start");
+	trLinea(mar, 0, 100, 50, 100, "#1e7d4f", 1.2, "5 4");
+	trTexto(mar.svg, mar.X(49), mar.Y(100) - 7, "nota", [["J", 0], ["máx", 3, 10]], "#1e7d4f", "end");
+	trLinea(mar, 0, 50, kt, 50, "#888", 1, "4 3");
+	trLinea(mar, kt, 0, kt, 50, "#888", 1, "4 3");
+	mar.svg.appendChild(trEl("circle", { cx: mar.X(kt), cy: mar.Y(50), r: 4.5, fill: "#1e7d4f" }));
+	trTexto(mar.svg, mar.X(2), mar.Y(50) - 7, "nota", [["½J", 0], ["máx", 3, 10]], "#1e7d4f");
+	trTexto(mar.svg, mar.X(kt) + 9, mar.Y(50) + 16, "nota", [["K", 0], ["t", 3, 10]], "#1e7d4f", "start");
 	trCurva(mar, f, 0, 50, "#1e7d4f", 3);
 	document.getElementById("trMMKVal").textContent = "Kt = " + trNum(kt, 0.5) + " mM";
-	document.getElementById("trMMJVal").textContent = "Jmáx = " + trNum(jm, 0.5);
 }
 trGrafICO();
 trIcoBotones();

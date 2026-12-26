@@ -93,6 +93,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		Object.keys(G).forEach(function (k) {
 			var p = G[k];
 			if (p.solo && !ver[k] && !(ver.paso && k == "filtro")) return;
+			if (IONES[k] && k != "tba" && !ver[k] && !ver.corte && !ver.vdw && !ver.inact) return;
 			if (ver.paso && IONES[k]) return;
 			if (k == "tba" || k == "kcav") { if (ver.inact || (k == "kcav") == ver.tba) return; }
 			var col = (!a || ver[k]) ? p.j : GRIS;
@@ -112,6 +113,9 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		var e = est();
 		s += "select " + Object.keys(PROTS).filter(function (x) { return x != e; }).map(function (x) { return PROTS[x]; }).join(" or ") + "; hbonds off; ";
 		s += "select " + (e == "i" ? "1-5:K or :W" : ":J") + "; hbonds off; ";
+		if (!ver.kfil && !ver.corte && !ver.vdw && !ver.inact) s += "select " + S("1-4:K") + "; hbonds off; ";
+		if (!ver.khid && !ver.corte && !ver.vdw && !ver.inact) s += "select 1:H; hbonds off; ";
+		if (!ver.kcav && !ver.corte && !ver.vdw && !ver.inact) s += "select 5:K; hbonds off; ";
 		if (ver.dos) s += "select " + S(":B or :D") + " or :V or :Q; hbonds off; ";
 		s += ver.corte ? "slab on; slab 50; " : "slab off; ";
 		return s + "select none; ";
@@ -156,7 +160,6 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		<input type="button" value="Dos subunidades" data-ver="dos" aria-pressed="false" onclick="alternar(this)">
 		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'set spinY 15; spin on' : 'spin off')"> Rotaci&oacute;n</label>
 	</div>
-	<div class="int-leyenda"><span style="color:#2f5fd0"><b>A</b></span><span style="color:#0f93b3"><b>B</b></span><span style="color:#2a9d3c"><b>C</b></span><span style="color:#a88600"><b>D</b></span><span style="color:#d9730d">Hélice externa</span><span style="color:#d6407a">Hélice del poro</span><span style="color:#7b3fc4">Hélice interna</span><span style="color:#a300b5">Iones K⁺</span></div>
 </div>
 <div class="int-texto">
 

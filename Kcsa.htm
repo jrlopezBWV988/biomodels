@@ -144,32 +144,52 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		var th = Math.acos(Math.min(1, d)), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s;
 		return [a[0] * wa + q[0] * wb, a[1] * wa + q[1] * wb, a[2] * wa + q[2] * wb, a[3] * wa + q[3] * wb];
 	}
-	function girarAbre() {
-		var q1 = [-Math.SQRT1_2, 0, 0, Math.SQRT1_2], q0 = deMatriz(leerMatriz()), n = 20, i = 0;
+	function girarA(q1, zf) {
+		zf = zf || 100;
+		var q0 = deMatriz(leerMatriz()), n = 20, i = 0;
 		var id = setInterval(function () {
 			i++;
 			var t = i / n; t = t * t * (3 - 2 * t); // arranque y parada suaves
-			Jmol.script(jmolApplet0, "moveto 0 quaternion " + slerp(q0, q1, t).map(function (v) { return v.toFixed(6); }).join(" ") + "; zoom 100; ");
+			Jmol.script(jmolApplet0, "moveto 0 quaternion " + slerp(q0, q1, t).map(function (v) { return v.toFixed(6); }).join(" ") + "; zoom " + Math.round(100 + (zf - 100) * t) + "; ");
 			if (i >= n) clearInterval(id);
 		}, 100);
 		abrirTimer = id;
 	}
+	var QCITO = [-Math.SQRT1_2, 0, 0, Math.SQRT1_2]; // vista del cruce desde el citoplasma
+	var QHEND = [0, Math.sin(75 / 2 * Math.PI / 180), 0, Math.cos(75 / 2 * Math.PI / 180)]; // vista lateral del canal abierto con la bisagra de cara
 	function cortarAbre() { clearTimeout(abrirTimer); clearInterval(abrirTimer); }
 	function alternar(b) {
 		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
 		var para = false;
-		if (k != "abre") cortarAbre(); // otra casilla corta la animación de apertura
-		if (k == "abre") { // animación de la apertura: del botón Cerrado a la vista citoplásmica con las hélices internas en color
+		if (k != "abre") cortarAbre(); // otra casilla corta las animaciones de la compuerta
+		if (k == "abre") { // animación de la apertura: del botón Cerrado al cruce de las hélices internas visto desde el citoplasma
 			cortarAbre();
 			if (ver.abre) {
 				ver = Object.assign({}, INI); ver.abre = true;
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
 				abrirTimer = setTimeout(function () {
-					ver.abierto = true; ver.int = true;
+					ver.int = true;
 					Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; ");
 					marcar();
-					girarAbre();
+					girarA(QCITO);
 				}, 1100);
+			}
+			else { ver = Object.assign({}, INI);
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }
+			marcar(); sinGiro();
+			return;
+		}
+		if (k == "bisagra") { // animación de la bisagra: del cruce cerrado visto desde el citoplasma al canal abierto con la Gly99 y las Thr112
+			if (ver.bisagra) {
+				ver = Object.assign({}, INI); ver.bisagra = true; ver.int = true;
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; moveto 0 quaternion " + QCITO.join(" ") + "; zoom 100; ");
+				marcar();
+				abrirTimer = setTimeout(function () {
+					ver.abierto = true; ver.puerta = true;
+					Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; ");
+					marcar();
+					abrirTimer = setTimeout(function () { girarA(QHEND, 105); }, 800);
+				}, 1000);
 			}
 			else { ver = Object.assign({}, INI);
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }

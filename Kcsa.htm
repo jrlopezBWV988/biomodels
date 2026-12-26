@@ -50,20 +50,17 @@
 .kc-desp > summary::before { content: "▸"; display: inline-block; width: 1.1em; transition: transform .2s; }
 .kc-desp[open] > summary::before { transform: rotate(90deg); }
 .kc-desp > div { padding: 0 16px 6px; }
-.kc-arriba { display: flex; flex-wrap: wrap; gap: 10px; }
-.kc-arriba > div { flex: 1 1 160px; max-width: 240px; text-align: center; font-size: .9em; font-weight: bold; color: #3a4654; }
-.kc-arriba img { display: block; width: 100%; height: auto; border: 1px solid #dbe2e9; border-radius: 4px; }
-.kc-arriba figcaption { flex-basis: 100%; }
 .gl-refs li { margin-bottom: 4px; }
 </style>
 <script>
 var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": false}, "B": {"j": "[40,180,210]", "s": ":B and PROT", "r": "cad", "solo": false}, "C": {"j": "[50,170,70]", "s": ":C and PROT", "r": "cad", "solo": false}, "D": {"j": "[235,195,20]", "s": ":D and PROT", "r": "cad", "solo": false}, "ext": {"j": "[240,130,30]", "s": "23-52 and PROT", "r": "", "solo": true}, "torre": {"j": "[150,150,30]", "s": "53-60 and PROT", "r": "", "solo": true}, "hporo": {"j": "[230,90,140]", "s": "61-74 and PROT", "r": "", "solo": true}, "filtro": {"j": "cpk", "s": "75-79 and PROT", "r": "wireframe 0.25; spacefill 0.4", "solo": true}, "dipolo": {"j": "arco", "s": "61-74 and PROT", "r": "", "solo": true}, "int": {"j": "[140,75,205]", "s": "85-124 and PROT", "r": "", "solo": true}, "arom": {"j": "[150,95,40]", "s": "(resno=67 or resno=68 or resno=78) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.4", "solo": true}, "acid": {"j": "[215,25,25]", "s": "(resno=71 or resno=80) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "kfil": {"j": "[190,0,210]", "s": "1-4:K", "r": "spacefill 1.0", "solo": false}, "khid": {"j": "[190,0,210]", "s": "1:H", "r": "spacefill 1.0", "solo": false}, "kcav": {"j": "[190,0,210]", "s": "5:K or :W", "r": "spacefill 1.0", "solo": false}, "puerta": {"j": "[0,150,130]", "s": "112 and PROT", "r": "spacefill on", "solo": true}, "bisagra": {"j": "[20,120,200]", "s": "99 and PROT and *.CA", "r": "spacefill 1.4", "solo": true}, "ph": {"j": "[95,150,50]", "s": "(resno=25 or resno=118 or resno=120) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "phe": {"j": "[200,70,20]", "s": "103 and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "tba": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}};
 
 	var G = DATOS, GRIS = "[228,228,228]", VISTA = "moveto 0 {0 0 1} 0; zoom 100; ";
-	var PRES = ["paso", "abierto", "inact", "dos", "vdw", "corte", "arriba"], IONES = {kfil: 1, kcav: 1, khid: 1, tba: 1};
+	var PRES = ["paso", "abierto", "inact", "dos", "vdw", "corte", "arriba", "abre"], IONES = {kfil: 1, kcav: 1, khid: 1, tba: 1};
 	var INI = {};
 	Object.keys(G).concat(PRES).forEach(function (k) { INI[k] = false; });
 	var ver = Object.assign({}, INI);
+	var abrirTimer = null;
 	function alguno() { return Object.keys(G).some(function (k) { return ver[k]; }); }
 	function aguas(sel, color) {
 		return "select " + sel + "; wireframe 0.12; spacefill " + (ver.vdw ? "0.6" : "0.45") + "; color " + (color ? "[235,40,40]" : GRIS) +
@@ -125,9 +122,60 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		document.querySelectorAll("[data-estado]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-estado") == {c: "cerrado", a: "abierto"}[est()] ? "true" : "false"); });
 	}
 	function sinGiro() { var r = document.getElementById("rotacion"); if (r) r.checked = false; }
+	// Giro animado hasta la vista desde el citoplasma, interpolando el cuaternión desde
+	// JavaScript con órdenes instantáneas: un moveto con duración deja colgado el resto
+	// del guion en la cola de JSmol (como en CanalSodio.htm).
+	function leerMatriz() {
+		var v = (Jmol.getPropertyAsString(jmolApplet0, "transformInfo").match(/-?\d+(?:\.\d+)?(?:e[+-]\d+)?/gi) || []).map(Number);
+		return [v.slice(0, 3), v.slice(3, 6), v.slice(6, 9)];
+	}
+	function deMatriz(m) {
+		var tr = m[0][0] + m[1][1] + m[2][2], q, s;
+		if (tr > 0) { s = Math.sqrt(tr + 1) * 2; q = [(m[2][1] - m[1][2]) / s, (m[0][2] - m[2][0]) / s, (m[1][0] - m[0][1]) / s, 0.25 * s]; }
+		else if (m[0][0] >= m[1][1] && m[0][0] >= m[2][2]) { s = Math.sqrt(1 + m[0][0] - m[1][1] - m[2][2]) * 2; q = [0.25 * s, (m[0][1] + m[1][0]) / s, (m[0][2] + m[2][0]) / s, (m[2][1] - m[1][2]) / s]; }
+		else if (m[1][1] >= m[2][2]) { s = Math.sqrt(1 + m[1][1] - m[0][0] - m[2][2]) * 2; q = [(m[0][1] + m[1][0]) / s, 0.25 * s, (m[1][2] + m[2][1]) / s, (m[0][2] - m[2][0]) / s]; }
+		else { s = Math.sqrt(1 + m[2][2] - m[0][0] - m[1][1]) * 2; q = [(m[0][2] + m[2][0]) / s, (m[1][2] + m[2][1]) / s, 0.25 * s, (m[1][0] - m[0][1]) / s]; }
+		return q;
+	}
+	function slerp(a, b, t) {
+		var d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], q = b;
+		if (d < 0) { q = b.map(function (v) { return -v; }); d = -d; }
+		if (d > 0.9995) return a.map(function (v, i) { return v + (q[i] - v) * t; });
+		var th = Math.acos(Math.min(1, d)), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s;
+		return [a[0] * wa + q[0] * wb, a[1] * wa + q[1] * wb, a[2] * wa + q[2] * wb, a[3] * wa + q[3] * wb];
+	}
+	function girarAbre() {
+		var q1 = [-Math.SQRT1_2, 0, 0, Math.SQRT1_2], q0 = deMatriz(leerMatriz()), n = 20, i = 0;
+		var id = setInterval(function () {
+			i++;
+			var t = i / n; t = t * t * (3 - 2 * t); // arranque y parada suaves
+			Jmol.script(jmolApplet0, "moveto 0 quaternion " + slerp(q0, q1, t).map(function (v) { return v.toFixed(6); }).join(" ") + "; zoom 100; ");
+			if (i >= n) clearInterval(id);
+		}, 100);
+		abrirTimer = id;
+	}
+	function cortarAbre() { clearTimeout(abrirTimer); clearInterval(abrirTimer); }
 	function alternar(b) {
 		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
 		var para = false;
+		if (k != "abre") cortarAbre(); // otra casilla corta la animación de apertura
+		if (k == "abre") { // animación de la apertura: del botón Cerrado a la vista citoplásmica con las hélices internas en color
+			cortarAbre();
+			if (ver.abre) {
+				ver = Object.assign({}, INI); ver.abre = true;
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
+				abrirTimer = setTimeout(function () {
+					ver.abierto = true; ver.int = true;
+					Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; ");
+					marcar();
+					girarAbre();
+				}, 1100);
+			}
+			else { ver = Object.assign({}, INI);
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }
+			marcar(); sinGiro();
+			return;
+		}
 		if (k == "filtro" && b.hasAttribute("data-forzar")) {
 			if (ver.filtro) { ver = Object.assign({}, INI); ver.filtro = true; ver.abierto = true; ver.dos = true;
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; moveto 0 {0 1 0} 20; zoom 100; "); }
@@ -144,7 +192,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		if (k == "arriba") { s += ver.arriba ? "spin off; moveto 0 {1 0 0} 90; zoom 100; " : "spin off; " + VISTA; sinGiro(); }
 		Jmol.script(jmolApplet0, s); marcar();
 	}
-	function vistaInicial(ab) { ver = Object.assign({}, INI); ver.abierto = !!ab; Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); marcar(); sinGiro(); }
+	function vistaInicial(ab) { cortarAbre(); ver = Object.assign({}, INI); ver.abierto = !!ab; Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); marcar(); sinGiro(); }
 	window.addEventListener("load", function () { marcar(); intColocar(); });
 	window.addEventListener("resize", intColocar);
 </script>
@@ -166,7 +214,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		<input type="button" value="Cerrado" data-estado="cerrado" aria-pressed="true" onclick="vistaInicial(false)">
 		<input type="button" value="Abierto" data-estado="abierto" aria-pressed="false" onclick="vistaInicial(true)">
 		<input type="button" value="Dos subunidades" data-ver="dos" aria-pressed="false" onclick="alternar(this)">
-		<label><input type="checkbox" id="rotacion" onclick="Jmol.script(jmolApplet0, this.checked ? 'set spinY 15; spin on' : 'spin off')"> Rotaci&oacute;n</label>
+		<label><input type="checkbox" id="rotacion" onclick="cortarAbre(); Jmol.script(jmolApplet0, this.checked ? 'set spinY 15; spin on' : 'spin off')"> Rotaci&oacute;n</label>
 	</div>
 </div>
 <div class="int-texto">
@@ -237,12 +285,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 <p>La velocidad con que un ion cruza la membrana depende de la energía de activación, la altura de la barrera más alta de su camino: a 37 °C, cada 5,9 kJ/mol más de barrera dividen la velocidad por diez. Sin canal, el ion tendría que dejar sus aguas para entrar en el interior apolar de la bicapa, y la barrera es enorme para los dos iones; algo mayor para el Na⁺, que por ser más pequeño retiene sus aguas con más fuerza. El canal rebaja mucho la barrera del K⁺: la cavidad y las <b style="color:#d6407a">hélices del poro</b> estabilizan el ion en el centro de la membrana, y en el filtro los oxígenos de los carbonilos sustituyen a sus aguas, de modo que el ion pasa de un sitio a otro sin apenas coste de energía (<a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.280.5360.69">Doyle et al., 1998</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.285.5424.100">Roux y MacKinnon, 1999</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102000">Morais-Cabral et al., 2001</a>). El Na⁺ encuentra también la cavidad, pero en el filtro conserva una barrera alta, porque los carbonilos no compensan la energía de su deshidratación. Por eso el canal conduce el K⁺ a gran velocidad y apenas deja pasar el Na⁺.</p>
 
 <h2>Compuerta: la puerta interna</h2>
-<p>En la estructura 1K4C, el canal está cerrado. Las cuatro <b style="color:#7b3fc4">hélices internas</b> se cruzan cerca del citoplasma y estrechan el poro por debajo de la cavidad hasta un hueco de menos de 3 Å de diámetro, mucho más estrecho que un K⁺ hidratado. Los <button type="button" class="int-tick" style="--c:#00897b" data-ver="puerta" aria-pressed="false" onclick="alternar(this)">residuos Thr112</button> marcan ese cruce: sus carbonos α distan unos 12 Å entre subunidades opuestas. El <button type="button" class="int-tick" style="--c:#555555" data-ver="abierto" aria-pressed="false" onclick="alternar(this)">canal abierto (5VK6)</button> muestra en su lugar la estructura 5VK6, con la puerta abierta: las hélices internas se separan, la distancia entre las Thr112 opuestas sube a unos 22 Å y la cavidad queda unida al citoplasma por un vestíbulo ancho (<a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>).</p>
-<figure class="kc-fig kc-arriba">
-<div><img src="images/KcsA_cerrado_arriba.png" width="240" height="240" alt="KcsA cerrado (1K4C) visto desde el exterior"><span>Cerrado (1K4C)</span></div>
-<div><img src="images/KcsA_abierto_arriba.png" width="240" height="240" alt="KcsA abierto (5VK6) visto desde el exterior"><span>Abierto (5VK6)</span></div>
-<figcaption>La mitad citoplásmica del canal vista desde el exterior, con el volumen atómico y las hélices internas en color, sin los iones. En el canal cerrado, las cuatro hélices internas se cruzan en el centro y tapan el poro; en el abierto, se separan y dejan un orificio central ancho. En el visor, se reproduce con los botones <b>Cerrado</b> y <b>Abierto</b> y las casillas de hélice interna, volumen atómico, corte y vista desde el exterior.</figcaption>
-</figure>
+<p>En la estructura 1K4C, el canal está cerrado. Las cuatro <button type="button" class="int-tick" style="--c:#7b3fc4" data-ver="abre" aria-pressed="false" onclick="alternar(this)">hélices internas</button> se cruzan cerca del citoplasma y estrechan el poro por debajo de la cavidad hasta un hueco de menos de 3 Å de diámetro, mucho más estrecho que un K⁺ hidratado. Los <button type="button" class="int-tick" style="--c:#00897b" data-ver="puerta" aria-pressed="false" onclick="alternar(this)">residuos Thr112</button> marcan ese cruce: sus carbonos α distan unos 12 Å entre subunidades opuestas. El <button type="button" class="int-tick" style="--c:#555555" data-ver="abierto" aria-pressed="false" onclick="alternar(this)">canal abierto (5VK6)</button> muestra en su lugar la estructura 5VK6, con la puerta abierta: las hélices internas se separan, la distancia entre las Thr112 opuestas sube a unos 22 Å y la cavidad queda unida al citoplasma por un vestíbulo ancho (<a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>).</p>
 <p>Las hélices internas no se desplazan como bloques rígidos: se doblan unos 30° por una bisagra profunda, la <button type="button" class="int-tick" style="--c:#0277bd" data-ver="bisagra" aria-pressed="false" onclick="alternar(this)">Gly99</button>, justo por debajo del filtro. La glicina, sin cadena lateral, admite ángulos de la cadena principal que no toleran otros aminoácidos, y por eso es la bisagra de casi todos los canales de K⁺. Por encima de la bisagra, la hélice y el filtro apenas cambian; por debajo, la hélice se separa del eje y abre el poro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/417523a">Jiang et al., 2002</a>).</p>
 <p>La señal que abre KcsA son los protones: el canal se abre cuando el pH del lado citoplásmico baja de 5,5. Los sensores son <button type="button" class="int-tick" style="--c:#558b2f" data-ver="ph" aria-pressed="false" onclick="alternar(this)">His25, Glu118 y Glu120</button>, cerca del cruce de las hélices. A pH neutro, los glutamatos forman puentes salinos con argininas de la misma subunidad y de la vecina, y esa red mantiene cerrada la puerta. Al protonarse, los glutamatos pierden su carga, la His25 la gana, la red se rompe y las hélices internas se separan (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0800873105">Thompson et al., 2008</a>). En 5VK6, esas cargas se han sustituido por residuos neutros y una cisteína (E118C) se une a otra (A28C) de la subunidad vecina, de modo que el canal queda abierto a cualquier pH (<a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>).</p>
 <p>La puerta abierta también deja entrar desde el citoplasma cationes orgánicos grandes, como los iones de amonio cuaternario (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/417523a">Jiang et al., 2002</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35079500">Zhou M et al., 2001</a>). El <button type="button" class="int-tick" style="--c:#444444" data-ver="tba" aria-pressed="false" onclick="alternar(this)">tetrabutilamonio (TBA)</button>, con cuatro cadenas de butilo, ocupa el sitio del K⁺ hidratado de la cavidad y tapona el poro. Su unión no cambia la estructura del canal cuando la concentración de K⁺ es alta (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>).</p>

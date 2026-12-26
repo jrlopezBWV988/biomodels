@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="css/interruptores.css?v=20261206e">
 <script src="js/marco.js?v=20261224a"></script>
 <title>Transportadores: difusión simple y difusión facilitada | Atlas de estructuras</title>
-<meta name="description" content="Difusión simple y difusión facilitada: la ley de Fick, la termodinámica del transporte (ΔG y ecuación de Nernst), la cinética (ecuaciones de Goldman-Hodgkin-Katz, saturación y Kt) y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, el poro siempre abierto de la porina mitocondrial VDAC1 y el transportador de glucosa GLUT3, seccionados de fuera a dentro y de lado a lado para comparar el conducto con las compuertas alternas.">
+<meta name="description" content="Difusión simple y difusión facilitada: la ley de Fick, la termodinámica del transporte (?G y ecuación de Nernst), la cinética (ecuaciones de Goldman-Hodgkin-Katz, saturación y Kt) y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, el poro siempre abierto de la porina mitocondrial VDAC1 y el transportador de glucosa GLUT3, seccionados de fuera a dentro y de lado a lado para comparar el conducto con las compuertas alternas.">
 <link rel="canonical" href="https://biomodels.es/Transportadores.htm">
 <meta property="og:title" content="Transportadores: difusión simple y difusión facilitada">
-<meta property="og:description" content="Difusión simple y difusión facilitada: la ley de Fick, la termodinámica del transporte (ΔG y ecuación de Nernst), la cinética (ecuaciones de Goldman-Hodgkin-Katz, saturación y Kt) y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, la porina VDAC1 y el transportador GLUT3 seccionados.">
+<meta property="og:description" content="Difusión simple y difusión facilitada: la ley de Fick, la termodinámica del transporte (?G y ecuación de Nernst), la cinética (ecuaciones de Goldman-Hodgkin-Katz, saturación y Kt) y los transportadores como enzimas (translocasas, EC 7). Con dos visores 3D, la porina VDAC1 y el transportador GLUT3 seccionados.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://biomodels.es/Transportadores.htm">
 <meta property="og:locale" content="es_ES">
@@ -60,7 +60,7 @@
 .tr-detalle { border: 1px solid #c9b8ef; border-radius: 10px; background: #faf7ff; margin: 14px 0 18px; }
 .tr-detalle summary { cursor: pointer; padding: 10px 14px; font-weight: 700; color: #6633CC; list-style: none; }
 .tr-detalle summary::-webkit-details-marker { display: none; }
-.tr-detalle > summary::before { content: "▸"; display: inline-block; width: 1.1em; transition: transform .2s; }
+.tr-detalle > summary::before { content: "?"; display: inline-block; width: 1.1em; transition: transform .2s; }
 .tr-detalle[open] > summary::before { transform: rotate(90deg); }
 .tr-detalle > div { padding: 0 16px 10px; }
 .tr-detalle .kc-fig { margin: 10px 0 12px; }
@@ -173,8 +173,8 @@ function trLado() {
 <div class="tr-texto">
 
 <h2>Cómo cruzan los solutos la membrana</h2>
-<p>El interior apolar de la bicapa lipídica la hace prácticamente impermeable a los iones y a los solutos polares. Solo los solutos pequeños y apolares (el O₂, el N₂, el CO₂, el NO, los esteroides o el etanol) la cruzan con facilidad, disolviéndose en ella. Este proceso se conoce como <b>difusión simple</b>. Todos los demás necesitan la ayuda de una proteína de membrana, un canal o un transportador: es el <b>transporte mediado</b>, o <b>difusión facilitada</b>.</p>
-<p>Tanto en la difusión simple como en la difusión facilitada, iones y solutos atraviesan la membrana a favor de su gradiente electroquímico (\( \Delta G < 0 \)). Sin embargo, el transporte mediado puede además ser <b>activo</b>, de forma que un transportador puede mover los solutos (o los iones) en contra de gradiente acoplando una reacción exergónica, como la hidrólisis de ATP en las bombas ABC (transporte activo <b>primario</b>) o la entrada de Na⁺ en los cotransportadores de glucosa del epitelio intestinal (transporte activo <b>secundario</b>). Los canales, en cambio, solo pueden mover los solutos (o los iones) a favor de gradiente.</p>
+<p>El interior apolar de la bicapa lipídica la hace prácticamente impermeable a los iones y a los solutos polares. Solo los solutos pequeños y apolares (el O2, el N2, el CO2, el NO, los esteroides o el etanol) la cruzan con facilidad, disolviéndose en ella. Este proceso se conoce como <b>difusión simple</b>. Todos los demás necesitan la ayuda de una proteína de membrana, un canal o un transportador: es el <b>transporte mediado</b>, o <b>difusión facilitada</b>.</p>
+<p>Tanto en la difusión simple como en la difusión facilitada, iones y solutos atraviesan la membrana a favor de su gradiente electroquímico (\( \Delta G < 0 \)). Sin embargo, el transporte mediado puede además ser <b>activo</b>, de forma que un transportador puede mover los solutos (o los iones) en contra de gradiente acoplando una reacción exergónica, como la hidrólisis de ATP en las bombas ABC (transporte activo <b>primario</b>) o la entrada de Na? en los cotransportadores de glucosa del epitelio intestinal (transporte activo <b>secundario</b>). Los canales, en cambio, solo pueden mover los solutos (o los iones) a favor de gradiente.</p>
 <details class="tr-detalle">
 <summary>Termodinámica del transporte</summary>
 <div>
@@ -184,7 +184,7 @@ function trLado() {
 <p>Si la molécula no tiene carga, \( z = 0 \) y el término eléctrico desaparece: \( \Delta G_{1\to 2} = RT\,\ln(c_2/c_1) \). El equilibrio (\( \Delta G = 0 \)) se alcanza cuando \( c_2 = c_1 \): solo el gradiente de concentración mueve al soluto.</p>
 <p>Si la molécula tiene carga, el equilibrio exige que ambos términos se compensen:</p>
 <div class="tr-ecuacion">\[ 0 = RT\,\ln\frac{c_2}{c_1} + z F\,\Delta V \qquad\Longrightarrow\qquad \Delta V = -\frac{RT}{z F}\,\ln\frac{c_2}{c_1} \]</div>
-<p>Es la <b>ecuación de Nernst</b>. Define el <b>potencial de equilibrio</b> de un ion: el potencial de membrana capaz de equilibrar su gradiente de concentración. Cuando \( \Delta V \) lo alcanza, el flujo neto del ion se detiene aunque las concentraciones a ambos lados sigan siendo distintas. A 37 °C, \( RT/F = 26{,}7\ \mathrm{mV} \), de modo que \( \Delta V = -(61{,}5/z)\,\log(c_2/c_1)\ \mathrm{mV} \): para el K⁺ del ejemplo del desplegable de cinética (155 mM dentro, 4,5 fuera), el potencial de equilibrio es \( 26{,}7\,\ln(4{,}5/155) \approx -95\ \mathrm{mV} \).</p>
+<p>Es la <b>ecuación de Nernst</b>. Define el <b>potencial de equilibrio</b> de un ion: el potencial de membrana capaz de equilibrar su gradiente de concentración. Cuando \( \Delta V \) lo alcanza, el flujo neto del ion se detiene aunque las concentraciones a ambos lados sigan siendo distintas. A 37 °C, \( RT/F = 26{,}7\ \mathrm{mV} \), de modo que \( \Delta V = -(61{,}5/z)\,\log(c_2/c_1)\ \mathrm{mV} \): para el K? del ejemplo del desplegable de cinética (155 mM dentro, 4,5 fuera), el potencial de equilibrio es \( 26{,}7\,\ln(4{,}5/155) \approx -95\ \mathrm{mV} \).</p>
 </div>
 </details>
 
@@ -211,7 +211,7 @@ function trLado() {
 <p>donde \( \delta \) es el grosor de la membrana. Con las concentraciones de las caras en equilibrio de reparto con las de los compartimentos (\( c_0 = \beta c_1 \), \( c_\delta = \beta c_2 \)), todo queda en \( P = D\beta/\delta \), el coeficiente de permeabilidad. La ley de Fick es la ecuación de Nernst-Planck sin término eléctrico.</p>
 <p><b>La ecuación de Goldman-Hodgkin-Katz.</b> Para un ion, el término eléctrico hay que conservarlo. GHK resuelve la ecuación de Nernst-Planck con tres asunciones:</p>
 <div class="tr-asun">
-<img src="images/Transportadores_perfiles.png" alt="Perfiles de concentración y de potencial a través de la membrana: la concentración salta en las dos caras (c₁ a c₀ y cδ a c₂) y dentro cae en línea recta; el potencial baja de forma lineal de 0 a δ">
+<img src="images/Transportadores_perfiles.png" alt="Perfiles de concentración y de potencial a través de la membrana: la concentración salta en las dos caras (c1 a c0 y cd a c2) y dentro cae en línea recta; el potencial baja de forma lineal de 0 a d">
 <ul>
 <li><b>1ª</b> \( V \) varía de forma lineal en el interior de la membrana: \( dV/dx \) es constante.</li>
 <li><b>2ª</b> Hay situación de estado estacionario: \( J \) es constante, sin acumulación ni depleción de iones en la membrana.</li>
@@ -230,24 +230,24 @@ function trLado() {
 <figure class="kc-fig">
 <svg class="tr-graf" id="trGrafICO" viewBox="0 0 700 340" role="img" aria-label="Corriente de Goldman-Hodgkin-Katz frente al potencial de membrana, con un deslizador que varía el cociente entre las concentraciones exterior e interior"></svg>
 <div class="tr-gctl">
-<label for="trIcoR">cₒ/cᵢ</label>
+<label for="trIcoR">c?/c?</label>
 <input type="range" id="trIcoR" min="0" max="100" step="1" value="4" oninput="trIcoRato()">
 <span class="tr-gval" id="trIcoVal"></span>
 </div>
-<figcaption><b>Corriente de GHK.</b> Corriente de un catión (z = +1) a 37 °C en una membrana de permeabilidad constante; la corriente positiva sale de la célula. El deslizador cambia el cociente cₒ/cᵢ: la curva roja es la corriente de GHK, la línea gris la ley de Ohm que se vería si \( c_o = c_i \), y el punto marca el potencial de inversión, \( V_{\mathrm{rev}} = (RT/F)\,\ln(c_o/c_i) \). Con cₒ ≪ cᵢ, como en un canal de K⁺, las corrientes de salida son grandes y las de entrada quedan aplanadas; con cₒ ≫ cᵢ, como en un canal de Na⁺, al revés: es la <b>rectificación de Goldman</b> (concentraciones celulares de Boron y Boulpaep, 2012). La corriente se dibuja con una concentración interna fija \( c_i = 100\ \mathrm{mM} \) —el deslizador solo cambia el cociente cₒ/cᵢ—: 4,5 mM fuera y 155 dentro en el canal de K⁺, 145 fuera y 12 dentro en el de Na⁺.</figcaption>
+<figcaption><b>Corriente de GHK.</b> Corriente de un catión (z = +1) a 37 °C en una membrana de permeabilidad constante; la corriente positiva sale de la célula. El deslizador cambia el cociente c?/c?: la curva roja es la corriente de GHK, la línea gris la ley de Ohm que se vería si \( c_o = c_i \), y el punto marca el potencial de inversión, \( V_{\mathrm{rev}} = (RT/F)\,\ln(c_o/c_i) \). Con c? « c?, como en un canal de K?, las corrientes de salida son grandes y las de entrada quedan aplanadas; con c? » c?, como en un canal de Na?, al revés: es la <b>rectificación de Goldman</b> (concentraciones celulares de Boron y Boulpaep, 2012). La corriente se dibuja con una concentración interna fija \( c_i = 100\ \mathrm{mM} \) —el deslizador solo cambia el cociente c?/c?—: 4,5 mM fuera y 155 dentro en el canal de K?, 145 fuera y 12 dentro en el de Na?.</figcaption>
 <div class="tr-gbot">
-<input type="button" id="trIcoK" value="canal de K⁺" onclick="trIcoPreset(0.029032)">
-<input type="button" id="trIcoNa" value="canal de Na⁺" onclick="trIcoPreset(12.083333)">
+<input type="button" id="trIcoK" value="canal de K?" onclick="trIcoPreset(0.029032)">
+<input type="button" id="trIcoNa" value="canal de Na?" onclick="trIcoPreset(12.083333)">
 </div>
 </figure>
-<p>Cuando cₒ = cᵢ = c, la corriente de GHK se simplifica a una recta que pasa por el origen, la ley de Ohm, cuya pendiente es la <b>conductancia</b>:</p>
+<p>Cuando c? = c? = c, la corriente de GHK se simplifica a una recta que pasa por el origen, la ley de Ohm, cuya pendiente es la <b>conductancia</b>:</p>
 <div class="tr-ecuacion">\[ I = P\,\frac{z^2 F^2}{RT}\,c\,V \qquad\Longrightarrow\qquad g = P\,c\,\frac{z^2 F^2}{RT} \]</div>
-<p>La <b>permeabilidad</b> P (cm/s) es una propiedad del par ion-membrana y no depende de las concentraciones; la conductancia (S·cm⁻²) sí lo hace: mide la corriente por unidad de potencial y crece con la concentración del ion. Por eso un canal con concentraciones muy distintas a los dos lados no tiene una sola conductancia: su curva I-V se curva, con la rama empinada gobernada por el lado de mayor concentración.</p>
+<p>La <b>permeabilidad</b> P (cm/s) es una propiedad del par ion-membrana y no depende de las concentraciones; la conductancia (S·cm?²) sí lo hace: mide la corriente por unidad de potencial y crece con la concentración del ion. Por eso un canal con concentraciones muy distintas a los dos lados no tiene una sola conductancia: su curva I-V se curva, con la rama empinada gobernada por el lado de mayor concentración.</p>
 <p><b>La ecuación de GHK para el potencial.</b> Si varios iones cruzan a la vez la misma membrana, en el estado estacionario no puede acumularse carga a ningún lado: la densidad de corriente total ha de ser nula,</p>
 <div class="tr-ecuacion">\[ I_{\mathrm{Na}} + I_{\mathrm{K}} + I_{\mathrm{Cl}} = 0 \]</div>
 <p>Con \( U = F V/RT \), la corriente de GHK de cada catión (z = +1) —la ecuación de arriba con \( z = 1 \)— se escribe</p>
 <div class="tr-ecuacion">\[ I = P\,F\,\frac{U}{e^{U} - 1}\,\left(c_1\,e^{U} - c_2\right) \]</div>
-<p>Para el cloruro (z = −1) el exponente lleva el signo cambiado, \( e^{-U} \); multiplicando arriba y abajo por \( e^{U} \) queda la misma forma con los lados intercambiados —la carga negativa invierte la corriente—:</p>
+<p>Para el cloruro (z = -1) el exponente lleva el signo cambiado, \( e^{-U} \); multiplicando arriba y abajo por \( e^{U} \) queda la misma forma con los lados intercambiados —la carga negativa invierte la corriente—:</p>
 <div class="tr-ecuacion">\[ I_{\mathrm{Cl}} = P_{\mathrm{Cl}}\,F\,\frac{U}{e^{U} - 1}\,\left([\mathrm{Cl}]_2\,e^{U} - [\mathrm{Cl}]_1\right) \]</div>
 <p>Al sumar las tres corrientes, todas comparten el factor \( F\,U/(e^{U} - 1) \), que nunca se anula —en \( V = 0 \) tiende a \( F \)—; para que la suma sea cero han de compensarse los paréntesis:</p>
 <div class="tr-ecuacion">\[ \left(P_{\mathrm{Na}}[\mathrm{Na}]_1 + P_{\mathrm{K}}[\mathrm{K}]_1 + P_{\mathrm{Cl}}[\mathrm{Cl}]_2\right)e^{U} = P_{\mathrm{Na}}[\mathrm{Na}]_2 + P_{\mathrm{K}}[\mathrm{K}]_2 + P_{\mathrm{Cl}}[\mathrm{Cl}]_1 \]</div>
@@ -262,7 +262,7 @@ function trLado() {
 <input type="range" id="trDifV" min="-100" max="100" step="5" value="60" oninput="trGrafDIF()">
 <span class="tr-gval" id="trDifVal"></span>
 </div>
-<figcaption><b>Flujo de GHK frente al gradiente.</b> A potencial constante, el flujo de un catión sigue siendo proporcional a Δc, con el lado 2 vacío (Δc = c₁): una recta como la de Fick, que es exactamente la línea gris de V = 0. Solo cambia la pendiente, la permeabilidad aparente: a potencial positivo el campo eléctrico expulsa al catión y la membrana conduce más; a negativo lo retiene y conduce menos.</figcaption>
+<figcaption><b>Flujo de GHK frente al gradiente.</b> A potencial constante, el flujo de un catión sigue siendo proporcional a ?c, con el lado 2 vacío (?c = c1): una recta como la de Fick, que es exactamente la línea gris de V = 0. Solo cambia la pendiente, la permeabilidad aparente: a potencial positivo el campo eléctrico expulsa al catión y la membrana conduce más; a negativo lo retiene y conduce menos.</figcaption>
 </figure>
 <p><b>Transportadores: la \( K_t \) está en el rango.</b> En los transportadores, \( K_t \) está en el rango de las concentraciones de soluto, y en ese caso la cinética del transporte se describe con la ecuación de Michaelis y Menten: el flujo deja de ser proporcional al gradiente y se satura.</p>
 <figure class="kc-fig">
@@ -274,15 +274,25 @@ function trLado() {
 <input type="range" id="trMMK" min="1" max="25" step="0.5" value="5" oninput="trGrafMM()">
 <span class="tr-gval" id="trMMKVal"></span>
 </div>
-<figcaption><b>Saturación del transporte mediado.</b> J₀ frente a Δc, con el interior inicialmente vacío (\( \Delta c \approx [S]_{\mathrm{ext}} \)): \( J_0 = J_{\text{máx}}\,\Delta c/(K_t + \Delta c) \). El deslizador cambia \( K_t \). La línea gris es la pendiente inicial: a concentraciones bajas, muy por debajo de \( K_t \), el transporte parece una difusión simple, una recta; a \( \Delta c = K_t \) el flujo alcanza la mitad del máximo, y a concentraciones altas se satura en \( J_{\text{máx}} \), el 100 % del eje.</figcaption>
+<figcaption><b>Saturación del transporte mediado.</b> J0 frente a ?c, con el interior inicialmente vacío (\( \Delta c \approx [S]_{\mathrm{ext}} \)): \( J_0 = J_{\text{máx}}\,\Delta c/(K_t + \Delta c) \). El deslizador cambia \( K_t \). La línea gris es la pendiente inicial: a concentraciones bajas, muy por debajo de \( K_t \), el transporte parece una difusión simple, una recta; a \( \Delta c = K_t \) el flujo alcanza la mitad del máximo, y a concentraciones altas se satura en \( J_{\text{máx}} \), el 100 % del eje.</figcaption>
 </figure>
 </div>
 </details>
 
 <h2>Los transportadores y los canales son enzimas</h2>
 <p>Saturación, \( K_t \), \( J_{\text{máx}} \), inhibición competitiva y no competitiva son características típicas de las enzimas. Un transportador es, en efecto, una enzima, cuyo producto es el sustrato mismo al otro lado de la membrana. El comité de nomenclatura de la IUBMB lo reconoció así en 2018 al crear la clase EC 7, las <b>translocasas</b>: enzimas que catalizan el movimiento de iones y moléculas a través de membranas, con reacciones escritas como transferencias del lado 1 al lado 2 (<a target="_blank" rel="noopener" href="https://iubmb.org/wp-content/uploads/sites/10116/2018/10/Translocases-EC-7.pdf">IUBMB, 2018</a>). Sin embargo, la IUBMB limita el concepto de translocasa a los transportes acoplados a una reacción química (la clasificación EC utiliza como categoría de clasificación el tipo de reacción química catalizada por el enzima), de forma que los canales o poros cuya apertura es una respuesta regulada se clasifican aparte, como isomerasas de conformación macromolecular (EC 5.6).</p>
-<p>La clasificación de transportadores y canales actualmente sigue dos estándares principales que se complementan según el enfoque: el <a target="_blank" rel="noopener" href="https://www.tcdb.org/">sistema TC (TCDB)</a>, aprobado por la IUBMB para biología comparada y genómica (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkt1097">Saier et al., 2013</a>), y la clasificación NC-IUPHAR / BPS (<a target="_blank" rel="noopener" href="https://www.guidetopharmacology.org/"><i>Guide to PHARMACOLOGY</i></a>), centrada en dianas farmacológicas humanas.</p>
-
+<p>La clasificación de transportadores y canales actualmente sigue dos estándares principales que se complementan según el enfoque:</p>
+<ul>
+  <li>
+    <b>Sistema TC (TCDB):</b> aprobado por la IUBMB para biología comparada y genómica
+    (<a target="_blank" rel="noopener" href="https://www.tcdb.org/">TCDB</a>;
+    <a target="_blank" rel="noopener" href="https://doi.org/10.1093/nar/gkt1097">Saier et al., 2013</a>).
+  </li>
+  <li>
+    <b>Clasificación NC-IUPHAR / BPS:</b> centrada en dianas farmacológicas humanas
+    (<a target="_blank" rel="noopener" href="https://www.guidetopharmacology.org/"><i>Guide to PHARMACOLOGY</i></a>).
+  </li>
+</ul>
 <h2>Canal o transportador: poro o compuertas alternas</h2>
 <div class="tr-cuerpo">
 	<div class="tr-visores">
@@ -324,11 +334,11 @@ function trLado() {
 	<div class="int-leyenda"><span style="color:#2f5fd0">porina VDAC1</span><span style="color:#d35400">transportador GLUT3</span><span style="color:#787878">sección</span></div>
 </div>
 <p>La diferencia entre ambos es esencialmente estructural. Un <b>canal</b> abierto atraviesa la membrana con un poro acuoso que une el exterior y el citoplasma a la vez: cuando la compuerta está abierta, un ion puede unirse a la vez a ambos lados, y por eso conduce tan rápido. Un <b>transportador</b> nunca expone su sitio de unión a los dos lados a la vez: el sitio se abre a un lado o al otro, mediante el <b>acceso alternado</b> que propuso Jardetzky para las bombas de membrana (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/211969a0">Jardetzky, 1966</a>). De esa diferencia estructural se sigue una consecuencia funcional: un canal, con el poro abierto a los dos lados a la vez, no puede retener al soluto ni acoplar su paso a una fuente de energía, de modo que <b>no puede generar transporte activo</b>; un transportador, en cambio, solo expone el sitio a un lado cada vez y puede acoplar el cambio de estado a una reacción exergónica —la hidrólisis de ATP o la entrada de otro soluto— para mover al sustrato en contra de su gradiente: el <b>transporte activo es patrimonio exclusivo de los transportadores</b>.</p>
-<p>Los dos visores están vistos desde arriba y envueltos en una superficie de van der Waals opaca que esconde el interior; el corte la secciona con una cara gris, sólida y plana, como la de un sólido cortado. A la izquierda, la <b>porina VDAC1</b> de la membrana externa de la mitocondria, el canal de los eucariotas: un barril β de 19 hebras con un único <b>poro acuoso</b> en el eje, de ~27 Å de boca y ~14 en la cintura, por el que difunden a favor de gradiente los metabolitos —ATP, ADP, piruvato— y otros aniones (3EMN; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0809634105">Ujwal et al., 2008</a>). Una hélice del extremo amino se asoma al poro y lo estrecha, pero no lo cierra: el conducto está abierto a los dos lados de la membrana, sin compuerta. A la derecha, el <b>GLUT3 humano ocluido</b>, con la maltosa unida en el sitio central (4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Cada visor tiene su propio deslizador de <b>corte</b>, y ambos arrancan a mitad de camino, seccionados ya a la altura del poro y de la maltosa: así se ve bien el conducto en las dos vistas. El botón <b>Vista de lado</b> gira los visores de perfil y el corte pasa a ser longitudinal, como el cuchillo que parte un pan a lo largo: entra desde el borde, pasa por el conducto y llega al otro lado. En el canal, el conducto cruza la membrana de parte a parte, con el ratón puedes mirarlo como quieras. En el transportador, la maltosa aparece encerrada en el centro, sellada por las dos compuertas: en ningún punto del corte hay un poro continuo. En otros estados de su ciclo, el GLUT se abre al exterior o al citoplasma, pero nunca a los dos a la vez (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>); y el botón <b>Vista desde arriba</b> devuelve los visores a su estado inicial.</p>
+<p>Los dos visores están vistos desde arriba y envueltos en una superficie de van der Waals opaca que esconde el interior; el corte la secciona con una cara gris, sólida y plana, como la de un sólido cortado. A la izquierda, la <b>porina VDAC1</b> de la membrana externa de la mitocondria, el canal de los eucariotas: un barril ß de 19 hebras con un único <b>poro acuoso</b> en el eje, de ~27 Å de boca y ~14 en la cintura, por el que difunden a favor de gradiente los metabolitos —ATP, ADP, piruvato— y otros aniones (3EMN; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0809634105">Ujwal et al., 2008</a>). Una hélice del extremo amino se asoma al poro y lo estrecha, pero no lo cierra: el conducto está abierto a los dos lados de la membrana, sin compuerta. A la derecha, el <b>GLUT3 humano ocluido</b>, con la maltosa unida en el sitio central (4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Cada visor tiene su propio deslizador de <b>corte</b>, y ambos arrancan a mitad de camino, seccionados ya a la altura del poro y de la maltosa: así se ve bien el conducto en las dos vistas. El botón <b>Vista de lado</b> gira los visores de perfil y el corte pasa a ser longitudinal, como el cuchillo que parte un pan a lo largo: entra desde el borde, pasa por el conducto y llega al otro lado. En el canal, el conducto cruza la membrana de parte a parte, con el ratón puedes mirarlo como quieras. En el transportador, la maltosa aparece encerrada en el centro, sellada por las dos compuertas: en ningún punto del corte hay un poro continuo. En otros estados de su ciclo, el GLUT se abre al exterior o al citoplasma, pero nunca a los dos a la vez (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>); y el botón <b>Vista desde arriba</b> devuelve los visores a su estado inicial.</p>
 
 <div class="como-se-hizo">
 <h3>Cómo se ha hecho el modelo</h3>
-<p>El canal es la porina VDAC1 de ratón, el barril β de 19 hebras de la membrana externa mitocondrial, resuelto por cristalografía de rayos X a 2,3 Å (PDB 3EMN; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0809634105">Ujwal et al., 2008</a>). Se conservó la única cadena, sin las aguas ni el detergente del cristal; el eje del barril —la normal de la membrana— se calculó ajustando un cilindro a las hebras β, se alineó con el eje Y y la molécula se centró en el eje del poro.</p>
+<p>El canal es la porina VDAC1 de ratón, el barril ß de 19 hebras de la membrana externa mitocondrial, resuelto por cristalografía de rayos X a 2,3 Å (PDB 3EMN; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0809634105">Ujwal et al., 2008</a>). Se conservó la única cadena, sin las aguas ni el detergente del cristal; el eje del barril —la normal de la membrana— se calculó ajustando un cilindro a las hebras ß, se alineó con el eje Y y la molécula se centró en el eje del poro.</p>
 <p>El transportador es la estructura del GLUT3 humano con la maltosa unida, en el estado ocluido hacia fuera, a 2,4 Å (PDB 4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Se conservaron la proteína y la maltosa. El eje de la membrana se calculó a partir de la dirección de sus hélices transmembrana, y los extremos amino y carboxilo terminales, citoplásmicos, marcan el lado inferior; la molécula se centró en su centro de masa.</p>
 <p>Ambas proteínas se representan con su superficie de van der Waals (orden isosurface vdw de JSmol, la misma de la lección del Src), opaca y en un solo color por proteína; la maltosa del GLUT3 sigue dibujada con sus esferas.</p>
 <p>El corte superpone dos superficies: una gris seccionada con la orden isosurface cap de JSmol, que tapa la sección con una cara sólida, y encima la superficie de color de la proteína, abierta por el mismo plano con isosurface slab; ambas se recalculan enteras en cada posición de cada deslizador, que así funciona igual hacia delante y hacia atrás. Cada visor tiene su deslizador y ambos arrancan a mitad de camino, con el corte ya a la altura del poro y de la maltosa. Vistos desde arriba, el plano del corte es horizontal y baja del exterior al citoplasma; en la vista de lado, el plano es longitudinal y avanza desde el borde del perfil, pasa por el conducto del canal —la hélice N lo desplaza del eje; la maltosa del GLUT3 lo ocupa— y llega al otro borde.</p>
@@ -438,7 +448,7 @@ function trCurva(m, f, x0, x1, color, ancho) {
 var trRatio = 0.029032;
 function trIcoF(v) {
 	var ci = 100, co = ci * trRatio, u = v / TRRTF, e = Math.exp(u);
-	// en V = 0 la ecuación es 0/0; el límite es ci − co:
+	// en V = 0 la ecuación es 0/0; el límite es ci - co:
 	if (Math.abs(u) < 1e-7) return ci - co;
 	return u * (ci * e - co) / (e - 1);
 }
@@ -456,7 +466,7 @@ function trGrafICO() {
 	trTexto(mar.svg, mar.X(vr) + (vr > 20 ? -10 : 10), mar.Y(0) - 12, "nota", [["V", 0], ["rev", 3, 10]], "#c0392b", vr > 20 ? "end" : "start");
 	// los números del eje X, con su halo, por encima de las líneas:
 	for (var nx = 0; nx < mar.numX.length; nx++) mar.svg.appendChild(mar.numX[nx]);
-	document.getElementById("trIcoVal").textContent = "cₒ/cᵢ = " + (trRatio >= 1 ? trRatio.toFixed(1) : trRatio.toFixed(3)).replace(".", ",") + " · Vrev = " + Math.round(vr) + " mV";
+	document.getElementById("trIcoVal").textContent = "c?/c? = " + (trRatio >= 1 ? trRatio.toFixed(1) : trRatio.toFixed(3)).replace(".", ",") + " · Vrev = " + Math.round(vr) + " mV";
 }
 function trIcoBotones() {
 	document.getElementById("trIcoK").className = Math.abs(trRatio - 0.029032) < 0.0006 ? "tr-sel" : "";
@@ -474,7 +484,7 @@ function trIcoPreset(r) {
 	trGrafICO();
 }
 
-// Flujo de GHK frente a Δc a potencial constante (recta como la de Fick).
+// Flujo de GHK frente a ?c a potencial constante (recta como la de Fick).
 var trDifV = 60;
 function trGrafDIF() {
 	trDifV = +document.getElementById("trDifV").value;
@@ -483,7 +493,7 @@ function trGrafDIF() {
 	var ymax = Math.max(s, 1) * 150 * 1.06;
 	var paso = trPaso(ymax / 5);
 	ymax = Math.ceil(ymax / paso) * paso;
-	var mar = trMarco("trGrafDIF", 0, 150, 0, ymax, [0, 30, 60, 90, 120, 150], "Δc (mM)", "J (relativa)", null, null, null);
+	var mar = trMarco("trGrafDIF", 0, 150, 0, ymax, [0, 30, 60, 90, 120, 150], "?c (mM)", "J (relativa)", null, null, null);
 	trLinea(mar, 0, 0, 150, 150, "#999", 1.4, "5 4");
 	trTexto(mar.svg, mar.X(80), mar.Y(80) + 22, "nota", [["Fick: V = 0"]], "#777");
 	trLinea(mar, 0, 0, 150, s * 150, "#c0392b", 3);
@@ -491,12 +501,12 @@ function trGrafDIF() {
 	document.getElementById("trDifVal").textContent = "V = " + (trDifV > 0 ? "+" : "") + trDifV + " mV · pendiente = " + (s < 0.1 ? s.toFixed(2) : s.toFixed(1)).replace(".", ",") + "·P";
 }
 
-// Saturación del transporte mediado: J₀ = Jmáx·Δc/(Kt + Δc), con el eje Y en % de Jmáx.
+// Saturación del transporte mediado: J0 = Jmáx·?c/(Kt + ?c), con el eje Y en % de Jmáx.
 function trGrafMM() {
 	var kt = +document.getElementById("trMMK").value;
 	var f = function (d) { return 100 * d / (kt + d); };
 	var ymax = 108;
-	var mar = trMarco("trGrafMM", 0, 50, 0, ymax, [0, 10, 20, 30, 40, 50], "Δc (mM)", "J₀ (% de Jmáx)", null, null, null, null, [0, 20, 40, 60, 80, 100]);
+	var mar = trMarco("trGrafMM", 0, 50, 0, ymax, [0, 10, 20, 30, 40, 50], "?c (mM)", "J0 (% de Jmáx)", null, null, null, null, [0, 20, 40, 60, 80, 100]);
 	// pendiente inicial, recortada al alto del gráfico:
 	var xf = Math.min(50, ymax * kt / 100 * 0.99);
 	trLinea(mar, 0, 0, xf, 100 * xf / kt, "#999", 1.4, "5 4");

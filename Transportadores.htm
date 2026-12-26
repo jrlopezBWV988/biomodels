@@ -66,9 +66,9 @@
 .tr-detalle .kc-fig { margin: 10px 0 12px; }
 .tr-ec { font-size: 1.05em; text-align: center; margin: 10px 0; font-variant-numeric: tabular-nums; }
 .tr-ecuacion { padding: 2px 0; margin: 6px 0 12px; overflow-x: auto; }
-.tr-asun { display: flex; align-items: stretch; gap: 18px; margin: 10px 0; }
-.tr-asun img { align-self: stretch; width: auto; flex: 0 0 auto; }
-.tr-asun ul { margin: 4px 0; flex: 1 1 auto; }
+.tr-asun { display: flex; align-items: flex-start; gap: 18px; margin: 10px 0; }
+.tr-asun img { flex: 0 0 auto; height: 170px; }
+.tr-asun ul { margin: 0; flex: 1 1 auto; }
 .tr-detalle .katex { font-size: 1.05em; }
 .tr-gctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 2px; }
 .tr-gctl label { font-weight: 700; white-space: nowrap; }
@@ -512,6 +512,15 @@ trGrafICO();
 trIcoBotones();
 trGrafDIF();
 trGrafMM();
+// la figura de las asunciones: la altura de la lista, sin perder la proporción:
+function trAsun() {
+	var a = document.querySelector(".tr-asun");
+	if (!a) return;
+	a.querySelector("img").style.height = a.querySelector("ul").offsetHeight + "px";
+}
+trAsun();
+if (window.ResizeObserver) new ResizeObserver(trAsun).observe(document.querySelector(".tr-asun ul"));
+window.addEventListener("resize", trAsun);
 </script>
 </body>
 </html>

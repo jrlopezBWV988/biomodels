@@ -67,9 +67,12 @@
 .tr-ec { font-size: 1.05em; text-align: center; margin: 10px 0; font-variant-numeric: tabular-nums; }
 .tr-ecuacion { padding: 2px 0; margin: 6px 0 12px; overflow-x: auto; }
 .tr-asun { display: flex; align-items: flex-start; gap: 18px; margin: 10px 0; }
-.tr-asun img { flex: 0 0 auto; height: 170px; }
+.tr-asun img { flex: 0 0 auto; height: 300px; }
 .tr-asun ul { margin: 0; flex: 1 1 auto; }
 .tr-detalle .katex { font-size: 1.05em; }
+.tr-gtitulo { text-align: center; font-weight: 700; margin: 10px 0 0; }
+.tr-gformula { text-align: center; margin: 2px 0 4px; }
+.tr-gformula .katex { font-size: 1.05em; }
 .tr-gctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 2px; }
 .tr-gctl label { font-weight: 700; white-space: nowrap; }
 .tr-gctl input[type="range"] { flex: 1 1 140px; accent-color: #6633CC; }
@@ -91,7 +94,7 @@
   .tr-gctl label { font-size: .95em; }
   .tr-detalle > div { padding: 0 10px 8px; }
   .tr-asun { flex-direction: column; align-items: center; gap: 10px; }
-  .tr-asun img { max-height: 200px; }
+  .tr-asun img { max-height: 300px; }
   .tr-texto { font-size: .95em; }
 }
 </style>
@@ -263,6 +266,8 @@ function trLado() {
 </figure>
 <p><b>Transportadores: la \( K_t \) está en el rango.</b> En los transportadores, \( K_t \) está en el rango de las concentraciones de soluto, y en ese caso la cinética del transporte se describe con la ecuación de Michaelis y Menten: el flujo deja de ser proporcional al gradiente y se satura.</p>
 <figure class="kc-fig">
+<div class="tr-gtitulo">Saturación del transporte mediado</div>
+<div class="tr-gformula">\( J_0 = J_{\text{máx}}\,\dfrac{\Delta c}{K_t + \Delta c} \)</div>
 <svg class="tr-graf" id="trGrafMM" viewBox="0 0 700 340" role="img" aria-label="Curva de saturación de Michaelis y Menten del transporte mediado, con deslizador para Kt, y el eje Y en porcentaje de Jmáx"></svg>
 <div class="tr-gctl">
 <label for="trMMK">\( K_t \) (mM)</label>
@@ -318,7 +323,7 @@ function trLado() {
 	</div>
 	<div class="int-leyenda"><span style="color:#2f5fd0">porina VDAC1</span><span style="color:#d35400">transportador GLUT3</span><span style="color:#787878">sección</span></div>
 </div>
-<p>La diferencia entre ambos es esencialmente estructural. Un <b>canal</b> abierto atraviesa la membrana con un poro acuoso que une el exterior y el citoplasma a la vez: cuando la compuerta está abierta, un ion puede unirse a la vez a ambos lados, y por eso conduce tan rápido. Un <b>transportador</b> nunca expone su sitio de unión a los dos lados a la vez: el sitio se abre a un lado o al otro, mediante el <b>acceso alternado</b> que propuso Jardetzky para las bombas de membrana (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/211969a0">Jardetzky, 1966</a>).</p>
+<p>La diferencia entre ambos es esencialmente estructural. Un <b>canal</b> abierto atraviesa la membrana con un poro acuoso que une el exterior y el citoplasma a la vez: cuando la compuerta está abierta, un ion puede unirse a la vez a ambos lados, y por eso conduce tan rápido. Un <b>transportador</b> nunca expone su sitio de unión a los dos lados a la vez: el sitio se abre a un lado o al otro, mediante el <b>acceso alternado</b> que propuso Jardetzky para las bombas de membrana (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/211969a0">Jardetzky, 1966</a>). De esa diferencia estructural se sigue una consecuencia funcional: un canal, con el poro abierto a los dos lados a la vez, no puede retener al soluto ni acoplar su paso a una fuente de energía, de modo que <b>no puede generar transporte activo</b>; un transportador, en cambio, solo expone el sitio a un lado cada vez y puede acoplar el cambio de estado a una reacción exergónica —la hidrólisis de ATP o la entrada de otro soluto— para mover al sustrato en contra de su gradiente: el <b>transporte activo es patrimonio exclusivo de los transportadores</b>.</p>
 <p>Los dos visores están vistos desde arriba y envueltos en una superficie de van der Waals opaca que esconde el interior; el corte la secciona con una cara gris, sólida y plana, como la de un sólido cortado. A la izquierda, la <b>porina VDAC1</b> de la membrana externa de la mitocondria, el canal de los eucariotas: un barril β de 19 hebras con un único <b>poro acuoso</b> en el eje, de ~27 Å de boca y ~14 en la cintura, por el que difunden a favor de gradiente los metabolitos —ATP, ADP, piruvato— y otros aniones (3EMN; <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0809634105">Ujwal et al., 2008</a>). Una hélice del extremo amino se asoma al poro y lo estrecha, pero no lo cierra: el conducto está abierto a los dos lados de la membrana, sin compuerta. A la derecha, el <b>GLUT3 humano ocluido</b>, con la maltosa unida en el sitio central (4ZWB; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>). Cada visor tiene su propio deslizador de <b>corte</b>, y ambos arrancan a mitad de camino, seccionados ya a la altura del poro y de la maltosa: así se ve bien el conducto en las dos vistas. El botón <b>Vista de lado</b> gira los visores de perfil y el corte pasa a ser longitudinal, como el cuchillo que parte un pan a lo largo: entra desde el borde, pasa por el conducto y llega al otro lado. En el canal, el conducto cruza la membrana de parte a parte, con el ratón puedes mirarlo como quieras. En el transportador, la maltosa aparece encerrada en el centro, sellada por las dos compuertas: en ningún punto del corte hay un poro continuo. En otros estados de su ciclo, el GLUT se abre al exterior o al citoplasma, pero nunca a los dos a la vez (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14655">Deng et al., 2015</a>); y el botón <b>Vista desde arriba</b> devuelve los visores a su estado inicial.</p>
 
 <div class="como-se-hizo">
@@ -491,8 +496,7 @@ function trGrafMM() {
 	var kt = +document.getElementById("trMMK").value;
 	var f = function (d) { return 100 * d / (kt + d); };
 	var ymax = 108;
-	var mar = trMarco("trGrafMM", 0, 50, 0, ymax, [0, 10, 20, 30, 40, 50], "Δc (mM)", "J₀ (% de Jmáx)", "Saturación del transporte mediado",
-		[["J₀ = J"], ["máx", 3, 10], ["·Δc/(K", -3, 13], ["t", 3, 10], [" + Δc)", -3, 13]], null, null, [0, 20, 40, 60, 80, 100]);
+	var mar = trMarco("trGrafMM", 0, 50, 0, ymax, [0, 10, 20, 30, 40, 50], "Δc (mM)", "J₀ (% de Jmáx)", null, null, null, null, [0, 20, 40, 60, 80, 100]);
 	// pendiente inicial, recortada al alto del gráfico:
 	var xf = Math.min(50, ymax * kt / 100 * 0.99);
 	trLinea(mar, 0, 0, xf, 100 * xf / kt, "#999", 1.4, "5 4");
@@ -512,15 +516,6 @@ trGrafICO();
 trIcoBotones();
 trGrafDIF();
 trGrafMM();
-// la figura de las asunciones: la altura de la lista, sin perder la proporción:
-function trAsun() {
-	var a = document.querySelector(".tr-asun");
-	if (!a) return;
-	a.querySelector("img").style.height = a.querySelector("ul").offsetHeight + "px";
-}
-trAsun();
-if (window.ResizeObserver) new ResizeObserver(trAsun).observe(document.querySelector(".tr-asun ul"));
-window.addEventListener("resize", trAsun);
 </script>
 </body>
 </html>

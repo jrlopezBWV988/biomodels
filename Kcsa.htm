@@ -157,7 +157,17 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 	}
 	var QCITO = [-Math.SQRT1_2, 0, 0, Math.SQRT1_2]; // vista del cruce desde el citoplasma
 	var QHEND = [0, Math.sin(75 / 2 * Math.PI / 180), 0, Math.cos(75 / 2 * Math.PI / 180)]; // vista lateral del canal abierto con la bisagra de cara
-	function cortarAbre() { clearTimeout(abrirTimer); clearInterval(abrirTimer); }
+	// morf de la bisagra (fichero 3, cadenas M-P): durante la animación se tapan las hélices
+	// internas del fondo y se colorean las del morf como los ticks int, bisagra y puerta
+	var OCULTA_INT = "select 85-124 and (protein and (:A or :B or :C or :D)); cartoon off; spacefill off; wireframe off; backbone off; ";
+	var MORF = "select protein and (:M or :N or :O or :P); cartoon on; color [140,75,205]; " +
+		"select 99 and (protein and (:M or :N or :O or :P)) and *.CA; spacefill 1.4; color [20,120,200]; " +
+		"select 112 and (protein and (:M or :N or :O or :P)); spacefill on; color [0,150,130]; select none; ";
+	var morfOn = false;
+	function cortarAbre() {
+		clearTimeout(abrirTimer); clearInterval(abrirTimer);
+		if (morfOn) { morfOn = false; Jmol.script(jmolApplet0, "animation off; frame 2.1; "); } // corta el morf sin tocar la animación del paso de iones
+	}
 	function alternar(b) {
 		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
 		var para = false;
@@ -179,16 +189,15 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 			marcar(); sinGiro();
 			return;
 		}
-		if (k == "bisagra") { // animación de la bisagra: del cruce cerrado visto desde el citoplasma al canal abierto con la Gly99 y las Thr112
+		if (k == "bisagra") { // animación de la bisagra: del cruce cerrado visto desde el citoplasma, las hélices internas se abren y se cierran doblándose en la Gly99, con ella y las Thr112 marcadas
 			if (ver.bisagra) {
-				ver = Object.assign({}, INI); ver.bisagra = true; ver.int = true;
-				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; moveto 0 quaternion " + QCITO.join(" ") + "; zoom 100; ");
+				ver = Object.assign({}, INI); ver.bisagra = true; ver.int = true; ver.puerta = true;
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; moveto 0 quaternion " + QCITO.join(" ") + "; zoom 100; frame 3.1; " + OCULTA_INT + MORF);
 				marcar();
 				abrirTimer = setTimeout(function () {
-					ver.abierto = true; ver.puerta = true;
-					Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; ");
-					marcar();
-					abrirTimer = setTimeout(function () { girarA(QHEND, 105); }, 800);
+					morfOn = true;
+					Jmol.script(jmolApplet0, "frame range 3.1 3.21; animation mode palindrome; animation fps 10; frame 3.1; animation play; ");
+					girarA(QHEND, 105);
 				}, 1000);
 			}
 			else { ver = Object.assign({}, INI);
@@ -227,7 +236,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 	<script>
 		jmolInitialize("./jsmol/js");
 		jmolSetParameter("UseCommandThread","true");
-		jmolApplet(["100%","100%"], "load ./pdb/KcsA_paso.pdb.gz; load append ./pdb/KcsA_1K4C_TBA.pdb.gz; background aliceblue; set ambientPercent 30; set cartoonFancy true; set antialiasDisplay true; set zShade false; set chainCaseSensitive true; set bondModeOr true; connect (water) (not water) delete; connect (protein and (:A or :B or :C or :D)) (protein and not (protein and (:A or :B or :C or :D))) delete; connect (protein and (:a or :b or :c or :d)) (protein and (:E or :F or :G or :I)) delete; connect 2.4 3.5 (_K) (oxygen) hbond; set backgroundModel 2.1; frame 2.1; center (protein and (:A or :B or :C or :D)); set rotationRadius 37.5; " + guion() + VISTA);
+		jmolApplet(["100%","100%"], "load ./pdb/KcsA_paso.pdb.gz; load append ./pdb/KcsA_1K4C_TBA.pdb.gz; load append ./pdb/KcsA_bisagra.pdb.gz; background aliceblue; set ambientPercent 30; set cartoonFancy true; set antialiasDisplay true; set zShade false; set chainCaseSensitive true; set bondModeOr true; connect (water) (not water) delete; connect (protein and (:A or :B or :C or :D)) (protein and not (protein and (:A or :B or :C or :D))) delete; connect (protein and (:a or :b or :c or :d)) (protein and (:E or :F or :G or :I)) delete; connect 2.4 3.5 (_K) (oxygen) hbond; connect (protein and (:M or :N or :O or :P)) (not (protein and (:M or :N or :O or :P))) delete; set backgroundModel 2.1; frame 2.1; center (protein and (:A or :B or :C or :D)); set rotationRadius 37.5; " + guion() + VISTA);
 	</script>
 	</div>
 	<div class="int-controles">

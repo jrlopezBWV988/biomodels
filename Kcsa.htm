@@ -235,8 +235,8 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 				ver = Object.assign({}, INI); ver.atrapa = true;
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; moveto 0 quaternion " + QTBA.join(" ") + "; zoom 115; ");
 			}
-			else { ver = Object.assign({}, INI);
-				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }
+			else { ver = Object.assign({}, INI); ver.tba = true; ver.abierto = true; // al soltar vuelve al estado del tick del TBA: canal abierto con el bloqueante en la misma vista
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; moveto 0 quaternion " + QTBA.join(" ") + "; zoom 115; "); }
 			marcar(); sinGiro(); return;
 		}
 		if (k == "filtro" && b.hasAttribute("data-forzar")) {

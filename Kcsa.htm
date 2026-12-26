@@ -53,10 +53,10 @@
 .gl-refs li { margin-bottom: 4px; }
 </style>
 <script>
-var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": false}, "B": {"j": "[40,180,210]", "s": ":B and PROT", "r": "cad", "solo": false}, "C": {"j": "[50,170,70]", "s": ":C and PROT", "r": "cad", "solo": false}, "D": {"j": "[235,195,20]", "s": ":D and PROT", "r": "cad", "solo": false}, "ext": {"j": "[240,130,30]", "s": "23-52 and PROT", "r": "", "solo": true}, "torre": {"j": "[150,150,30]", "s": "53-60 and PROT", "r": "", "solo": true}, "hporo": {"j": "[230,90,140]", "s": "61-74 and PROT", "r": "", "solo": true}, "filtro": {"j": "cpk", "s": "75-79 and PROT", "r": "wireframe 0.25; spacefill 0.4", "solo": true}, "dipolo": {"j": "arco", "s": "61-74 and PROT", "r": "", "solo": true}, "int": {"j": "[140,75,205]", "s": "85-124 and PROT", "r": "", "solo": true}, "arom": {"j": "[150,95,40]", "s": "(resno=67 or resno=68 or resno=78) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.4", "solo": true}, "acid": {"j": "[215,25,25]", "s": "(resno=71 or resno=80) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "kfil": {"j": "[190,0,210]", "s": "1-4:K", "r": "spacefill 1.0", "solo": false}, "khid": {"j": "[190,0,210]", "s": "1:H", "r": "spacefill 1.0", "solo": false}, "kcav": {"j": "[190,0,210]", "s": "5:K or :W", "r": "spacefill 1.0", "solo": false}, "puerta": {"j": "[0,150,130]", "s": "112 and PROT", "r": "spacefill on", "solo": true}, "bisagra": {"j": "[20,120,200]", "s": "99 and PROT and *.CA", "r": "spacefill 1.4", "solo": true}, "ph": {"j": "cpk", "s": "(resno=25 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "puentes": {"j": "cpk", "s": "(resno=121 or resno=122 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "phe": {"j": "[200,70,20]", "s": "103 and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "tba": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}};
+var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": false}, "B": {"j": "[40,180,210]", "s": ":B and PROT", "r": "cad", "solo": false}, "C": {"j": "[50,170,70]", "s": ":C and PROT", "r": "cad", "solo": false}, "D": {"j": "[235,195,20]", "s": ":D and PROT", "r": "cad", "solo": false}, "ext": {"j": "[240,130,30]", "s": "23-52 and PROT", "r": "", "solo": true}, "torre": {"j": "[150,150,30]", "s": "53-60 and PROT", "r": "", "solo": true}, "hporo": {"j": "[230,90,140]", "s": "61-74 and PROT", "r": "", "solo": true}, "filtro": {"j": "cpk", "s": "75-79 and PROT", "r": "wireframe 0.25; spacefill 0.4", "solo": true}, "dipolo": {"j": "arco", "s": "61-74 and PROT", "r": "", "solo": true}, "int": {"j": "[140,75,205]", "s": "85-124 and PROT", "r": "", "solo": true}, "arom": {"j": "[150,95,40]", "s": "(resno=67 or resno=68 or resno=78) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.4", "solo": true}, "acid": {"j": "[215,25,25]", "s": "(resno=71 or resno=80) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "kfil": {"j": "[190,0,210]", "s": "1-4:K", "r": "spacefill 1.0", "solo": false}, "khid": {"j": "[190,0,210]", "s": "1:H", "r": "spacefill 1.0", "solo": false}, "kcav": {"j": "[190,0,210]", "s": "5:K or :W", "r": "spacefill 1.0", "solo": false}, "puerta": {"j": "[0,150,130]", "s": "112 and PROT", "r": "spacefill on", "solo": true}, "bisagra": {"j": "[20,120,200]", "s": "99 and PROT and *.CA", "r": "spacefill 1.4", "solo": true}, "ph": {"j": "cpk", "s": "(resno=25 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "puentes": {"j": "cpk", "s": "(resno=121 or resno=122 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "phe": {"j": "[200,70,20]", "s": "103 and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "tba": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}, "atrapa": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}};
 
 	var G = DATOS, GRIS = "[228,228,228]", VISTA = "moveto 0 {0 0 1} 0; zoom 100; ";
-	var PRES = ["paso", "abierto", "inact", "dos", "vdw", "corte", "arriba", "abre"], IONES = {kfil: 1, kcav: 1, khid: 1, tba: 1};
+	var PRES = ["paso", "abierto", "inact", "dos", "arriba", "abre"], IONES = {kfil: 1, kcav: 1, khid: 1, tba: 1, atrapa: 1};
 	var INI = {};
 	Object.keys(G).concat(PRES).forEach(function (k) { INI[k] = false; });
 	var ver = Object.assign({}, INI);
@@ -90,9 +90,9 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		Object.keys(G).forEach(function (k) {
 			var p = G[k];
 			if (p.solo && !ver[k] && !(ver.paso && k == "filtro")) return;
-			if (IONES[k] && k != "tba" && !ver[k] && !ver.corte && !ver.vdw && !ver.inact) return;
+			if (IONES[k] && k != "tba" && k != "atrapa" && !ver[k] && !ver.corte && !ver.vdw && !ver.inact) return;
 			if (ver.paso && IONES[k]) return;
-			if (k == "tba" || k == "kcav") { if (ver.inact || (k == "kcav") == ver.tba) return; }
+			if (k == "tba" || k == "atrapa" || k == "kcav") { if (ver.inact || (k == "kcav") == (ver.tba || ver.atrapa)) return; }
 			var col = (!a || ver[k]) ? p.j : GRIS;
 			var rep = p.r == "cad" ? (ver.vdw ? "spacefill on" : "cartoon on") : p.r;
 			if (p.r == "spacefill 1.0" && ver.vdw) rep = "spacefill 1.33";
@@ -107,7 +107,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		s += "select *; set hbondsSolid false; hbonds 0.06; color hbonds [30,30,30]; ";
 		if (!ver.puentes) s += "select (sidechain and (resno=118 or resno=120 or resno=121 or resno=122) and (protein and (:A or :B or :C or :D))); hbonds off; ";
 		if (ver.paso) s += "select 1-5:K or 1:H; hbonds off; ";
-		else if (ver.tba) s += "select 5:K; hbonds off; ";
+		else if (ver.tba || ver.atrapa) s += "select 5:K; hbonds off; ";
 		var e = est();
 		s += "select " + Object.keys(PROTS).filter(function (x) { return x != e; }).map(function (x) { return PROTS[x]; }).join(" or ") + "; hbonds off; ";
 		s += "select " + (e == "i" ? "1-5:K or :W" : ":J") + "; hbonds off; ";
@@ -158,6 +158,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 	}
 	var QCITO = [-Math.SQRT1_2, 0, 0, Math.SQRT1_2]; // vista del cruce desde el citoplasma
 	var QHEND = [0, Math.sin(75 / 2 * Math.PI / 180), 0, Math.cos(75 / 2 * Math.PI / 180)]; // vista lateral del canal abierto con la bisagra de cara
+	var QTBA = [-0.512584, -0.477684, 0.430109, 0.569282]; // el cruce visto desde el citoplasma con el TBA en la cavidad
 	// morf de la bisagra (fichero 3, cadenas M-P): durante la animación se tapan las hélices
 	// internas del fondo y se colorean las del morf como los ticks int, bisagra y puerta
 	var OCULTA_INT = "select 85-124 and (protein and (:A or :B or :C or :D)); cartoon off; spacefill off; wireframe off; backbone off; ";
@@ -217,6 +218,26 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }
 			marcar(); sinGiro();
 			return;
+		}
+		if (k == "tba") { // animación del bloqueo: del canal abierto de la vista inicial a la vista desde el citoplasma con el TBA en la cavidad, en CPK con sus hidrógenos
+			if (ver.tba) {
+				ver = Object.assign({}, INI); ver.tba = true; ver.abierto = true;
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
+				marcar();
+				abrirTimer = setTimeout(function () { girarA(QTBA, 115); }, 800);
+			}
+			else { ver = Object.assign({}, INI);
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }
+			marcar(); sinGiro(); return;
+		}
+		if (k == "atrapa") { // el TBA atrapado: cierra el canal en esa vista y el bloqueante queda en la cavidad
+			if (ver.atrapa) {
+				ver = Object.assign({}, INI); ver.atrapa = true;
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; moveto 0 quaternion " + QTBA.join(" ") + "; zoom 115; ");
+			}
+			else { ver = Object.assign({}, INI);
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }
+			marcar(); sinGiro(); return;
 		}
 		if (k == "filtro" && b.hasAttribute("data-forzar")) {
 			if (ver.filtro) { ver = Object.assign({}, INI); ver.filtro = true; ver.abierto = true; ver.dos = true;
@@ -330,7 +351,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 <p>En la estructura 1K4C, el canal está cerrado. Las cuatro <button type="button" class="int-tick" style="--c:#7b3fc4" data-ver="abre" aria-pressed="false" onclick="alternar(this)">hélices internas</button> se cruzan cerca del citoplasma y estrechan el poro por debajo de la cavidad hasta un hueco de menos de 3 Å de diámetro, mucho más estrecho que un K⁺ hidratado. Los <button type="button" class="int-tick" style="--c:#00897b" data-ver="puerta" aria-pressed="false" onclick="alternar(this)">residuos Thr112</button> marcan ese cruce: sus carbonos α distan unos 12 Å entre subunidades opuestas. El <button type="button" class="int-tick" style="--c:#555555" data-ver="abierto" aria-pressed="false" onclick="alternar(this)">canal abierto (5VK6)</button> muestra en su lugar la estructura 5VK6, con la puerta abierta: las hélices internas se separan, la distancia entre las Thr112 opuestas sube a unos 22 Å y la cavidad queda unida al citoplasma por un vestíbulo ancho (<a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>).</p>
 <p>Las hélices internas no se desplazan como bloques rígidos: se doblan unos 30° por una bisagra profunda, la <button type="button" class="int-tick" style="--c:#0277bd" data-ver="bisagra" aria-pressed="false" onclick="alternar(this)">Gly99</button>, justo por debajo del filtro. La glicina, sin cadena lateral, admite ángulos de la cadena principal que no toleran otros aminoácidos, y por eso es la bisagra de casi todos los canales de K⁺. Por encima de la bisagra, la hélice y el filtro apenas cambian; por debajo, la hélice se separa del eje y abre el poro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/417523a">Jiang et al., 2002</a>).</p>
 <p>La señal que abre KcsA son los protones: el canal se abre cuando el pH del lado citoplásmico baja de 5,5. Los sensores son <button type="button" class="int-tick" style="--c:#444444" data-ver="ph" aria-pressed="false" onclick="alternar(this)">His25, Glu118 y Glu120</button>, cerca del cruce de las hélices. A pH neutro, los glutamatos forman <button type="button" class="int-tick" style="--c:#444444" data-ver="puentes" aria-pressed="false" onclick="alternar(this)">puentes salinos</button> con argininas de la misma subunidad y de la vecina, y esa red mantiene cerrada la puerta. Al protonarse, los glutamatos pierden su carga, la His25 la gana, la red se rompe y las hélices internas se separan (<a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.0800873105">Thompson et al., 2008</a>). En 5VK6, esas cargas se han sustituido por residuos neutros y una cisteína (E118C) se une a otra (A28C) de la subunidad vecina, de modo que el canal queda abierto a cualquier pH (<a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>).</p>
-<p>La puerta abierta también deja entrar desde el citoplasma cationes orgánicos grandes, como los iones de amonio cuaternario (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/417523a">Jiang et al., 2002</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35079500">Zhou M et al., 2001</a>). El <button type="button" class="int-tick" style="--c:#444444" data-ver="tba" aria-pressed="false" onclick="alternar(this)">tetrabutilamonio (TBA)</button>, con cuatro cadenas de butilo, ocupa el sitio del K⁺ hidratado de la cavidad y tapona el poro. Su unión no cambia la estructura del canal cuando la concentración de K⁺ es alta (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>).</p>
+<p>La puerta abierta también deja entrar desde el citoplasma cationes orgánicos grandes, como los iones de amonio cuaternario (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/417523a">Jiang et al., 2002</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35079500">Zhou M et al., 2001</a>). El <button type="button" class="int-tick" style="--c:#444444" data-ver="tba" aria-pressed="false" onclick="alternar(this)">tetrabutilamonio (TBA)</button> anima la vista desde el canal abierto inicial hasta el poro visto desde el citoplasma: el TBA, con sus cuatro cadenas de butilo y sus hidrógenos, en esferas de van der Waals con colores CPK, ha entrado por el vestíbulo interno y ocupa en la cavidad el sitio del K⁺ hidratado, al que sustituye, y tapona el poro. Marca ahora <button type="button" class="int-tick" style="--c:#444444" data-ver="atrapa" aria-pressed="false" onclick="alternar(this)">cierra el canal</button> y la puerta se cierra en esa vista: las hélices internas vuelven a cruzarse por debajo del bloqueante y el TBA queda atrapado en la cavidad, sin poder salir hacia el citoplasma, porque la puerta está cerrada, ni hacia el exterior, porque el filtro es demasiado estrecho. Así lo atrapó el cristal del complejo KcsA-Fab-TBA, en el que la unión del bloqueante no cambia la estructura del canal cuando la concentración de K⁺ es alta (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>).</p>
 
 <details class="kc-desp">
 <summary>Compuerta: la inactivación del filtro</summary>
@@ -341,9 +362,6 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 </div>
 </details>
 
-<h2>Explora el poro</h2>
-<p>El <button type="button" class="int-tick" style="--c:#555555" data-ver="vdw" aria-pressed="false" onclick="alternar(this)">volumen atómico</button> dibuja cada átomo con su radio de van der Waals, como en una superficie. Con el <button type="button" class="int-tick" style="--c:#555555" data-ver="corte" aria-pressed="false" onclick="alternar(this)">corte</button> se elimina la mitad delantera de la escena y aparece el perfil del poro: la entrada externa, el filtro estrecho con sus iones, la cavidad ancha y el vestíbulo interno, cerrado por el cruce de las <b style="color:#7b3fc4">hélices internas</b> o abierto con el <b style="color:#555555">canal abierto (5VK6)</b>. Para ver solo dos paredes del poro, pulsa también <b>Dos subunidades</b>.</p>
-
 <div class="como-se-hizo">
 <h3>Cómo se ha hecho el modelo</h3>
 <p>El canal cerrado procede de la estructura de KcsA unida a un fragmento Fab a 2,0 Å de resolución, en concentración alta de K⁺ (PDB 1K4C; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">Zhou et al., 2001</a>). El tetrámero es el ensamblaje biológico del fichero depositado; se retiraron el Fab y la molécula de lípido, y se conservaron los iones K⁺ del filtro y de la cavidad y las ocho aguas que rodean a este último. Como los iones y esas aguas están en el eje de simetría, el fichero los repite una vez por subunidad; aquí se conserva una sola copia. Las hélices son las anotadas en el fichero. El cristal no resuelve los hidrógenos de las aguas; aquí se añadieron con la geometría del agua (O–H de 0,96 Å y ángulo H–O–H de 104,5°), con el oxígeno orientado hacia los K⁺ cercanos.</p>
@@ -351,7 +369,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 <p>El canal abierto e inactivado es el ensamblaje biológico de la estructura de KcsA-OM a 3,3 Å (PDB 3F5W; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>), sin el Fab. Conserva el Glu71 y lleva las mutaciones H25Q, R117Q, E120Q, R121Q, R122Q y H124Q, que mantienen abierta la puerta interna, y L90C. Se superpuso sobre 1K4C por los carbonos α de los residuos 60–74 y 80–84, sin el filtro, que cambia de forma (desviación cuadrática media de 0,39 Å). Se muestran sus dos K⁺ y las dos aguas del eje del poro.</p>
 <p>El K⁺ hidratado ante la entrada externa es un modelo: una copia del K⁺ de la cavidad con sus ocho aguas, trasladada a lo largo del eje hasta 11 Å por encima del sitio S1. Sirve para comparar la capa de hidratación con la jaula de carbonilos del filtro.</p>
 <p>La animación es un esquema construido para esta página, no una simulación: los iones y las aguas avanzan en línea recta por el eje entre los sitios S1–S4 del cristal, siguiendo el mecanismo de <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102000">Morais-Cabral et al., 2001</a>, y las capas de hidratación tienen la geometría de la del K⁺ de la cavidad; el K⁺ que llega del citoplasma trae seis aguas en octaedro. Se muestra sobre el canal abierto.</p>
-<p>El TBA procede de la estructura del complejo KcsA-Fab-TBA a 1,9 Å (PDB 2HVK; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>), superpuesta sobre 1K4C por los carbonos α (desviación cuadrática media de 0,18 Å). Se muestra solo una de las cuatro orientaciones equivalentes del bloqueante.</p>
+<p>El TBA procede de la estructura del complejo KcsA-Fab-TBA a 1,9 Å (PDB 2HVK; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>), superpuesta sobre 1K4C por los carbonos α (desviación cuadrática media de 0,18 Å). Se muestra solo una de las cuatro orientaciones equivalentes del bloqueante. El cristal no resuelve sus hidrógenos; se añadieron con la geometría ideal del butano (C–H de 1,09 Å y ángulos tetraédricos), girando cada grupo lo mínimo para aliviar el contacto entre cadenas vecinas.</p>
 </div>
 
 <h2>Referencias</h2>

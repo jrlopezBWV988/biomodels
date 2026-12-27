@@ -95,6 +95,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 			if (k == "tba" || k == "atrapa" || k == "kcav") { if (ver.inact || (k == "kcav") == (ver.tba || ver.atrapa)) return; }
 			var col = (!a || ver[k]) ? p.j : GRIS;
 			var rep = p.r == "cad" ? (ver.vdw ? "spacefill on" : "cartoon on") : p.r;
+			if (ver.anima && (k == "phe" || k == "thr")) { col = "cpk"; rep = "spacefill on"; } // sobre la animación de la inactivación, en CPK como el par Glu71-Asp80
 			if (p.r == "spacefill 1.0" && ver.vdw) rep = "spacefill 1.33";
 			if (p.j == "arco") { s += col == GRIS ? "select " + S(p.s) + "; color " + GRIS + "; " : arco(S(p.s)); return; }
 			s += "select " + S(p.s) + "; " + (rep ? rep + "; " : "") + "color " + col + "; ";
@@ -173,7 +174,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 	function alternar(b) {
 		var k = b.getAttribute("data-ver"); ver[k] = !ver[k];
 		var para = false;
-		if (k != "abre") cortarAbre(); // otra casilla corta las animaciones de la compuerta
+		if (k != "abre" && !(ver.anima && (k == "phe" || k == "thr"))) cortarAbre(); // otra casilla corta las animaciones de la compuerta; Phe103 y Thr74-Thr75 se superponen a la animación de la inactivación sin pararla
 		if (k == "abre") { // animación de la apertura: del botón Cerrado al cruce de las hélices internas visto desde el citoplasma
 			cortarAbre();
 			if (ver.abre) {
@@ -253,7 +254,8 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		}
 		if (k == "anima") { // animación de la inactivación: la vista del par Glu71-Asp80 alterna el canal cerrado y el inactivado para mostrar la constricción del filtro
 			if (ver.anima) {
-				ver = Object.assign({}, INI); ver.anima = true; ver.acid = true; ver.dos = true;
+				var conPhe = ver.phe, conThr = ver.thr; // Phe103 y Thr74-Thr75 se conservan si ya estaban marcados
+				ver = Object.assign({}, INI); ver.anima = true; ver.acid = true; ver.dos = true; ver.phe = conPhe; ver.thr = conThr;
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
 				marcar();
 				abrirTimer = setTimeout(function () { girarA(QGA, ZGA, YGA); }, 800);

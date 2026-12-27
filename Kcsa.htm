@@ -53,14 +53,14 @@
 .gl-refs li { margin-bottom: 4px; }
 </style>
 <script>
-var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": false}, "B": {"j": "[40,180,210]", "s": ":B and PROT", "r": "cad", "solo": false}, "C": {"j": "[50,170,70]", "s": ":C and PROT", "r": "cad", "solo": false}, "D": {"j": "[235,195,20]", "s": ":D and PROT", "r": "cad", "solo": false}, "ext": {"j": "[240,130,30]", "s": "23-52 and PROT", "r": "", "solo": true}, "torre": {"j": "[150,150,30]", "s": "53-60 and PROT", "r": "", "solo": true}, "hporo": {"j": "[230,90,140]", "s": "61-74 and PROT", "r": "", "solo": true}, "filtro": {"j": "cpk", "s": "75-79 and PROT", "r": "wireframe 0.25; spacefill 0.4", "solo": true}, "dipolo": {"j": "arco", "s": "61-74 and PROT", "r": "", "solo": true}, "int": {"j": "[140,75,205]", "s": "85-124 and PROT", "r": "", "solo": true}, "arom": {"j": "[150,95,40]", "s": "(resno=67 or resno=68 or resno=78) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.4", "solo": true}, "acid": {"j": "[215,25,25]", "s": "(resno=71 or resno=80) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "kfil": {"j": "[190,0,210]", "s": "1-4:K", "r": "spacefill 1.0", "solo": false}, "khid": {"j": "[190,0,210]", "s": "1:H", "r": "spacefill 1.0", "solo": false}, "kcav": {"j": "[190,0,210]", "s": "5:K or :W", "r": "spacefill 1.0", "solo": false}, "puerta": {"j": "[0,150,130]", "s": "112 and PROT", "r": "spacefill on", "solo": true}, "bisagra": {"j": "[20,120,200]", "s": "99 and PROT and *.CA", "r": "spacefill 1.4", "solo": true}, "ph": {"j": "cpk", "s": "(resno=25 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "puentes": {"j": "cpk", "s": "(resno=121 or resno=122 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "phe": {"j": "[200,70,20]", "s": "103 and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "tba": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}, "atrapa": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}};
+var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": false}, "B": {"j": "[40,180,210]", "s": ":B and PROT", "r": "cad", "solo": false}, "C": {"j": "[50,170,70]", "s": ":C and PROT", "r": "cad", "solo": false}, "D": {"j": "[235,195,20]", "s": ":D and PROT", "r": "cad", "solo": false}, "ext": {"j": "[240,130,30]", "s": "23-52 and PROT", "r": "", "solo": true}, "torre": {"j": "[150,150,30]", "s": "53-60 and PROT", "r": "", "solo": true}, "hporo": {"j": "[230,90,140]", "s": "61-74 and PROT", "r": "", "solo": true}, "filtro": {"j": "cpk", "s": "75-79 and PROT", "r": "wireframe 0.25; spacefill 0.4", "solo": true}, "dipolo": {"j": "arco", "s": "61-74 and PROT", "r": "", "solo": true}, "int": {"j": "[140,75,205]", "s": "85-124 and PROT", "r": "", "solo": true}, "arom": {"j": "[150,95,40]", "s": "(resno=67 or resno=68 or resno=78) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.4", "solo": true}, "acid": {"j": "cpk", "s": "(resno=71 or resno=80) and PROT and sidechain", "r": "spacefill on", "solo": true}, "kfil": {"j": "[190,0,210]", "s": "1-4:K", "r": "spacefill 1.0", "solo": false}, "khid": {"j": "[190,0,210]", "s": "1:H", "r": "spacefill 1.0", "solo": false}, "kcav": {"j": "[190,0,210]", "s": "5:K or :W", "r": "spacefill 1.0", "solo": false}, "puerta": {"j": "[0,150,130]", "s": "112 and PROT", "r": "spacefill on", "solo": true}, "bisagra": {"j": "[20,120,200]", "s": "99 and PROT and *.CA", "r": "spacefill 1.4", "solo": true}, "ph": {"j": "cpk", "s": "(resno=25 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "puentes": {"j": "cpk", "s": "(resno=121 or resno=122 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "phe": {"j": "[200,70,20]", "s": "103 and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "thr": {"j": "cpk", "s": "(resno=74 or resno=75) and PROT and sidechain", "r": "spacefill on", "solo": true}, "tba": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}, "atrapa": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}};
 
-	var G = DATOS, GRIS = "[228,228,228]", VISTA = "moveto 0 {0 0 1} 0; zoom 100; ";
-	var PRES = ["paso", "abierto", "inact", "dos", "arriba", "abre"], IONES = {kfil: 1, kcav: 1, khid: 1, tba: 1, atrapa: 1};
+	var G = DATOS, GRIS = "[228,228,228]", VISTA = "center (protein and (:A or :B or :C or :D)); set rotationRadius 37.5; moveto 0 {0 0 1} 0; zoom 100; ";
+	var PRES = ["paso", "abierto", "inact", "anima", "dos", "arriba", "abre"], IONES = {kfil: 1, kcav: 1, khid: 1, tba: 1, atrapa: 1};
 	var INI = {};
 	Object.keys(G).concat(PRES).forEach(function (k) { INI[k] = false; });
 	var ver = Object.assign({}, INI);
-	var abrirTimer = null;
+	var abrirTimer = null, abrirTimer2 = null;
 	function alguno() { return Object.keys(G).some(function (k) { return ver[k]; }); }
 	function aguas(sel, color) {
 		return "select " + sel + "; wireframe 0.12; spacefill " + (ver.vdw ? "0.6" : "0.45") + "; color " + (color ? "[235,40,40]" : GRIS) +
@@ -90,7 +90,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		Object.keys(G).forEach(function (k) {
 			var p = G[k];
 			if (p.solo && !ver[k] && !(ver.paso && k == "filtro")) return;
-			if (IONES[k] && k != "tba" && k != "atrapa" && !ver[k] && !ver.corte && !ver.vdw && !ver.inact) return;
+			if (IONES[k] && k != "tba" && k != "atrapa" && (ver.inact || (!ver[k] && !ver.corte && !ver.vdw))) return; // con 3F5W no se muestran iones
 			if (ver.paso && IONES[k]) return;
 			if (k == "tba" || k == "atrapa" || k == "kcav") { if (ver.inact || (k == "kcav") == (ver.tba || ver.atrapa)) return; }
 			var col = (!a || ver[k]) ? p.j : GRIS;
@@ -101,7 +101,6 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 			var agua = {kcav: ":W", khid: "11-18:H"}[k];
 			if (agua) s += aguas(agua, !a || ver[k]);
 		});
-		if (ver.inact) s += aguas(":J and water", !a || ver.kfil);
 		if (ver.paso) { s += "select :Z; spacefill 1.0; color [190,0,210]; "; s += aguas(":Y", true); }
 		if (ver.dos) s += "select " + S(":B or :D") + "; cartoon off; spacefill off; wireframe off; ";
 		s += "select *; set hbondsSolid false; hbonds 0.06; color hbonds [30,30,30]; ";
@@ -110,7 +109,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		else if (ver.tba || ver.atrapa) s += "select 5:K; hbonds off; ";
 		var e = est();
 		s += "select " + Object.keys(PROTS).filter(function (x) { return x != e; }).map(function (x) { return PROTS[x]; }).join(" or ") + "; hbonds off; ";
-		s += "select " + (e == "i" ? "1-5:K or :W" : ":J") + "; hbonds off; ";
+		s += "select " + (e == "i" ? "1-5:K or :W or :J or :H" : ":J") + "; hbonds off; "; // con 3F5W sin iones ni aguas, sus puentes de hidrógeno quedan huérfanos
 		if (!ver.kfil && !ver.corte && !ver.vdw && !ver.inact) s += "select " + S("1-4:K") + "; hbonds off; ";
 		if (!ver.khid && !ver.corte && !ver.vdw && !ver.inact) s += "select 1:H; hbonds off; ";
 		if (!ver.kcav && !ver.corte && !ver.vdw && !ver.inact) s += "select 5:K; hbonds off; ";
@@ -145,13 +144,13 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		var th = Math.acos(Math.min(1, d)), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s;
 		return [a[0] * wa + q[0] * wb, a[1] * wa + q[1] * wb, a[2] * wa + q[2] * wb, a[3] * wa + q[3] * wb];
 	}
-	function girarA(q1, zf) {
+	function girarA(q1, zf, cy) {
 		zf = zf || 100;
 		var q0 = deMatriz(leerMatriz()), n = 20, i = 0;
 		var id = setInterval(function () {
 			i++;
 			var t = i / n; t = t * t * (3 - 2 * t); // arranque y parada suaves
-			Jmol.script(jmolApplet0, "moveto 0 quaternion " + slerp(q0, q1, t).map(function (v) { return v.toFixed(6); }).join(" ") + "; zoom " + Math.round(100 + (zf - 100) * t) + "; ");
+			Jmol.script(jmolApplet0, "moveto 0 quaternion " + slerp(q0, q1, t).map(function (v) { return v.toFixed(6); }).join(" ") + "; zoom " + Math.round(100 + (zf - 100) * t) + (cy == null ? "" : "; center {0 " + (-8.61 + (cy + 8.61) * t).toFixed(2) + " 0}; set rotationRadius 37.5") + "; ");
 			if (i >= n) clearInterval(id);
 		}, 100);
 		abrirTimer = id;
@@ -159,6 +158,8 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 	var QCITO = [-Math.SQRT1_2, 0, 0, Math.SQRT1_2]; // vista del cruce desde el citoplasma
 	var QHEND = [0, Math.sin(75 / 2 * Math.PI / 180), 0, Math.cos(75 / 2 * Math.PI / 180)]; // vista lateral del canal abierto con la bisagra de cara
 	var QTBA = [-0.512584, -0.477684, 0.430109, 0.569282]; // el cruce visto desde el citoplasma con el TBA en la cavidad
+	var QGA = [0, 0, 0, 1], ZGA = 135, YGA = -4.3; // el par Glu71-Asp80: misma orientación, el poro centrado y más cerca
+	var QEX = [Math.SQRT1_2, 0, 0, Math.SQRT1_2], ZAN = 150; // el poro visto desde el exterior para alternar abierto e inactivado
 	// morf de la bisagra (fichero 3, cadenas M-P): durante la animación se tapan las hélices
 	// internas del fondo y se colorean las del morf como los ticks int, bisagra y puerta
 	var OCULTA_INT = "select 85-124 and (protein and (:A or :B or :C or :D)); cartoon off; spacefill off; wireframe off; backbone off; ";
@@ -167,7 +168,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 		"select 112 and (protein and (:M or :N or :O or :P)); spacefill on; color [0,150,130]; select none; ";
 	var morfOn = false;
 	function cortarAbre() {
-		clearTimeout(abrirTimer); clearInterval(abrirTimer);
+		clearTimeout(abrirTimer); clearInterval(abrirTimer); clearTimeout(abrirTimer2);
 		if (morfOn) { morfOn = false; Jmol.script(jmolApplet0, "animation off; frame 2.1; "); } // corta el morf sin tocar la animación del paso de iones
 	}
 	function alternar(b) {
@@ -238,6 +239,37 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 			else { ver = Object.assign({}, INI); ver.tba = true; ver.abierto = true; // al soltar vuelve al estado del tick del TBA: canal abierto con el bloqueante en la misma vista
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; moveto 0 quaternion " + QTBA.join(" ") + "; zoom 115; "); }
 			marcar(); sinGiro(); return;
+		}
+		if (k == "acid") { // animación del par Glu71-Asp80: de la vista inicial cerrada a las dos subunidades con el poro centrado y los dos aminoácidos en CPK
+			if (ver.acid) {
+				ver = Object.assign({}, INI); ver.acid = true; ver.dos = true;
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
+				marcar();
+				abrirTimer = setTimeout(function () { girarA(QGA, ZGA, YGA); }, 800);
+			}
+			else { ver = Object.assign({}, INI);
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }
+			marcar(); sinGiro();
+			return;
+		}
+		if (k == "anima") { // animación de la inactivación: el poro visto desde el exterior alterna el canal abierto y el inactivado para mostrar la constricción del filtro
+			if (ver.anima) {
+				ver = Object.assign({}, INI); ver.anima = true; ver.abierto = true;
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
+				marcar();
+				abrirTimer = setTimeout(function () { girarA(QEX, ZAN); }, 800);
+				abrirTimer2 = setTimeout(function () {
+					abrirTimer = setInterval(function () {
+						ver.inact = !ver.inact; ver.abierto = !ver.inact;
+						Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; ");
+						marcar();
+					}, 1700);
+				}, 3200);
+			}
+			else { ver = Object.assign({}, INI);
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }
+			marcar(); sinGiro();
+			return;
 		}
 		if (k == "filtro" && b.hasAttribute("data-forzar")) {
 			if (ver.filtro) { ver = Object.assign({}, INI); ver.filtro = true; ver.abierto = true; ver.dos = true;
@@ -356,9 +388,10 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 <details class="kc-desp">
 <summary>Compuerta: la inactivación del filtro</summary>
 <div>
-<p>Cuando la puerta interna permanece abierta, el filtro se cierra poco a poco: es la inactivación de tipo C. Detrás del filtro, en la hélice del poro, el Glu71 forma un puente de hidrógeno con el Asp80 de la misma subunidad (<button type="button" class="int-tick" style="--c:#c41414" data-ver="acid" aria-pressed="false" onclick="alternar(this)">Glu71 y Asp80</button>). La mutación E71A rompe esa interacción y suprime la inactivación (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nsmb1069">Cordero-Morales et al., 2006</a>). Por eso la estructura 5VK6 lleva esa mutación: con ella, el filtro conserva su forma conductora aunque la puerta esté abierta (<a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>). Con la puerta abierta del todo y Glu71 intacto, el filtro adopta en cambio una conformación colapsada, que no conduce (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>).</p>
-<p>El <button type="button" class="int-tick" style="--c:#555555" data-ver="inact" aria-pressed="false" onclick="alternar(this)">canal abierto e inactivado (3F5W)</button> muestra la estructura 3F5W, que conserva el Glu71: la puerta interna está abierta del todo, con unos 32 Å entre las Thr112 opuestas, y el filtro ha cambiado de forma (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>). Para verlo, marca también el <button type="button" class="int-tick" style="--c:#444444" data-ver="filtro" aria-pressed="false" onclick="alternar(this)">filtro de selectividad</button>, pulsa <b>Dos subunidades</b> y compáralo con el del botón <b>Abierto</b>. El filtro se estrecha a la altura de la Gly77, donde los carbonos α de subunidades opuestas pasan de unos 8 Å a unos 5 Å, y el carbonilo de la Val76 se aparta del eje. Así se pierden los sitios S2 y S3, y solo quedan los <b style="color:#a300b5">K⁺</b> de S1 y S4: el filtro deja de conducir aunque la puerta esté abierta (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>).</p>
-<p>La puerta y el filtro están acoplados. Al doblarse la hélice interna, el anillo de la <button type="button" class="int-tick" style="--c:#bf360c" data-ver="phe" aria-pressed="false" onclick="alternar(this)">Phe103</button> se inclina hacia Thr74 y Thr75 de la hélice del poro y hacia Ile100 de la subunidad vecina, y ese contacto transmite el movimiento hasta el filtro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09136">Cuello et al., 2010b</a>). Compara su posición con y sin el <b style="color:#555555">canal abierto (5VK6)</b>.</p>
+<p>Tras la apertura del canal el filtro se cierra poco a poco, generando un cambio conformacional que se conoce como inactivación de tipo C.</p>
+<p>Detrás del filtro, en la hélice del poro, el Glu71 forma un puente de hidrógeno con el Asp80 (desprotonado a pH 7,5) de la misma subunidad (<button type="button" class="int-tick" style="--c:#444444" data-ver="acid" aria-pressed="false" onclick="alternar(this)">Glu71 y Asp80</button>).</p>
+<p>Esta interacción es necesaria para que se produzca la inactivación, porque esta desaparece con la mutación E71A (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nsmb1069">Cordero-Morales et al., 2006</a>). El <button type="button" class="int-tick" style="--c:#555555" data-ver="inact" aria-pressed="false" onclick="alternar(this)">canal abierto e inactivado (3F5W)</button> muestra la estructura 3F5W, que conserva el Glu71: la puerta interna está abierta del todo, con unos 32 Å entre las Thr112 opuestas, y el filtro ha cambiado de forma (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>). El filtro se estrecha a la altura de la Gly77, donde los carbonos α de subunidades opuestas pasan de unos 8 Å a unos 5 Å, y el carbonilo de la Val76 se aparta del eje. Así se pierden los sitios S2 y S3, y solo quedan los <b style="color:#a300b5">K⁺</b> de S1 y S4: el filtro deja de conducir aunque la puerta esté abierta (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>). La <button type="button" class="int-tick" style="--c:#444444" data-ver="anima" aria-pressed="false" onclick="alternar(this)">animación</button> muestra el colapso del poro al mostrar de forma alternante ambas conformaciones.</p>
+<p>La inactivación se produce porque la compuerta de activación y el filtro están acoplados. Al doblarse la hélice interna, el anillo de la <button type="button" class="int-tick" style="--c:#bf360c" data-ver="phe" aria-pressed="false" onclick="alternar(this)">Phe103</button> se inclina hacia <button type="button" class="int-tick" style="--c:#444444" data-ver="thr" aria-pressed="false" onclick="alternar(this)">Thr74 y Thr75</button> de la hélice del poro y hacia la Ile100 de la subunidad vecina, y ese contacto transmite el movimiento hasta el filtro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09136">Cuello et al., 2010b</a>). Compara su posición con y sin el <b style="color:#555555">canal abierto (5VK6)</b>.</p>
 </div>
 </details>
 
@@ -366,7 +399,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 <h3>Cómo se ha hecho el modelo</h3>
 <p>El canal cerrado procede de la estructura de KcsA unida a un fragmento Fab a 2,0 Å de resolución, en concentración alta de K⁺ (PDB 1K4C; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">Zhou et al., 2001</a>). El tetrámero es el ensamblaje biológico del fichero depositado; se retiraron el Fab y la molécula de lípido, y se conservaron los iones K⁺ del filtro y de la cavidad y las ocho aguas que rodean a este último. Como los iones y esas aguas están en el eje de simetría, el fichero los repite una vez por subunidad; aquí se conserva una sola copia. Las hélices son las anotadas en el fichero. El cristal no resuelve los hidrógenos de las aguas; aquí se añadieron con la geometría del agua (O–H de 0,96 Å y ángulo H–O–H de 104,5°), con el oxígeno orientado hacia los K⁺ cercanos.</p>
 <p>El canal abierto es el ensamblaje biológico de la estructura de KcsA E71A con la puerta interna fijada abierta, a 2,25 Å (PDB 5VK6; <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>), sin el Fab, los lípidos ni sus iones. Lleva además las mutaciones A28C y E118C, que forman un puente disulfuro entre subunidades vecinas, y R117Q, E120Q y R121Q. Se superpuso sobre 1K4C por los carbonos α de los residuos 60–84 de las cuatro subunidades (desviación cuadrática media de 0,4 Å). Los iones, las aguas y el TBA del visor son los mismos en las dos estructuras.</p>
-<p>El canal abierto e inactivado es el ensamblaje biológico de la estructura de KcsA-OM a 3,3 Å (PDB 3F5W; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>), sin el Fab. Conserva el Glu71 y lleva las mutaciones H25Q, R117Q, E120Q, R121Q, R122Q y H124Q, que mantienen abierta la puerta interna, y L90C. Se superpuso sobre 1K4C por los carbonos α de los residuos 60–74 y 80–84, sin el filtro, que cambia de forma (desviación cuadrática media de 0,39 Å). Se muestran sus dos K⁺ y las dos aguas del eje del poro.</p>
+<p>El canal abierto e inactivado es el ensamblaje biológico de la estructura de KcsA-OM a 3,3 Å (PDB 3F5W; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>), sin el Fab. Conserva el Glu71 y lleva las mutaciones H25Q, R117Q, E120Q, R121Q, R122Q y H124Q, que mantienen abierta la puerta interna, y L90C. Se superpuso sobre 1K4C por los carbonos α de los residuos 60–74 y 80–84, sin el filtro, que cambia de forma (desviación cuadrática media de 0,39 Å). No se muestran sus iones ni sus aguas.</p>
 <p>El K⁺ hidratado ante la entrada externa es un modelo: una copia del K⁺ de la cavidad con sus ocho aguas, trasladada a lo largo del eje hasta 11 Å por encima del sitio S1. Sirve para comparar la capa de hidratación con la jaula de carbonilos del filtro.</p>
 <p>La animación es un esquema construido para esta página, no una simulación: los iones y las aguas avanzan en línea recta por el eje entre los sitios S1–S4 del cristal, siguiendo el mecanismo de <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102000">Morais-Cabral et al., 2001</a>, y las capas de hidratación tienen la geometría de la del K⁺ de la cavidad; el K⁺ que llega del citoplasma trae seis aguas en octaedro. Se muestra sobre el canal abierto.</p>
 <p>El TBA procede de la estructura del complejo KcsA-Fab-TBA a 1,9 Å (PDB 2HVK; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>), superpuesta sobre 1K4C por los carbonos α (desviación cuadrática media de 0,18 Å). Se muestra solo una de las cuatro orientaciones equivalentes del bloqueante. El cristal no resuelve sus hidrógenos; se añadieron con la geometría ideal del butano (C–H de 1,09 Å y ángulos tetraédricos), girando cada grupo lo mínimo para aliviar el contacto entre cadenas vecinas.</p>

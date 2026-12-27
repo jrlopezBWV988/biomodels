@@ -53,7 +53,7 @@
 .gl-refs li { margin-bottom: 4px; }
 </style>
 <script>
-var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": false}, "B": {"j": "[40,180,210]", "s": ":B and PROT", "r": "cad", "solo": false}, "C": {"j": "[50,170,70]", "s": ":C and PROT", "r": "cad", "solo": false}, "D": {"j": "[235,195,20]", "s": ":D and PROT", "r": "cad", "solo": false}, "ext": {"j": "[240,130,30]", "s": "23-52 and PROT", "r": "", "solo": true}, "torre": {"j": "[150,150,30]", "s": "53-60 and PROT", "r": "", "solo": true}, "hporo": {"j": "[230,90,140]", "s": "61-74 and PROT", "r": "", "solo": true}, "filtro": {"j": "cpk", "s": "75-79 and PROT", "r": "wireframe 0.25; spacefill 0.4", "solo": true}, "dipolo": {"j": "arco", "s": "61-74 and PROT", "r": "", "solo": true}, "int": {"j": "[140,75,205]", "s": "85-124 and PROT", "r": "", "solo": true}, "arom": {"j": "[150,95,40]", "s": "(resno=67 or resno=68 or resno=78) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.4", "solo": true}, "acid": {"j": "cpk", "s": "(resno=71 or resno=80) and PROT and sidechain", "r": "spacefill on", "solo": true}, "kfil": {"j": "[190,0,210]", "s": "1-4:K", "r": "spacefill 1.0", "solo": false}, "khid": {"j": "[190,0,210]", "s": "1:H", "r": "spacefill 1.0", "solo": false}, "kcav": {"j": "[190,0,210]", "s": "5:K or :W", "r": "spacefill 1.0", "solo": false}, "puerta": {"j": "[0,150,130]", "s": "112 and PROT", "r": "spacefill on", "solo": true}, "bisagra": {"j": "[20,120,200]", "s": "99 and PROT and *.CA", "r": "spacefill 1.4", "solo": true}, "ph": {"j": "cpk", "s": "(resno=25 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "puentes": {"j": "cpk", "s": "(resno=121 or resno=122 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "phe": {"j": "[200,70,20]", "s": "103 and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.45", "solo": true}, "thr": {"j": "cpk", "s": "(resno=74 or resno=75) and PROT and sidechain", "r": "spacefill on", "solo": true}, "tba": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}, "atrapa": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}};
+var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": false}, "B": {"j": "[40,180,210]", "s": ":B and PROT", "r": "cad", "solo": false}, "C": {"j": "[50,170,70]", "s": ":C and PROT", "r": "cad", "solo": false}, "D": {"j": "[235,195,20]", "s": ":D and PROT", "r": "cad", "solo": false}, "ext": {"j": "[240,130,30]", "s": "23-52 and PROT", "r": "", "solo": true}, "torre": {"j": "[150,150,30]", "s": "53-60 and PROT", "r": "", "solo": true}, "hporo": {"j": "[230,90,140]", "s": "61-74 and PROT", "r": "", "solo": true}, "filtro": {"j": "cpk", "s": "75-79 and PROT", "r": "wireframe 0.25; spacefill 0.4", "solo": true}, "dipolo": {"j": "arco", "s": "61-74 and PROT", "r": "", "solo": true}, "int": {"j": "[140,75,205]", "s": "85-124 and PROT", "r": "", "solo": true}, "arom": {"j": "[150,95,40]", "s": "(resno=67 or resno=68 or resno=78) and PROT and sidechain", "r": "wireframe 0.3; spacefill 0.4", "solo": true}, "acid": {"j": "cpk", "s": "(resno=71 or resno=80) and PROT and sidechain", "r": "spacefill on", "solo": true}, "kfil": {"j": "[190,0,210]", "s": "1-4:K", "r": "spacefill 1.0", "solo": false}, "khid": {"j": "[190,0,210]", "s": "1:H", "r": "spacefill 1.0", "solo": false}, "kcav": {"j": "[190,0,210]", "s": "5:K or :W", "r": "spacefill 1.0", "solo": false}, "puerta": {"j": "[0,150,130]", "s": "112 and PROT", "r": "spacefill on", "solo": true}, "bisagra": {"j": "[20,120,200]", "s": "99 and PROT and *.CA", "r": "spacefill 1.4", "solo": true}, "ph": {"j": "cpk", "s": "(resno=25 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "puentes": {"j": "cpk", "s": "(resno=121 or resno=122 or resno=118 or resno=120) and PROT and sidechain", "r": "spacefill on", "solo": true}, "phe": {"j": "cpk", "s": "103 and PROT and sidechain", "r": "spacefill on", "solo": true}, "thr": {"j": "cpk", "s": "(resno=74 or resno=75) and PROT and sidechain", "r": "spacefill on", "solo": true}, "tba": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}, "atrapa": {"j": "cpk", "s": ":T", "r": "spacefill on", "solo": true}};
 
 	var G = DATOS, GRIS = "[228,228,228]", VISTA = "center (protein and (:A or :B or :C or :D)); set rotationRadius 37.5; moveto 0 {0 0 1} 0; zoom 100; ";
 	var PRES = ["paso", "abierto", "inact", "anima", "dos", "arriba", "abre"], IONES = {kfil: 1, kcav: 1, khid: 1, tba: 1, atrapa: 1};
@@ -95,7 +95,6 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 			if (k == "tba" || k == "atrapa" || k == "kcav") { if (ver.inact || (k == "kcav") == (ver.tba || ver.atrapa)) return; }
 			var col = (!a || ver[k]) ? p.j : GRIS;
 			var rep = p.r == "cad" ? (ver.vdw ? "spacefill on" : "cartoon on") : p.r;
-			if (ver.anima && (k == "phe" || k == "thr")) { col = "cpk"; rep = "spacefill on"; } // sobre la animación de la inactivación, en CPK como el par Glu71-Asp80
 			if (p.r == "spacefill 1.0" && ver.vdw) rep = "spacefill 1.33";
 			if (p.j == "arco") { s += col == GRIS ? "select " + S(p.s) + "; color " + GRIS + "; " : arco(S(p.s)); return; }
 			s += "select " + S(p.s) + "; " + (rep ? rep + "; " : "") + "color " + col + "; ";
@@ -286,12 +285,24 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; "); }
 			marcar(); sinGiro(); return;
 		}
-		if ((k == "phe" || k == "thr") && !ver.anima && !(ver.acid && ver.dos) && ver[k]) { // fuera de la animación y de esa vista: activan antes el tick «Glu71 y Asp80»
+		if ((k == "phe" || k == "thr") && !ver.anima && ver[k]) { // fuera de la animación de la inactivación: estos ticks la activan, como el tick «animación», con el aminoácido en CPK superpuesto
 			var conPhe = ver.phe, conThr = ver.thr; // se conservan si ya estaban marcados
-			ver = Object.assign({}, INI); ver.acid = true; ver.dos = true; ver.phe = conPhe; ver.thr = conThr;
-			Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
-			abrirTimer = setTimeout(function () { girarA(QGA, ZGA, YGA); }, 800);
-			marcar(); sinGiro(); return;
+			var enVista = ver.acid && ver.dos; // ya en la vista del par Glu71-Asp80: la animación arranca allí, sin repetir el giro
+			ver = Object.assign({}, INI); ver.anima = true; ver.acid = true; ver.dos = true; ver.phe = conPhe; ver.thr = conThr;
+			if (enVista) Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; ");
+			else {
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
+				abrirTimer = setTimeout(function () { girarA(QGA, ZGA, YGA); }, 800);
+			}
+			marcar(); sinGiro();
+			abrirTimer2 = setTimeout(function () {
+				abrirTimer = setInterval(function () {
+					ver.inact = !ver.inact;
+					Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; ");
+					marcar();
+				}, 1700);
+			}, enVista ? 800 : 2300);
+			return;
 		}
 		if (k == "filtro" && b.hasAttribute("data-forzar")) {
 			if (ver.filtro) { ver = Object.assign({}, INI); ver.filtro = true; ver.abierto = true; ver.dos = true;
@@ -413,7 +424,7 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 <p>Tras la apertura del canal el filtro se cierra poco a poco, generando un cambio conformacional que se conoce como inactivación de tipo C.</p>
 <p>Detrás del filtro, en la hélice del poro, el Glu71 forma un puente de hidrógeno con el Asp80 (desprotonado a pH 7,5) de la misma subunidad (<button type="button" class="int-tick" style="--c:#444444" data-ver="acid" aria-pressed="false" onclick="alternar(this)">Glu71 y Asp80</button>).</p>
 <p>Esta interacción es necesaria para que se produzca la inactivación, porque esta desaparece con la mutación E71A (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nsmb1069">Cordero-Morales et al., 2006</a>). En el <button type="button" class="int-tick" style="--c:#555555" data-ver="inact" aria-pressed="false" onclick="alternar(this)">canal abierto e inactivado (3F5W)</button> la compuerta interna está abierta del todo, con unos 32 Å entre las Thr112 opuestas, y el filtro ha cambiado de forma (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>). El filtro se estrecha a la altura de la Gly77, donde los carbonos α de subunidades opuestas pasan de unos 8 Å a unos 5 Å, y el carbonilo de la Val76 se aparta del eje. Así se pierden los sitios S2 y S3, y el filtro deja de conducir aunque la puerta esté abierta (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>). La <button type="button" class="int-tick" style="--c:#444444" data-ver="anima" aria-pressed="false" onclick="alternar(this)">animación</button> muestra el colapso del poro al mostrar de forma alternante ambas conformaciones.</p>
-<p>La inactivación se produce porque la compuerta de activación y el filtro están acoplados. Al doblarse la hélice interna, el anillo de la <button type="button" class="int-tick" style="--c:#bf360c" data-ver="phe" aria-pressed="false" onclick="alternar(this)">Phe103</button> se inclina hacia <button type="button" class="int-tick" style="--c:#444444" data-ver="thr" aria-pressed="false" onclick="alternar(this)">Thr74 y Thr75</button> de la hélice del poro y hacia la Ile100 de la subunidad vecina, y ese contacto transmite el movimiento hasta el filtro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09136">Cuello et al., 2010b</a>).</p>
+<p>La inactivación se produce porque la compuerta de activación y el filtro están acoplados. Al doblarse la hélice interna, el anillo de la <button type="button" class="int-tick" style="--c:#444444" data-ver="phe" aria-pressed="false" onclick="alternar(this)">Phe103</button> se inclina hacia <button type="button" class="int-tick" style="--c:#444444" data-ver="thr" aria-pressed="false" onclick="alternar(this)">Thr74 y Thr75</button> de la hélice del poro y hacia la Ile100 de la subunidad vecina, y ese contacto transmite el movimiento hasta el filtro (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09136">Cuello et al., 2010b</a>).</p>
 </div>
 </details>
 

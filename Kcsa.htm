@@ -21,12 +21,11 @@
 <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
 <script src="js/interruptores.js?v=20261205b"></script>
 <style>
-.kc-topo { display: flex; align-items: center; gap: 14px; margin: 6px 0 12px; }
+.kc-topo { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 6px 0 12px; }
 .kc-topo img { display: block; width: 180px; max-width: 48%; height: auto; flex: none; }
 .kc-topo figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; font-size: .88em; line-height: 1.4; color: #3a4654; }
 .int-controles input[aria-pressed="true"] { background: #555 !important; color: #fff !important; border-color: #555 !important; }
-.como-se-hizo { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line, #dbe2e9); font-size: 0.86em; font-style: italic; line-height: 1.45; color: #444; }
-.como-se-hizo h3 { margin: 0 0 6px; font-size: 1.05em; color: #6633CC; }
+.como-se-hizo { font-size: 0.86em; font-style: italic; line-height: 1.45; color: #444; }
 .como-se-hizo p { margin: 0 0 7px; }
 .gl-refs { font-size: .9em; }
 .kc-fig { margin: 8px 0 12px; }
@@ -38,7 +37,7 @@
 .kc-energia .ej, .kc-energia .ce { stroke: #888; }
 .kc-energia .ce { stroke-dasharray: 3 3; }
 .kc-energia .m { fill: #8a7a4a; font-size: 11px; }
-.kc-co { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+.kc-co { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: center; }
 .kc-co > div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .86em; font-weight: bold; color: #3a4654; text-align: center; max-width: 220px; }
 .kc-co img { display: block; width: 150px; height: auto; }
 .int-tick.kc-arco > span { background: linear-gradient(90deg, #1f3fff, #00a8c8, #2ca02c, #d9a800, #e3261f); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -428,8 +427,9 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 </div>
 </details>
 
+<details class="kc-desp">
+<summary>Cómo se ha hecho el modelo</summary>
 <div class="como-se-hizo">
-<h3>Cómo se ha hecho el modelo</h3>
 <p>El canal cerrado procede de la estructura de KcsA unida a un fragmento Fab a 2,0 Å de resolución, en concentración alta de K⁺ (PDB 1K4C; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102009">Zhou et al., 2001</a>). El tetrámero es el ensamblaje biológico del fichero depositado; se retiraron el Fab y la molécula de lípido, y se conservaron los iones K⁺ del filtro y de la cavidad y las ocho aguas que rodean a este último. Como los iones y esas aguas están en el eje de simetría, el fichero los repite una vez por subunidad; aquí se conserva una sola copia. Las hélices son las anotadas en el fichero. El cristal no resuelve los hidrógenos de las aguas; aquí se añadieron con la geometría del agua (O–H de 0,96 Å y ángulo H–O–H de 104,5°), con el oxígeno orientado hacia los K⁺ cercanos.</p>
 <p>El canal abierto es el ensamblaje biológico de la estructura de KcsA E71A con la puerta interna fijada abierta, a 2,25 Å (PDB 5VK6; <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">Cuello et al., 2017</a>), sin el Fab, los lípidos ni sus iones. Lleva además las mutaciones A28C y E118C, que forman un puente disulfuro entre subunidades vecinas, y R117Q, E120Q y R121Q. Se superpuso sobre 1K4C por los carbonos α de los residuos 60–84 de las cuatro subunidades (desviación cuadrática media de 0,4 Å). Los iones, las aguas y el TBA del visor son los mismos en las dos estructuras.</p>
 <p>El canal abierto e inactivado es el ensamblaje biológico de la estructura de KcsA-OM a 3,3 Å (PDB 3F5W; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09153">Cuello et al., 2010a</a>), sin el Fab. Conserva el Glu71 y lleva las mutaciones H25Q, R117Q, E120Q, R121Q, R122Q y H124Q, que mantienen abierta la puerta interna, y L90C. Se superpuso sobre 1K4C por los carbonos α de los residuos 60–74 y 80–84, sin el filtro, que cambia de forma (desviación cuadrática media de 0,39 Å). No se muestran sus iones ni sus aguas.</p>
@@ -437,8 +437,11 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 <p>La animación es un esquema construido para esta página, no una simulación: los iones y las aguas avanzan en línea recta por el eje entre los sitios S1–S4 del cristal, siguiendo el mecanismo de <a target="_blank" rel="noopener" href="https://doi.org/10.1038/35102000">Morais-Cabral et al., 2001</a>, y las capas de hidratación tienen la geometría de la del K⁺ de la cavidad; el K⁺ que llega del citoplasma trae seis aguas en octaedro. Se muestra sobre el canal abierto.</p>
 <p>El TBA procede de la estructura del complejo KcsA-Fab-TBA a 1,9 Å (PDB 2HVK; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2006.11.081">Yohannan et al., 2007</a>), superpuesta sobre 1K4C por los carbonos α (desviación cuadrática media de 0,18 Å). Se muestra solo una de las cuatro orientaciones equivalentes del bloqueante. El cristal no resuelve sus hidrógenos; se añadieron con la geometría ideal del butano (C–H de 1,09 Å y ángulos tetraédricos), girando cada grupo lo mínimo para aliviar el contacto entre cadenas vecinas.</p>
 </div>
+</details>
 
-<h2>Referencias</h2>
+<details class="kc-desp">
+<summary>Referencias</summary>
+<div>
 <ol class="gl-refs">
   <li>Doyle DA, Morais Cabral J, Pfuetzner RA, Kuo A, Gulbis JM, Cohen SL, Chait BT, MacKinnon R. (1998). The structure of the potassium channel: molecular basis of K⁺ conduction and selectivity. <i>Science</i> 280: 69–77. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.280.5360.69">https://doi.org/10.1126/science.280.5360.69</a>.</li>
   <li>Roux B, MacKinnon R. (1999). The cavity and pore helices in the KcsA K⁺ channel: electrostatic stabilization of monovalent cations. <i>Science</i> 285: 100–102. <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.285.5424.100">https://doi.org/10.1126/science.285.5424.100</a>.</li>
@@ -454,6 +457,8 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
   <li>Cuello LG, Cortes DM, Perozo E. (2017). The gating cycle of a K⁺ channel at atomic resolution. <i>eLife</i> 6: e28032. <a target="_blank" rel="noopener" href="https://doi.org/10.7554/eLife.28032">https://doi.org/10.7554/eLife.28032</a>.</li>
   <li>Modelos atómicos: PDB <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/1K4C">1K4C</a>, <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/5VK6">5VK6</a>, <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/3F5W">3F5W</a> y <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/2HVK">2HVK</a>.</li>
 </ol>
+</div>
+</details>
 
 </div>
 </div>

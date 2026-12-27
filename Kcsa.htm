@@ -159,7 +159,6 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 	var QHEND = [0, Math.sin(75 / 2 * Math.PI / 180), 0, Math.cos(75 / 2 * Math.PI / 180)]; // vista lateral del canal abierto con la bisagra de cara
 	var QTBA = [-0.512584, -0.477684, 0.430109, 0.569282]; // el cruce visto desde el citoplasma con el TBA en la cavidad
 	var QGA = [0, 0, 0, 1], ZGA = 135, YGA = -4.3; // el par Glu71-Asp80: misma orientación, el poro centrado y más cerca
-	var QEX = [Math.SQRT1_2, 0, 0, Math.SQRT1_2], ZAN = 150; // el poro visto desde el exterior para alternar abierto e inactivado
 	// morf de la bisagra (fichero 3, cadenas M-P): durante la animación se tapan las hélices
 	// internas del fondo y se colorean las del morf como los ticks int, bisagra y puerta
 	var OCULTA_INT = "select 85-124 and (protein and (:A or :B or :C or :D)); cartoon off; spacefill off; wireframe off; backbone off; ";
@@ -252,19 +251,19 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 			marcar(); sinGiro();
 			return;
 		}
-		if (k == "anima") { // animación de la inactivación: el poro visto desde el exterior alterna el canal abierto y el inactivado para mostrar la constricción del filtro
+		if (k == "anima") { // animación de la inactivación: la vista del par Glu71-Asp80 alterna el canal cerrado y el inactivado para mostrar la constricción del filtro
 			if (ver.anima) {
-				ver = Object.assign({}, INI); ver.anima = true; ver.abierto = true;
+				ver = Object.assign({}, INI); ver.anima = true; ver.acid = true; ver.dos = true;
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
 				marcar();
-				abrirTimer = setTimeout(function () { girarA(QEX, ZAN); }, 800);
+				abrirTimer = setTimeout(function () { girarA(QGA, ZGA, YGA); }, 800);
 				abrirTimer2 = setTimeout(function () {
 					abrirTimer = setInterval(function () {
-						ver.inact = !ver.inact; ver.abierto = !ver.inact;
+						ver.inact = !ver.inact;
 						Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; ");
 						marcar();
 					}, 1700);
-				}, 3200);
+				}, 2300);
 			}
 			else { ver = Object.assign({}, INI);
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA); }

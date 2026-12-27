@@ -272,6 +272,27 @@ var DATOS = {"A": {"j": "[50,95,215]", "s": ":A and PROT", "r": "cad", "solo": f
 			marcar(); sinGiro();
 			return;
 		}
+		if (k == "inact") { // el canal abierto e inactivado: siempre la vista de las dos subunidades con el par Glu71-Asp80 en CPK, la misma del tick «Glu71 y Asp80»
+			if (ver.inact) {
+				var enVista = ver.anima || (ver.acid && ver.dos); // ya en esa vista: solo cambia la estructura; desde otra, anima hasta ella como el tick «Glu71 y Asp80»
+				ver = Object.assign({}, INI); ver.acid = true; ver.dos = true; ver.inact = true;
+				if (enVista) Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; ");
+				else {
+					Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
+					abrirTimer = setTimeout(function () { girarA(QGA, ZGA, YGA); }, 800);
+				}
+			}
+			else { ver = Object.assign({}, INI); ver.acid = true; ver.dos = true; // al soltar queda esa vista con el canal cerrado
+				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; "); }
+			marcar(); sinGiro(); return;
+		}
+		if ((k == "phe" || k == "thr") && !ver.anima && !(ver.acid && ver.dos) && ver[k]) { // fuera de la animación y de esa vista: activan antes el tick «Glu71 y Asp80»
+			var conPhe = ver.phe, conThr = ver.thr; // se conservan si ya estaban marcados
+			ver = Object.assign({}, INI); ver.acid = true; ver.dos = true; ver.phe = conPhe; ver.thr = conThr;
+			Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; " + VISTA);
+			abrirTimer = setTimeout(function () { girarA(QGA, ZGA, YGA); }, 800);
+			marcar(); sinGiro(); return;
+		}
 		if (k == "filtro" && b.hasAttribute("data-forzar")) {
 			if (ver.filtro) { ver = Object.assign({}, INI); ver.filtro = true; ver.abierto = true; ver.dos = true;
 				Jmol.script(jmolApplet0, guion() + "animation off; frame 2.1; spin off; moveto 0 {0 1 0} 20; zoom 100; "); }

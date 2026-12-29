@@ -107,9 +107,10 @@ body.portada .celda-visor form { margin: 0; }
 		<form>
 		<script>
 		  jmolInitialize("./jsmol/js");
+		  jmolSetParameter("UseCommandThread", "true");
 		  // Hemoglobina tal y como se muestra en MioHb.htm con el botón «Hélices A–H»:
 		  // cintas con cada hélice de un color (los mismos de esa página), en gris los
-		  // tramos sin hélice y los grupos hemo en esferas con colores CPK.
+		  // tramos sin hélice y los grupos hemo en esferas con colores CPK, girando sobre sí misma.
 		  // 420 px en pantallas anchas; en el móvil, el ancho disponible (el visor es cuadrado)
 		  var ladoVisor = 420;
 		  if (window.matchMedia && window.matchMedia("(max-width: 759px)").matches) {
@@ -130,10 +131,15 @@ body.portada .celda-visor form { margin: 0; }
 		    }
 		    if (partes.length) colores += "select protein and (" + partes.join(" or ") + "); color " + COLOR_HELICE[h] + "; ";
 		  }
-		  jmolApplet(ladoVisor, "load ./pdb/mioglobina_hemoglobina.pdb.gz; background aliceblue; set antialiasDisplay true; set cartoonFancy true; frame all; "
+		  jmolApplet(ladoVisor, "set loadStructCallback \"portadaCargada\"; load ./pdb/mioglobina_hemoglobina.pdb.gz; background aliceblue; set antialiasDisplay true; set cartoonFancy true; frame all; "
 		    + "select *; spacefill off; wireframe off; cartoon off; trace off; color cartoon none; display " + HB + "; "
 		    + "select " + HB + " and protein; cartoon on; " + colores
-		    + "select " + HB + " and hetero; spacefill on; color cpk; select none; reset; zoomTo 0 " + HB + " 0; ");
+		    + "select " + HB + " and hetero; spacefill on; color cpk; select none; reset; zoomTo 0 " + HB + " 0; "
+		    + "set spinX 0; set spinY 20; set spinZ 0; set spinFps 30; ");
+		  // La rotación se activa con el aviso de carga del modelo: ese aviso llega mientras JSmol
+		  // termina de ejecutar el guion inicial (que deja el giro parado), así que el «spin on»
+		  // se aplaza un momento para aplicarse cuando ese guion ha terminado.
+		  window.portadaCargada = function () { setTimeout(function () { Jmol.script(jmolApplet0, "spin on"); }, 200); };
 		</script>
 		</form>
 	</td>

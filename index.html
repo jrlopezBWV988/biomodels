@@ -99,10 +99,7 @@ body.portada .celda-visor form { margin: 0; }
 		<p class="visita-portada"><b>Visita guiada.</b> Si es la primera vez que entras, empieza por la visita guiada: un recorrido ordenado por la web, de los conceptos elementales a las macroestructuras, con objetivos, qu&eacute; observar en cada modelo y un test en cada cap&iacute;tulo. Se abre con este bot&oacute;n, que est&aacute; en todas las p&aacute;ginas junto al escudo de la UVa:
 		<a class="raton-muestra visita-muestra" href="visita/" title="Visita guiada" aria-label="Visita guiada"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8.4 5.2v13.6a.9.9 0 0 0 1.4.75l10.2-6.8a.9.9 0 0 0 0-1.5L9.8 4.45a.9.9 0 0 0-1.4.75z" fill="currentColor"/></svg></a>
 		El &iacute;ndice lateral sigue disponible para ir directamente a cualquier p&aacute;gina.</p>
-		Deber&iacute;as ver una mol&eacute;cula de hemoglobina dando vueltas.
-		<br>
-		<br>Estas p&aacute;ginas utilizan JSmol (<a href="http://jmol.sourceforge.net/">http://jmol.sourceforge.net/</a>).
-		<br><img src="images/JSmol_logo.png" width="116" height="40" alt="JSmol" border="0"/>
+		<br><a href="http://jmol.sourceforge.net/" target="_blank" rel="noopener"><img src="images/JSmol_logo.png" width="116" height="40" alt="JSmol" border="0"/></a>
 	</td>
 </tr>
 <tr valign="top">
@@ -110,19 +107,33 @@ body.portada .celda-visor form { margin: 0; }
 		<form>
 		<script>
 		  jmolInitialize("./jsmol/js");
-		  // Giro continuo de la hemoglobina: media vuelta con esferas (colores por cadena),
-		  // media vuelta con cohetes y cintas, y media vuelta solo con los grupos hemo; después vuelve a empezar.
+		  // Hemoglobina tal y como se muestra en MioHb.htm con el botón «Hélices A–H»:
+		  // cintas con cada hélice de un color (los mismos de esa página), en gris los
+		  // tramos sin hélice y los grupos hemo en esferas con colores CPK.
 		  // 420 px en pantallas anchas; en el móvil, el ancho disponible (el visor es cuadrado)
-			  var ladoVisor = 420;
-			  if (window.matchMedia && window.matchMedia("(max-width: 759px)").matches) {
-			    var celda = document.currentScript && document.currentScript.closest("td");
-			    var ancho = celda ? celda.getBoundingClientRect().width : document.documentElement.clientWidth - 40;
-			    ladoVisor = Math.max(240, Math.min(420, Math.floor(ancho)));
-			  }
-			  jmolApplet(ladoVisor, "load ./pdb/2hhd.pdb.gz; restrict not solvent; moveTo 0 -95 -748 -657 171.8 110 0 -2; background aliceblue; color chain; select hem; color cpk; set cartoonRockets true; "
-		    + "while (true) { display not solvent; select protein; cartoons off; spacefill on; select hem; spacefill on; select none; move 0 180 0 0 0 0 0 0 6; "
-		    + "select protein; spacefill off; wireframe off; cartoons on; select none; move 0 180 0 0 0 0 0 0 6; "
-		    + "display hem; move 0 180 0 0 0 0 0 0 6; }");
+		  var ladoVisor = 420;
+		  if (window.matchMedia && window.matchMedia("(max-width: 759px)").matches) {
+		    var celda = document.currentScript && document.currentScript.closest("td");
+		    var ancho = celda ? celda.getBoundingClientRect().width : document.documentElement.clientWidth - 40;
+		    ladoVisor = Math.max(240, Math.min(420, Math.floor(ancho)));
+		  }
+		  var HB = "*/1.1"; // modelo 1.1 de mioglobina_hemoglobina.pdb.gz: oxihemoglobina humana (1HHO), cadenas A-D
+		  var HELICES = {"A":[["A",3,18],["B",20,35],["C",36,42],["E",52,71],["F",80,89],["G",95,112],["H",118,141]],"B":[["A",4,19],["B",21,34],["C",35,41],["D",50,56],["E",57,76],["F",85,94],["G",99,117],["H",123,146]],"C":[["A",3,18],["B",20,35],["C",36,42],["E",52,71],["F",80,89],["G",95,112],["H",118,141]],"D":[["A",4,19],["B",21,34],["C",35,41],["D",50,56],["E",57,76],["F",85,94],["G",99,117],["H",123,146]]};
+		  var COLOR_HELICE = { A:"[78,121,167]", B:"[242,142,43]", C:"[225,87,89]", D:"[118,183,178]", E:"[89,161,79]", F:"[237,201,72]", G:"[176,122,161]", H:"[255,157,167]" };
+		  var colores = "select " + HB + " and protein; color [205,205,205]; ";
+		  for (var h in COLOR_HELICE) {
+		    var partes = [];
+		    for (var ch in HELICES) {
+		      var lista = HELICES[ch];
+		      for (var i = 0; i < lista.length; i++)
+		        if (lista[i][0] === h) partes.push("(" + HB + " and :" + ch + " and resno>=" + lista[i][1] + " and resno<=" + lista[i][2] + ")");
+		    }
+		    if (partes.length) colores += "select protein and (" + partes.join(" or ") + "); color " + COLOR_HELICE[h] + "; ";
+		  }
+		  jmolApplet(ladoVisor, "load ./pdb/mioglobina_hemoglobina.pdb.gz; background aliceblue; set antialiasDisplay true; set cartoonFancy true; frame all; "
+		    + "select *; spacefill off; wireframe off; cartoon off; trace off; color cartoon none; display " + HB + "; "
+		    + "select " + HB + " and protein; cartoon on; " + colores
+		    + "select " + HB + " and hetero; spacefill on; color cpk; select none; reset; zoomTo 0 " + HB + " 0; ");
 		</script>
 		</form>
 	</td>

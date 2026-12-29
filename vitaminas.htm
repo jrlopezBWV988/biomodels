@@ -210,7 +210,7 @@
 	  "nombre": "Vitamina C",
 	  "origen": '<a href="https://pubchem.ncbi.nlm.nih.gov/compound/54670067" target="_blank">PubChem (CID 54670067)</a> y <a href="https://pubchem.ncbi.nlm.nih.gov/compound/440667" target="_blank">PubChem (CID 440667)</a>',
 	  "solo": true,
-	  "texto": "<b>Vitamina C</b>. La mayoría de los mamíferos la sintetizan a partir de glucosa, pero los primates no, porque el gen de la gulonolactona oxidasa está inactivo. A pH fisiológico predomina el anión ascorbato (pK<sub>a</sub> ≈ 4,2); la fórmula y el modelo muestran el ácido. Es un reductor: al ceder los dos protones y los dos electrones del enediol (sus dos hidrógenos, en naranja), en dos pasos de un electrón a través del radical ascorbilo, el anillo se convierte en la dicetona dehidroascorbato. Este entra en las células por los transportadores de glucosa GLUT y en su interior se reduce de nuevo a ascorbato con glutatión; si no se reduce, se hidroliza de forma irreversible a ácido 2,3-dicetogulónico y pierde su actividad vitamínica. El ascorbato mantiene el hierro de las prolil y lisil hidroxilasas del colágeno en estado ferroso (su déficit causa escorbuto), regenera la vitamina E y favorece la absorción del hierro."
+	  "texto": "<b>Vitamina C</b>. La mayoría de los mamíferos la sintetizan a partir de glucosa, pero los primates no, porque el gen de la <a href=\"https://www.kegg.jp/entry/M00129\" target=\"_blank\">gulonolactona oxidasa (EC 1.1.3.8)</a> está inactivo. A pH fisiológico predomina el anión ascorbato (pK<sub>a</sub> ≈ 4,2); la fórmula y el modelo muestran las formas ácidas. Es un reductor: al ceder los dos protones y los dos electrones del enediol (sus dos hidrógenos, en naranja), en dos pasos de un electrón a través del radical ascorbilo, el anillo se convierte en la dicetona dehidroascorbato. Este entra en las células por los transportadores de glucosa GLUT y en su interior se reduce de nuevo a ascorbato con glutatión; si no se reduce, se hidroliza de forma irreversible a ácido 2,3-dicetogulónico y pierde su actividad vitamínica. El ascorbato mantiene el hierro de las prolil y lisil hidroxilasas del colágeno en estado ferroso (su déficit causa escorbuto), regenera la vitamina E y favorece la absorción del hierro."
 	 }
 	};
 	function mostrarFicha(fichero) {
@@ -246,11 +246,10 @@
 	function alternarGiro() { giro = !giro; Jmol.script(jmolApplet0, giro ? "set spinX 10; set spinY 10; spin on" : "spin off"); marcar(); }
 	// Vitamina C: par de oxidación ascorbato–dehidroascorbato con botones de vista
 	var VIT_C = "ascorbato_dehidroascorbato.sdf.gz";
-	var vistaC = "ambas";
+	var vistaC = "asc";
 	var VISTA_C = {
 		asc: "display */1; select none; reset; zoomTo 0 (*/1) 0; zoom *1.1",
-		dha: "display */2; select none; reset; zoomTo 0 (*/2) 0; zoom *1.1",
-		ambas: "display all; select none; reset; zoomTo 0 (*) 0; zoom *1.0"
+		dha: "display */2; select none; reset; zoomTo 0 (*/2) 0; zoom *1.1"
 	};
 	function marcarVitC() {
 		var b = document.querySelectorAll("#controlesVitC input[data-vitc]");
@@ -266,9 +265,9 @@
 		if (fichero == VIT_C) {
 			// modelo 1 = ascorbato, modelo 2 = dehidroascorbato; los átomos 17 y 18 del modelo 1
 			// son los dos hidrógenos del enediol, los que se pierden al oxidarse (en naranja)
-			vistaC = "ambas";
+			vistaC = "asc";
 			Jmol.script(jmolApplet0, "load ./pdb/" + fichero + "; frame all; " + REP[rep]
-				+ "; select */1 and (atomno=17 or atomno=18); color [242,142,43]; select all; " + VISTA_C.ambas
+				+ "; select */1 and (atomno=17 or atomno=18); color [242,142,43]; select all; " + VISTA_C.asc
 				+ (giro ? "; set spinX 10; set spinY 10; spin on" : ""));
 		} else {
 			Jmol.script(jmolApplet0, "load ./pdb/" + fichero + "; " + REP[rep] + (giro ? "; set spinX 10; set spinY 10; spin on" : ""));
@@ -318,8 +317,7 @@
 			<option value="Tetrahidrofolato.gz">Tetrahidrofolato (B9)</option>
 			<option value="Metilentetrahidrofolato.gz">&nbsp;&nbsp;&nbsp;&nbsp;N⁵-N¹⁰-metilen Tetrahidrofolato</option>
 			<option value="metilcobalamina.6Co.unido.gz">Cobalamina (B12)</option>
-			<option disabled class="cabecera">Vitamina C</option>
-			<option value="ascorbato_dehidroascorbato.sdf.gz">&nbsp;&nbsp;&nbsp;&nbsp;Ascorbato y dehidroascorbato</option>
+			<option value="ascorbato_dehidroascorbato.sdf.gz">Vitamina C</option>
 		</optgroup>
 		</select>
 		<div class="visor-vit" id="visor0">
@@ -336,9 +334,8 @@
 			<input type="button" value="Rotación" data-op="giro" aria-pressed="false" onclick="alternarGiro()">
 		</div>
 		<div class="controles-visor" id="controlesVitC" style="display:none">
-			<input type="button" value="Ascorbato" data-vitc="asc" aria-pressed="false" onclick="vistaVitC('asc')">
+			<input type="button" value="Ascorbato" data-vitc="asc" aria-pressed="true" onclick="vistaVitC('asc')">
 			<input type="button" value="Dehidroascorbato" data-vitc="dha" aria-pressed="false" onclick="vistaVitC('dha')">
-			<input type="button" value="Ambas" data-vitc="ambas" aria-pressed="true" onclick="vistaVitC('ambas')">
 		</div>
 	</div>
 		<div class="ficha">

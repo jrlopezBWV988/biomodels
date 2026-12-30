@@ -192,7 +192,7 @@
 	  "nombre": "Folato (B9)",
 	  "origen": '<a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398658" target="_blank">folato (CID 135398658)</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398650" target="_blank">TH4 (CID 135398650)</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398556" target="_blank">N¹⁰-formil-TH4 (CID 135398556)</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398645" target="_blank">N⁵,N¹⁰-metilen-TH4 (CID 135398645)</a> y <a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398561" target="_blank">N⁵-metil-TH4 (CID 135398561)</a>',
 	  "solo": true,
-	  "texto": "<b>Folato (vitamina B<sub>9</sub>)</b>: pteridina, ácido <i>p</i>-aminobenzoico y glutamato (la fórmula y el modelo muestran las formas ácidas). La dihidrofolato reductasa lo reduce a tetrahidrofolato (TH4; los cuatro hidrógenos ganados, en naranja), en dos pasos a través de dihidrofolato, con NADPH; es la diana del metotrexato. El TH4 transporta unidades de un carbono sobre los nitrógenos N<sup>5</sup> y N<sup>10</sup> (el fragmento monocarbonado, en naranja): el N<sup>5</sup>,N<sup>10</sup>-metilen-TH4 se forma a partir de serina por la serina hidroximetiltransferasa y la timidilato sintasa lo usa para metilar el dUMP a dTMP, dejando el folato oxidado a dihidrofolato (esta enzima es la diana del 5-fluorouracilo); la metilentetrahidrofolato reductasa (MTHFR) lo reduce a N<sup>5</sup>-metil-TH4, que cede su metilo a la homocisteína para formar metionina; el N<sup>10</sup>-formil-TH4 aporta los carbonos C2 y C8 de las purinas. Su déficit causa anemia megaloblástica y, en el embarazo, defectos del tubo neural."
+	  "texto": "<b>Folato (vitamina B<sub>9</sub>)</b>: pteridina, ácido <i>p</i>-aminobenzoico y glutamato (la fórmula y el modelo muestran las formas ácidas). La dihidrofolato reductasa lo reduce a tetrahidrofolato (TH4; sus cuatro hidrógenos ganados, en violeta), en dos pasos a través de dihidrofolato, con NADPH; es la diana del metotrexato. El TH4 transporta unidades de un carbono sobre los nitrógenos N<sup>5</sup> y N<sup>10</sup> (el fragmento monocarbonado, en naranja): el N<sup>5</sup>,N<sup>10</sup>-metilen-TH4 se forma a partir de serina por la serina hidroximetiltransferasa y la timidilato sintasa lo usa para metilar el dUMP a dTMP, dejando el folato oxidado a dihidrofolato (esta enzima es la diana del 5-fluorouracilo); la metilentetrahidrofolato reductasa (MTHFR) lo reduce a N<sup>5</sup>-metil-TH4, que cede su metilo a la homocisteína para formar metionina; el N<sup>10</sup>-formil-TH4 aporta los carbonos C2 y C8 de las purinas. Su déficit causa anemia megaloblástica y, en el embarazo, defectos del tubo neural."
 	 },
 	 "metilcobalamina.6Co.unido.gz": {
 	  "svg": "vitaminas/Metilcobalamina.svg",
@@ -300,11 +300,11 @@
 		document.getElementById("controlesVitC").style.display = (fichero == VIT_C) ? "" : "none";
 		document.getElementById("controlesFolato").style.display = (fichero == FOLATO) ? "" : "none";
 		if (fichero == FOLATO) {
-			// modelo 1 folato; 2 TH4 (hidrógenos ganados 33, 35-37); 3 N10-formil (15, 16, 45);
-			// 4 N5,N10-metilen (5, 39, 40); 5 N5-metil (1, 34-36); fragmentos en naranja
+			// modelo 1 folato; 2 TH4 (hidrógenos ganados 33, 35-37, en violeta); 3 N10-formil (15, 16, 45);
+			// 4 N5,N10-metilen (5, 39, 40); 5 N5-metil (1, 34-36); fragmentos monocarbonados en naranja
 			vistaF = "folato";
 			Jmol.script(jmolApplet0, "load ./pdb/" + fichero + "; frame all"
-				+ "; select */2 and (atomno=33 or atomno=35 or atomno=36 or atomno=37); color [242,142,43]; select all"
+				+ "; select */2 and (atomno=33 or atomno=35 or atomno=36 or atomno=37); color [148,103,189]; select all"
 				+ "; select */3 and (atomno=15 or atomno=16 or atomno=45); color [242,142,43]; select all"
 				+ "; select */4 and (atomno=5 or atomno=39 or atomno=40); color [242,142,43]; select all"
 				+ "; select */5 and (atomno=1 or atomno=34 or atomno=35 or atomno=36); color [242,142,43]; select all"

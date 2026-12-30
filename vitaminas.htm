@@ -228,8 +228,7 @@
 			+ origen + '. Pulsa sobre la f\u00f3rmula para ampliarla.';
 	}
 	// Carga la molécula elegida en el desplegable (los ficheros están en ./pdb/) y su ficha
-	var REP = { esferas: "select *; spacefill 100%; isosurface off", varillas: "select *; spacefill 25%; isosurface off",
-		superficie: "select *; spacefill 25%; isosurface ignore(solvent) molecular; color isosurface translucent" };
+	var REP = { esferas: "select *; spacefill 100%; isosurface off", varillas: "select *; spacefill 25%; isosurface off" };
 	var rep = "esferas", giro = false;
 	function marcar() {
 		var b = document.querySelectorAll("#controles input[data-op]");
@@ -238,18 +237,11 @@
 			b[i].classList.toggle("activo", on); b[i].setAttribute("aria-pressed", on ? "true" : "false");
 		}
 	}
-	var fichaActual = "";
-	// con ficheros de varios modelos (vitamina C, folato), la superficie se calcula
-	// solo sobre lo visible: select * incluiría los modelos ocultos y falla el isosurface
 	function cmdRep() {
-		return (rep == "superficie" && (fichaActual == VIT_C || fichaActual == FOLATO))
-			? "select visible; spacefill 25%; isosurface off; isosurface ignore(solvent) molecular; color isosurface translucent"
-			: REP[rep];
+		return REP[rep];
 	}
 	function cmdVistaRep() {
-		return (rep == "superficie" && (fichaActual == VIT_C || fichaActual == FOLATO))
-			? "; select visible; spacefill 25%; isosurface off; isosurface ignore(solvent) molecular; color isosurface translucent"
-			: "";
+		return "";
 	}
 	function representacion(op) { rep = op; Jmol.script(jmolApplet0, cmdRep()); marcar(); }
 	function alternarGiro() { giro = !giro; Jmol.script(jmolApplet0, giro ? "set spinX 10; set spinY 10; spin on" : "spin off"); marcar(); }
@@ -297,7 +289,6 @@
 	}
 	function cargar(fichero) {
 		if (!fichero) return;
-		fichaActual = fichero;
 		document.getElementById("controlesVitC").style.display = (fichero == VIT_C) ? "" : "none";
 		document.getElementById("controlesFolato").style.display = (fichero == FOLATO) ? "" : "none";
 		if (fichero == FOLATO) {
@@ -379,7 +370,6 @@
 		<div class="controles-visor" id="controles">
 			<input type="button" value="Esferas de Van der Waals" data-op="esferas" class="activo" aria-pressed="true" onclick="representacion('esferas')">
 			<input type="button" value="Modelo de esferas y varillas" data-op="varillas" aria-pressed="false" onclick="representacion('varillas')">
-			<input type="button" value="Modelo de esferas y varillas (superficie transparente)" data-op="superficie" aria-pressed="false" onclick="representacion('superficie')">
 			<input type="button" value="Rotación" data-op="giro" aria-pressed="false" onclick="alternarGiro()">
 		</div>
 		<div class="controles-visor" id="controlesVitC" style="display:none">

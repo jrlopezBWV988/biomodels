@@ -187,17 +187,12 @@
 	  "solo": true,
 	  "texto": "<b>Vitamina B<sub>7</sub></b>: un anillo de ureido fusionado con un tetrahidrotiofeno y una cadena de ácido valérico. Se une por un enlace amida a una lisina de las carboxilasas (piruvato carboxilasa, acetil-CoA carboxilasa, propionil-CoA carboxilasa), donde transporta CO<sub>2</sub> activado sobre un nitrógeno del anillo. La avidina de la clara de huevo cruda la secuestra."
 	 },
-	 "Tetrahidrofolato.gz": {
-	  "svg": "vitaminas/THF.svg",
-	  "cid": 135398650,
+	 "folato_formas.sdf.gz": {
+	  "svg": "vitaminas/Folato.svg",
+	  "nombre": "Folato (B9)",
+	  "origen": '<a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398658" target="_blank">folato (CID 135398658)</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398650" target="_blank">TH4 (CID 135398650)</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398556" target="_blank">N¹⁰-formil-TH4 (CID 135398556)</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398645" target="_blank">N⁵,N¹⁰-metilen-TH4 (CID 135398645)</a> y <a href="https://pubchem.ncbi.nlm.nih.gov/compound/135398561" target="_blank">N⁵-metil-TH4 (CID 135398561)</a>',
 	  "solo": true,
-	  "texto": "Forma activa del <b>ácido fólico (vitamina B<sub>9</sub>)</b>: pteridina, ácido <i>p</i>-aminobenzoico y glutamato. La dihidrofolato reductasa lo reduce a tetrahidrofolato (diana del metotrexato). Transporta unidades de un carbono (formilo, metileno, metilo) sobre los nitrógenos N<sup>5</sup> y N<sup>10</sup> para la síntesis de purinas, timidilato y metionina. Su déficit causa anemia megaloblástica y, en el embarazo, defectos del tubo neural."
-	 },
-	 "Metilentetrahidrofolato.gz": {
-	  "svg": "vitaminas/MetilenTHF.svg",
-	  "cid": 135398645,
-	  "solo": true,
-	  "texto": "Tetrahidrofolato con un puente metileno entre N<sup>5</sup> y N<sup>10</sup>, formado a partir de serina por la serina hidroximetiltransferasa. La timidilato sintasa lo usa para metilar el dUMP a dTMP, y el folato queda oxidado a dihidrofolato (esta enzima es la diana del 5-fluorouracilo). La metilentetrahidrofolato reductasa (MTHFR) lo reduce a 5-metiltetrahidrofolato."
+	  "texto": "<b>Folato (vitamina B<sub>9</sub>)</b>: pteridina, ácido <i>p</i>-aminobenzoico y glutamato (la fórmula y el modelo muestran las formas ácidas). La dihidrofolato reductasa lo reduce a tetrahidrofolato (TH4; los cuatro hidrógenos ganados, en naranja), en dos pasos a través de dihidrofolato, con NADPH; es la diana del metotrexato. El TH4 transporta unidades de un carbono sobre los nitrógenos N<sup>5</sup> y N<sup>10</sup> (el fragmento monocarbonado, en naranja): el N<sup>5</sup>,N<sup>10</sup>-metilen-TH4 se forma a partir de serina por la serina hidroximetiltransferasa y la timidilato sintasa lo usa para metilar el dUMP a dTMP, dejando el folato oxidado a dihidrofolato (esta enzima es la diana del 5-fluorouracilo); la metilentetrahidrofolato reductasa (MTHFR) lo reduce a N<sup>5</sup>-metil-TH4, que cede su metilo a la homocisteína para formar metionina; el N<sup>10</sup>-formil-TH4 aporta los carbonos C2 y C8 de las purinas. Su déficit causa anemia megaloblástica y, en el embarazo, defectos del tubo neural."
 	 },
 	 "metilcobalamina.6Co.unido.gz": {
 	  "svg": "vitaminas/Metilcobalamina.svg",
@@ -242,7 +237,20 @@
 			b[i].classList.toggle("activo", on); b[i].setAttribute("aria-pressed", on ? "true" : "false");
 		}
 	}
-	function representacion(op) { rep = op; Jmol.script(jmolApplet0, REP[op]); marcar(); }
+	var fichaActual = "";
+	// con ficheros de varios modelos (vitamina C, folato), la superficie se calcula
+	// solo sobre lo visible: select * incluiría los modelos ocultos y falla el isosurface
+	function cmdRep() {
+		return (rep == "superficie" && (fichaActual == VIT_C || fichaActual == FOLATO))
+			? "select visible; spacefill 25%; isosurface off; isosurface ignore(solvent) molecular; color isosurface translucent"
+			: REP[rep];
+	}
+	function cmdVistaRep() {
+		return (rep == "superficie" && (fichaActual == VIT_C || fichaActual == FOLATO))
+			? "; select visible; spacefill 25%; isosurface off; isosurface ignore(solvent) molecular; color isosurface translucent"
+			: "";
+	}
+	function representacion(op) { rep = op; Jmol.script(jmolApplet0, cmdRep()); marcar(); }
 	function alternarGiro() { giro = !giro; Jmol.script(jmolApplet0, giro ? "set spinX 10; set spinY 10; spin on" : "spin off"); marcar(); }
 	// Vitamina C: par de oxidación ascorbato–dehidroascorbato con botones de vista
 	var VIT_C = "ascorbato_dehidroascorbato.sdf.gz";
@@ -258,22 +266,63 @@
 			b[i].classList.toggle("activo", on); b[i].setAttribute("aria-pressed", on ? "true" : "false");
 		}
 	}
-	function vistaVitC(v) { vistaC = v; Jmol.script(jmolApplet0, VISTA_C[v]); marcarVitC(); }
+	function vistaVitC(v) { vistaC = v; Jmol.script(jmolApplet0, VISTA_C[v] + cmdVistaRep()); marcarVitC(); }
+	// Folato (B9): folato, TH4 y sus formas monocarbonadas en un modelo de 5 frames
+	var FOLATO = "folato_formas.sdf.gz";
+	var vistaF = "folato";
+	var VISTA_F = {
+		folato: "display */1; select none; reset; zoomTo 0 (*/1) 0; zoom *1.1",
+		th4: "display */2; select none; reset; zoomTo 0 (*/2) 0; zoom *1.1",
+		formil: "display */3; select none; reset; zoomTo 0 (*/3) 0; zoom *1.1",
+		metilen: "display */4; select none; reset; zoomTo 0 (*/4) 0; zoom *1.1",
+		metil: "display */5; select none; reset; zoomTo 0 (*/5) 0; zoom *1.1"
+	};
+	var SVG_F = { folato: "Folato.svg", th4: "THF.svg", formil: "FormilTHF.svg", metilen: "MetilenTHF.svg", metil: "MetilTHF.svg" };
+	function marcarFolato() {
+		var b = document.querySelectorAll("#controlesFolato input[data-folato]");
+		for (var i = 0; i < b.length; i++) {
+			var on = b[i].getAttribute("data-folato") == vistaF;
+			b[i].classList.toggle("activo", on); b[i].setAttribute("aria-pressed", on ? "true" : "false");
+		}
+	}
+	function vistaFolato(v) {
+		vistaF = v;
+		Jmol.script(jmolApplet0, VISTA_F[v] + cmdVistaRep());
+		var img = document.getElementById("formula");
+		img.src = "images/vitaminas/" + SVG_F[v];
+		img.alt = "F\u00f3rmula del " + (v == "folato" ? "folato" : v == "th4" ? "tetrahidrofolato" : v == "formil" ? "N\u00b9\u2070-formil-TH4" : v == "metilen" ? "N\u2075,N\u00b9\u2070-metilen-TH4" : "N\u2075-metil-TH4");
+		document.getElementById("enlaceFormula").href = img.src;
+		marcarFolato();
+	}
 	function cargar(fichero) {
 		if (!fichero) return;
+		fichaActual = fichero;
 		document.getElementById("controlesVitC").style.display = (fichero == VIT_C) ? "" : "none";
-		if (fichero == VIT_C) {
+		document.getElementById("controlesFolato").style.display = (fichero == FOLATO) ? "" : "none";
+		if (fichero == FOLATO) {
+			// modelo 1 folato; 2 TH4 (hidrógenos ganados 33, 35-37); 3 N10-formil (15, 16, 45);
+			// 4 N5,N10-metilen (5, 39, 40); 5 N5-metil (1, 34-36); fragmentos en naranja
+			vistaF = "folato";
+			Jmol.script(jmolApplet0, "load ./pdb/" + fichero + "; frame all"
+				+ "; select */2 and (atomno=33 or atomno=35 or atomno=36 or atomno=37); color [242,142,43]; select all"
+				+ "; select */3 and (atomno=15 or atomno=16 or atomno=45); color [242,142,43]; select all"
+				+ "; select */4 and (atomno=5 or atomno=39 or atomno=40); color [242,142,43]; select all"
+				+ "; select */5 and (atomno=1 or atomno=34 or atomno=35 or atomno=36); color [242,142,43]; select all"
+				+ "; " + VISTA_F.folato + "; " + cmdRep()
+				+ (giro ? "; set spinX 10; set spinY 10; spin on" : ""));
+		} else if (fichero == VIT_C) {
 			// modelo 1 = ascorbato, modelo 2 = dehidroascorbato; los átomos 17 y 18 del modelo 1
 			// son los dos hidrógenos del enediol, los que se pierden al oxidarse (en naranja)
 			vistaC = "asc";
-			Jmol.script(jmolApplet0, "load ./pdb/" + fichero + "; frame all; " + REP[rep]
-				+ "; select */1 and (atomno=17 or atomno=18); color [242,142,43]; select all; " + VISTA_C.asc
+			Jmol.script(jmolApplet0, "load ./pdb/" + fichero + "; frame all"
+				+ "; select */1 and (atomno=17 or atomno=18); color [242,142,43]; select all; " + VISTA_C.asc + "; " + cmdRep()
 				+ (giro ? "; set spinX 10; set spinY 10; spin on" : ""));
 		} else {
 			Jmol.script(jmolApplet0, "load ./pdb/" + fichero + "; " + REP[rep] + (giro ? "; set spinX 10; set spinY 10; spin on" : ""));
 		}
 		mostrarFicha(fichero);
 		marcarVitC();
+		marcarFolato();
 	}
 	document.addEventListener("DOMContentLoaded", function () { mostrarFicha(document.getElementById("menuMoleculas").value); });
 </script>
@@ -314,8 +363,7 @@
 			<option value="Piridoxamina.gz">&nbsp;&nbsp;&nbsp;&nbsp;Piridoxamina (B6)</option>
 			<option value="Piridoxal.fosfato.gz">&nbsp;&nbsp;&nbsp;&nbsp;Piridoxal fosfato</option>
 			<option value="Biotina.gz">Biotina (B7)</option>
-			<option value="Tetrahidrofolato.gz">Tetrahidrofolato (B9)</option>
-			<option value="Metilentetrahidrofolato.gz">&nbsp;&nbsp;&nbsp;&nbsp;N⁵-N¹⁰-metilen Tetrahidrofolato</option>
+			<option value="folato_formas.sdf.gz">Folato (B9)</option>
 			<option value="metilcobalamina.6Co.unido.gz">Cobalamina (B12)</option>
 			<option value="ascorbato_dehidroascorbato.sdf.gz">Vitamina C</option>
 		</optgroup>
@@ -336,6 +384,13 @@
 		<div class="controles-visor" id="controlesVitC" style="display:none">
 			<input type="button" value="Ascorbato" data-vitc="asc" aria-pressed="true" onclick="vistaVitC('asc')">
 			<input type="button" value="Dehidroascorbato" data-vitc="dha" aria-pressed="false" onclick="vistaVitC('dha')">
+		</div>
+		<div class="controles-visor" id="controlesFolato" style="display:none">
+			<input type="button" value="Folato" data-folato="folato" aria-pressed="true" onclick="vistaFolato('folato')">
+			<input type="button" value="TH4" data-folato="th4" aria-pressed="false" onclick="vistaFolato('th4')">
+			<input type="button" value="N¹⁰-formil-TH4" data-folato="formil" aria-pressed="false" onclick="vistaFolato('formil')">
+			<input type="button" value="N⁵,N¹⁰-metilen-TH4" data-folato="metilen" aria-pressed="false" onclick="vistaFolato('metilen')">
+			<input type="button" value="N⁵-metil-TH4" data-folato="metil" aria-pressed="false" onclick="vistaFolato('metil')">
 		</div>
 	</div>
 		<div class="ficha">

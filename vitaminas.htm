@@ -22,144 +22,180 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <style>
-    .vit-pagina {
-      max-width: 1080px;
-    }
-    .vit-titulo {
-      margin: 0 0 14px;
-      font-size: 1.6rem;
-      color: var(--title);
-      line-height: 1.25;
-    }
-    .vit-cuerpo {
-      display: grid;
-      grid-template-columns: minmax(280px, 480px) minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-    .columna-visor,
-    .ficha {
-      min-width: 0;
-    }
-    .etiqueta-menu {
-      display: block;
-      font-size: 0.85em;
-      color: var(--muted);
-      margin: 0 0 3px;
-    }
-    .menu-vitaminas {
-      width: 100%;
-      font-size: 1rem;
-      padding: 6px 8px;
-      margin: 0 0 8px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #fff;
-    }
-    .menu-vitaminas optgroup {
-      font-weight: 700;
-      color: #6633cc;
-    }
-    .menu-vitaminas option {
-      font-weight: 400;
-      color: #13324a;
-    }
-    /* Coenzima Q, al mismo nivel que los dos grupos: misma letra que sus títulos */
-    .menu-vitaminas option.grupo {
-      font-weight: 700;
-      color: #6633cc;
-    }
-    .menu-vitaminas option.cabecera {
-      font-weight: 600;
-      color: #5a6977;
-    }
-    .visor-vit {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 8px;
-      overflow: hidden;
-      background: aliceblue;
-    }
-    .controles-visor {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin: 8px 0 0;
-    }
-    .controles-visor input[type="button"] {
-      margin: 0 !important;
-      font-size: 0.88em;
-      padding: 5px 9px;
-    }
-    .controles-visor input[type="button"].activo {
-      background: #f6c48d;
-      border-color: #e08a2c;
-    }
-    .ficha .caja-formula {
-      background: #fff;
-      border: 1px solid var(--line, #dbe2e9);
-      border-radius: 10px;
-      padding: 12px;
-      height: 260px;
-      box-sizing: border-box;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .ficha .caja-formula a {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    .ficha .caja-formula img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .ficha h3 {
-      margin: 12px 0 6px;
-      font-size: 1.2rem;
-      color: #6633cc;
-    }
-    .ficha p {
-      margin: 0 0 8px;
-      line-height: 1.5;
-    }
-    .ficha #textoFicha {
-      margin: 0 0 8px;
-      line-height: 1.5;
-    }
-    .ficha #textoFicha ul {
-      margin: 0.5em 0;
-    }
-    .ficha .credito {
-      font-size: 0.8em;
-      font-style: italic;
-      color: var(--muted, #5a6977);
-    }
-    @media (max-width: 820px) {
-      .vit-cuerpo {
-        grid-template-columns: minmax(0, 1fr);
+    <style>
+      .vit-pagina {
+        max-width: 1080px;
       }
-      /* En el móvil el visor no ocupa todo el ancho: queda margen para desplazar la página con el dedo */
+      .vit-titulo {
+        margin: 0 0 14px;
+        font-size: 1.6rem;
+        color: var(--title);
+        line-height: 1.25;
+      }
+      .vit-cuerpo {
+        display: grid;
+        grid-template-columns: minmax(280px, 480px) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .columna-visor,
+      .ficha {
+        min-width: 0;
+      }
+      .etiqueta-menu {
+        display: block;
+        font-size: 0.85em;
+        color: var(--muted);
+        margin: 0 0 3px;
+      }
+      .menu-vitaminas {
+        width: 100%;
+        font-size: 1rem;
+        padding: 6px 8px;
+        margin: 0 0 8px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .menu-vitaminas optgroup {
+        font-weight: 700;
+        color: #6633cc;
+      }
+      .menu-vitaminas option {
+        font-weight: 400;
+        color: #13324a;
+      }
+      /* Coenzima Q, al mismo nivel que los dos grupos: misma letra que sus títulos */
+      .menu-vitaminas option.grupo {
+        font-weight: 700;
+        color: #6633cc;
+      }
+      .menu-vitaminas option.cabecera {
+        font-weight: 600;
+        color: #5a6977;
+      }
       .visor-vit {
-        width: 86%;
-        margin: 0 auto;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 8px;
+        overflow: hidden;
+        background: aliceblue;
       }
       .controles-visor {
-        justify-content: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 8px 0 0;
+      }
+      .controles-visor input[type="button"] {
+        margin: 0 !important;
+        font-size: 0.88em;
+        padding: 5px 9px;
+      }
+      .controles-visor input[type="button"].activo {
+        background: #f6c48d;
+        border-color: #e08a2c;
       }
       .ficha .caja-formula {
-        height: 200px;
+        background: #fff;
+        border: 1px solid var(--line, #dbe2e9);
+        border-radius: 10px;
+        padding: 12px;
+        height: 260px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
-    }
-    @media (max-width: 640px) {
-      .vit-titulo {
-        font-size: 1.35rem;
+      .ficha .caja-formula a {
+        display: block;
+        width: 100%;
+        height: 100%;
       }
-    }
-  </style>
+      .ficha .caja-formula img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .ficha h3 {
+        margin: 12px 0 6px;
+        font-size: 1.2rem;
+        color: #6633cc;
+      }
+      .ficha p {
+        margin: 0 0 8px;
+        line-height: 1.5;
+      }
+      .ficha #textoFicha {
+        margin: 0 0 8px;
+        line-height: 1.5;
+      }
+      .ficha #textoFicha ul {
+        margin: 0.5em 0;
+      }
+      .vit-tick {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0 1px;
+        padding: 0 7px 0 5px;
+        border: 1px solid var(--c);
+        border-radius: 999px;
+        background: #fff;
+        font: inherit;
+        font-weight: 700;
+        color: var(--c);
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: baseline;
+      }
+      .vit-tick::before {
+        content: "";
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border: 1.6px solid currentColor;
+        border-radius: 3px;
+        box-sizing: border-box;
+        flex: none;
+        font-size: 9px;
+        line-height: 8px;
+        text-align: center;
+      }
+      .vit-tick[aria-pressed="true"] {
+        background: var(--c);
+        color: #fff;
+      }
+      .vit-tick[aria-pressed="true"]::before {
+        content: "\2713";
+      }
+      .ficha .credito {
+        font-size: 0.8em;
+        font-style: italic;
+        color: var(--muted, #5a6977);
+      }
+      @media (max-width: 820px) {
+        .vit-cuerpo {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        /* En el móvil el visor no ocupa todo el ancho: queda margen para desplazar la página con el dedo */
+        .visor-vit {
+          width: 86%;
+          margin: 0 auto;
+        }
+        .controles-visor {
+          justify-content: center;
+        }
+        .ficha .caja-formula {
+          height: 200px;
+        }
+      }
+      @media (max-width: 640px) {
+        .vit-titulo {
+          font-size: 1.35rem;
+        }
+      }
+    </style>
   </head>
   <script src="./jsmol/JSmol.min.js?v=20261113"></script>
   <script src="./jsmol/js/Jmol2.js?v=20261113b"></script>
@@ -346,6 +382,10 @@
       },
     };
     function mostrarFicha(fichero) {
+      if (fichero == VIT_A) {
+        vitAFicha();
+        return;
+      }
       var f = fichas[fichero];
       if (!f) return;
       var op = document.querySelector('#menuMoleculas option[value="' + fichero + '"]');
@@ -471,10 +511,218 @@
       document.getElementById("enlaceFormula").href = img.src;
       marcarFolato();
     }
+    // Vitamina A: beta-caroteno, retinal (rodopsina activa e inactiva) y retinoico (receptor
+    // nuclear RARbeta-RXRalpha sobre el DNA). Los ticks del texto resaltan en el visor.
+    var VIT_A = "vitA";
+    var vitAView = "caroteno";
+    var vitAFormaActiva = false; // rodopsina: inactiva (11-cis) o activa (todo-trans)
+    var vitATicks = {};
+    var VIT_A_SUB = {
+      caroteno: {
+        svg: "vitaminas/Caroteno.svg",
+        nombre: "Vitamina A: \u03b2-caroteno",
+        texto:
+          "Pigmento carotenoide de 40 carbonos presente en frutas y verduras (zanahoria, espinaca). Es una <b>provitamina A</b>: en el intestino la \u03b2-caroteno 15,15\u2032-oxigenasa lo corta por el centro y da dos mol\u00e9culas de retinal. Su largo sistema de dobles enlaces conjugados le da el color anaranjado y capacidad antioxidante.",
+        credito:
+          'Modelo 3D (RDKit, MMFF94) y f\u00f3rmula a partir de <a href="https://pubchem.ncbi.nlm.nih.gov/compound/5280489" target="_blank" rel="noopener">PubChem (CID 5280489)</a>. Pulsa sobre la f\u00f3rmula para ampliarla.',
+      },
+      retinal: {
+        svg: "vitaminas/Retinal_11cis.svg",
+        nombre: "Vitamina A: Retinal",
+        texto:
+          'Aldeh\u00eddo de la vitamina A, formado por oxidaci\u00f3n del retinol. En la retina es el crom\u00f3foro de la rodopsina: unido mediante una base de Schiff a la <button type="button" class="vit-tick" style="--c:#2e8b57" data-t="schiff" aria-pressed="false" onclick="vitATick(this)">Lys296</button> de la opsina, en el centro del haz de siete h\u00e9lices transmembrana. La rodopsina inactiva lleva el <button type="button" class="vit-tick" style="--c:#F28E2B" data-t="retinal" aria-pressed="false" onclick="vitATick(this)">retinal</button> 11-<i>cis</i>, doblado dentro del bolsillo; al absorber un fot\u00f3n se isomeriza a todo-<i>trans</i>, ya recto, y su cambio de forma activa la opsina: es la metarhodopsina II, que activa la <a href="ProteinasG.htm">transducina</a>, una prote\u00edna G, y da inicio a la fototransducci\u00f3n en los bastones. El todo-<i>trans</i> retinal se desprende luego de la opsina y se recicla a 11-<i>cis</i> en el ciclo visual; tambi\u00e9n es el precursor del \u00e1cido retinoico.<br><br>El bot\u00f3n \u00abRodopsina inactiva / activa\u00bb alterna entre las dos estructuras, cada una con su is\u00f3mero del retinal (en naranja); est\u00e1n superpuestas sobre las h\u00e9lices transmembrana, de modo que al cambiar de una a otra se ve el movimiento. Marca la <button type="button" class="vit-tick" style="--c:#d6407a" data-t="h6" aria-pressed="false" onclick="vitATick(this)">h\u00e9lice VI</button> y cambia entre las dos formas: es la que m\u00e1s se desplaza; su movimiento abre en el lado citoplasm\u00e1tico el sitio donde se une la transducina (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2004.07.044">Okada et al., 2004</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09789">Choe et al., 2011</a>).',
+        credito:
+          'Modelos 3D: rodopsina inactiva (<a href="https://doi.org/10.2210/pdb1U19/pdb" target="_blank" rel="noopener">PDB 1U19</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2004.07.044">Okada et al., 2004</a>) y metarhodopsina II (<a href="https://doi.org/10.2210/pdb3PXO/pdb" target="_blank" rel="noopener">PDB 3PXO</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09789">Choe et al., 2011</a>), superpuestas sobre 219 C\u03b1 de las h\u00e9lices transmembrana. F\u00f3rmulas a partir de <a href="https://pubchem.ncbi.nlm.nih.gov/compound/5280490" target="_blank" rel="noopener">PubChem (CID 5280490)</a> y <a href="https://pubchem.ncbi.nlm.nih.gov/compound/638015" target="_blank" rel="noopener">PubChem (CID 638015)</a>. Pulsa sobre la f\u00f3rmula para ampliarla.',
+      },
+      retinoico: {
+        svg: "vitaminas/AcidoRetinoico.svg",
+        nombre: "Vitamina A: Retinoico",
+        texto:
+          'Forma ácida de la <b>vitamina A</b> y su forma hormonal: se obtiene por oxidación irreversible del retinal, que procede del retinol almacenado en el hígado como ésteres de retinilo. Entra en el núcleo y regula la expresión génica a través de los receptores nucleares RAR/RXR.<br><br>El modelo muestra cómo actúa: el <button type="button" class="vit-tick" style="--c:#F28E2B" data-t="rea" aria-pressed="false" onclick="vitATick(this)">ácido retinoico</button> (en naranja) se une al receptor. La estructura es el heterodímero RARβ (cadena <b style="color:#2f5fd0">B</b>, en azul) – RXRα (cadena <b style="color:#0f93b3">A</b>, en verde azulado) sobre un elemento de respuesta del ácido retinoico del <button type="button" class="vit-tick" style="--c:#5577aa" data-t="adn" aria-pressed="false" onclick="vitATick(this)">ADN</button> (en gris), con un péptido <button type="button" class="vit-tick" style="--c:#9467bd" data-t="coa" aria-pressed="false" onclick="vitATick(this)">coactivador</button> (en violeta) unido a cada dominio de unión al ligando (<a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41467-017-00981-y">Chandra et al., 2017</a>). El ligando del RARβ es todo-<i>trans</i> y el del RXRα, 9-<i>cis</i>.<br><br>Cada receptor tiene tres dominios: los <button type="button" class="vit-tick" style="--c:#5577aa" data-t="dbd" aria-pressed="false" onclick="vitATick(this)">dominios de unión al DNA</button> (DBD), con dos dedos de zinc cada uno, abrazan la doble hélice por el surco mayor; los <button type="button" class="vit-tick" style="--c:#F28E2B" data-t="lbd" aria-pressed="false" onclick="vitATick(this)">dominios de unión al ligando</button> (LBD) son el cofre donde se aloja el ácido retinoico, cuyo cambio de forma al unirse recluta los coactivadores que abren la cromatina y ensamblan el complejo de transcripción; entre ambos queda la región bisagra, en gran parte desordenada. Al regular cientos de genes, el ácido retinoico dirige la diferenciación celular y el desarrollo embrionario; por eso el isotretinoín (13-<i>cis</i> retinoico, fármaco contra el acné) está contraindicado en el embarazo.',
+        credito:
+          'Modelo 3D: heterodímero RARβ–RXRα sobre DNA (<a href="https://doi.org/10.2210/pdb5UAN/pdb" target="_blank" rel="noopener">PDB 5UAN</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41467-017-00981-y">Chandra et al., 2017</a>). Fórmula del ácido todo-<i>trans</i> retinoico a partir de <a href="https://pubchem.ncbi.nlm.nih.gov/compound/444795" target="_blank" rel="noopener">PubChem (CID 444795)</a>. Pulsa sobre la fórmula para ampliarla.',
+      },
+    };
+    // Escenas: A = RXRalpha (133-209 DBD, 264-457 LBD), B = RARbeta (80-152 DBD, 174-408 LBD),
+    // C y D = peptidos coactivadores, E y F = DNA; REA = acido todo-trans retinoico (en RARbeta),
+    // 9CR = acido 9-cis retinoico (en RXRalpha), ZN = dedos de zinc
+    var VIT_A_RECEPTOR =
+      "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
+      "select :A; cartoon on; color [15,147,179]; " +
+      "select :B; cartoon on; color [47,95,208]; " +
+      "select :C or :D; cartoon on; color [148,103,189]; " +
+      "select :E or :F; wireframe 0.45; color [154,165,177]; " +
+      "select 503; spacefill 100%; color [242,142,43]; " +
+      "select ZN; spacefill 0.3; color [130,130,140]; " +
+      "";
+    var VIT_A_RODOPSINA = {
+      inactiva:
+        "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
+        "select protein; cartoon on; color [125,141,166]; " +
+        "select RET; spacefill 100%; color [242,142,43]; " +
+        "display */1; select none",
+      activa:
+        "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
+        "select protein; cartoon on; color [125,141,166]; " +
+        "select RET; spacefill 100%; color [242,142,43]; " +
+        "display */2; select none",
+    };
+    var VIT_A_TICKS_R = {
+      rea:
+        "select protein or nucleic; color translucent 0.85; " +
+        "select 503; spacefill 100%; color [242,142,43]; " +
+        "select ZN; spacefill 0.3; color [130,130,140]; " +
+        "zoomTo 1.0 (503) 0",
+      adn:
+        "select protein; color translucent 0.85; " +
+        "select :E or :F; wireframe 0.6; color [85,119,170]; " +
+        "select 503; spacefill 100%; color [242,142,43]; " +
+        "select ZN; spacefill 0.3; color [130,130,140]; " +
+        "zoomTo 1.0 (:E or :F) 0",
+      dbd:
+        "select protein or nucleic; color translucent 0.85; " +
+        "select :A and 133-209; color [15,147,179]; " +
+        "select :B and 80-152; color [47,95,208]; " +
+        "select ZN; spacefill 0.4; color [190,160,70]; " +
+        "select 503; spacefill 100%; color [242,142,43]; " +
+        "zoomTo 1.0 ((:A and 133-209) or (:B and 80-152)) 0",
+      lbd:
+        "select protein or nucleic; color translucent 0.85; " +
+        "select :A and 264-457; color [15,147,179]; " +
+        "select :B and 174-408; color [47,95,208]; " +
+        "select 503; spacefill 100%; color [242,142,43]; " +
+        "zoomTo 1.0 ((:A and 264-457) or (:B and 174-408)) 0",
+      coa:
+        "select protein or nucleic; color translucent 0.85; " +
+        "select :C or :D; color [148,103,189]; " +
+        "select 503; spacefill 100%; color [242,142,43]; " +
+        "zoomTo 1.0 (:C or :D) 0",
+    };
+    var VIT_A_TICKS_O = {
+      retinal:
+        "select protein; color translucent 0.85; " +
+        "select RET; spacefill 100%; color [242,142,43]; " +
+        "zoomTo 1.0 (RET) 0",
+      schiff:
+        "select protein; color translucent 0.85; " +
+        "select :A and 296; wireframe 0.5; color [46,139,87]; " +
+        "select RET; spacefill 100%; color [242,142,43]; " +
+        "zoomTo 1.0 ((:A and 296) or RET) 0",
+      h6: "select :A and 247-277; color [214,64,122]",
+    };
+    // carga = true: carga el fichero (cambio de apartado); false: solo recompone la
+    // escena (tick o forma), sin recargar y sin tocar la orientación del usuario
+    function vitAGuion(carga) {
+      var s = "";
+      if (carga) {
+        s += "zap; ";
+        if (vitAView == "caroteno") {
+          s += "load ./pdb/isoprenoides/Caroteno.mol; " + REP[rep] + "; reset";
+        } else {
+          s +=
+            "load ./pdb/" +
+            (vitAView == "retinoico" ? "vitA_receptor" : "vitA_rodopsina") +
+            ".pdb.gz; frame all; reset; ";
+        }
+      } else if (vitAView == "caroteno") {
+        s += REP[rep];
+      }
+      if (vitAView != "caroteno") {
+        var base =
+          vitAView == "retinoico"
+            ? VIT_A_RECEPTOR
+            : VIT_A_RODOPSINA[vitAFormaActiva ? "activa" : "inactiva"];
+        if (carga) {
+          s +=
+            base +
+            "; zoomTo 2.0 " +
+            (vitAView == "retinoico" ? "(*)" : vitAFormaActiva ? "(*/2)" : "(*/1)") +
+            " 0";
+        } else {
+          s += base;
+        }
+        var T = vitAView == "retinoico" ? VIT_A_TICKS_R : VIT_A_TICKS_O;
+        for (var k in vitATicks) if (vitATicks[k] && T[k]) s += "; " + T[k];
+      }
+      return s;
+    }
+    function vitAEscena(carga) {
+      Jmol.script(
+        jmolApplet0,
+        vitAGuion(carga) + (giro ? "; set spinX 10; set spinY 10; spin on" : "; spin off"),
+      );
+    }
+    function vitATick(b) {
+      var k = b.getAttribute("data-t");
+      vitATicks[k] = !vitATicks[k];
+      b.setAttribute("aria-pressed", vitATicks[k] ? "true" : "false");
+      vitAEscena();
+    }
+    function vitAForma() {
+      vitAFormaActiva = !vitAFormaActiva;
+      var b = document.getElementById("botonForma");
+      b.value = vitAFormaActiva ? "Rodopsina activa" : "Rodopsina inactiva";
+      b.setAttribute("aria-pressed", vitAFormaActiva ? "true" : "false");
+      vitAEscena();
+      Jmol.script(jmolApplet0, "zoomTo 2.0 " + (vitAFormaActiva ? "(*/2)" : "(*/1)") + " 0");
+      vitAFicha();
+    }
+    function vitARepVisibles(simple) {
+      document.querySelector('#controles input[data-op="esferas"]').style.display = simple
+        ? ""
+        : "none";
+      document.querySelector('#controles input[data-op="varillas"]').style.display = simple
+        ? ""
+        : "none";
+    }
+    function vitAFicha() {
+      var f = VIT_A_SUB[vitAView];
+      var img = document.getElementById("formula");
+      img.src =
+        "images/" +
+        (vitAView == "retinal"
+          ? vitAFormaActiva
+            ? "vitaminas/Retinal_trans.svg"
+            : "vitaminas/Retinal_11cis.svg"
+          : f.svg);
+      img.alt =
+        vitAView == "retinal"
+          ? vitAFormaActiva
+            ? "F\u00f3rmula del todo-trans retinal"
+            : "F\u00f3rmula del 11-cis retinal"
+          : "F\u00f3rmula de " + f.nombre;
+      document.getElementById("enlaceFormula").href = img.src;
+      document.getElementById("nombreFicha").textContent = f.nombre;
+      document.getElementById("textoFicha").innerHTML = f.texto;
+      document.getElementById("creditoFicha").innerHTML = f.credito;
+    }
+    function marcarVitA() {
+      var b = document.querySelectorAll("#controlesVitA input[data-vita]");
+      for (var i = 0; i < b.length; i++) {
+        var on = b[i].getAttribute("data-vita") == vitAView;
+        b[i].classList.toggle("activo", on);
+        b[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    function vitACambiar(v) {
+      vitAView = v;
+      vitATicks = {};
+      vitAFormaActiva = false;
+      var bf = document.getElementById("botonForma");
+      bf.value = "Rodopsina inactiva";
+      bf.setAttribute("aria-pressed", "false");
+      vitARepVisibles(v == "caroteno");
+      bf.style.display = v == "retinal" ? "" : "none";
+      vitAEscena(true);
+      vitAFicha();
+      marcarVitA();
+    }
     function cargar(fichero) {
       if (!fichero) return;
       document.getElementById("controlesVitC").style.display = fichero == VIT_C ? "" : "none";
       document.getElementById("controlesFolato").style.display = fichero == FOLATO ? "" : "none";
+      document.getElementById("controlesVitA").style.display = fichero == VIT_A ? "" : "none";
+      vitATicks = {};
       if (fichero == FOLATO) {
         // modelo 1 folato; 2 TH4 (hidrógenos ganados 33, 35-37, en violeta); 3 N10-formil (15, 16, 45);
         // 4 N5,N10-metilen (5, 39, 40); 5 N5-metil (1, 34-36); fragmentos monocarbonados en naranja
@@ -509,7 +757,10 @@
             cmdRep() +
             (giro ? "; set spinX 10; set spinY 10; spin on" : ""),
         );
+      } else if (fichero == VIT_A) {
+        vitACambiar("caroteno");
       } else {
+        vitARepVisibles(true);
         Jmol.script(
           jmolApplet0,
           "load ./pdb/" +
@@ -522,9 +773,11 @@
       mostrarFicha(fichero);
       marcarVitC();
       marcarFolato();
+      marcarVitA();
     }
     document.addEventListener("DOMContentLoaded", function () {
       mostrarFicha(document.getElementById("menuMoleculas").value);
+      marcarVitA();
     });
   </script>
   <body>
@@ -540,17 +793,7 @@
             aria-label="Molécula"
           >
             <optgroup label="VITAMINAS LIPOSOLUBLES">
-              <option disabled class="cabecera">Vitamina A</option>
-              <option value="isoprenoides/Caroteno.mol">&nbsp;&nbsp;&nbsp;&nbsp;β-caroteno</option>
-              <option value="isoprenoides/Retinol.mol" selected>
-                &nbsp;&nbsp;&nbsp;&nbsp;Retinol
-              </option>
-              <option value="vitaminas/Retinal_trans.mol">
-                &nbsp;&nbsp;&nbsp;&nbsp;All-trans retinal
-              </option>
-              <option value="vitaminas/Retinal_11cis.mol">
-                &nbsp;&nbsp;&nbsp;&nbsp;11-cis retinal
-              </option>
+              <option value="vitA" selected>Vitamina A</option>
               <option disabled class="cabecera">Vitamina D</option>
               <option value="isoprenoides/Colecalciferol.mol">
                 &nbsp;&nbsp;&nbsp;&nbsp;Colecalciferol (D₃)
@@ -596,7 +839,7 @@
               jmolSetParameter("UseCommandThread", "true");
               jmolApplet(
                 ["100%", "100%"],
-                "load ./pdb/isoprenoides/Retinol.mol; cpk on; background aliceblue",
+                "load ./pdb/isoprenoides/Caroteno.mol; cpk on; background aliceblue",
                 "0",
               );
             </script>
@@ -668,20 +911,48 @@
               aria-pressed="false"
               onclick="vistaFolato('metil')">
           </div>
+          <div class="controles-visor" id="controlesVitA">
+            <input
+              type="button"
+              value="β-caroteno"
+              data-vita="caroteno"
+              aria-pressed="true"
+              onclick="vitACambiar('caroteno')">
+            <input
+              type="button"
+              value="Retinal"
+              data-vita="retinal"
+              aria-pressed="false"
+              onclick="vitACambiar('retinal')">
+            <input
+              type="button"
+              value="Retinoico"
+              data-vita="retinoico"
+              aria-pressed="false"
+              onclick="vitACambiar('retinoico')">
+            <input
+              type="button"
+              id="botonForma"
+              value="Rodopsina inactiva"
+              data-vita="forma"
+              aria-pressed="false"
+              onclick="vitAForma()"
+              style="display: none">
+          </div>
         </div>
         <div class="ficha">
           <div class="caja-formula">
             <a
               id="enlaceFormula"
-              href="images/vitaminas/Retinol.svg"
+              href="images/vitaminas/Caroteno.svg"
               target="_blank"
               title="Ampliar la f&oacute;rmula"
               ><img
                 id="formula"
-                src="images/vitaminas/Retinol.svg"
-                alt="F&oacute;rmula del retinol"></a>
+                src="images/vitaminas/Caroteno.svg"
+                alt="F&oacute;rmula del &beta;-caroteno"></a>
           </div>
-          <h3 id="nombreFicha">Retinol</h3>
+          <h3 id="nombreFicha">Vitamina A: &beta;-caroteno</h3>
           <div id="textoFicha"></div>
           <p class="credito" id="creditoFicha"></p>
         </div>

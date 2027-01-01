@@ -534,6 +534,14 @@
         credito:
           'Modelos 3D: rodopsina inactiva (<a href="https://doi.org/10.2210/pdb1U19/pdb" target="_blank" rel="noopener">PDB 1U19</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2004.07.044">Okada et al., 2004</a>) y metarhodopsina II (<a href="https://doi.org/10.2210/pdb3PXO/pdb" target="_blank" rel="noopener">PDB 3PXO</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09789">Choe et al., 2011</a>), superpuestas sobre 219 C\u03b1 de las h\u00e9lices transmembrana. F\u00f3rmulas a partir de <a href="https://pubchem.ncbi.nlm.nih.gov/compound/5280490" target="_blank" rel="noopener">PubChem (CID 5280490)</a> y <a href="https://pubchem.ncbi.nlm.nih.gov/compound/638015" target="_blank" rel="noopener">PubChem (CID 638015)</a>. Pulsa sobre la f\u00f3rmula para ampliarla.',
       },
+      retinol: {
+        svg: "vitaminas/Retinol.svg",
+        nombre: "Vitamina A: Retinol",
+        texto:
+          'El <b>retinol</b> es una de las principales formas de la <b>vitamina A</b> y constituye el precursor de sus formas biológicamente activas. Debido a su naturaleza liposoluble, puede almacenarse en las células, principalmente en el hígado, donde se acumula en forma de <b>ésteres de retinilo</b>, especialmente palmitato de retinilo. Este almacenamiento tiene lugar fundamentalmente en las <b>células estrelladas hepáticas (células de Ito)</b>, en el interior de gotas lipídicas citoplasmáticas.<br><br>Cuando el organismo necesita vitamina A, los ésteres de retinilo se hidrolizan y el retinol liberado se transporta por la sangre unido a la proteína transportadora <b>RBP4 (Retinol-Binding Protein 4)</b>, generalmente asociada a <b>transtiretina</b>. Este sistema permite mantener una reserva de vitamina A y regular su disponibilidad para los tejidos, donde el retinol puede transformarse en retinaldehído o ácido retinoico para desempeñar sus funciones fisiológicas.',
+        credito:
+          'Modelo 3D: RBP4 humana con el retinol unido (<a href="https://doi.org/10.2210/pdb5NU7/pdb" target="_blank" rel="noopener">PDB 5NU7</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.bbalip.2018.01.010">Perduca et al., 2018</a>). Fórmula a partir de <a href="https://pubchem.ncbi.nlm.nih.gov/compound/445354" target="_blank" rel="noopener">PubChem (CID 445354)</a>. Pulsa sobre la fórmula para ampliarla.',
+      },
       retinoico: {
         svg: "vitaminas/AcidoRetinoico.svg",
         nombre: "Vitamina A: Retinoico",
@@ -555,6 +563,12 @@
       "select 503; spacefill 100%; color [242,142,43]; " +
       "select ZN; spacefill 0.3; color [130,130,140]; " +
       "";
+    var VIT_A_RETINOL =
+      "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
+      "select protein; cartoon on; color [125,141,166]; " +
+      "select helix; color [15,147,179]; select sheet; color [148,103,189]; " +
+      "select RTL; spacefill 100%; color cpk; " +
+      "select none";
     var VIT_A_RODOPSINA = {
       inactiva:
         "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
@@ -621,7 +635,11 @@
         } else {
           s +=
             "load ./pdb/" +
-            (vitAView == "retinoico" ? "vitA_receptor" : "vitA_rodopsina") +
+            (vitAView == "retinoico"
+              ? "vitA_receptor"
+              : vitAView == "retinol"
+                ? "vitA_retinol"
+                : "vitA_rodopsina") +
             ".pdb.gz; frame all; reset; ";
         }
       } else if (vitAView == "caroteno") {
@@ -631,12 +649,18 @@
         var base =
           vitAView == "retinoico"
             ? VIT_A_RECEPTOR
-            : VIT_A_RODOPSINA[vitAFormaActiva ? "activa" : "inactiva"];
+            : vitAView == "retinol"
+              ? VIT_A_RETINOL
+              : VIT_A_RODOPSINA[vitAFormaActiva ? "activa" : "inactiva"];
         if (carga) {
           s +=
             base +
             "; zoomTo 0 " +
-            (vitAView == "retinoico" ? "(*)" : vitAFormaActiva ? "(*/2)" : "(*/1)") +
+            (vitAView == "retinoico" || vitAView == "retinol"
+              ? "(*)"
+              : vitAFormaActiva
+                ? "(*/2)"
+                : "(*/1)") +
             " 0";
         } else {
           // sin recargar: restauración ligera que solo devuelve colores y display,
@@ -649,14 +673,23 @@
                 "select :E or :F; wireframe 0.45; color [154,165,177]; " +
                 "select 503; spacefill 100%; color [242,142,43]; " +
                 "select ZN; spacefill 0.3; color [130,130,140]; select none"
-              : "select :A and 296; wireframe off; " +
-                "select protein; color [125,141,166]; " +
-                "select RET; spacefill 100%; color cpk; " +
-                "display */" +
-                (vitAFormaActiva ? "2" : "1") +
-                "; select none";
+              : vitAView == "retinol"
+                ? "select protein; color [125,141,166]; " +
+                  "select helix; color [15,147,179]; select sheet; color [148,103,189]; " +
+                  "select RTL; spacefill 100%; color cpk; select none"
+                : "select :A and 296; wireframe off; " +
+                  "select protein; color [125,141,166]; " +
+                  "select RET; spacefill 100%; color cpk; " +
+                  "display */" +
+                  (vitAFormaActiva ? "2" : "1") +
+                  "; select none";
         }
-        var T = vitAView == "retinoico" ? VIT_A_TICKS_R : VIT_A_TICKS_O;
+        var T =
+          vitAView == "retinoico"
+            ? VIT_A_TICKS_R
+            : vitAView == "retinol"
+              ? {}
+              : VIT_A_TICKS_O;
         for (var k in vitATicks) if (vitATicks[k] && T[k]) s += "; " + T[k];
       }
       return s;
@@ -939,6 +972,12 @@
               data-vita="retinal"
               aria-pressed="false"
               onclick="vitACambiar('retinal')">
+            <input
+              type="button"
+              value="Retinol"
+              data-vita="retinol"
+              aria-pressed="false"
+              onclick="vitACambiar('retinol')">
             <input
               type="button"
               value="Retinoico"

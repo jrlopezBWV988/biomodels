@@ -555,6 +555,7 @@
     // C y D = peptidos coactivadores, E y F = DNA; REA = acido todo-trans retinoico (en RARbeta),
     // 9CR = acido 9-cis retinoico (en RXRalpha), ZN = dedos de zinc
     var VIT_A_RECEPTOR =
+      "set cartoonFancy false; " +
       "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
       "select :A; cartoon on; color [15,147,179]; " +
       "select :B; cartoon on; color [47,95,208]; " +
@@ -564,18 +565,21 @@
       "select ZN; spacefill 0.3; color [130,130,140]; " +
       "";
     var VIT_A_RETINOL =
+      "set cartoonFancy true; " +
       "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
       "select protein; cartoon on; color [125,141,166]; " +
-      "select helix; color [15,147,179]; select sheet; color [148,103,189]; " +
+      "select helix; color magenta; select sheet; color yellow; " +
       "select RTL; spacefill 100%; color cpk; " +
       "select none";
     var VIT_A_RODOPSINA = {
       inactiva:
+        "set cartoonFancy false; " +
         "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
         "select protein; cartoon on; color [125,141,166]; " +
         "select RET; spacefill 100%; color cpk; " +
         "display */1; select none",
       activa:
+        "set cartoonFancy false; " +
         "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
         "select protein; cartoon on; color [125,141,166]; " +
         "select RET; spacefill 100%; color cpk; " +
@@ -675,7 +679,7 @@
                 "select ZN; spacefill 0.3; color [130,130,140]; select none"
               : vitAView == "retinol"
                 ? "select protein; color [125,141,166]; " +
-                  "select helix; color [15,147,179]; select sheet; color [148,103,189]; " +
+                  "select helix; color magenta; select sheet; color yellow; " +
                   "select RTL; spacefill 100%; color cpk; select none"
                 : "select :A and 296; wireframe off; " +
                   "select protein; color [125,141,166]; " +

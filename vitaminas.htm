@@ -572,42 +572,42 @@
         "select protein or nucleic; color [200,200,200]; " +
         "select 503; spacefill 100%; color [242,142,43]; " +
         "select ZN; spacefill 0.3; color [130,130,140]; " +
-        "zoomTo 1.0 (503) 0",
+        "zoomTo 0 (503) 0",
       adn:
         "select protein; color [200,200,200]; " +
         "select :E or :F; wireframe 0.6; color [85,119,170]; " +
         "select 503; spacefill 100%; color [242,142,43]; " +
         "select ZN; spacefill 0.3; color [130,130,140]; " +
-        "zoomTo 1.0 (:E or :F) 0",
+        "zoomTo 0 (:E or :F) 0",
       dbd:
         "select protein or nucleic; color [200,200,200]; " +
         "select :A and 133-209; color [15,147,179]; " +
         "select :B and 80-152; color [47,95,208]; " +
         "select ZN; spacefill 0.4; color [190,160,70]; " +
         "select 503; spacefill 100%; color [242,142,43]; " +
-        "zoomTo 1.0 ((:A and 133-209) or (:B and 80-152)) 0",
+        "zoomTo 0 ((:A and 133-209) or (:B and 80-152)) 0",
       lbd:
         "select protein or nucleic; color [200,200,200]; " +
         "select :A and 264-457; color [15,147,179]; " +
         "select :B and 174-408; color [47,95,208]; " +
         "select 503; spacefill 100%; color [242,142,43]; " +
-        "zoomTo 1.0 ((:A and 264-457) or (:B and 174-408)) 0",
+        "zoomTo 0 ((:A and 264-457) or (:B and 174-408)) 0",
       coa:
         "select protein or nucleic; color [200,200,200]; " +
         "select :C or :D; color [148,103,189]; " +
         "select 503; spacefill 100%; color [242,142,43]; " +
-        "zoomTo 1.0 (:C or :D) 0",
+        "zoomTo 0 (:C or :D) 0",
     };
     var VIT_A_TICKS_O = {
       retinal:
         "select protein; color [200,200,200]; " +
         "select RET; spacefill 100%; color cpk; " +
-        "zoomTo 1.0 (RET) 0",
+        "zoomTo 0 (RET) 0",
       schiff:
         "select protein; color [200,200,200]; " +
         "select :A and 296; wireframe 0.5; color [46,139,87]; " +
         "select RET; spacefill 100%; color cpk; " +
-        "zoomTo 1.0 ((:A and 296) or RET) 0",
+        "zoomTo 0 ((:A and 296) or RET) 0",
       h6: "select :A and 247-277; color [214,64,122]",
     };
     // carga = true: carga el fichero (cambio de apartado); false: solo recompone la
@@ -635,7 +635,7 @@
         if (carga) {
           s +=
             base +
-            "; zoomTo 2.0 " +
+            "; zoomTo 0 " +
             (vitAView == "retinoico" ? "(*)" : vitAFormaActiva ? "(*/2)" : "(*/1)") +
             " 0";
         } else {
@@ -679,7 +679,7 @@
       b.value = vitAFormaActiva ? "Rodopsina activa" : "Rodopsina inactiva";
       b.setAttribute("aria-pressed", vitAFormaActiva ? "true" : "false");
       vitAEscena();
-      Jmol.script(jmolApplet0, "zoomTo 2.0 " + (vitAFormaActiva ? "(*/2)" : "(*/1)") + " 0");
+      Jmol.script(jmolApplet0, "zoomTo 0 " + (vitAFormaActiva ? "(*/2)" : "(*/1)") + " 0");
       vitAFicha();
     }
     function vitARepVisibles(simple) {

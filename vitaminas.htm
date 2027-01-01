@@ -573,13 +573,13 @@
       "select none";
     var VIT_A_RODOPSINA = {
       inactiva:
-        "set cartoonFancy false; " +
+        "set cartoonFancy true; " +
         "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
         "select protein; cartoon on; color [125,141,166]; " +
         "select RET; spacefill 100%; color cpk; " +
         "display */1; select none",
       activa:
-        "set cartoonFancy false; " +
+        "set cartoonFancy true; " +
         "select all; wireframe off; spacefill off; backbone off; cartoon off; " +
         "select protein; cartoon on; color [125,141,166]; " +
         "select RET; spacefill 100%; color cpk; " +
@@ -657,15 +657,9 @@
               ? VIT_A_RETINOL
               : VIT_A_RODOPSINA[vitAFormaActiva ? "activa" : "inactiva"];
         if (carga) {
-          s +=
-            base +
-            "; zoomTo 0 " +
-            (vitAView == "retinoico" || vitAView == "retinol"
-              ? "(*)"
-              : vitAFormaActiva
-                ? "(*/2)"
-                : "(*/1)") +
-            " 0";
+          // (*) abarca los dos modelos de la rodopsina: centro y radio iguales
+          // en las dos formas, para que no salte la vista al conmutar
+          s += base + "; zoomTo 0 (*) 0";
         } else {
           // sin recargar: restauración ligera que solo devuelve colores y display,
           // sin reconstruir los dibujos (rehacer la escena entera con cada tick o
@@ -716,7 +710,7 @@
       b.value = vitAFormaActiva ? "Rodopsina activa" : "Rodopsina inactiva";
       b.setAttribute("aria-pressed", vitAFormaActiva ? "true" : "false");
       vitAEscena();
-      Jmol.script(jmolApplet0, "zoomTo 0 " + (vitAFormaActiva ? "(*/2)" : "(*/1)") + " 0");
+      Jmol.script(jmolApplet0, "zoomTo 0 (*) 0");
       vitAFicha();
     }
     function vitARepVisibles(simple) {

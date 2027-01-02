@@ -84,6 +84,7 @@
       .controles-visor {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 5px;
         margin: 8px 0 0;
       }
@@ -530,7 +531,7 @@
         svg: "vitaminas/Retinal_11cis.svg",
         nombre: "Vitamina A: Retinal",
         texto:
-          'Aldeh\u00eddo de la vitamina A, formado por oxidaci\u00f3n del retinol. En la retina es el crom\u00f3foro de la rodopsina: unido mediante una base de Schiff a la <button type="button" class="vit-tick" style="--c:#2e8b57" data-t="schiff" aria-pressed="false" onclick="vitATick(this)">Lys296</button> de la opsina, en el centro del haz de siete h\u00e9lices transmembrana. La rodopsina inactiva lleva el <button type="button" class="vit-tick" style="--c:#555555" data-t="retinal" aria-pressed="false" onclick="vitATick(this)">retinal</button> 11-<i>cis</i>, doblado dentro del bolsillo; al absorber un fot\u00f3n se isomeriza a todo-<i>trans</i>, ya recto, y su cambio de forma activa la opsina: es la metarhodopsina II, que activa la <a href="ProteinasG.htm">transducina</a>, una prote\u00edna G, y da inicio a la fototransducci\u00f3n en los bastones. El todo-<i>trans</i> retinal se desprende luego de la opsina y se recicla a 11-<i>cis</i> en el ciclo visual; tambi\u00e9n es el precursor del \u00e1cido retinoico.<br><br>El bot\u00f3n \u00abRodopsina inactiva / activa\u00bb alterna entre las dos estructuras, cada una con su is\u00f3mero del retinal (en colores CPK); est\u00e1n superpuestas sobre las h\u00e9lices transmembrana, de modo que al cambiar de una a otra se ve el movimiento. Marca la <button type="button" class="vit-tick" style="--c:#d6407a" data-t="h6" aria-pressed="false" onclick="vitATick(this)">h\u00e9lice VI</button> y cambia entre las dos formas: es la que m\u00e1s se desplaza; su movimiento abre en el lado citoplasm\u00e1tico el sitio donde se une la transducina (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2004.07.044">Okada et al., 2004</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09789">Choe et al., 2011</a>).',
+          'Aldeh\u00eddo de la vitamina A, formado por oxidaci\u00f3n del retinol. En la retina es el crom\u00f3foro de la rodopsina: unido mediante una base de Schiff a la <button type="button" class="vit-tick" style="--c:#2e8b57" data-t="schiff" aria-pressed="false" onclick="vitATick(this)">Lys296</button> de la opsina, en el centro del haz de siete h\u00e9lices transmembrana. La rodopsina inactiva lleva el retinal 11-<i>cis</i>, doblado dentro del bolsillo; al absorber un fot\u00f3n se isomeriza a todo-<i>trans</i>, ya recto, y su cambio de forma activa la opsina: es la metarhodopsina II, que activa la <a href="ProteinasG.htm">transducina</a>, una prote\u00edna G, y da inicio a la fototransducci\u00f3n en los bastones. El todo-<i>trans</i> retinal se desprende luego de la opsina y se recicla a 11-<i>cis</i> en el ciclo visual; tambi\u00e9n es el precursor del \u00e1cido retinoico.<br><br>El bot\u00f3n \u00abRodopsina inactiva / activa\u00bb alterna entre las dos estructuras, cada una con su is\u00f3mero del retinal (en colores CPK); est\u00e1n superpuestas sobre las h\u00e9lices transmembrana, de modo que al cambiar de una a otra se ve el movimiento. Marca la <button type="button" class="vit-tick" style="--c:#d6407a" data-t="h6" aria-pressed="false" onclick="vitATick(this)">h\u00e9lice VI</button> y cambia entre las dos formas: es la que m\u00e1s se desplaza; su movimiento abre en el lado citoplasm\u00e1tico el sitio donde se une la transducina (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2004.07.044">Okada et al., 2004</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09789">Choe et al., 2011</a>).',
         credito:
           'Modelos 3D: rodopsina inactiva (<a href="https://doi.org/10.2210/pdb1U19/pdb" target="_blank" rel="noopener">PDB 1U19</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jmb.2004.07.044">Okada et al., 2004</a>) y metarhodopsina II (<a href="https://doi.org/10.2210/pdb3PXO/pdb" target="_blank" rel="noopener">PDB 3PXO</a>; <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature09789">Choe et al., 2011</a>), superpuestas sobre 219 C\u03b1 de las h\u00e9lices transmembrana. F\u00f3rmulas a partir de <a href="https://pubchem.ncbi.nlm.nih.gov/compound/5280490" target="_blank" rel="noopener">PubChem (CID 5280490)</a> y <a href="https://pubchem.ncbi.nlm.nih.gov/compound/638015" target="_blank" rel="noopener">PubChem (CID 638015)</a>. Pulsa sobre la f\u00f3rmula para ampliarla.',
       },
@@ -617,12 +618,8 @@
         "zoomTo 0 (:C or :D) 0",
     };
     var VIT_A_TICKS_O = {
-      retinal:
-        "select protein; color [200,200,200]; " +
-        "select RET; spacefill 100%; color cpk; " +
-        "zoomTo 0 (RET) 0",
       schiff:
-        "select protein; color [200,200,200]; " +
+        "select protein; color [125,141,166] translucent 0.75; " +
         "select :A and 296; wireframe 0.5; color [46,139,87]; " +
         "select RET; spacefill 100%; color cpk; " +
         "zoomTo 0 ((:A and 296) or RET) 0",
@@ -702,7 +699,14 @@
       var k = b.getAttribute("data-t");
       vitATicks[k] = !vitATicks[k];
       b.setAttribute("aria-pressed", vitATicks[k] ? "true" : "false");
-      vitAEscena();
+      if (k == "schiff" && vitAView == "retinal") {
+        // al marcar se guarda la vista; al desmarcar se recupera la anterior
+        if (vitATicks[k]) Jmol.script(jmolApplet0, "save orientation schiffVista");
+        vitAEscena();
+        if (!vitATicks[k]) Jmol.script(jmolApplet0, "restore orientation schiffVista");
+      } else {
+        vitAEscena();
+      }
     }
     function vitAForma() {
       vitAFormaActiva = !vitAFormaActiva;
@@ -710,7 +714,7 @@
       b.value = vitAFormaActiva ? "Rodopsina activa" : "Rodopsina inactiva";
       b.setAttribute("aria-pressed", vitAFormaActiva ? "true" : "false");
       vitAEscena();
-      Jmol.script(jmolApplet0, "zoomTo 0 (*) 0");
+      if (!vitATicks.schiff) Jmol.script(jmolApplet0, "zoomTo 0 (*) 0");
       vitAFicha();
     }
     function vitARepVisibles(simple) {
@@ -740,6 +744,15 @@
       document.getElementById("enlaceFormula").href = img.src;
       document.getElementById("nombreFicha").textContent = f.nombre;
       document.getElementById("textoFicha").innerHTML = f.texto;
+      // el texto se reescribe: devuelve a cada tick su estado (p. ej., al
+      // alternar entre rodopsina activa e inactiva la hélice VI sigue marcada)
+      var tb = document.querySelectorAll("#textoFicha .vit-tick");
+      for (var i = 0; i < tb.length; i++) {
+        tb[i].setAttribute(
+          "aria-pressed",
+          vitATicks[tb[i].getAttribute("data-t")] ? "true" : "false",
+        );
+      }
       document.getElementById("creditoFicha").innerHTML = f.credito;
     }
     function marcarVitA() {
@@ -758,7 +771,7 @@
       bf.value = "Rodopsina inactiva";
       bf.setAttribute("aria-pressed", "false");
       vitARepVisibles(v == "caroteno");
-      bf.style.display = v == "retinal" ? "" : "none";
+      document.getElementById("controlesForma").style.display = v == "retinal" ? "" : "none";
       vitAEscena(true);
       vitAFicha();
       marcarVitA();
@@ -768,6 +781,7 @@
       document.getElementById("controlesVitC").style.display = fichero == VIT_C ? "" : "none";
       document.getElementById("controlesFolato").style.display = fichero == FOLATO ? "" : "none";
       document.getElementById("controlesVitA").style.display = fichero == VIT_A ? "" : "none";
+      document.getElementById("controlesForma").style.display = "none";
       vitATicks = {};
       if (fichero == FOLATO) {
         // modelo 1 folato; 2 TH4 (hidrógenos ganados 33, 35-37, en violeta); 3 N10-formil (15, 16, 45);
@@ -982,14 +996,15 @@
               data-vita="retinoico"
               aria-pressed="false"
               onclick="vitACambiar('retinoico')">
+          </div>
+          <div class="controles-visor" id="controlesForma" style="display: none">
             <input
               type="button"
               id="botonForma"
               value="Rodopsina inactiva"
               data-vita="forma"
               aria-pressed="false"
-              onclick="vitAForma()"
-              style="display: none">
+              onclick="vitAForma()">
           </div>
         </div>
         <div class="ficha">
